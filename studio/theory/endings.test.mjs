@@ -34,3 +34,39 @@ test('apply each proposal separately to the same untouched reference', () => {
   p.bars[7].chord = 'Cm'
   assert.throws(() => compose(p),/F to C/)
 })
+
+test('reject locked roles, a stale proposal, impossible ranges and crossing bass releases', () => {
+  const p = fixture()
+  const original = compose(p)
+  assert.deepEqual(compose(fixture()),original)
+  const [a] = original.candidates
+  const old = p.events.find(n => n.role === 'bass' && n.startTick === 21120)
+  old.endTickExclusive = 23040
+  assert.doesNotThrow(() => compose(p))
+  assert.throws(() => applyEnding(p,a),/Stale/)
+  old.endTickExclusive++
+  assert.throws(() => compose(p),/crosses/)
+  assert.throws(() => compose({ ...fixture(), lockedRoles:['drums','guitar','bass'] }),/frozen/)
+  assert.throws(() => compose({ ...fixture(), bassRange:[42,60] }),/F2.*range/)
+  assert.throws(() => compose({ ...fixture(), bassRange:[42,20] }),/Invalid bass range/)
+  const guitar = fixture()
+  guitar.events.find(n => n.role === 'guitar' && n.startTick === 28800).endTickExclusive = 29761
+  assert.throws(() => compose(guitar),/rest/)
+})
+
+test('reject proposed writes across either edge, into the protected beat or to other roles', () => {
+  const p = fixture()
+  const [a] = compose(p).candidates
+  for (const change of [{startTick:23039},{endTickExclusive:30721},{endTickExclusive:29761},
+    {role:'drums'}, {pitch:11,spelling:'B-1'}]) {
+    const edited = structuredClone(a)
+    Object.assign(edited.delta.add[0],change)
+    assert.throws(() => applyEnding(p,edited),/outside|rest|range|Frozen/)
+  }
+  const bad = structuredClone(a)
+  bad.delta.remove.push('guitar-1')
+  assert.throws(() => applyEnding(p,bad),/Frozen/)
+  const exact = structuredClone(a)
+  exact.delta.add[1].endTickExclusive = 29760
+  assert.doesNotThrow(() => applyEnding(p,exact))
+})

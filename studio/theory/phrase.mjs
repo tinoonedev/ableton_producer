@@ -25,7 +25,7 @@ export function fixture() {
   return {
     schemaVersion:1, songId:'theory-riff', evidence:'synthetic chart', key:'Dm',
     ppq:960, tempoMap:[{tick:0,bpm:110}], meterMap:[{tick:0,meter:'4/4'}],
-    sampleRate:48000, endTickExclusive:30720, lockedRoles:['guitar','drums'],
+    sampleRate:48000, endTickExclusive:30720, lockedRoles:['guitar','drums'], bassRange:[28,60],
     bars: Array.from({length:8}, (_,i) => ({
       id:'bar-'+(i+1), sectionId:i < 6 ? 'riff' : 'ending', chord:chart[i%4],
       startTick:i*3840, endTickExclusive:(i+1)*3840

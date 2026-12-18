@@ -22,13 +22,36 @@ function attack(bar, spelling, length) {
     velocity:88, gesture:'finger attack with kick, then damp' }
 }
 
+function checkScope(p, add) {
+  check(Array.isArray(p.lockedRoles) && ['drums','guitar'].every(role => p.lockedRoles.includes(role)) &&
+    !p.lockedRoles.includes('bass'), 'Bass is frozen or the backing is unlocked')
+  check(Array.isArray(p.bassRange) && p.bassRange.length === 2 &&
+    p.bassRange.every(x => Number.isInteger(x) && x >= 0 && x <= 127) &&
+    p.bassRange[0] <= p.bassRange[1], 'Invalid bass range')
+  for (const n of p.events) {
+    check(n.endTickExclusive <= intent.restStartTick, n.id+' occupies the protected final rest')
+    check(n.role !== 'bass' || n.startTick >= intent.startTick || n.endTickExclusive <= intent.startTick,
+      n.id+' crosses the bass edit. Keep its release or narrow the edit.')
+  }
+  for (const n of add) {
+    check(editable(n), 'Note outside bass edit')
+    check(n.endTickExclusive <= intent.restStartTick, 'Keep the last beat as a rest')
+    check(n.pitch >= p.bassRange[0] && n.pitch <= p.bassRange[1],
+      n.spelling+' outside bass range '+p.bassRange.join('–'))
+  }
+}
+
 export function applyEnding(source, candidate) {
   const p = readPhrase(source)
   check(candidate.parentHash === digest(p), 'Stale theory parent. Analyze again.')
   const { remove,add } = candidate.delta
+  checkScope(p,add)
   const after = [...p.events.filter(n => !remove.includes(n.id)), ...structuredClone(add)]
   verifyEdit(p.events,after,intent)
-  return readPhrase({ ...p, events:after }).events
+  const validated = readPhrase({ ...p, events:after }).events
+  const bass = validated.filter(n => n.role === 'bass').sort((a,b) => a.startTick-b.startTick)
+  check(bass.every((n,i) => !i || n.startTick >= bass[i-1].endTickExclusive), 'Overlapping bass notes')
+  return validated
 }
 
 export function compose(source) {
