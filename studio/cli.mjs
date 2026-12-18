@@ -1,3 +1,4 @@
+import { readStudy, verifyStudy } from './theory/meter.mjs'
 import { voice, hearVoice } from './theory/voice.mjs'
 import { rhythm, hearRhythm } from './theory/rhythm.mjs'
 import { listen, choose } from './theory/listen.mjs'
@@ -20,7 +21,7 @@ export function run(command, song, folder, args, root) {
     audio: flag, blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
-    ['voice',['audio']], ['rhythm',['audio']], ['listen',[]], ['choose',['revision','vote','reason','simulated']],
+    ['meter',[]], ['voice',['audio']], ['rhythm',['audio']], ['listen',[]], ['choose',['revision','vote','reason','simulated']],
     ['analyze',['transpose']], ['propose',[]], ['save-endings',[]], ['recall',[]],
     ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
     ['render',['request','provider']], ['resume',[]], ['qc',['revision']], ['audition',['revision','blind']],
@@ -28,6 +29,10 @@ export function run(command, song, folder, args, root) {
   ])
   check(allowed.has(command) && Object.keys(opt).every(k => allowed.get(command).includes(k)),
     'Unknown command or invalid flags for ' + command)
+  if (command === 'meter') {
+    check(song === 'first-study','Use meter first-study')
+    return verifyStudy(readStudy())
+  }
   if (command === 'voice') {
     check(song === 'theory-riff','Use voice theory-riff')
     return opt.audio ? hearVoice(root) : voice(root)
