@@ -4,18 +4,16 @@ import { realpathSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync 
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { checkSong } from './studio.mjs'
-
-const original = new URL('./songs/dos-cafes/', import.meta.url)
+import { writeSyntheticSong } from './studio/synthetic-song.mjs'
 
 function fixture(t) {
   const dir = mkdtempSync(join(realpathSync(tmpdir()), 'astro-check-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
-  cpSync(original, dir, { recursive: true, filter: path => !/\.(wav|m4a)$/.test(path) })
-  return dir
+  return writeSyntheticSong(dir)
 }
 
-test('Dos cafés has the same eight bars across the two projects and six MIDI files', t => {
-  assert.deepEqual(checkSong(fixture(t)), { bars: 8, ticks: 30720, midi: 6 })
+test('a synthetic song has the same three bars across the two projects and three MIDI files', t => {
+  assert.deepEqual(checkSong(fixture(t)), { bars: 3, ticks: 10560, midi: 3 })
 })
 
 for (const [label, change, error] of [
@@ -61,7 +59,7 @@ test('legacy check still requires Forge sources', t => {
 test('MIDI-only sketch needs no audio', async t => {
   const dir = mkdtempSync(join(realpathSync(tmpdir()), 'astro-midi-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
-  cpSync(new URL('exports/r01/voz.mid', original), join(dir, 'idea.mid'))
+  cpSync(join(writeSyntheticSong(mkdtempSync(join(realpathSync(tmpdir()), 'astro-src-'))), 'exports/r01/voz.mid'), join(dir, 'idea.mid'))
   const { inventory } = await import('./studio/inventory.mjs')
   assert.deepEqual(inventory(dir).map(a => a.path), ['idea.mid'])
 })

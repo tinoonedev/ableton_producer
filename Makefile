@@ -6,7 +6,7 @@ help:
 	@echo "make doctor       Check Node, Python and the Drumforge reader"
 	@echo "make audio-setup  Install pinned worker packages into .venv"
 	@echo "make test         Run Node tests"
-	@echo "make legacy       Verify Dos cafés and read the saved decision"
+	@echo "make legacy       Verify a local saved song, if present"
 	@echo "make audio-test   Verify audio imports and run worker unit tests"
 	@echo "make -k check     Run all checks, continuing after failures"
 
@@ -19,8 +19,7 @@ test:
 	node --test
 
 legacy:
-	node studio.mjs check dos-cafes
-	node studio.mjs resume dos-cafes
+	@if [ -d songs/dos-cafes ]; then node studio.mjs check dos-cafes && node studio.mjs resume dos-cafes; else echo "No local songs/dos-cafes folder; skipping the saved-song check"; fi
 
 audio-setup:
 	test -x $(AUDIO_PYTHON) || $(PYTHON) -m venv .venv
