@@ -10,7 +10,8 @@ export function clock({ ppq, tempoMap, meterMap, sampleRate, endTickExclusive, p
       sampleRate < 8000 || sampleRate > 192000 || endTickExclusive <= 0 || pickupTicks < 0 || tailFrames < 0)
     throw Error('Invalid rate, duration, pickup or tail')
   const ratio = sampleRate * 60 / (tempo.bpm * ppq)
-  const frame = tick => Math.round(tick * ratio)
+  // Math.round chooses the later frame on a tie, including for pickups.
+  const frame = tick => Math.round(tick * 60 * sampleRate / (tempo.bpm * ppq))
   const start = frame(-pickupTicks)
   const end = frame(endTickExclusive)
   return { frame, tick: f => Math.round(f / ratio), start, end, frames: end - start + tailFrames }

@@ -33,7 +33,16 @@ export function store(songId, root = privateRoot) {
   }
   function head() {
     const revisions = entries().filter(n => /^r\d+$/.test(n)).sort((a,b) => +b.slice(1) - +a.slice(1))
-    return revisions.length ? load(revisions[0]) : null
+    if (!revisions.length) return null
+    const latest = load(revisions[0])
+    let child = latest
+    for (let n = Number(latest.revision.slice(1)); n > 1; n--) {
+      check(child.parentRevision === label(n-1), 'Broken revision chain')
+      const parent = load(child.parentRevision)
+      check(child.parentHash === parent.hash, 'Parent checksum mismatch')
+      child = parent
+    }
+    return latest
   }
   function commit(expectedHash, build, { signal, reserve = 128 * 1024 ** 2 } = {}) {
     const parent = head()

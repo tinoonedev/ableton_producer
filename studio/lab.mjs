@@ -1,7 +1,6 @@
 import { spawnSync } from 'node:child_process'
 import { randomInt } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
@@ -25,7 +24,7 @@ const meter = 'pyloudnorm 0.1.1'
 const next = 'Does the final beat leave room for the singer?'
 
 function worker(stage, job) {
-  const python = join(homedir(),'.astrostudio/audio-v1/bin/python')
+  const python = fileURLToPath(new URL('../.venv/bin/python',import.meta.url))
   const script = fileURLToPath(new URL('../workers/audio/worker.py', import.meta.url))
   const result = spawnSync(python, ['-B',script], {
     cwd: stage, input: JSON.stringify({ ...job, frames }), encoding: 'utf8', timeout: 60000
@@ -124,7 +123,11 @@ export function render(db,q) {
         qc[key], 'Missing or invalid output ' + key)
     }
     if (base) {
-      const prefix = path => readFileSync(path).subarray(0,58 + frame(q.startTick)*4)
+      const prefix = path => {
+        const bytes = readFileSync(path)
+        // The worker writes mono float32 WAVs with the samples in the final chunk.
+        return bytes.subarray(-frames * 4, (frame(q.startTick) - frames) * 4)
+      }
       const prior = prefix(join(base.folder,selected.key+'.wav'))
       for (const key of keys) check(prior.equals(prefix(join(stage,key+'.wav'))), 'Earlier bass changed')
     }

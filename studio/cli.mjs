@@ -12,6 +12,13 @@ export function run(command, song, folder, args, root) {
     request: string, revision: string, provider: string, vote: string, reason: string,
     blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
+  const allowed = new Map([
+    ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
+    ['render',['request','provider']], ['resume',[]], ['qc',['revision']], ['audition',['revision','blind']],
+    ['decide',['revision','vote','reason','simulated']], ['restore',['revision']]
+  ])
+  check(allowed.has(command) && Object.keys(opt).every(k => allowed.get(command).includes(k)),
+    'Unknown command or invalid flags for ' + command)
   if (command === 'inventory' && song !== 'lab-riff') return inventory(folder)
   check(song === 'lab-riff', 'Use inventory <song-id> --dry-run or fixture lab-riff')
   const db = store(song,root)
@@ -22,8 +29,13 @@ export function run(command, song, folder, args, root) {
   const summary = r => ({ revision: r.revision, folder: r.folder, kind: r.data.kind, next: r.data.next })
   if (command === 'resume') {
     db.load('r01')
-    if (head.data.selection) db.load(head.data.selection.revision)
-    return { ...summary(head), decision: head.data.decision, restoredFrom: head.data.restoredFrom,
+    const selection = head.data.selection
+    let preview
+    if (selection && selection.vote !== 'none') {
+      const pack = db.load(selection.revision)
+      preview = join(pack.folder, selection.vote === 'original' ? 'preview-original.wav' : selection.vote+'.wav')
+    }
+    return { ...summary(head), decision: head.data.decision, preview, restoredFrom: head.data.restoredFrom,
       incomplete: db.incomplete() }
   }
   if (command === 'request') return request(head,opt.ending)
