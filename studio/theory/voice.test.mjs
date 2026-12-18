@@ -1,6 +1,10 @@
+import { installed } from './forge.mjs'
+import { saveEndings } from './archive.mjs'
+import { store } from '../store.mjs'
+import { sha } from '../inventory.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, realpathSync, rmSync, readFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, realpathSync, rmSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { run } from '../cli.mjs'
@@ -29,4 +33,18 @@ test('T07 changes one chord tone or one syllable and recalls all four MIDI parts
   assert.ok(major.every(n => n.endTickExclusive <= 29760))
   assert.equal(major[19].pitch,69)
   assert.deepEqual(minor,major.map((n,i) => i === 19 ? {...n,pitch:68,spelling:'Ab4'} : n))
+})
+
+test('invalid T05 audio cannot publish a voice comparison', {skip:!installed || !existsSync('.venv/bin/python')}, t => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()),'astro-voice-error-'))
+  t.after(() => rmSync(root,{recursive:true,force:true}))
+  saveEndings(root)
+  const before = run('voice','theory-riff','',[],root)
+  const bytes = Buffer.from('bad print')
+  store('theory-listen',root).commit(null,({write}) => {
+    write('bass.wav',bytes)
+    return {printHash:sha(bytes),theoryHash:store('theory-riff',root).head().files['theory.json']}
+  })
+  assert.throws(() => run('voice','theory-riff','',['--audio'],root),/File format|RIFF/)
+  assert.equal(store('theory-voice',root).head().hash,before.hash)
 })

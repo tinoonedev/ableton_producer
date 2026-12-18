@@ -1,3 +1,9 @@
+import { spawnSync } from 'node:child_process'
+import { randomInt } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+import { forgeCore } from '../synthetic-song.mjs'
+import { inventory } from '../inventory.mjs'
+import { rhythm } from './rhythm.mjs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isDeepStrictEqual as same } from 'node:util'
@@ -49,4 +55,41 @@ export function voice(root) {
   check(saved.data.kind === 'voice-score' && same(JSON.parse(readFileSync(join(saved.folder,'score.json'))),draft),
     'Review archived voice score before reuse')
   return {folder:saved.folder,revision:saved.revision,hash:saved.hash,lyric:draft.lyric,cue:draft.cue}
+}
+
+export function hearVoice(root) {
+  const pack = voice(root)
+  const db = store('theory-voice',root)
+  const band = rhythm(root)
+  const print = store('theory-listen',root).load('r01')
+  check(print.data.theoryHash === store('theory-rhythm',root).load('r01').data.sourceHash &&
+    print.data.printHash === print.files['bass.wav'],'Review T05 bass source')
+  if (db.head().hash === pack.hash) db.commit(pack.hash,({stage,write}) => {
+    const orders = {}
+    for (const key of ['harmony','phrasing']) orders[key] = randomInt(2) ? [key,'reference'] : ['reference',key]
+    const drums = forgeCore().parseMidiFile(readFileSync(join(band.folder,'drums-original.mid'))).tracks[0].notes
+    const {parts} = JSON.parse(readFileSync(join(pack.folder,'score.json')))
+    const path = name => fileURLToPath(new URL('../../'+name,import.meta.url))
+    const result = spawnSync(path('.venv/bin/python'),[path('workers/audio/voice.py')],{
+      cwd:stage,input:JSON.stringify({parts,drums,orders,bass:join(print.folder,'bass.wav')}),encoding:'utf8',timeout:60000
+    })
+    if (result.error) throw result.error
+    check(result.status === 0,result.stderr || 'Voice worker stopped')
+    const qc = JSON.parse(result.stdout)
+    const files = inventory(stage)
+    for (const key of ['backing-major','backing-minor','reference','harmony','phrasing','compare-harmony','compare-phrasing']) {
+      const file = files.find(f => f.path === key+'.wav')
+      const frames = key.startsWith('compare-') ? 2*(885818-418909) : 885818
+      check(file?.frames === frames && file.channels === 2 && file.sampleRate === 48000,'Invalid preview '+key)
+    }
+    check(store('theory-listen',root).load('r01').hash === print.hash &&
+      store('theory-rhythm',root).load('r01').hash === band.hash,'Backing changed during render')
+    write('qc.json',qc)
+    return {kind:'voice-comparison',orders,printHash:print.hash,bandHash:band.hash}
+  })
+  const head = db.head()
+  check(head.data.kind === 'voice-comparison' && head.parentHash === pack.hash &&
+    head.data.printHash === print.hash && head.data.bandHash === band.hash,'Stale voice comparison')
+  return {folder:head.folder,score:pack.folder,lyric:pack.lyric,cue:pack.cue,
+    harmony:join(head.folder,'compare-harmony.wav'),phrasing:join(head.folder,'compare-phrasing.wav')}
 }

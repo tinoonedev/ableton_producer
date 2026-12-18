@@ -1,4 +1,4 @@
-import { voice } from './theory/voice.mjs'
+import { voice, hearVoice } from './theory/voice.mjs'
 import { rhythm, hearRhythm } from './theory/rhythm.mjs'
 import { listen, choose } from './theory/listen.mjs'
 import { saveEndings, recall } from './theory/archive.mjs'
@@ -20,7 +20,7 @@ export function run(command, song, folder, args, root) {
     audio: flag, blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
-    ['voice',[]], ['rhythm',['audio']], ['listen',[]], ['choose',['revision','vote','reason','simulated']],
+    ['voice',['audio']], ['rhythm',['audio']], ['listen',[]], ['choose',['revision','vote','reason','simulated']],
     ['analyze',['transpose']], ['propose',[]], ['save-endings',[]], ['recall',[]],
     ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
     ['render',['request','provider']], ['resume',[]], ['qc',['revision']], ['audition',['revision','blind']],
@@ -30,7 +30,7 @@ export function run(command, song, folder, args, root) {
     'Unknown command or invalid flags for ' + command)
   if (command === 'voice') {
     check(song === 'theory-riff','Use voice theory-riff')
-    return voice(root)
+    return opt.audio ? hearVoice(root) : voice(root)
   }
   if (command === 'rhythm') {
     check(song === 'theory-riff','Use rhythm theory-riff')
