@@ -8,16 +8,22 @@ from rhythm import samples, drums, bass_parts
 from worker import loudness
 
 
-def play(notes, lead):
-    out = np.zeros((WINDOW, 2))
+def play(notes, role, beats=32):
+    if role not in ("bass", "guide", "keys"):
+        raise ValueError("Unknown instrument")
+    out = np.zeros((frame(beats) + RATE, 2))
     for n in notes:
         start, stop = (frame(n[k]/960) for k in ("startTick", "endTickExclusive"))
-        if not 0 <= start < stop <= frame(32):
+        if not 0 <= start < stop <= frame(beats):
             raise ValueError("Invalid score window")
         t = np.arange(stop-start)/RATE
         freq = 440 * 2**((n["pitch"]-69)/12)
         phase = 2*np.pi*freq*t
-        if lead:
+        if role == "bass":
+            tone = np.sin(phase)+.44*np.sin(2*phase)+.22*np.sin(3*phase)*np.exp(-5*t)
+            tone *= .12*(1-np.exp(-300*t))*np.exp(-2*t)
+            pan = 0
+        elif role == "guide":
             # Rounded reed with delayed vibrato on sustained vowels.
             phase += .19*np.sin(2*np.pi*5*t)*np.clip((t-.18)*4, 0, 1)
             tone = np.sin(phase)+.22*np.sin(2*phase)+.28*np.sin(3*phase)+.07*np.sin(5*phase)
@@ -47,8 +53,8 @@ def run(job):
     kit, records = samples()
     rhythm = drums(job["drums"], kit) + bass
     parts = job["parts"]
-    backing = {k:rhythm+play(parts[k], False) for k in ("major", "minor")}
-    guide, late = (play(parts[k], True) for k in ("guide", "late"))
+    backing = {k:rhythm+play(parts[k], "keys") for k in ("major", "minor")}
+    guide, late = (play(parts[k], "guide") for k in ("guide", "late"))
     rest = float(np.sqrt(np.mean(rhythm[frame(31):frame(32)]**2)))
     if rest > .001:
         raise ValueError("Check backing on final beat")

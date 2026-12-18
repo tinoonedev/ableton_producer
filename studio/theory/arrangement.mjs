@@ -1,3 +1,8 @@
+import { spawnSync } from 'node:child_process'
+import { randomInt } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+import { inventory } from '../inventory.mjs'
+import { clock } from '../timeline.mjs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isDeepStrictEqual as same } from 'node:util'
@@ -6,7 +11,7 @@ import { store } from '../store.mjs'
 import { forgeCore } from '../synthetic-song.mjs'
 import { pitchedMidi } from './archive.mjs'
 import { rhythm } from './rhythm.mjs'
-import { voice } from './voice.mjs'
+import { voice, hearVoice } from './voice.mjs'
 
 const bar = 3840
 const form = [
@@ -119,4 +124,39 @@ export function arrange(root) {
   check(saved.data.voiceHash === lead.hash && saved.data.rhythmHash === band.hash &&
     same(score,JSON.parse(readFileSync(join(saved.folder,'score.json')))),'Review archived arrangement')
   return {folder:saved.folder,hash:saved.hash,sections:score.sections}
+}
+
+export function hearArrangement(root) {
+  const pack = arrange(root)
+  const db = store('fui-yo',root)
+  const source = hearVoice(root)
+  const parent = store('theory-voice',root).head()
+  if (db.head().hash === pack.hash) db.commit(pack.hash,({stage,write}) => {
+    const score = JSON.parse(readFileSync(join(pack.folder,'score.json')))
+    const order = randomInt(2) ? ['keys','space'] : ['space','keys']
+    const job = {parts:score.parts,order,verse:join(source.folder,'reference.wav'),
+      backing:join(source.folder,'backing-major.wav')}
+    const path = name => fileURLToPath(new URL('../../'+name,import.meta.url))
+    const result = spawnSync(path('.venv/bin/python'),[path('workers/audio/arrangement.py')],{
+      cwd:stage,input:JSON.stringify(job),encoding:'utf8',timeout:120000
+    })
+    if (result.error) throw result.error
+    check(result.status === 0,result.stderr || 'Arrangement worker stopped')
+    const qc = JSON.parse(result.stdout)
+    const {frame,frames} = clock({...score,sampleRate:48000,tailFrames:48000})
+    const excerpt = frame(136*960)-frame(112*960)
+    const files = inventory(stage)
+    for (const key of ['keys','space','backing-keys','backing-space','compare']) {
+      const file = files.find(f => f.path === key+'.wav')
+      check(file?.frames === (key === 'compare' ? 2*excerpt+48000 : frames) &&
+        file.channels === 2 && file.sampleRate === 48000,'Invalid arrangement '+key)
+    }
+    check(store('theory-voice',root).head().hash === parent.hash,'T07 source changed during render')
+    write('qc.json',qc)
+    return {kind:'bridge-comparison',order,voiceHash:parent.hash}
+  })
+  const head = db.head()
+  check(head.data.kind === 'bridge-comparison' && head.parentHash === pack.hash &&
+    head.data.voiceHash === parent.hash,'Stale bridge comparison')
+  return {folder:head.folder,score:pack.folder,comparison:join(head.folder,'compare.wav')}
 }
