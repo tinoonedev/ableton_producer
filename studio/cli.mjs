@@ -1,3 +1,4 @@
+import { fixture, readPhrase } from './theory/phrase.mjs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -13,12 +14,16 @@ export function run(command, song, folder, args, root) {
     blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
-    ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
+    ['analyze',[]], ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
     ['render',['request','provider']], ['resume',[]], ['qc',['revision']], ['audition',['revision','blind']],
     ['decide',['revision','vote','reason','simulated']], ['restore',['revision']]
   ])
   check(allowed.has(command) && Object.keys(opt).every(k => allowed.get(command).includes(k)),
     'Unknown command or invalid flags for ' + command)
+  if (command === 'analyze') {
+    check(song === 'theory-riff', 'Use analyze theory-riff')
+    return readPhrase(fixture())
+  }
   if (command === 'inventory' && song !== 'lab-riff') return inventory(folder)
   check(song === 'lab-riff', 'Use inventory <song-id> --dry-run or fixture lab-riff')
   const db = store(song,root)
