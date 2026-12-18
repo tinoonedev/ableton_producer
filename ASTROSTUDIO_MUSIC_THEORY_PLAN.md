@@ -85,6 +85,37 @@ These tickets extend [Sprint 01](ASTROSTUDIO_SPRINT_01.md). Begin with T01–T04
 | T08 · Extended rhythm | T06 | Build a separate symbolic meter-map test. Preserve the existing 4/4 clock's rejection of unsupported maps until a replacement is verified. |
 | T09 · Arrangement and critique | T05–T07 | Develop one whole song. Explain a weak transition with a bar-specific hypothesis. Replace only the bridge and verify the chosen verse survives. |
 
+## T01–T04 · Verified symbolic exercise
+
+Run from the project root. The first three commands are read-only. The last two use a private session separate from `lab-riff`. Saving uses the [Drumforge reader](DEVELOPMENT.md) to verify each MIDI file before publication.
+
+```sh
+node studio.mjs analyze theory-riff
+node studio.mjs analyze theory-riff --transpose 2
+node studio.mjs propose theory-riff
+node studio.mjs save-endings theory-riff
+node studio.mjs recall theory-riff
+```
+
+The [theory modules](studio/theory/) reuse the [synthetic guitar and kick patterns](studio/fixture-events.mjs). The chart supplies D minor where the guitar alone leaves D–A open. Transposition is limited to this fixture's move from D minor to E minor. All 40 pitched events and their whole-tone transpositions matched Tonal.js 6.20.0 in a separate comparison. The runtime has no Tonal dependency.
+
+The archived proposal in `~/.astrostudio/sessions/theory-riff/r01/` contains `theory.json`, `original.mid`, `A.mid`, `B.mid` and `C.mid`. The JSON retains the chart, event IDs, backing, source digest, edit scope and proposed changes. The four MIDI files are full eight-bar bass parts on channel 1 at sounding pitch. Save again to verify and return the same revision. Copy files before editing them elsewhere. Recall verifies the checksums and replays the proposal rules.
+
+The original plays two short notes per bar. For the alternatives the first six bars stay unchanged. F2 lasts three beats in bar seven. A and B hold the second note for 2¾ beats, giving the player a quarter beat to damp before the protected final beat. C omits that attack. Velocity 88 and a provisional MIDI range of 28–60 are fixture choices. No extra return note is printed.
+
+Tests cover exact note differences, boundary conflicts, locked parts, stale parents, range, the vocal rest, deterministic files and fresh-process recall. Run `make -k check` for the full suite. Prime Bass remains uncalibrated. Keep these notes off that patch.
+
+## T05 · Electric Bass Raw comparison
+
+The private Live project is `~/Music/AstroStudio/AstroStudio Lab 01 Project/`. All three Sets were saved as separate revisions in Live Suite 12.4.16, 110 BPM, 4/4. The earlier lab audio is muted. No vocal or song recording was used.
+
+- **Calibration.** `T05 Bass Probe 01.als` and its WAV test the Core Library Electric Bass Raw rack at velocity 88. MIDI 34, 36, 38, 40 and 41 gave fundamentals near 58.25, 65.25, 73.25, 82.25 and 87.25 Hz. The second harmonic was stronger. The two higher probe octaves tracked the same intervals. Use zero transposition for this exercise. This is a sampled patch and the test covers one velocity.
+- **Isolated bass.** `T05 Bass Takes 01.als` and its WAV contain the original, direct, descending and withdrawal parts, each with a reset bar. The [Live MIDI adapter](studio/theory/live.mjs) reads the archived notes. Live imported 57 notes and ended its MIDI clip at beat 136 after the last F2 release. Manually extended the print to 144 beats to preserve the empty bar and tail. Stereo WAV, 48 kHz, 24-bit, triangular dither, normalization off.
+- **Playback.** `T05 Bass Comparison 01.als` has the editable bass at −10 dB against the fixed synthetic guitar and kick at unity with Warp off. Locators at bars 1, 10, 19 and 28 follow the performance order above. These locator numbers are independent of blind labels. Reopened and checked the rack, fader and locators with no missing-media warning. System playback of bars 25–26 and the tail correlated 0.998 with the corresponding preview after sample-rate and capture-offset alignment. Final beat about −79 dBFS RMS in this capture. Stopped at 1.1.1.
+- **Listening files.** [The audio worker](workers/audio/endings.py) checked bass attacks, pitch evidence, withdrawal and release. It applied one playback trim per mix, from 0 to −0.43 dB, for −25.21 LUFS integrated across each full 885,818-frame preview. The Live faders retain the common balance. The matched files are in `~/.astrostudio/sessions/theory-listen/r01/`. The project file `T05 Endings - Original 1 2 3.wav` joins bars 6–8 and the one-second tail from each preview at 0, 7.545, 15.091 and 22.636 seconds. Each excerpt retains its full mix gain.
+
+Run `node studio.mjs listen theory-riff` for the four paths and any recorded decision. The [comparison module](studio/theory/listen.mjs) stores the blind order, checksums and gains. Only after an explicit artist decision, use `node studio.mjs choose theory-riff --revision r01 --vote <choice> --reason "<artist reason>"` with 1, 2, 3, original or none. The vote applies to bars 7–8. Tests exercised simulated choices in temporary sessions. No artist decision was made. Next, try singing over the ending and check which version leaves the last word clear while keeping the pulse.
+
 ## Listening gates
 
 1. **Lab riff** — Prove the exact edit and recall mechanically. A synthetic tone can establish timing. Instrument realism requires a performed or rendered part.

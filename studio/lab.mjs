@@ -1,3 +1,4 @@
+import { backing, events } from './fixture-events.mjs'
 import { spawnSync } from 'node:child_process'
 import { randomInt } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -34,18 +35,6 @@ function worker(stage, job) {
   return JSON.parse(result.stdout)
 }
 
-function events(role, pattern) {
-  const notes = []
-  for (let bar = 0; bar < 8; bar++) {
-    for (const [offset,duration,interval] of pattern) {
-      const startTick = bar*3840 + offset
-      if (startTick >= 29760) continue
-      const pitch = role === 'drums' ? 36 : [38,34,41,36][bar%4] + interval + (role === 'guitar' ? 12 : 0)
-      notes.push({ role, pitch, startTick, endTickExclusive: Math.min(startTick + duration, 29760) })
-    }
-  }
-  return notes
-}
 const timed = notes => notes.map(n => ({ ...n, start: frame(n.startTick), end: frame(n.endTickExclusive) }))
 
 export function request(parent, ending = false) {
@@ -58,8 +47,7 @@ export function request(parent, ending = false) {
 export function initialize(db) {
   check(db.dir.endsWith('/'+songId), 'Use fixture lab-riff')
   return db.commit(null, ({ stage, write }) => {
-    const tracks = { guitar: events('guitar', [[0,820,0],[1440,320,7],[1920,880,0]]),
-      drums: events('drums', [[0,340,0],[960,220,0],[1920,340,0],[2880,220,0]]) }
+    const tracks = backing()
     const qc = worker(stage, { mode: 'source', tracks: { guitar: timed(tracks.guitar), drums: timed(tracks.drums) } })
     const assets = inventory(stage).map(a => {
       const role = a.path.split('.')[0]

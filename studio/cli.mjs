@@ -1,3 +1,8 @@
+import { listen, choose } from './theory/listen.mjs'
+import { saveEndings, recall } from './theory/archive.mjs'
+import { compose } from './theory/endings.mjs'
+import { fixture } from './theory/phrase.mjs'
+import { analyze } from './theory/harmony.mjs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -9,16 +14,30 @@ import { requireThat as check } from './contracts/index.mjs'
 export function run(command, song, folder, args, root) {
   const string = { type: 'string' }, flag = { type: 'boolean' }
   const { values: opt } = parseArgs({ args, options: {
-    request: string, revision: string, provider: string, vote: string, reason: string,
+    transpose: string, request: string, revision: string, provider: string, vote: string, reason: string,
     blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
+    ['listen',[]], ['choose',['revision','vote','reason','simulated']],
+    ['analyze',['transpose']], ['propose',[]], ['save-endings',[]], ['recall',[]],
     ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
     ['render',['request','provider']], ['resume',[]], ['qc',['revision']], ['audition',['revision','blind']],
     ['decide',['revision','vote','reason','simulated']], ['restore',['revision']]
   ])
   check(allowed.has(command) && Object.keys(opt).every(k => allowed.get(command).includes(k)),
     'Unknown command or invalid flags for ' + command)
+  if (command === 'listen' || command === 'choose') {
+    check(song === 'theory-riff','Use theory-riff for the T05 comparison')
+    return command === 'listen' ? listen(root) : choose(opt,root)
+  }
+  if (['analyze','propose','save-endings','recall'].includes(command)) {
+    check(song === 'theory-riff', 'Use theory-riff for theory commands')
+    if (command === 'save-endings') return saveEndings(root)
+    if (command === 'recall') return recall(root)
+    if (command === 'propose') return compose(fixture())
+    check(['0','2'].includes(opt.transpose ?? '0'), 'Use --transpose 0 or 2')
+    return analyze(fixture(),Number(opt.transpose ?? 0))
+  }
   if (command === 'inventory' && song !== 'lab-riff') return inventory(folder)
   check(song === 'lab-riff', 'Use inventory <song-id> --dry-run or fixture lab-riff')
   const db = store(song,root)
