@@ -16,15 +16,22 @@ function delta(ticks) {
 // Format 0, channel 1, monophonic sounding pitch. Drumforge's writer targets channel 10.
 export function bassMidi(events, reference) {
   const notes = events.filter(n => n.role === 'bass').sort((a,b) => a.startTick-b.startTick)
+  check(notes.every((n,i) => !i || n.startTick >= notes[i-1].endTickExclusive), 'Bass overlaps a previous note')
+  return pitchedMidi(notes,reference)
+}
+
+export function pitchedMidi(notes, reference) {
   const bpm = reference.tempoMap[0].bpm
   const tempo = Math.round(60000000/bpm)
   const track = [0,255,81,3,tempo>>16,(tempo>>8)&255,tempo&255, 0,255,88,4,4,2,24,8]
+  const messages = notes.flatMap(n => [
+    [n.startTick,144,n.pitch,n.velocity], [n.endTickExclusive,128,n.pitch,0]
+  ]).sort((a,b) => a[0]-b[0] || a[1]-b[1])
   let tick = 0
-  for (const n of notes) {
-    check(n.startTick >= tick, 'Bass overlaps a previous note')
-    track.push(...delta(n.startTick-tick),144,n.pitch,n.velocity,
-      ...delta(n.endTickExclusive-n.startTick),128,n.pitch,0)
-    tick = n.endTickExclusive
+  for (const [at,status,pitch,velocity] of messages) {
+    check(at >= tick && at <= reference.endTickExclusive,'Invalid MIDI time')
+    track.push(...delta(at-tick),status,pitch,velocity)
+    tick = at
   }
   track.push(...delta(reference.endTickExclusive-tick),255,47,0)
   const header = Buffer.from('4d546864000000060000000103c04d54726b00000000','hex')
@@ -35,7 +42,7 @@ export function bassMidi(events, reference) {
     pitch:n.pitch, velocity:n.velocity, channel:0 }))
   check(clip.sourcePpq === reference.ppq && clip.endTick === reference.endTickExclusive &&
     Math.abs(clip.tempos[0].bpm-bpm) < .001 && clip.meters[0].numerator === 4 &&
-    clip.meters[0].denominator === 4 && same(clip.tracks[0].notes,expected), 'Bass MIDI readback mismatch')
+    clip.meters[0].denominator === 4 && same(clip.tracks[0].notes,expected), 'Pitched MIDI readback mismatch')
   return bytes
 }
 
