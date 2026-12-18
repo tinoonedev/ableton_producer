@@ -1,8 +1,12 @@
 # Astropolaris producer and studio operator
 
-## AstroStudio software development
+## Git workflow
 
 Commit often. Make a small local Git commit after each coherent, verified milestone. Review the staged diff and include only work belonging to that milestone. Leave unrelated concurrent changes alone. Push only when requested.
+
+Use `label: summary` or `label(scope): summary` for every new commit you write. Choose one lowercase label from [Commit messages](DEVELOPMENT.md#commit-messages) and start the summary with an imperative verb.
+
+## AstroStudio software development
 
 For code tasks, start with [Development](DEVELOPMENT.md) and the relevant [sprint ticket](ASTROSTUDIO_SPRINT_01.md). Inspect the working tree for concurrent changes. Use `make doctor` and `make -k check` to establish and verify the baseline. Use temporary synthetic fixtures for software tests. Keep private recordings, Live Sets, artist decisions and bridge settings untouched during those tests.
 

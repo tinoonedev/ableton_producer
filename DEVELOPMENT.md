@@ -2,6 +2,23 @@
 
 Open this repository as the project root. Start a fresh Codex session to pick up project instructions, [skills](https://developers.openai.com/codex/skills) and [custom agents](https://developers.openai.com/codex/subagents). The setup lives in this checkout and inherits your existing model and permissions.
 
+## Commit messages
+
+Use `label: summary` or `label(scope): summary`. Choose one label for the main purpose of the change. Add a short lowercase scope when it helps identify the module or song. Start the summary with an imperative verb and omit the final period.
+
+| Label | Use for | Example |
+|---|---|---|
+| `feature` | New behavior | `feature(cli): add a dry-run inventory command` |
+| `fix` | Correcting a defect | `fix(store): reject stale parent revisions` |
+| `docs` | Guides, plans and session notes | `docs: standardize commit messages` |
+| `test` | Test coverage and fixtures | `test(audio): cover one-frame shifts` |
+| `refactor` | Restructuring without changing behavior | `refactor(cli): extract argument parsing` |
+| `perf` | Performance improvements | `perf(audio): stream large WAV files` |
+| `chore` | Tooling, dependencies and maintenance | `chore: update worker dependencies` |
+| `music` | Song, arrangement and mix changes | `music(sol-de-plomo): shorten the cello release` |
+
+Keep related tests with the feature or fix they verify. Split unrelated changes into separate commits.
+
 ## First run
 
 Tested with Node 20 and Python 3.12. The Node CLI uses built-ins and the adjacent Drumforge reader. If that checkout lives elsewhere, set `DRUMFORGE_CORE` to the absolute path of your trusted `drumforge-core.js` before running the checks.
