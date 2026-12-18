@@ -1,7 +1,7 @@
 # AstroStudio AI · From a bedroom sketch to a finished record
 
 **Proposed implementation plan · 18 December 2026**  
-[Product scope v2.0](AstroStudio_AI_Bedroom_Producer_Plan_v2.0.md) · [First sprint](ASTROSTUDIO_SPRINT_01.md) · [Existing studio tools](BUILD_PLAN.md) · [Production practice](ABLETON_PRODUCTION_PLAYBOOK.md)
+[Product scope v2.0](AstroStudio_AI_Bedroom_Producer_Plan_v2.0.md) · [First sprint](ASTROSTUDIO_SPRINT_01.md) · [Music theory and composition](ASTROSTUDIO_MUSIC_THEORY_PLAN.md) · [Existing studio tools](BUILD_PLAN.md) · [Production practice](ABLETON_PRODUCTION_PLAYBOOK.md)
 
 ## The first session worth repeating
 

@@ -2,7 +2,7 @@
 
 **Astropolaris tells stories. Every song is free to find its own sound, form and musical landscape.**
 
-**AstroStudio AI** · [Product plan v2.0](AstroStudio_AI_Bedroom_Producer_Plan_v2.0.md) · [Build roadmap](ASTROSTUDIO_ROADMAP.md) · [Sprint 01 · One riff, three takes](ASTROSTUDIO_SPRINT_01.md)
+**AstroStudio AI** · [Product plan v2.0](AstroStudio_AI_Bedroom_Producer_Plan_v2.0.md) · [Build roadmap](ASTROSTUDIO_ROADMAP.md) · [Music theory and composition](ASTROSTUDIO_MUSIC_THEORY_PLAN.md) · [Sprint 01 · One riff, three takes](ASTROSTUDIO_SPRINT_01.md)
 
 Imagine a narrator who can’t bring himself to say goodbye. In one song, the band keeps playing the same four bars long after he’s run out of words. In another, we hear his voice through a wall until a door clicks shut. Either could be us.
 
