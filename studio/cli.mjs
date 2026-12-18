@@ -1,3 +1,4 @@
+import { listen, choose } from './theory/listen.mjs'
 import { saveEndings, recall } from './theory/archive.mjs'
 import { compose } from './theory/endings.mjs'
 import { fixture } from './theory/phrase.mjs'
@@ -17,6 +18,7 @@ export function run(command, song, folder, args, root) {
     blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
+    ['listen',[]], ['choose',['revision','vote','reason','simulated']],
     ['analyze',['transpose']], ['propose',[]], ['save-endings',[]], ['recall',[]],
     ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
     ['render',['request','provider']], ['resume',[]], ['qc',['revision']], ['audition',['revision','blind']],
@@ -24,6 +26,10 @@ export function run(command, song, folder, args, root) {
   ])
   check(allowed.has(command) && Object.keys(opt).every(k => allowed.get(command).includes(k)),
     'Unknown command or invalid flags for ' + command)
+  if (command === 'listen' || command === 'choose') {
+    check(song === 'theory-riff','Use theory-riff for the T05 comparison')
+    return command === 'listen' ? listen(root) : choose(opt,root)
+  }
   if (['analyze','propose','save-endings','recall'].includes(command)) {
     check(song === 'theory-riff', 'Use theory-riff for theory commands')
     if (command === 'save-endings') return saveEndings(root)
