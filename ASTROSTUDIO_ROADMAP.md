@@ -15,8 +15,8 @@ Play the untouched riff. Mark where the chorus arrives, where the singer needs a
 
 | Evidence from the initial inspection | Engineering consequence |
 |---|---|
-| Five existing Node tests passed. [Dos cafés](songs/dos-cafes/README.md) validates eight bars and six MIDI files. | Keep schema 1 and its strict Forge checks. A guitar-only sketch must work without fake drums, bass or vocals. |
-| [Sol de plomo](songs/sol-de-plomo/SESSION.md) has saved Sets, Forge sources, audio comparisons and patch observations. It lacks the same song.json workflow. | Add a read-only inventory and an optional companion file. Never infer that an old MIDI file matches the latest Set. |
+| Five existing Node tests passed. Dos cafés validates eight bars and six MIDI files. | Keep schema 1 and its strict Forge checks. A guitar-only sketch must work without fake drums, bass or vocals. |
+| Sol de plomo has saved Sets, Forge sources, audio comparisons and patch observations. It lacks the same song.json workflow. | Add a read-only inventory and an optional companion file. Never infer that an old MIDI file matches the latest Set. |
 | Producer Pal 2.6.1 connected read-only to Live Suite 12.4.7, Cuerdas 22, 100 BPM, 4/4. | Read session context where supported. Verify in Live before changes. Follow the [bridge trial](PRODUCER_PAL_INTEGRATION_PLAN.md) separately. |
 | M1 Max, 32 GB unified memory, about 71 GiB free at inspection. | Measure again before downloads. Try one local model at a time with Live idle, then alongside an actual project. |
 

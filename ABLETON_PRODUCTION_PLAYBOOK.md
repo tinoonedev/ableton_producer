@@ -65,7 +65,7 @@ Live's Arrangement time-signature markers control the bar grid. For the study, i
 ## 5. Build sounds and signal paths deliberately
 
 - Identify the job of the sound before loading a patch: attack, sustain, range, role, articulation, mono/stereo behavior, and whether it needs to sit in front or behind the voice.
-- Draw on the [instrument vocabulary](artist/identity.md#instrument-vocabulary). Write the part so another musician can play it. Keep the notes or performance alongside the patch and automation that give it character.
+- Draw on the instrument vocabulary. Write the part so another musician can play it. Keep the notes or performance alongside the patch and automation that give it character.
 - When loading Kontakt, verify that the instrument actually appears and sounds. Check MIDI note octave, playable range, velocity response, keyswitches, sustain behavior, channel, output and patch name. A preset's marketing label is not a test.
 - Keep MIDI source tracks and a plainly pitched guide beside specialized articulation tracks. A keyswitch instrument can respond to a note as a switch rather than a bass pitch. Check low notes against a tuner and by ear before committing the performance.
 - For an audio clip, choose Warp on purpose. Turn it off for a rehearsal bounce or non-rhythmic performance that must keep its original timing. Use Beats for transient-heavy rhythm, Tones for monophonic pitched material, Texture for sustained/noisy material, and Complex/Complex Pro for full mixes or polyphonic material when needed; audition the result because each algorithm colors the sound.
@@ -107,15 +107,15 @@ Keep a short entry with the song for each active route. Include section, key and
 
 ### Mix practice
 
-Listen through once before looping. Name the moment that draws attention and the moment that needs help. Choose one lesson from [the singer’s recordings](artist/identity.md#the-singers-recordings) or another reference that fits this song. These exercises use the existing listening notes.
+Listen through once before looping. Name the moment that draws attention and the moment that needs help. Choose one lesson from the singer’s recordings or another reference that fits this song. These exercises use the existing listening notes.
 
 | Passage | Skill to develop | What to listen for in our mix |
 |---|---|---|
-| [Sueño del iluso](artist/listening/sueno-del-iluso.md) around 1:06 and 2:34–2:48 | Keep an intimate vocal present as the band enters. Compare a phrase ride with a change in the backing level. | Can you hear the word start, feel the drums enter under the vowel and still hear the breath afterwards? |
-| [Tempestades bravas](artist/listening/tempestades-bravas.md) at 1:28–1:45 | Pass the foreground between voice and guitar. Compare an automated guitar entrance with an EQ change. | Does the guitar take over cleanly and give the next line back to the singer? |
-| [Aomame](artist/listening/aomame.md) at 0:04 and 3:16 | Preserve bass pitch as the kick grows busier. Compare note lengths and keyed compression in separate passes. | Can you follow the low melody and feel the extra push without the bottom dropping out? |
-| [Tres diablos](artist/listening/tres-diablos.md) at 0:37–0:55 | Compare the first line, guitar answer and repeated line at matched loudness. In our mix, try opening the guitar tone only for the answer. | Does the refrain gain bite while the voice stays close and the next word comes through clearly? |
-| [Solita va](artist/listening/solita-va.md) at 4:04, 4:11 and 4:19 | Follow the low part under the same word. Compare a late kick pickup with a rest under an unchanged take. | Does the word sound more exposed while the next chord still feels on time? |
+| Sueño del iluso around 1:06 and 2:34–2:48 | Keep an intimate vocal present as the band enters. Compare a phrase ride with a change in the backing level. | Can you hear the word start, feel the drums enter under the vowel and still hear the breath afterwards? |
+| Tempestades bravas at 1:28–1:45 | Pass the foreground between voice and guitar. Compare an automated guitar entrance with an EQ change. | Does the guitar take over cleanly and give the next line back to the singer? |
+| Aomame at 0:04 and 3:16 | Preserve bass pitch as the kick grows busier. Compare note lengths and keyed compression in separate passes. | Can you follow the low melody and feel the extra push without the bottom dropping out? |
+| Tres diablos at 0:37–0:55 | Compare the first line, guitar answer and repeated line at matched loudness. In our mix, try opening the guitar tone only for the answer. | Does the refrain gain bite while the voice stays close and the next word comes through clearly? |
+| Solita va at 4:04, 4:11 and 4:19 | Follow the low part under the same word. Compare a late kick pickup with a rest under an unchanged take. | Does the word sound more exposed while the next chord still feels on time? |
 
 Match the perceived level of comparable sections with playback trim. Keep the reference clear of the song’s bus processing. Use the same lead-in for A and B, compensate for device gain and change one variable at a time. Listen before looking at meters. Check the winning move in the full arrangement, in mono and on a second available playback system when practical. Keep system volume and device settings intact.
 

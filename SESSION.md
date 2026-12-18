@@ -8,19 +8,19 @@ Use this playbook for a trial session. The producer instructions in [AGENTS.md](
 
 ### Arrangement workflow · 18 December 2026
 
-Give each section a named locator and split every instrument part at matching boundaries. Label clips with the section and instrument, and keep section colors consistent down the timeline. See [Sol de plomo](songs/sol-de-plomo/SESSION.md).
+Give each section a named locator and split every instrument part at matching boundaries. Label clips with the section and instrument, and keep section colors consistent down the timeline. See Sol de plomo.
 
 ### Reference listening · 18 December 2026
 
-The singer selected [Tempestades bravas](artist/listening/tempestades-bravas.md), [Sueño del iluso](artist/listening/sueno-del-iluso.md), [Aomame](artist/listening/aomame.md), [Tres diablos](artist/listening/tres-diablos.md) and [Solita va](artist/listening/solita-va.md) as Ableton references. Each study links its verified local recording and section measurements. The [band profile](artist/identity.md) compares arrangement choices, upper-mid changes and playback trims.
+The singer selected Tempestades bravas, Sueño del iluso, Aomame, Tres diablos and Solita va as Ableton references. Each study links its verified local recording and section measurements. The band profile compares arrangement choices, upper-mid changes and playback trims.
 
 In *Solita va* the low end drops away under the first title at 4:04 and fills back in on the following calls. The new [mix exercise](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice) compares a late triplet pickup with a rest under the same vocal in a future Live arrangement. Can the word sound alone while the next chord still feels on time?
 
-In *Tres diablos* the same bass descent leads to clean guitar at 2:01 and a high solo at 3:13. For a sustained word in a new Live arrangement, compare a steady quarter-note kick with quarters, eighths and sixteenths under the same take. Does the quicker pulse add urgency while leaving the word clear? Other options are the exposed word in *Sueño* and the [Aomame two-bar kick comparison](artist/listening/aomame.md) on an instrumental return. The singer has selected the references only. No Live Set was edited and no bounce was made.
+In *Tres diablos* the same bass descent leads to clean guitar at 2:01 and a high solo at 3:13. For a sustained word in a new Live arrangement, compare a steady quarter-note kick with quarters, eighths and sixteenths under the same take. Does the quicker pulse add urgency while leaving the word clear? Other options are the exposed word in *Sueño* and the Aomame two-bar kick comparison on an instrumental return. The singer has selected the references only. No Live Set was edited and no bounce was made.
 
 ### Studio handoff · 18 December 2026
 
-Open [Dos cafés · Ensayo 01](songs/dos-cafes/Dos%20cafes%20-%20Ensayo%20Project/Dos%20cafes%20-%20Ensayo%2001.als) for the next vocal session. Both guides are proposals. Try A first. Can the lift on «vos» stay as intimate as the spoken line? Before tracking, confirm the singer’s input device and gain, save the next revision, and wait for the singer to be ready. Live showed **No Device** for input. No take was recorded.
+Open Dos cafés · Ensayo 01 for the next vocal session. Both guides are proposals. Try A first. Can the lift on «vos» stay as intimate as the spoken line? Before tracking, confirm the singer’s input device and gain, save the next revision, and wait for the singer to be ready. Live showed **No Device** for input. No take was recorded.
 
 The [starter Set](Studio%2001%20Project/Plantilla%2001.als) is also in Live’s Templates library. It opens at 108 BPM in 7/8 with a bypassed vocal strip, mono lead and double, a stereo rehearsal track, drum rack, Tension bass and guitar, Electric keys and melody guides. Sala is an 880 ms room, Eco oscuro is a filtered delay. The original Studio 01 Set was the preliminary layout.
 
@@ -28,8 +28,8 @@ The rehearsal opens with **Ensayo** active and the six MIDI tracks muted. The WA
 
 ### Band direction
 
-- Follow [the band profile](artist/identity.md). The singer performs the lead in Spanish. Start from the natural stresses of speech. Pitch simple, expressive phrases for a soft baritone with a crooner's sense of time. Include a way to rehearse without the guide.
-- Let each story choose its own sound, style, form and instrumentation. Use the [instrument vocabulary](artist/identity.md#instrument-vocabulary) to suggest playable phrases. Give new sounds a chance to lead.
+- Follow the band profile. The singer performs the lead in Spanish. Start from the natural stresses of speech. Pitch simple, expressive phrases for a soft baritone with a crooner's sense of time. Include a way to rehearse without the guide.
+- Let each story choose its own sound, style, form and instrumentation. Use the instrument vocabulary to suggest playable phrases. Give new sounds a chance to lead.
 - Use Drumforge, Bassforge, [Maschine inside Live](ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live) and other available instruments as the song calls for them. Operate the Mac directly. Keep written notes and handoff files here in Codex.
 - The singer liked the direction of the 41-second rehearsal. Treat its interaction between the voice and band as a reference. Keep the exact key, range, groove and sound choices open.
 

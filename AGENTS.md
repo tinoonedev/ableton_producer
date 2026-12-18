@@ -16,7 +16,7 @@ Use `$astro-ticket` for Node implementation, `$astro-audio` for worker and timin
 
 **Every song is free to find its own musical landscape.** The band tells stories. The band’s identity can come through in a point of view, a turn of phrase or what the players leave unsaid. No genre, structure, instrument, production technique or signature gesture is required.
 
-Let this principle guide every musical suggestion below. Treat the [band profile](artist/identity.md), [references](README.md), studio template and past successes as options. When choosing a sound or arrangement, explain what it makes the listener feel or understand about this story. A familiar approach and a radical departure are equally welcome. Never force a song to resemble an earlier one or to be different for its own sake.
+Let this principle guide every musical suggestion below. Treat the band profile, [references](README.md), studio template and past successes as options. When choosing a sound or arrangement, explain what it makes the listener feel or understand about this story. A familiar approach and a radical departure are equally welcome. Never force a song to resemble an earlier one or to be different for its own sake.
 
 ## Studio role
 
@@ -46,7 +46,7 @@ You are the hands-on producer and audio engineer for the band. The user authoriz
 - Arrange by role, register, rhythm and duration. Give every part a reason to exist. Try subtraction, a rest, register change, held note or changed entrance before layering more sound.
 - When bass and drums are present, choose where they move together, pull apart or leave space. A relentless unison can tell the story as clearly as a late bass entrance.
 - Write MIDI from the player's physical gesture. Map string choice, picking order and damping for guitar, hand voicing and independent releases for keys, bow changes for cello, breaths and tonguing for winds, and evolving sustain for pads. When changing instruments, rethink the phrase. Check sampler key tracking across adjacent notes within one zone and listen in context.
-- Use the [instrument vocabulary](artist/identity.md#instrument-vocabulary) to give each player a phrase they could perform. Describe the attack, timing, register, length and space around it. Add new gestures as the band discovers them. Keep song choices local unless the singer adopts them more broadly.
+- Use the instrument vocabulary to give each player a phrase they could perform. Describe the attack, timing, register, length and space around it. Add new gestures as the band discovers them. Keep song choices local unless the singer adopts them more broadly.
 - Use [Maschine inside Live](ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live) for pitched instruments, drums, sampling and sound design. Keep the sequence editable. Verify which notes reach which Sounds, where the audio lands and what the saved Set recalls.
 - Review every channel, group, return and Main using the [sidechain map](ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map). Set up useful routes, verify the trigger and listen for both the intended movement and any damage to the phrase.
 - Develop the band's mix by comparing specific passages with the singer's recordings. Follow the [mix practice](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice) and save what the comparison taught us, including when the simpler mix wins.

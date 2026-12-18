@@ -2,7 +2,7 @@
 
 **First release goal** — Take a lyric, a voice memo or a one-sentence idea through two singable alternatives, a rehearsable Live Arrangement, hands-on work in the Live Set on this Mac, and one documented revision of a real bounce. Come back in a fresh Codex chat and know which take won, why, and what to do next.
 
-The interface is this Codex project plus direct operation of Live and the installed music apps through the Mac interface. The producer inspects the open Set, makes and auditions changes, records a new revision and prints deliverables there. Files remain the handoff to the two Forge apps and the durable record of decisions. No Live Set parser is needed for the first release. The [artist brief](artist/identity.md), [producer instructions](AGENTS.md), [Live production playbook](ABLETON_PRODUCTION_PLAYBOOK.md), [session playbook](SESSION.md) and [listening study](study/README.md) are ready to try. The first two tools below are working. Further automation is planned.
+The interface is this Codex project plus direct operation of Live and the installed music apps through the Mac interface. The producer inspects the open Set, makes and auditions changes, records a new revision and prints deliverables there. Files remain the handoff to the two Forge apps and the durable record of decisions. No Live Set parser is needed for the first release. The artist brief, [producer instructions](AGENTS.md), [Live production playbook](ABLETON_PRODUCTION_PLAYBOOK.md), [session playbook](SESSION.md) and [listening study](study/README.md) are ready to try. The first two tools below are working. Further automation is planned.
 
 ## What goes where
 
@@ -18,7 +18,7 @@ Use Node.js for the first tools because both Forge engines already run as JavaSc
 
 ## 1. Make one song recallable
 
-**Working example** — [Dos cafés](songs/dos-cafes/README.md) is the first song with a persistent vocal map, editable Forge projects, a decision log and two rehearsals. Run these from the project root with Node 20.
+**Working example** — Dos cafés is the first song with a persistent vocal map, editable Forge projects, a decision log and two rehearsals. Run these from the project root with Node 20.
 
 ```sh
 node studio.mjs resume dos-cafes

@@ -89,7 +89,7 @@ These tickets extend [Sprint 01](ASTROSTUDIO_SPRINT_01.md). Begin with T01–T04
 
 1. **Lab riff** — Prove the exact edit and recall mechanically. A synthetic tone can establish timing. Instrument realism requires a performed or rendered part.
 2. **[First listening study](study/README.md)** — Keep the proposed 108 BPM, E-minor center and E3–E4 working range provisional. Compare 7/8 then 9/8 with the reverse order. At 960 PPQ the second bars start at ticks 3360 and 4320 and both pairs end at 7680. Keep “voz” fixed. Ask whether the band supports the vowel or rushes the singer. Use Live's UI for changing-meter Arrangement placement.
-3. **[Sol de plomo](songs/sol-de-plomo/SESSION.md)** — In a future Save As revision, compare one shorter cello release in bars 53–56 against the same keyboard reply. Protect bass and drums. Ask whether the reply gains clarity without weakening the cello line.
+3. **Sol de plomo** — In a future Save As revision, compare one shorter cello release in bars 53–56 against the same keyboard reply. Protect bass and drums. Ask whether the reply gains clarity without weakening the cello line.
 4. **Unseen material** — Use the roadmap's six-genre evaluation set. Compare the existing workflow with theory-assisted versions under equal time and attempt budgets. Record takes kept, time to first useful part, manual corrections, protected-part failures and artist comments. A no-change decision is valid.
 
 **Ready for wider use** when protected edits pass every regression, the singer keeps a real contribution after reopening, and a second song demonstrates a different musical solution. Until then, label outputs as proposals.

@@ -6,13 +6,13 @@
 
 Imagine a narrator who can’t bring himself to say goodbye. In one song, the band keeps playing the same four bars long after he’s run out of words. In another, we hear his voice through a wall until a door clicks shut. Either could be us.
 
-**[Meet the band](artist/identity.md)** · **[Sing Dos cafés](songs/dos-cafes/README.md)** · **[Hear the first rehearsal](study/audio/vocal-rehearsal.m4a)**
+**Meet the band** · **Sing Dos cafés** · **[Hear the first rehearsal](study/audio/vocal-rehearsal.m4a)**
 
-**[Open Dos cafés in Live](songs/dos-cafes/Dos%20cafes%20-%20Ensayo%20Project/Dos%20cafes%20-%20Ensayo%2001.als)** · [Empty studio Set](Studio%2001%20Project/Plantilla%2001.als). For a new song, choose **Plantilla 01** in Live’s Templates library. For this song, start the rehearsal at bar one and sing after the second count.
+**Open Dos cafés in Live** · [Empty studio Set](Studio%2001%20Project/Plantilla%2001.als). For a new song, choose **Plantilla 01** in Live’s Templates library. For this song, start the rehearsal at bar one and sing after the second count.
 
 You sing lead and make the final musical decisions. The producer works with you in Codex on original melodies, phrasing, harmony, parts, sounds and mixes. We can write drums and bass in Drumforge and Bassforge, play [Maschine instruments inside Live](ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live) or build a song from sounds we record ourselves. The first song can be recalled and checked with [the local studio tools](BUILD_PLAN.md#1-make-one-song-recallable).
 
-Explore the [instrument vocabulary](artist/identity.md#instrument-vocabulary), [sidechain map](ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map) and [mix exercises based on your recordings](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice).
+Explore the instrument vocabulary, [sidechain map](ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map) and [mix exercises based on your recordings](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice).
 
 **Start with [the two takes](study/README.md)** · **Read the [producer instructions](AGENTS.md)** · **Open the [Live production playbook](ABLETON_PRODUCTION_PLAYBOOK.md)** · **Read [the build plan](BUILD_PLAN.md)** · **Try [a session in Codex](SESSION.md)**
 
