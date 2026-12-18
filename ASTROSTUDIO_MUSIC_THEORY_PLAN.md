@@ -125,6 +125,20 @@ The original T05 bass is the reference because the artist has not selected an en
 - `node studio.mjs rhythm theory-riff --audio` separately renders or recalls `r02/compare-drums.wav` and `r02/compare-bass.wav`. The [worker](workers/audio/rhythm.py) uses the T05 Electric Bass Raw print, synthetic lab guitar and three Core Library drum samples on macOS. It reuses the original bass audio through bar six, switching in a quiet gap. The seven full mixes measured −25.24 LUFS each. The 48 kHz stereo comparisons use bars 6–8 plus one second of tail, retaining the gains of their full mixes. Each starts with the reference, then three independently shuffled alternatives at 7.55, 15.09 and 22.64 seconds. The manifest retains the order.
 - Verified all unedited MIDI events, the common opening audio before playback trims, excerpt content and matching full-mix hashes on a second render. No new Live Set, recorded vocal or artist vote. Next listening question — Which kick placement gives the last word room while keeping the entrance clear? The next Live check is to try the chosen pair against a sung line in a separate working revision.
 
+## T07 · Voice and harmony
+
+> Guardé los pedazos en un cajón.
+> Me preguntaste quién rompió tu taza.
+> Fui yo.
+
+Provisional lyric and E3–D4 melody at 110 BPM. Start “guar” on the last eighth of bar one. Land “dé” on the next downbeat. Breathe after “cajón” and “taza” and carry the “o” of “yo” through the last beat.
+
+- **Harmony** — Hold C4 on “ta” while one keyboard note moves from A4 to A♭4 in bar seven. Does F minor give away the confession too soon? F major leaves the original progression intact.
+- **Phrasing** — Keep F major. Start “fui” on beat two of bar eight or a sixteenth after beat three. The second placement moves most of the hesitation before the admission. Keep the same duration and land “yo” on beat four in both. Which fits your breath and makes both words clear?
+- **Recall** — Run `node studio.mjs voice theory-riff` for the [score](studio/theory/voice.mjs) and four MIDI parts in `~/.astrostudio/sessions/theory-voice/r01/`. Add `--audio` for the [local render](workers/audio/voice.py) in `r02/`. This uses T05’s original bass print, T06’s original drum pattern and local kit. Synthetic keys replace the lab guitar to expose the changing third. A reed-like tone marks syllables.
+- **Audition** — Play `compare-harmony.wav` and `compare-phrasing.wav`. Each contains bars 5–8 twice with a second of tail per pass. The second starts at 9.73 seconds. Each order is independently shuffled once and saved in the manifest. For the full eight bars use `reference.wav`, `harmony.wav` or `phrasing.wav`. Sing with `backing-major.wav` or `backing-minor.wav` for the guide-free versions.
+- **Verification** — Measured excerpt differences below 0.025 LU at unity gain. Verified the edit boundaries, excerpt order and five full-length WAV hashes on repeat rendering. Listening, actual range, articulation and artist preference remain open. No recording or Live Set change. Next in Live, try the preferred backing in a separate working revision and capture a dry take when the singer is ready.
+
 ## Listening gates
 
 1. **Lab riff** — Prove the exact edit and recall mechanically. A synthetic tone can establish timing. Instrument realism requires a performed or rendered part.
