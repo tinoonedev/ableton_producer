@@ -2,7 +2,7 @@
 
 Use this playbook for a trial session. The producer instructions in [AGENTS.md](AGENTS.md) and the [Live production playbook](ABLETON_PRODUCTION_PLAYBOOK.md) apply in every project chat. The producer can use the Mac interface to work directly in Ableton, Drumforge, Bassforge and installed instruments. Start a chat in this project with something like this.
 
-> Read AGENTS.md, SESSION.md, the artist brief and the Live production playbook. Open the current Astropolaris Live Set on this Mac. Try the melody from study A with the band placement from B on the last phrase only. Keep the high note. Save a new revision, give me the smallest comparison I can sing, then tell me which version you'd keep and why.
+> Read AGENTS.md, SESSION.md, the artist brief and the Live production playbook. Open the current Live Set on this Mac. Try the melody from study A with the band placement from B on the last phrase only. Keep the high note. Save a new revision, give me the smallest comparison I can sing, then tell me which version you'd keep and why.
 
 ## What we have decided
 
@@ -22,7 +22,7 @@ In *Tres diablos* the same bass descent leads to clean guitar at 2:01 and a high
 
 Open [Dos cafés · Ensayo 01](songs/dos-cafes/Dos%20cafes%20-%20Ensayo%20Project/Dos%20cafes%20-%20Ensayo%2001.als) for the next vocal session. Both guides are proposals. Try A first. Can the lift on «vos» stay as intimate as the spoken line? Before tracking, confirm the singer’s input device and gain, save the next revision, and wait for the singer to be ready. Live showed **No Device** for input. No take was recorded.
 
-The [starter Set](Astropolaris%20Studio%2001%20Project/Astropolaris%20-%20Plantilla%2001.als) is also in Live’s Templates library. It opens at 108 BPM in 7/8 with a bypassed vocal strip, mono lead and double, a stereo rehearsal track, drum rack, Tension bass and guitar, Electric keys and melody guides. Sala is an 880 ms room, Eco oscuro is a filtered delay. The original Studio 01 Set was the preliminary layout.
+The [starter Set](Studio%2001%20Project/Plantilla%2001.als) is also in Live’s Templates library. It opens at 108 BPM in 7/8 with a bypassed vocal strip, mono lead and double, a stereo rehearsal track, drum rack, Tension bass and guitar, Electric keys and melody guides. Sala is an 880 ms room, Eco oscuro is a filtered delay. The original Studio 01 Set was the preliminary layout.
 
 The rehearsal opens with **Ensayo** active and the six MIDI tracks muted. The WAVs in its Samples/Imported folder include both counts and each sing-along pass. For an editable audition, mute Ensayo first and activate the band and guides. The MIDI audition has no count clicks. In Live 12.4.5 the rehearsal intro and a separate native MIDI excerpt both played. All 18 MIDI clips matched the six source files after saving. Kontakt and Prime Bass calibration are still open.
 

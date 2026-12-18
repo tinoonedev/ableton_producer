@@ -1,13 +1,13 @@
 {
   "version": 4,
-  "title": "Astropolaris A",
+  "title": "Study A",
   "genre": "grunge",
   "drummer": "studio",
   "personaId": "main",
   "personas": [
     {
       "id": "main",
-      "name": "Astropolaris",
+      "name": "Band",
       "style": "grunge",
       "feel": "studio",
       "virtuoso": true

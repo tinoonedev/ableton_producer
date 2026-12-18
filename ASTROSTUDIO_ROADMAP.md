@@ -129,7 +129,7 @@ Store immutable revisions with explicit parents. Stage output in a fresh directo
 
 ### Six-genre evaluation set
 
-Reserve three original, unseen briefs per genre and three candidates per brief, **54 candidates per approach**. Start small and expand only after the pilots. These are listening questions, never rules for Astropolaris.
+Reserve three original, unseen briefs per genre and three candidates per brief, **54 candidates per approach**. Start small and expand only after the pilots. These are listening questions, never rules for this band.
 
 | Profile | Example question |
 |---|---|

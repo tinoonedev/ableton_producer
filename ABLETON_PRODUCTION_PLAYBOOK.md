@@ -1,6 +1,6 @@
 # Ableton Live production playbook
 
-This guide is the working reference for a producer who can operate Live directly on this Mac. It is an applied workflow for Astropolaris, not a substitute for checking the actual Set or installed plug-ins. The local build notes last recorded Live 12.4.5; Ableton's release page lists 12.4.7 as of this playbook's review on 2026-12-18. Confirm the installed version in Live before relying on version-specific menus. The workflow targets Live 12 Suite.
+This guide is the working reference for a producer who can operate Live directly on this Mac. It is an applied workflow for this band, not a substitute for checking the actual Set or installed plug-ins. The local build notes last recorded Live 12.4.5; Ableton's release page lists 12.4.7 as of this playbook's review on 2026-12-18. Confirm the installed version in Live before relying on version-specific menus. The workflow targets Live 12 Suite.
 
 ## 1. Start by listening and protecting the song
 

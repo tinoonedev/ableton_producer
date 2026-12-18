@@ -1,4 +1,4 @@
-# Building the Astropolaris producer
+# Building the producer
 
 **First release goal** — Take a lyric, a voice memo or a one-sentence idea through two singable alternatives, a rehearsable Live Arrangement, hands-on work in the Live Set on this Mac, and one documented revision of a real bounce. Come back in a fresh Codex chat and know which take won, why, and what to do next.
 
@@ -125,7 +125,7 @@ Use a tested audio decoder and loudness meter. Test silence, a clipped sine, a r
 
 ## First milestone to ship
 
-Run the study through the two Forge adapters, restore 3+2+2, make one cue sheet, then bring back a live vocal take and a stereo rough. The first decision worth remembering is **which placement of the band makes the final word believable, and why**. Use that answer on a second song with a different groove before treating it as an Astropolaris habit.
+Run the study through the two Forge adapters, restore 3+2+2, make one cue sheet, then bring back a live vocal take and a stereo rough. The first decision worth remembering is **which placement of the band makes the final word believable, and why**. Use that answer on a second song with a different groove before treating it as a band habit.
 
 ## Optional Live control bridge
 

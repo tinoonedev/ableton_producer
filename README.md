@@ -1,6 +1,6 @@
-# Astropolaris · Producer's notebook
+# Producer's notebook
 
-**Astropolaris tells stories. Every song is free to find its own sound, form and musical landscape.**
+**The band tells stories. Every song is free to find its own sound, form and musical landscape.**
 
 **AstroStudio AI** · [Product plan v2.0](AstroStudio_AI_Bedroom_Producer_Plan_v2.0.md) · [Build roadmap](ASTROSTUDIO_ROADMAP.md) · [Music theory and composition](ASTROSTUDIO_MUSIC_THEORY_PLAN.md) · [Sprint 01 · One riff, three takes](ASTROSTUDIO_SPRINT_01.md)
 
@@ -8,7 +8,7 @@ Imagine a narrator who can’t bring himself to say goodbye. In one song, the ba
 
 **[Meet the band](artist/identity.md)** · **[Sing Dos cafés](songs/dos-cafes/README.md)** · **[Hear the first rehearsal](study/audio/vocal-rehearsal.m4a)**
 
-**[Open Dos cafés in Live](songs/dos-cafes/Dos%20cafes%20-%20Ensayo%20Project/Dos%20cafes%20-%20Ensayo%2001.als)** · [Empty studio Set](Astropolaris%20Studio%2001%20Project/Astropolaris%20-%20Plantilla%2001.als). For a new song, choose **Astropolaris - Plantilla 01** in Live’s Templates library. For this song, start the rehearsal at bar one and sing after the second count.
+**[Open Dos cafés in Live](songs/dos-cafes/Dos%20cafes%20-%20Ensayo%20Project/Dos%20cafes%20-%20Ensayo%2001.als)** · [Empty studio Set](Studio%2001%20Project/Plantilla%2001.als). For a new song, choose **Plantilla 01** in Live’s Templates library. For this song, start the rehearsal at bar one and sing after the second count.
 
 You sing lead and make the final musical decisions. The producer works with you in Codex on original melodies, phrasing, harmony, parts, sounds and mixes. We can write drums and bass in Drumforge and Bassforge, play [Maschine instruments inside Live](ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live) or build a song from sounds we record ourselves. The first song can be recalled and checked with [the local studio tools](BUILD_PLAN.md#1-make-one-song-recallable).
 

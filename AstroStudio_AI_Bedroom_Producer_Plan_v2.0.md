@@ -2,7 +2,7 @@
 **Status:** revised product direction, proposed; not yet implemented or benchmarked  
 **Date:** 18 December 2026  
 **Supersedes:** AstroStudio AI Product Plan v1.0 where it conflicts with this scope.  
-**Primary user:** Alvaro, solo bedroom producer and artist working on Astropolaris.
+**Primary user:** Alvaro, solo bedroom producer and artist working on original songs.
 
 ## 1. Vision and scope
 Build an original AI studio production partner for a solo recording artist. It helps develop compelling rock song ideas, create exceptional instrumental tracks and production-ready stems, arrange recordings, and engineer/mix/master original music within the user's existing Ableton Producer workflow. The musician is the creative director and can retain, replace, record, edit or reject any part. The product is not a virtual band for live performance and does not compete with Ableton as a DAW.
@@ -77,7 +77,7 @@ Technical gates: correct sample rate/offset/length, no unintended clipping/silen
 
 ## 11. First milestone and immediate work
 - Baseline the actual music setup: OS, RAM, GPU/VRAM, disk, Ableton edition/version, Max access, installed NI instruments, effects and existing producer code.
-- Pick an original Astropolaris riff/demo or create an original 110 BPM D minor 4/4 grunge brief.
+- Pick an original riff/demo or create an original 110 BPM D minor 4/4 grunge brief.
 - Generate 3 full or short song ideas with one audio model.
 - Generate independently controlled bass and drum tracks against one approved idea; render with Abbey Road/Prime Bass.
 - Export aligned WAV and MIDI as applicable to Ableton, preserve user riff and create clearly named alternatives.
