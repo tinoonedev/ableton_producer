@@ -2,6 +2,8 @@
 
 ## AstroStudio software development
 
+Commit often. Make a small local Git commit after each coherent, verified milestone. Review the staged diff and include only work belonging to that milestone. Leave unrelated concurrent changes alone. Push only when requested.
+
 For code tasks, start with [Development](DEVELOPMENT.md) and the relevant [sprint ticket](ASTROSTUDIO_SPRINT_01.md). Inspect the working tree for concurrent changes. Use `make doctor` and `make -k check` to establish and verify the baseline. Use temporary synthetic fixtures for software tests. Keep private recordings, Live Sets, artist decisions and bridge settings untouched during those tests.
 
 Use `$astro-ticket` for Node implementation, `$astro-audio` for worker and timing work, and `$astro-review` for code review. When delegation is requested, assign distinct files to writers and keep review independent. Production and listening tasks follow the studio instructions below.
