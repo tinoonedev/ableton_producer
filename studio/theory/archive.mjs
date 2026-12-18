@@ -14,7 +14,7 @@ function delta(ticks) {
 }
 
 // Format 0, channel 1, monophonic sounding pitch. Drumforge's writer targets channel 10.
-function bassMidi(events, reference) {
+export function bassMidi(events, reference) {
   const notes = events.filter(n => n.role === 'bass').sort((a,b) => a.startTick-b.startTick)
   const bpm = reference.tempoMap[0].bpm
   const tempo = Math.round(60000000/bpm)
