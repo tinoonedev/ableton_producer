@@ -85,6 +85,26 @@ These tickets extend [Sprint 01](ASTROSTUDIO_SPRINT_01.md). Begin with T01–T04
 | T08 · Extended rhythm | T06 | Build a separate symbolic meter-map test. Preserve the existing 4/4 clock's rejection of unsupported maps until a replacement is verified. |
 | T09 · Arrangement and critique | T05–T07 | Develop one whole song. Explain a weak transition with a bar-specific hypothesis. Replace only the bridge and verify the chosen verse survives. |
 
+## T01–T04 · Verified symbolic exercise
+
+Run from the project root. The first three commands are read-only. The last two use a private session separate from `lab-riff`. Saving uses the [Drumforge reader](DEVELOPMENT.md) to verify each MIDI file before publication.
+
+```sh
+node studio.mjs analyze theory-riff
+node studio.mjs analyze theory-riff --transpose 2
+node studio.mjs propose theory-riff
+node studio.mjs save-endings theory-riff
+node studio.mjs recall theory-riff
+```
+
+The [theory modules](studio/theory/) reuse the [synthetic guitar and kick patterns](studio/fixture-events.mjs). The chart supplies D minor where the guitar alone leaves D–A open. Transposition is limited to this fixture's move from D minor to E minor. All 40 pitched events and their whole-tone transpositions matched Tonal.js 6.20.0 in a separate comparison. The runtime has no Tonal dependency.
+
+The archived proposal in `~/.astrostudio/sessions/theory-riff/r01/` contains `theory.json`, `original.mid`, `A.mid`, `B.mid` and `C.mid`. The JSON retains the chart, event IDs, backing, source digest, edit scope and proposed changes. The four MIDI files are full eight-bar bass parts on channel 1 at sounding pitch. Save again to verify and return the same revision. Copy files before editing them elsewhere. Recall verifies the checksums and replays the proposal rules.
+
+The original plays two short notes per bar. For the alternatives the first six bars stay unchanged. F2 lasts three beats in bar seven. A and B hold the second note for 2¾ beats, giving the player a quarter beat to damp before the protected final beat. C omits that attack. Velocity 88 and a provisional MIDI range of 28–60 are fixture choices. No extra return note is printed.
+
+Tests cover exact note differences, boundary conflicts, locked parts, stale parents, range, the vocal rest, deterministic files and fresh-process recall. Run `make -k check` for the full suite. There is no recorded lead, artist vote, audio render or patch calibration for this exercise. T05 should verify a bass patch's sounding octave and release before comparing the four versions in context. Keep this MIDI away from Prime Bass until its mapping is verified.
+
 ## Listening gates
 
 1. **Lab riff** — Prove the exact edit and recall mechanically. A synthetic tone can establish timing. Instrument realism requires a performed or rendered part.
