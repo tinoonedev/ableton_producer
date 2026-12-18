@@ -97,18 +97,23 @@ export function checkSong(folder) {
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   try {
     const [, , command, id] = process.argv
-    expect(validId(id) && ['check', 'resume'].includes(command), 'Use node studio.mjs check|resume <song-id>')
+    expect(validId(id), 'Use node studio.mjs <command> <song-id>')
     const folder = join(root, 'songs', id)
-    const song = json(join(folder, 'song.json'))
-    console.log(song.title, song.revision, '·', song.status)
-    if (command === 'check') {
-      const result = checkSong(folder)
-      console.log(result.bars, 'bars ·', result.ticks, 'ticks ·', result.midi, 'MIDI files checked')
+    if (command !== 'check' && (command !== 'resume' || id === 'lab-riff')) {
+      const { run } = await import('./studio/cli.mjs')
+      console.log(JSON.stringify(run(command, id, folder, process.argv.slice(4)), null, 2))
     } else {
-      const entries = read(join(folder, 'decisions.jsonl')).trim().split(/\r?\n/).map(line => JSON.parse(line))
-      for (const entry of entries.slice(-5)) console.log(entry.status, '·', entry.note)
-      console.log('Next ·', song.question)
-      console.log(join(folder, 'exports', song.revision))
+      const song = json(join(folder, 'song.json'))
+      console.log(song.title, song.revision, '·', song.status)
+      if (command === 'check') {
+        const result = checkSong(folder)
+        console.log(result.bars, 'bars ·', result.ticks, 'ticks ·', result.midi, 'MIDI files checked')
+      } else {
+        const entries = read(join(folder, 'decisions.jsonl')).trim().split(/\r?\n/).map(line => JSON.parse(line))
+        for (const entry of entries.slice(-5)) console.log(entry.status, '·', entry.note)
+        console.log('Next ·', song.question)
+        console.log(join(folder, 'exports', song.revision))
+      }
     }
   } catch (error) {
     console.error(error.message)

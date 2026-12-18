@@ -1,14 +1,18 @@
 # Astropolaris · Producer's notebook
 
-**A soft baritone tells a story in Spanish. The rhythm section keeps changing what the words mean.**
+**Astropolaris tells stories. Every song is free to find its own sound, form and musical landscape.**
 
-Somewhere between speaking and singing, the narrator can hold a word in the same place twice. The first time the band catches it. The second time the bass arrives late and makes the very same word feel exposed.
+**AstroStudio AI** · [Product plan v2.0](AstroStudio_AI_Bedroom_Producer_Plan_v2.0.md) · [Build roadmap](ASTROSTUDIO_ROADMAP.md) · [Sprint 01 · One riff, three takes](ASTROSTUDIO_SPRINT_01.md)
+
+Imagine a narrator who can’t bring himself to say goodbye. In one song, the band keeps playing the same four bars long after he’s run out of words. In another, we hear his voice through a wall until a door clicks shut. Either could be us.
 
 **[Meet the band](artist/identity.md)** · **[Sing Dos cafés](songs/dos-cafes/README.md)** · **[Hear the first rehearsal](study/audio/vocal-rehearsal.m4a)**
 
 **[Open Dos cafés in Live](songs/dos-cafes/Dos%20cafes%20-%20Ensayo%20Project/Dos%20cafes%20-%20Ensayo%2001.als)** · [Empty studio Set](Astropolaris%20Studio%2001%20Project/Astropolaris%20-%20Plantilla%2001.als). For a new song, choose **Astropolaris - Plantilla 01** in Live’s Templates library. For this song, start the rehearsal at bar one and sing after the second count.
 
-You sing lead and make the final musical decisions. The producer works with you in Codex on original melodies, phrasing, harmony, parts, sounds and mix decisions. Drumforge and Bassforge supply the rhythm section. The producer can operate Ableton Live and the installed instruments directly on this Mac. The first song can now be recalled and checked with [the local studio tools](BUILD_PLAN.md#1-make-one-song-recallable).
+You sing lead and make the final musical decisions. The producer works with you in Codex on original melodies, phrasing, harmony, parts, sounds and mixes. We can write drums and bass in Drumforge and Bassforge, play [Maschine instruments inside Live](ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live) or build a song from sounds we record ourselves. The first song can be recalled and checked with [the local studio tools](BUILD_PLAN.md#1-make-one-song-recallable).
+
+Explore the [instrument vocabulary](artist/identity.md#instrument-vocabulary), [sidechain map](ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map) and [mix exercises based on your recordings](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice).
 
 **Start with [the two takes](study/README.md)** · **Read the [producer instructions](AGENTS.md)** · **Open the [Live production playbook](ABLETON_PRODUCTION_PLAYBOOK.md)** · **Read [the build plan](BUILD_PLAN.md)** · **Try [a session in Codex](SESSION.md)**
 
@@ -23,24 +27,25 @@ These are creative choices to test. Use one reference for a specific musical job
 | Patricio Rey y sus Redonditos de Ricota · *Oktubre* | A physical, slightly menacing pulse and the bite of a spoken phrase | Put the bass forward. Try a short, dry guitar reply to the last consonant. Speak the lyric against the groove before assigning pitches. |
 | Radiohead · *The King of Limbs* | A stable pulse heard through several moving parts | Let two players split one pattern between them. Print a fragment of our own performance and make its next entrance land somewhere unexpected. |
 
-## One band, three ways to write a song
+## Where a song might begin
+
+Let the story choose the players, the space and the form. Even a familiar voice can sound like a different person when we change who else is in the room.
 
 | Starting point | First thing to write | Where the song turns | What to cut first |
 |---|---|---|---|
 | **Dark riff, exposed voice** | A low figure with one dissonant note and a real rest | The voice holds through the rest. The last refrain trades the low figure for ringing high strings. | The second rhythm guitar if it softens the stop |
 | **Restless, melodic rock** | A bass answer and a vocal line you can sing across the bar line | The harmony changes under one repeated note. The accent moves while the line stays put. | A keyboard part that explains every chord |
 | **Hypnotic build** | A small drum pattern with one missing hit and a bass note that outlasts it | During the instrumental stretch the missing hit finally appears. Strip back to one voice for the return. | A new layer that only makes the section louder |
+| **A scene without a beat** | A chair scraping the floor, pitched into a chord in Maschine | The room sound cuts out and the singer speaks the last line at arm’s length. End there. | Any pulse that makes the singer hurry |
 
-Choose a leading idea for the song. A second can enter when the lyric turns. All three are available across a record. A song can stay in one time signature if the accents, rests and phrase lengths give it a distinctive gait.
-
-## How to recognize the same band
+## What can make it feel like us
 
 1. **The vocal has its own clock.** Write the stress, breath and landing word before deciding where to put the fill. Keep the line singable without counting. Offer a more adventurous phrasing beside the direct one.
-2. **The bass gets a memorable line.** Choose the kick hits that need the bass. In at least one gap, try letting it answer the voice alone. Keep the better take even if it's the simpler one.
-3. **The space comes from the players.** Start close and dry. Stretch one guitar harmonic, breath or cymbal tail into the distance. Mute that return on the next important word. Recurring sounds should come from this band's performances.
-4. **Give the return a reason.** Revisit something recognizable with a changed meaning. Try a familiar verse hook under the biggest lyric, a refrain that gets smaller, or an instrumental answering a line the singer never finishes.
+2. **The bass can take the lead.** Let it carry the tune for a moment while the guitar keeps time. Try a single held note if the scene needs stillness.
+3. **The room can tell the story.** Stretch a harmonic, breath or cymbal tail into the distance. A delay can be the hook. A sudden dry voice can bring the listener closer.
+4. **A return can change the meaning.** Try a familiar verse hook under the biggest lyric, a refrain that gets smaller, or an instrument answering a line the singer never finishes.
 
-**First test for the record** — Play the vocal and bass together, then play the drums and guitar together. Can you recognize the same song in both pairs? If the interesting part disappears when the effects are muted, revisit the writing.
+**A listening question** — What changed for the narrator, and which sound made you feel it? Protect that detail, even if it only happens once.
 
 ## How a session should feel
 

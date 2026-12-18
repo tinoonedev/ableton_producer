@@ -1,0 +1,3 @@
+interface:
+  display_name: "AstroStudio Audio"
+  short_description: "Test timing, WAV analysis and preview levels"

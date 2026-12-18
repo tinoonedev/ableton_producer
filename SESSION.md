@@ -6,11 +6,17 @@ Use this playbook for a trial session. The producer instructions in [AGENTS.md](
 
 ## What we have decided
 
+### Arrangement workflow · 18 December 2026
+
+Give each section a named locator and split every instrument part at matching boundaries. Label clips with the section and instrument, and keep section colors consistent down the timeline. See [Sol de plomo](songs/sol-de-plomo/SESSION.md).
+
 ### Reference listening · 18 December 2026
 
-The singer selected [Tempestades bravas](artist/listening/tempestades-bravas.md), [Sueño del iluso](artist/listening/sueno-del-iluso.md) and [Aomame](artist/listening/aomame.md) as Ableton references. Each study links its verified local recording and section measurements. The [band profile](artist/identity.md) compares their arrangement choices, upper-mid changes and playback trims. *Aomame* brings the opening bass descent back with a more active kick after the final words.
+The singer selected [Tempestades bravas](artist/listening/tempestades-bravas.md), [Sueño del iluso](artist/listening/sueno-del-iluso.md), [Aomame](artist/listening/aomame.md), [Tres diablos](artist/listening/tres-diablos.md) and [Solita va](artist/listening/solita-va.md) as Ableton references. Each study links its verified local recording and section measurements. The [band profile](artist/identity.md) compares arrangement choices, upper-mid changes and playback trims.
 
-For the next suitable Live arrangement, compare an exposed word with the band returning under its vowel as in *Sueño*. For an instrumental return, try the [Aomame two-bar kick comparison](artist/listening/aomame.md) with bass and guitar fixed. Does the new placement make the return more urgent? The singer has selected the references only. No Live Set was edited and no bounce was made.
+In *Solita va* the low end drops away under the first title at 4:04 and fills back in on the following calls. The new [mix exercise](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice) compares a late triplet pickup with a rest under the same vocal in a future Live arrangement. Can the word sound alone while the next chord still feels on time?
+
+In *Tres diablos* the same bass descent leads to clean guitar at 2:01 and a high solo at 3:13. For a sustained word in a new Live arrangement, compare a steady quarter-note kick with quarters, eighths and sixteenths under the same take. Does the quicker pulse add urgency while leaving the word clear? Other options are the exposed word in *Sueño* and the [Aomame two-bar kick comparison](artist/listening/aomame.md) on an instrumental return. The singer has selected the references only. No Live Set was edited and no bounce was made.
 
 ### Studio handoff · 18 December 2026
 
@@ -23,8 +29,8 @@ The rehearsal opens with **Ensayo** active and the six MIDI tracks muted. The WA
 ### Band direction
 
 - Follow [the band profile](artist/identity.md). The singer performs the lead in Spanish. Start from the natural stresses of speech. Pitch simple, expressive phrases for a soft baritone with a crooner's sense of time. Include a way to rehearse without the guide.
-- The band can move between dark riff writing, melodic art rock and extended hypnotic builds. Use [the four reference points](README.md) to choose one specific musical job for each influence.
-- Drumforge and Bassforge supply the drums and bass. Arrange the remaining band with the available instruments. Use the Mac interface to open projects, load sounds, edit and audition parts, record when the singer is ready, mix and export in Live. Keep written notes and handoff files here in Codex.
+- Let each story choose its own sound, style, form and instrumentation. Use the [instrument vocabulary](artist/identity.md#instrument-vocabulary) to suggest playable phrases. Give new sounds a chance to lead.
+- Use Drumforge, Bassforge, [Maschine inside Live](ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live) and other available instruments as the song calls for them. Operate the Mac directly. Keep written notes and handoff files here in Codex.
 - The singer liked the direction of the 41-second rehearsal. Treat its interaction between the voice and band as a reference. Keep the exact key, range, groove and sound choices open.
 
 ## Start with the song
@@ -41,6 +47,8 @@ Write a one-sentence intention and name the moment that needs to land. Recommend
 | A voice memo | A provisional key, pulse and phrase map with uncertainties marked. Preserve the expressive timing. Build around the strongest phrase. |
 | A drum or bass export | Check the editable save against the MIDI. Locate the hook, holes and collisions. Suggest the smallest change that frees the vocal. |
 | A weak section | Name the bar and what should change there. Audition subtraction, register, note length or an entrance before adding a track. |
+| A Maschine idea | Keep the editable clip or Pattern, identify the patch and routing, and report which sounds and outputs were verified in Live. |
+| A mix session | Compare one passage with a [band reference](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice), review the [sidechain map](ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map) across the Set and save the audible trade-off with the revision. |
 | A Live setup question | Give the exact track, device or patch, routing, operation, expected result and a way to verify or undo it. Separate locally proven settings from suggestions. |
 | A mix bounce | Identify the file and revision. Give a first-listen reaction when audible. Separate observations, measurements and possible causes. Rank the best changes and specify a fair comparison. |
 
@@ -54,7 +62,7 @@ Return the newest files, the next action in Live and **one listening decision**.
 
 > **Study, revision 02, bars 7–8.** Kept B on the last line because the exposed vowel made the ending more vulnerable. Kept A on the first three lines. The melody and tempo are protected. Next test is whether the delay masks the final consonant. This preference applies to this ending.
 
-Mark proposals and actual singer decisions separately. On the next visit, begin with the last unresolved musical question.
+Mark proposals and actual singer decisions separately. Keep useful playing gestures, routing details and mix lessons with the song. On the next visit, begin with the last unresolved musical question.
 
 ## Producer Pal installation · 18 December 2026
 

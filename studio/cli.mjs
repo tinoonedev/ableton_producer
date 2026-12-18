@@ -1,0 +1,46 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { parseArgs } from 'node:util'
+import { inventory } from './inventory.mjs'
+import { store } from './store.mjs'
+import { initialize, render, request, validate, decide, restore } from './lab.mjs'
+import { requireThat as check } from './contracts/index.mjs'
+
+export function run(command, song, folder, args, root) {
+  const string = { type: 'string' }, flag = { type: 'boolean' }
+  const { values: opt } = parseArgs({ args, options: {
+    request: string, revision: string, provider: string, vote: string, reason: string,
+    blind: flag, 'dry-run': flag, ending: flag, simulated: flag
+  } })
+  if (command === 'inventory' && song !== 'lab-riff') return inventory(folder)
+  check(song === 'lab-riff', 'Use inventory <song-id> --dry-run or fixture lab-riff')
+  const db = store(song,root)
+  if (command === 'inventory') return db.load('r01').data.assets
+  if (command === 'fixture') return request(initialize(db))
+  const head = db.head()
+  check(head, 'Initialize with fixture lab-riff first')
+  const summary = r => ({ revision: r.revision, folder: r.folder, kind: r.data.kind, next: r.data.next })
+  if (command === 'resume') {
+    db.load('r01')
+    if (head.data.selection) db.load(head.data.selection.revision)
+    return { ...summary(head), decision: head.data.decision, restoredFrom: head.data.restoredFrom,
+      incomplete: db.incomplete() }
+  }
+  if (command === 'request') return request(head,opt.ending)
+  if (command === 'plan' || command === 'render') {
+    check(opt.request && (!opt.provider || opt.provider === 'fixture'), 'Supply --request <file> and use fixture only')
+    const q = JSON.parse(readFileSync(opt.request,'utf8'))
+    validate(db,q)
+    return command === 'plan' ? q : summary(render(db,q))
+  }
+  const pack = db.load(opt.revision ?? head.revision)
+  if (command === 'qc') return JSON.parse(readFileSync(join(pack.folder,'qc.json'),'utf8'))
+  check(opt.revision, 'Supply --revision rNN')
+  if (command === 'restore') return summary(restore(db,opt.revision))
+  if (command === 'decide') return summary(decide(db,opt.revision,opt.vote,opt.reason,opt.simulated ? 'simulation' : 'artist'))
+  if (command === 'audition') {
+    check(pack.data.kind === 'audition', 'Choose an audition revision')
+    return ['preview-original','A','B','C'].map(name => join(pack.folder,name+'.wav'))
+  }
+  throw Error('Unknown studio command')
+}

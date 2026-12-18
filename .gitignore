@@ -1,2 +1,8 @@
 .DS_Store
 Icon?
+
+# Local development environments and Python caches
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
