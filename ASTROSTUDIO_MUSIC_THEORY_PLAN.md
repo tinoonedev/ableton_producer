@@ -152,6 +152,18 @@ Run `node studio.mjs meter first-study` for a [read-only timing check](studio/th
 
 The voice and chime notes match across takes. In B, “voz” sustains across the second downbeat in every phrase. Both versions leave at least two eighths for breath. The drum and bass performances can differ. The [regression tests](studio/theory/meter.test.mjs) keep both maps outside the production 4/4 clock. Live placement and the singer’s preference remain open.
 
+## T09 · Fui yo
+
+[Lyric and rehearsal cues](studio/theory/fui-yo.md) · [Arrangement](studio/theory/arrangement.mjs) · [Render checks](workers/audio/arrangement.py)
+
+The proposed 44-bar song opens with four bars of keys. The T07 reference verse occupies bars 5–12, pending the singer’s choice. In the first chorus the narrator sets the table for two and eats standing up. After the second verse the other person silently moves a chair closer. The bass and drums wait two bars before rejoining the last chorus. The coda changes the narrator’s answer to “Hoy me senté.”
+
+**Transition hypothesis.** In bar 32, the guide sustains A3 on “mí” while the piano plays E4, A4 and C♯5. The first attack coincides with the vowel and the last leads into “Fui yo” at bar 33. Those three attacks may draw attention away from the first moment of closeness. Removing them could leave the singer without a clear entrance cue. Try the same breath over each version before choosing.
+
+- Run `node studio.mjs arrange fui-yo` after the T04 archive is available. The score and five MIDI files live in `~/.astrostudio/sessions/fui-yo/r01/`. Use one of `keys.mid` and `space.mid` alongside guide, bass and drums. Work from copies.
+- Add `--audio` with the T05 print and local Core Library available. In `r02/`, play `compare.wav` for two shuffled passes through bars 29–34 separated by one second. The second starts at 14.09 seconds. The manifest stores the order. Full guides are `keys.wav` and `space.wav`. Their guide-free counterparts are `backing-keys.wav` and `backing-space.wav`.
+- Both 97-second previews retain the T07 reference verse and corresponding backing sample for sample. Outside that verse the demo uses synthesized bass, keys and a reed guide with Core Library drums. Verified identical audio outside beats three and four of bar 32, matched full render hashes on repeat, and measured differences of 0.035 LU for full guides and 0.141 LU for excerpts. No vocal recorded, Live Set edited or artist choice inferred. Next in Live, try a dry vocal over the preferred backing in a separate working revision when the singer is ready.
+
 ## Listening gates
 
 1. **Lab riff** — Prove the exact edit and recall mechanically. A synthetic tone can establish timing. Instrument realism requires a performed or rendered part.
