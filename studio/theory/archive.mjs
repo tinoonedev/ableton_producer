@@ -20,12 +20,12 @@ export function bassMidi(events, reference) {
   return pitchedMidi(notes,reference)
 }
 
-export function pitchedMidi(notes, reference) {
+export function pitchedMidi(notes, reference, channel = 0) {
   const bpm = reference.tempoMap[0].bpm
   const tempo = Math.round(60000000/bpm)
   const track = [0,255,81,3,tempo>>16,(tempo>>8)&255,tempo&255, 0,255,88,4,4,2,24,8]
   const messages = notes.flatMap(n => [
-    [n.startTick,144,n.pitch,n.velocity], [n.endTickExclusive,128,n.pitch,0]
+    [n.startTick,144+channel,n.pitch,n.velocity], [n.endTickExclusive,128+channel,n.pitch,0]
   ]).sort((a,b) => a[0]-b[0] || a[1]-b[1])
   let tick = 0
   for (const [at,status,pitch,velocity] of messages) {
@@ -39,7 +39,7 @@ export function pitchedMidi(notes, reference) {
   const bytes = Buffer.concat([header,Buffer.from(track)])
   const clip = forgeCore().parseMidiFile(bytes)
   const expected = notes.map(n => ({ tick:n.startTick, duration:n.endTickExclusive-n.startTick,
-    pitch:n.pitch, velocity:n.velocity, channel:0 }))
+    pitch:n.pitch, velocity:n.velocity, channel }))
   check(clip.sourcePpq === reference.ppq && clip.endTick === reference.endTickExclusive &&
     Math.abs(clip.tempos[0].bpm-bpm) < .001 && clip.meters[0].numerator === 4 &&
     clip.meters[0].denominator === 4 && same(clip.tracks[0].notes,expected), 'Pitched MIDI readback mismatch')
