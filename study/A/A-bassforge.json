@@ -1,0 +1,1958 @@
+{
+  "version": 1,
+  "title": "Astropolaris A",
+  "players": [
+    {
+      "name": "Minimalist",
+      "style": "Alternative",
+      "bio": "Low hooks, clipped verses and wide-open choruses",
+      "color": "#baf577",
+      "density": 0.8,
+      "move": 0.22,
+      "gestures": [
+        "Muted",
+        "Slide down"
+      ],
+      "shape": [
+        0,
+        0,
+        2,
+        0,
+        -1
+      ]
+    },
+    {
+      "name": "Architect",
+      "style": "Progressive",
+      "bio": "Displaced accents and octave jumps in odd groups",
+      "color": "#a6afff",
+      "density": 1.14,
+      "move": 0.66,
+      "gestures": [
+        "Legato",
+        "High fret",
+        "Slide in"
+      ],
+      "shape": [
+        0,
+        2,
+        3,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "Groovemaster",
+      "style": "Funk rock",
+      "bio": "Sixteenth-note gaps, dead strokes and punchy replies",
+      "color": "#ffad73",
+      "density": 1.08,
+      "move": 0.54,
+      "gestures": [
+        "Dead",
+        "Dead",
+        "Slap",
+        "Pop"
+      ],
+      "shape": [
+        0,
+        3,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "name": "Melodist",
+      "style": "Indie",
+      "bio": "Singing counterlines and driving pick rhythms",
+      "color": "#f7a7c7",
+      "density": 1,
+      "move": 0.75,
+      "gestures": [
+        "Legato",
+        "Muted"
+      ],
+      "shape": [
+        0,
+        1,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Alchemist",
+      "style": "Psychedelic",
+      "bio": "Modal pedals, shifting accents and floating tails",
+      "color": "#82e1dd",
+      "density": 0.72,
+      "move": 0.44,
+      "gestures": [
+        "Harmonic",
+        "Slide in",
+        "Vibrato"
+      ],
+      "shape": [
+        0,
+        0,
+        3,
+        2,
+        0
+      ]
+    },
+    {
+      "name": "Bluesman",
+      "style": "Blues rock",
+      "bio": "Swung answers and chromatic turnarounds",
+      "color": "#f3d16f",
+      "density": 0.94,
+      "move": 0.52,
+      "gestures": [
+        "Bend",
+        "Legato",
+        "Slide down"
+      ],
+      "shape": [
+        0,
+        1,
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "name": "Improviser",
+      "style": "Jazz rock",
+      "bio": "Chromatic targets and fluid chord extensions",
+      "color": "#d5a5f8",
+      "density": 1.12,
+      "move": 0.84,
+      "gestures": [
+        "Legato",
+        "Slide up",
+        "High fret"
+      ],
+      "shape": [
+        0,
+        1,
+        2,
+        4,
+        -1
+      ]
+    }
+  ],
+  "rig": {
+    "profile": 2,
+    "offset": 12,
+    "lead": 24,
+    "overlap": 45,
+    "drop": 32,
+    "disabled": [],
+    "status": "Unverified"
+  },
+  "tempos": [
+    {
+      "tick": 0,
+      "bpm": 108
+    }
+  ],
+  "guides": {
+    "drums": {
+      "name": "A-drums.mid",
+      "notes": [
+        {
+          "tick": 0,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 118,
+          "channel": 9
+        },
+        {
+          "tick": 0,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 81,
+          "channel": 9
+        },
+        {
+          "tick": 480,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 65,
+          "channel": 9
+        },
+        {
+          "tick": 719,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 38,
+          "channel": 9
+        },
+        {
+          "tick": 962,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 65,
+          "channel": 9
+        },
+        {
+          "tick": 1440,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 94,
+          "channel": 9
+        },
+        {
+          "tick": 1440,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 66,
+          "channel": 9
+        },
+        {
+          "tick": 1801,
+          "duration": 90,
+          "pitch": 42,
+          "velocity": 43,
+          "channel": 9
+        },
+        {
+          "tick": 1919,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 70,
+          "channel": 9
+        },
+        {
+          "tick": 2399,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 76,
+          "channel": 9
+        },
+        {
+          "tick": 2399,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 70,
+          "channel": 9
+        },
+        {
+          "tick": 2878,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 73,
+          "channel": 9
+        },
+        {
+          "tick": 3238,
+          "duration": 90,
+          "pitch": 42,
+          "velocity": 46,
+          "channel": 9
+        },
+        {
+          "tick": 3360,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 109,
+          "channel": 9
+        },
+        {
+          "tick": 3360,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 79,
+          "channel": 9
+        },
+        {
+          "tick": 3839,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 39,
+          "channel": 9
+        },
+        {
+          "tick": 3839,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 62,
+          "channel": 9
+        },
+        {
+          "tick": 4321,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 65,
+          "channel": 9
+        },
+        {
+          "tick": 4799,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 94,
+          "channel": 9
+        },
+        {
+          "tick": 4801,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 70,
+          "channel": 9
+        },
+        {
+          "tick": 5281,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 64,
+          "channel": 9
+        },
+        {
+          "tick": 5759,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 57,
+          "channel": 9
+        },
+        {
+          "tick": 6119,
+          "duration": 90,
+          "pitch": 42,
+          "velocity": 39,
+          "channel": 9
+        },
+        {
+          "tick": 6239,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 40,
+          "channel": 9
+        },
+        {
+          "tick": 6239,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 73,
+          "channel": 9
+        },
+        {
+          "tick": 6241,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 81,
+          "channel": 9
+        },
+        {
+          "tick": 6721,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 64,
+          "channel": 9
+        },
+        {
+          "tick": 7200,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 66,
+          "channel": 9
+        },
+        {
+          "tick": 7680,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 118,
+          "channel": 9
+        },
+        {
+          "tick": 7680,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 75,
+          "channel": 9
+        },
+        {
+          "tick": 8161,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 64,
+          "channel": 9
+        },
+        {
+          "tick": 8401,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 85,
+          "channel": 9
+        },
+        {
+          "tick": 8639,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 73,
+          "channel": 9
+        },
+        {
+          "tick": 9119,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 66,
+          "channel": 9
+        },
+        {
+          "tick": 9121,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 93,
+          "channel": 9
+        },
+        {
+          "tick": 9600,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 68,
+          "channel": 9
+        },
+        {
+          "tick": 10080,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 71,
+          "channel": 9
+        },
+        {
+          "tick": 10081,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 81,
+          "channel": 9
+        },
+        {
+          "tick": 10559,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 65,
+          "channel": 9
+        },
+        {
+          "tick": 10919,
+          "duration": 90,
+          "pitch": 42,
+          "velocity": 41,
+          "channel": 9
+        },
+        {
+          "tick": 11040,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 109,
+          "channel": 9
+        },
+        {
+          "tick": 11040,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 81,
+          "channel": 9
+        },
+        {
+          "tick": 11519,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 63,
+          "channel": 9
+        },
+        {
+          "tick": 12000,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 68,
+          "channel": 9
+        },
+        {
+          "tick": 12480,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 95,
+          "channel": 9
+        },
+        {
+          "tick": 12480,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 66,
+          "channel": 9
+        },
+        {
+          "tick": 12959,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 66,
+          "channel": 9
+        },
+        {
+          "tick": 13439,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 58,
+          "channel": 9
+        },
+        {
+          "tick": 13680,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 41,
+          "channel": 9
+        },
+        {
+          "tick": 13801,
+          "duration": 90,
+          "pitch": 42,
+          "velocity": 45,
+          "channel": 9
+        },
+        {
+          "tick": 13920,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 74,
+          "channel": 9
+        },
+        {
+          "tick": 13921,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 80,
+          "channel": 9
+        },
+        {
+          "tick": 14400,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 66,
+          "channel": 9
+        },
+        {
+          "tick": 14880,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 66,
+          "channel": 9
+        },
+        {
+          "tick": 15360,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 118,
+          "channel": 9
+        },
+        {
+          "tick": 15360,
+          "duration": 150,
+          "pitch": 49,
+          "velocity": 98,
+          "channel": 9
+        },
+        {
+          "tick": 15840,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 64,
+          "channel": 9
+        },
+        {
+          "tick": 16320,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 73,
+          "channel": 9
+        },
+        {
+          "tick": 16799,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 96,
+          "channel": 9
+        },
+        {
+          "tick": 16801,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 67,
+          "channel": 9
+        },
+        {
+          "tick": 17281,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 66,
+          "channel": 9
+        },
+        {
+          "tick": 17520,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 37,
+          "channel": 9
+        },
+        {
+          "tick": 17761,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 79,
+          "channel": 9
+        },
+        {
+          "tick": 17761,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 72,
+          "channel": 9
+        },
+        {
+          "tick": 18240,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 67,
+          "channel": 9
+        },
+        {
+          "tick": 18720,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 109,
+          "channel": 9
+        },
+        {
+          "tick": 18720,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 76,
+          "channel": 9
+        },
+        {
+          "tick": 19200,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 63,
+          "channel": 9
+        },
+        {
+          "tick": 19439,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 77,
+          "channel": 9
+        },
+        {
+          "tick": 19681,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 68,
+          "channel": 9
+        },
+        {
+          "tick": 20159,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 96,
+          "channel": 9
+        },
+        {
+          "tick": 20161,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 67,
+          "channel": 9
+        },
+        {
+          "tick": 20640,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 65,
+          "channel": 9
+        },
+        {
+          "tick": 21000,
+          "duration": 90,
+          "pitch": 42,
+          "velocity": 47,
+          "channel": 9
+        },
+        {
+          "tick": 21120,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 60,
+          "channel": 9
+        },
+        {
+          "tick": 21599,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 78,
+          "channel": 9
+        },
+        {
+          "tick": 21600,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 76,
+          "channel": 9
+        },
+        {
+          "tick": 22081,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 65,
+          "channel": 9
+        },
+        {
+          "tick": 22559,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 72,
+          "channel": 9
+        },
+        {
+          "tick": 23040,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 118,
+          "channel": 9
+        },
+        {
+          "tick": 23040,
+          "duration": 150,
+          "pitch": 49,
+          "velocity": 81,
+          "channel": 9
+        },
+        {
+          "tick": 23521,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 62,
+          "channel": 9
+        },
+        {
+          "tick": 24001,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 72,
+          "channel": 9
+        },
+        {
+          "tick": 24479,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 67,
+          "channel": 9
+        },
+        {
+          "tick": 24481,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 93,
+          "channel": 9
+        },
+        {
+          "tick": 24959,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 73,
+          "channel": 9
+        },
+        {
+          "tick": 25439,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 80,
+          "channel": 9
+        },
+        {
+          "tick": 25439,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 73,
+          "channel": 9
+        },
+        {
+          "tick": 25921,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 68,
+          "channel": 9
+        },
+        {
+          "tick": 26400,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 109,
+          "channel": 9
+        },
+        {
+          "tick": 26400,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 71,
+          "channel": 9
+        },
+        {
+          "tick": 26881,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 59,
+          "channel": 9
+        },
+        {
+          "tick": 27361,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 64,
+          "channel": 9
+        },
+        {
+          "tick": 27839,
+          "duration": 150,
+          "pitch": 38,
+          "velocity": 81,
+          "channel": 9
+        },
+        {
+          "tick": 27839,
+          "duration": 150,
+          "pitch": 42,
+          "velocity": 66,
+          "channel": 9
+        },
+        {
+          "tick": 27841,
+          "duration": 150,
+          "pitch": 36,
+          "velocity": 78,
+          "channel": 9
+        }
+      ],
+      "end": 30720,
+      "loop": false,
+      "offset": 0,
+      "kick": 36,
+      "snare": 38,
+      "hat": 42
+    }
+  },
+  "sections": [
+    {
+      "id": "s0",
+      "name": "A section",
+      "bars": 1,
+      "chords": "Emadd9",
+      "meter": "7/8",
+      "group": "3+2+2",
+      "player": 0,
+      "style": 0,
+      "role": "Riff",
+      "relation": "Locked",
+      "energy": 60,
+      "density": 19,
+      "melody": 59,
+      "kick": 88,
+      "expression": 0,
+      "human": 32,
+      "gate": 85,
+      "sync": 0,
+      "risk": 0,
+      "fills": 0,
+      "pocket": 0,
+      "touch": "Auto",
+      "arc": "Steady",
+      "landing": "Auto",
+      "vocal": "Answer gaps",
+      "low": 28,
+      "high": 47,
+      "locks": [],
+      "takes": [
+        {
+          "score": 0.43140789272384905,
+          "seed": 95285,
+          "pattern": 6,
+          "notes": [
+            {
+              "id": "om0j98fcn",
+              "t": 0,
+              "p": 28,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1224,
+              "v": 91,
+              "fx": "Open",
+              "shift": 0,
+              "max": 3360
+            },
+            {
+              "id": "zsvpnessx",
+              "t": 1440,
+              "p": 31,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 816,
+              "v": 93,
+              "fx": "Open",
+              "shift": 2,
+              "max": 1920
+            },
+            {
+              "id": "344vrn5uw",
+              "t": 2400,
+              "p": 35,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 816,
+              "v": 91,
+              "fx": "Open",
+              "shift": -1,
+              "max": 960
+            }
+          ],
+          "id": "ny0yfnxhj",
+          "direction": "Hook",
+          "name": "Hook"
+        },
+        {
+          "score": 0.43140789272384905,
+          "seed": 95285,
+          "pattern": 6,
+          "notes": [
+            {
+              "id": "om0j98fcn",
+              "t": 0,
+              "p": 28,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1224,
+              "v": 91,
+              "fx": "Open",
+              "shift": 0,
+              "max": 3360
+            },
+            {
+              "id": "zsvpnessx",
+              "t": 1440,
+              "p": 31,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 235,
+              "v": 93,
+              "fx": "Open",
+              "shift": 2,
+              "max": 1920
+            },
+            {
+              "id": "344vrn5uw",
+              "t": 2400,
+              "p": 35,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 816,
+              "v": 91,
+              "fx": "Open",
+              "shift": -1,
+              "max": 960
+            }
+          ],
+          "id": "take0",
+          "direction": "Hook",
+          "name": "Phrase 1",
+          "parent": "ny0yfnxhj"
+        }
+      ],
+      "active": "take0",
+      "phrase": -1,
+      "weights": {}
+    },
+    {
+      "id": "s1",
+      "name": "B section",
+      "bars": 1,
+      "chords": "Emadd9",
+      "meter": "9/8",
+      "group": "3+3+3",
+      "player": 0,
+      "style": 0,
+      "role": "Riff",
+      "relation": "Locked",
+      "energy": 60,
+      "density": 19,
+      "melody": 59,
+      "kick": 88,
+      "expression": 0,
+      "human": 32,
+      "gate": 78,
+      "sync": 0,
+      "risk": 0,
+      "fills": 0,
+      "pocket": 0,
+      "touch": "Auto",
+      "arc": "Steady",
+      "landing": "Auto",
+      "vocal": "Answer gaps",
+      "low": 28,
+      "high": 47,
+      "locks": [],
+      "takes": [
+        {
+          "score": 0.3345078366359094,
+          "seed": 79448,
+          "pattern": 5,
+          "notes": [
+            {
+              "id": "4cxbzqu8v",
+              "t": 0,
+              "p": 28,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 94,
+              "fx": "Open",
+              "shift": 0,
+              "max": 4320
+            },
+            {
+              "id": "yokuitnif",
+              "t": 1440,
+              "p": 35,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 94,
+              "fx": "Open",
+              "shift": 0,
+              "max": 2880
+            },
+            {
+              "id": "fuakc0ftm",
+              "t": 2880,
+              "p": 31,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 374,
+              "v": 91,
+              "fx": "Open",
+              "shift": 1,
+              "max": 1440
+            },
+            {
+              "id": "nn84p3chp",
+              "t": 3360,
+              "p": 28,
+              "anchor": false,
+              "groupStart": false,
+              "approach": false,
+              "d": 749,
+              "v": 81,
+              "fx": "Open",
+              "shift": -2,
+              "max": 960
+            }
+          ],
+          "id": "zwgt5j6f3",
+          "direction": "Hook",
+          "name": "Hook"
+        },
+        {
+          "score": 0.3345078366359094,
+          "seed": 79448,
+          "pattern": 5,
+          "notes": [
+            {
+              "id": "4cxbzqu8v",
+              "t": 0,
+              "p": 28,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 94,
+              "fx": "Open",
+              "shift": 0,
+              "max": 4320
+            },
+            {
+              "id": "yokuitnif",
+              "t": 1440,
+              "p": 35,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 94,
+              "fx": "Open",
+              "shift": 0,
+              "max": 2880
+            },
+            {
+              "id": "fuakc0ftm",
+              "t": 2880,
+              "p": 31,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 515,
+              "v": 91,
+              "fx": "Open",
+              "shift": 1,
+              "max": 1440
+            }
+          ],
+          "id": "take1",
+          "direction": "Hook",
+          "name": "Phrase 2",
+          "parent": "zwgt5j6f3"
+        }
+      ],
+      "active": "take1",
+      "phrase": -1,
+      "weights": {}
+    },
+    {
+      "id": "s2",
+      "name": "A section",
+      "bars": 1,
+      "chords": "Cmaj7",
+      "meter": "7/8",
+      "group": "3+2+2",
+      "player": 0,
+      "style": 0,
+      "role": "Riff",
+      "relation": "Locked",
+      "energy": 60,
+      "density": 19,
+      "melody": 59,
+      "kick": 88,
+      "expression": 0,
+      "human": 32,
+      "gate": 85,
+      "sync": 0,
+      "risk": 0,
+      "fills": 0,
+      "pocket": 0,
+      "touch": "Auto",
+      "arc": "Steady",
+      "landing": "Auto",
+      "vocal": "Answer gaps",
+      "low": 28,
+      "high": 47,
+      "locks": [],
+      "takes": [
+        {
+          "score": 0.439807892723849,
+          "seed": 95285,
+          "pattern": 6,
+          "notes": [
+            {
+              "id": "0sax1p90h",
+              "t": 0,
+              "p": 36,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1224,
+              "v": 91,
+              "fx": "Open",
+              "shift": 0,
+              "max": 3360
+            },
+            {
+              "id": "e30g7d8e9",
+              "t": 1440,
+              "p": 28,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 816,
+              "v": 93,
+              "fx": "Open",
+              "shift": 1,
+              "max": 1920
+            },
+            {
+              "id": "1wc6z7156",
+              "t": 2400,
+              "p": 31,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 816,
+              "v": 91,
+              "fx": "Open",
+              "shift": 1,
+              "max": 960
+            }
+          ],
+          "id": "ztzmgiz83",
+          "direction": "Hook",
+          "name": "Hook"
+        },
+        {
+          "score": 0.439807892723849,
+          "seed": 95285,
+          "pattern": 6,
+          "notes": [
+            {
+              "id": "0sax1p90h",
+              "t": 0,
+              "p": 36,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1224,
+              "v": 91,
+              "fx": "Open",
+              "shift": 0,
+              "max": 3360
+            },
+            {
+              "id": "e30g7d8e9",
+              "t": 1440,
+              "p": 28,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 235,
+              "v": 93,
+              "fx": "Open",
+              "shift": 1,
+              "max": 1920
+            },
+            {
+              "id": "1wc6z7156",
+              "t": 2400,
+              "p": 31,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 816,
+              "v": 91,
+              "fx": "Open",
+              "shift": 1,
+              "max": 960
+            }
+          ],
+          "id": "take2",
+          "direction": "Hook",
+          "name": "Phrase 3",
+          "parent": "ztzmgiz83"
+        }
+      ],
+      "active": "take2",
+      "phrase": -1,
+      "weights": {}
+    },
+    {
+      "id": "s3",
+      "name": "B section",
+      "bars": 1,
+      "chords": "Cmaj7",
+      "meter": "9/8",
+      "group": "3+3+3",
+      "player": 0,
+      "style": 0,
+      "role": "Riff",
+      "relation": "Locked",
+      "energy": 60,
+      "density": 19,
+      "melody": 59,
+      "kick": 88,
+      "expression": 0,
+      "human": 32,
+      "gate": 78,
+      "sync": 0,
+      "risk": 0,
+      "fills": 0,
+      "pocket": 0,
+      "touch": "Auto",
+      "arc": "Steady",
+      "landing": "Auto",
+      "vocal": "Answer gaps",
+      "low": 28,
+      "high": 47,
+      "locks": [],
+      "takes": [
+        {
+          "score": 0.3082633707211682,
+          "seed": 111124,
+          "pattern": 2,
+          "notes": [
+            {
+              "id": "29q71c87a",
+              "t": 0,
+              "p": 36,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 562,
+              "v": 94,
+              "fx": "Open",
+              "shift": 0,
+              "max": 4320
+            },
+            {
+              "id": "89h2lea94",
+              "t": 720,
+              "p": 31,
+              "anchor": false,
+              "groupStart": false,
+              "approach": false,
+              "d": 562,
+              "v": 71,
+              "fx": "Open",
+              "shift": -5,
+              "max": 3600
+            },
+            {
+              "id": "3z5eothrs",
+              "t": 1440,
+              "p": 35,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 91,
+              "fx": "Open",
+              "shift": 7,
+              "max": 2880
+            },
+            {
+              "id": "ttdjknu8y",
+              "t": 2880,
+              "p": 36,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 90,
+              "fx": "Open",
+              "shift": 1,
+              "max": 1440
+            }
+          ],
+          "id": "qad7ub4n0",
+          "direction": "Hook",
+          "name": "Hook"
+        },
+        {
+          "score": 0.3082633707211682,
+          "seed": 111124,
+          "pattern": 2,
+          "notes": [
+            {
+              "id": "29q71c87a",
+              "t": 0,
+              "p": 36,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 562,
+              "v": 94,
+              "fx": "Open",
+              "shift": 0,
+              "max": 4320
+            },
+            {
+              "id": "3z5eothrs",
+              "t": 1440,
+              "p": 35,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 91,
+              "fx": "Open",
+              "shift": 7,
+              "max": 2880
+            },
+            {
+              "id": "ttdjknu8y",
+              "t": 2880,
+              "p": 36,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 515,
+              "v": 90,
+              "fx": "Open",
+              "shift": 1,
+              "max": 1440
+            }
+          ],
+          "id": "take3",
+          "direction": "Hook",
+          "name": "Phrase 4",
+          "parent": "qad7ub4n0"
+        }
+      ],
+      "active": "take3",
+      "phrase": -1,
+      "weights": {}
+    },
+    {
+      "id": "s4",
+      "name": "A section",
+      "bars": 1,
+      "chords": "Aadd9",
+      "meter": "7/8",
+      "group": "3+2+2",
+      "player": 0,
+      "style": 0,
+      "role": "Riff",
+      "relation": "Locked",
+      "energy": 60,
+      "density": 19,
+      "melody": 59,
+      "kick": 88,
+      "expression": 0,
+      "human": 32,
+      "gate": 85,
+      "sync": 0,
+      "risk": 0,
+      "fills": 0,
+      "pocket": 0,
+      "touch": "Auto",
+      "arc": "Steady",
+      "landing": "Auto",
+      "vocal": "Answer gaps",
+      "low": 28,
+      "high": 47,
+      "locks": [],
+      "takes": [
+        {
+          "score": 0.43140789272384905,
+          "seed": 95285,
+          "pattern": 6,
+          "notes": [
+            {
+              "id": "vo1x62o1v",
+              "t": 0,
+              "p": 33,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1224,
+              "v": 91,
+              "fx": "Open",
+              "shift": 0,
+              "max": 3360
+            },
+            {
+              "id": "iarrr71pb",
+              "t": 1440,
+              "p": 37,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 816,
+              "v": 93,
+              "fx": "Open",
+              "shift": 3,
+              "max": 1920
+            },
+            {
+              "id": "k7yqven7k",
+              "t": 2400,
+              "p": 40,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 816,
+              "v": 91,
+              "fx": "Open",
+              "shift": 1,
+              "max": 960
+            }
+          ],
+          "id": "kv2zhzi1g",
+          "direction": "Hook",
+          "name": "Hook"
+        },
+        {
+          "score": 0.43140789272384905,
+          "seed": 95285,
+          "pattern": 6,
+          "notes": [
+            {
+              "id": "vo1x62o1v",
+              "t": 0,
+              "p": 33,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1224,
+              "v": 91,
+              "fx": "Open",
+              "shift": 0,
+              "max": 3360
+            },
+            {
+              "id": "iarrr71pb",
+              "t": 1440,
+              "p": 37,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 235,
+              "v": 93,
+              "fx": "Open",
+              "shift": 3,
+              "max": 1920
+            },
+            {
+              "id": "k7yqven7k",
+              "t": 2400,
+              "p": 40,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 816,
+              "v": 91,
+              "fx": "Open",
+              "shift": 1,
+              "max": 960
+            }
+          ],
+          "id": "take4",
+          "direction": "Hook",
+          "name": "Phrase 5",
+          "parent": "kv2zhzi1g"
+        }
+      ],
+      "active": "take4",
+      "phrase": -1,
+      "weights": {}
+    },
+    {
+      "id": "s5",
+      "name": "B section",
+      "bars": 1,
+      "chords": "Aadd9",
+      "meter": "9/8",
+      "group": "3+3+3",
+      "player": 0,
+      "style": 0,
+      "role": "Riff",
+      "relation": "Locked",
+      "energy": 60,
+      "density": 19,
+      "melody": 59,
+      "kick": 88,
+      "expression": 0,
+      "human": 32,
+      "gate": 78,
+      "sync": 0,
+      "risk": 0,
+      "fills": 0,
+      "pocket": 0,
+      "touch": "Auto",
+      "arc": "Steady",
+      "landing": "Auto",
+      "vocal": "Answer gaps",
+      "low": 28,
+      "high": 47,
+      "locks": [],
+      "takes": [
+        {
+          "score": 0.5140633707211681,
+          "seed": 111124,
+          "pattern": 2,
+          "notes": [
+            {
+              "id": "tizqqpq9w",
+              "t": 0,
+              "p": 33,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 562,
+              "v": 94,
+              "fx": "Open",
+              "shift": 0,
+              "max": 4320
+            },
+            {
+              "id": "w4c7vsxxl",
+              "t": 720,
+              "p": 28,
+              "anchor": true,
+              "groupStart": false,
+              "approach": false,
+              "d": 562,
+              "v": 91,
+              "fx": "Open",
+              "shift": -1,
+              "max": 3600
+            },
+            {
+              "id": "xxvlenfly",
+              "t": 1440,
+              "p": 35,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 95,
+              "fx": "Open",
+              "shift": -6,
+              "max": 2880
+            },
+            {
+              "id": "smawsp9au",
+              "t": 2880,
+              "p": 33,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 91,
+              "fx": "Open",
+              "shift": -1,
+              "max": 1440
+            }
+          ],
+          "id": "ihno29dub",
+          "direction": "Hook",
+          "name": "Hook"
+        },
+        {
+          "score": 0.5140633707211681,
+          "seed": 111124,
+          "pattern": 2,
+          "notes": [
+            {
+              "id": "tizqqpq9w",
+              "t": 0,
+              "p": 33,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 562,
+              "v": 94,
+              "fx": "Open",
+              "shift": 0,
+              "max": 4320
+            },
+            {
+              "id": "xxvlenfly",
+              "t": 1440,
+              "p": 35,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 95,
+              "fx": "Open",
+              "shift": -6,
+              "max": 2880
+            },
+            {
+              "id": "smawsp9au",
+              "t": 2880,
+              "p": 33,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 515,
+              "v": 91,
+              "fx": "Open",
+              "shift": -1,
+              "max": 1440
+            }
+          ],
+          "id": "take5",
+          "direction": "Hook",
+          "name": "Phrase 6",
+          "parent": "ihno29dub"
+        }
+      ],
+      "active": "take5",
+      "phrase": -1,
+      "weights": {}
+    },
+    {
+      "id": "s6",
+      "name": "A section",
+      "bars": 1,
+      "chords": "Emadd9",
+      "meter": "7/8",
+      "group": "3+2+2",
+      "player": 0,
+      "style": 0,
+      "role": "Riff",
+      "relation": "Locked",
+      "energy": 60,
+      "density": 19,
+      "melody": 59,
+      "kick": 88,
+      "expression": 0,
+      "human": 32,
+      "gate": 85,
+      "sync": 0,
+      "risk": 0,
+      "fills": 0,
+      "pocket": 0,
+      "touch": "Auto",
+      "arc": "Steady",
+      "landing": "Auto",
+      "vocal": "Answer gaps",
+      "low": 28,
+      "high": 47,
+      "locks": [],
+      "takes": [
+        {
+          "score": 0.43140789272384905,
+          "seed": 95285,
+          "pattern": 6,
+          "notes": [
+            {
+              "id": "3ftxxcyw0",
+              "t": 0,
+              "p": 28,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1224,
+              "v": 91,
+              "fx": "Open",
+              "shift": 0,
+              "max": 3360
+            },
+            {
+              "id": "r5lhm4ndy",
+              "t": 1440,
+              "p": 31,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 816,
+              "v": 93,
+              "fx": "Open",
+              "shift": 1,
+              "max": 1920
+            },
+            {
+              "id": "e9j3zmiwr",
+              "t": 2400,
+              "p": 35,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 816,
+              "v": 91,
+              "fx": "Open",
+              "shift": -1,
+              "max": 960
+            }
+          ],
+          "id": "8dz24fipk",
+          "direction": "Hook",
+          "name": "Hook"
+        },
+        {
+          "score": 0.43140789272384905,
+          "seed": 95285,
+          "pattern": 6,
+          "notes": [
+            {
+              "id": "3ftxxcyw0",
+              "t": 0,
+              "p": 28,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1224,
+              "v": 91,
+              "fx": "Open",
+              "shift": 0,
+              "max": 3360
+            },
+            {
+              "id": "r5lhm4ndy",
+              "t": 1440,
+              "p": 31,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 235,
+              "v": 93,
+              "fx": "Open",
+              "shift": 1,
+              "max": 1920
+            },
+            {
+              "id": "e9j3zmiwr",
+              "t": 2400,
+              "p": 35,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 816,
+              "v": 91,
+              "fx": "Open",
+              "shift": -1,
+              "max": 960
+            }
+          ],
+          "id": "take6",
+          "direction": "Hook",
+          "name": "Phrase 7",
+          "parent": "8dz24fipk"
+        }
+      ],
+      "active": "take6",
+      "phrase": -1,
+      "weights": {}
+    },
+    {
+      "id": "s7",
+      "name": "B section",
+      "bars": 1,
+      "chords": "Emadd9",
+      "meter": "9/8",
+      "group": "3+3+3",
+      "player": 0,
+      "style": 0,
+      "role": "Riff",
+      "relation": "Locked",
+      "energy": 60,
+      "density": 19,
+      "melody": 59,
+      "kick": 88,
+      "expression": 0,
+      "human": 32,
+      "gate": 78,
+      "sync": 0,
+      "risk": 0,
+      "fills": 0,
+      "pocket": 0,
+      "touch": "Auto",
+      "arc": "Steady",
+      "landing": "Auto",
+      "vocal": "Answer gaps",
+      "low": 28,
+      "high": 47,
+      "locks": [],
+      "takes": [
+        {
+          "score": 0.33450783663590933,
+          "seed": 79448,
+          "pattern": 5,
+          "notes": [
+            {
+              "id": "s4xa0j1zu",
+              "t": 0,
+              "p": 28,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 94,
+              "fx": "Open",
+              "shift": 0,
+              "max": 4320
+            },
+            {
+              "id": "tew3qxbr4",
+              "t": 1440,
+              "p": 35,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 92,
+              "fx": "Open",
+              "shift": 1,
+              "max": 2880
+            },
+            {
+              "id": "bhbalxggl",
+              "t": 2880,
+              "p": 31,
+              "anchor": false,
+              "groupStart": true,
+              "approach": false,
+              "d": 374,
+              "v": 91,
+              "fx": "Open",
+              "shift": 5,
+              "max": 1440
+            },
+            {
+              "id": "ov3t1eryb",
+              "t": 3360,
+              "p": 28,
+              "anchor": false,
+              "groupStart": false,
+              "approach": false,
+              "d": 749,
+              "v": 81,
+              "fx": "Open",
+              "shift": -2,
+              "max": 960
+            }
+          ],
+          "id": "n2zptgljj",
+          "direction": "Hook",
+          "name": "Hook"
+        },
+        {
+          "score": 0.33450783663590933,
+          "seed": 79448,
+          "pattern": 5,
+          "notes": [
+            {
+              "id": "s4xa0j1zu",
+              "t": 0,
+              "p": 28,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 1123,
+              "v": 94,
+              "fx": "Open",
+              "shift": 0,
+              "max": 4320
+            },
+            {
+              "id": "tew3qxbr4",
+              "t": 1440,
+              "p": 28,
+              "anchor": true,
+              "groupStart": true,
+              "approach": false,
+              "d": 385,
+              "v": 92,
+              "fx": "Open",
+              "shift": 1,
+              "max": 2880
+            }
+          ],
+          "id": "take7",
+          "direction": "Hook",
+          "name": "Phrase 8",
+          "parent": "n2zptgljj"
+        }
+      ],
+      "active": "take7",
+      "phrase": -1,
+      "weights": {}
+    }
+  ]
+}
