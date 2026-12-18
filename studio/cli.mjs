@@ -1,3 +1,4 @@
+import { compose } from './theory/endings.mjs'
 import { fixture } from './theory/phrase.mjs'
 import { analyze } from './theory/harmony.mjs'
 import { readFileSync } from 'node:fs'
@@ -15,14 +16,15 @@ export function run(command, song, folder, args, root) {
     blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
-    ['analyze',['transpose']], ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
+    ['analyze',['transpose']], ['propose',[]], ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
     ['render',['request','provider']], ['resume',[]], ['qc',['revision']], ['audition',['revision','blind']],
     ['decide',['revision','vote','reason','simulated']], ['restore',['revision']]
   ])
   check(allowed.has(command) && Object.keys(opt).every(k => allowed.get(command).includes(k)),
     'Unknown command or invalid flags for ' + command)
-  if (command === 'analyze') {
-    check(song === 'theory-riff', 'Use analyze theory-riff')
+  if (command === 'analyze' || command === 'propose') {
+    check(song === 'theory-riff', 'Use theory-riff for theory commands')
+    if (command === 'propose') return compose(fixture())
     check(['0','2'].includes(opt.transpose ?? '0'), 'Use --transpose 0 or 2')
     return analyze(fixture(),Number(opt.transpose ?? 0))
   }
