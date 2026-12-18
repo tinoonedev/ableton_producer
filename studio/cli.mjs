@@ -1,4 +1,5 @@
-import { fixture, readPhrase } from './theory/phrase.mjs'
+import { fixture } from './theory/phrase.mjs'
+import { analyze } from './theory/harmony.mjs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -10,11 +11,11 @@ import { requireThat as check } from './contracts/index.mjs'
 export function run(command, song, folder, args, root) {
   const string = { type: 'string' }, flag = { type: 'boolean' }
   const { values: opt } = parseArgs({ args, options: {
-    request: string, revision: string, provider: string, vote: string, reason: string,
+    transpose: string, request: string, revision: string, provider: string, vote: string, reason: string,
     blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
-    ['analyze',[]], ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
+    ['analyze',['transpose']], ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
     ['render',['request','provider']], ['resume',[]], ['qc',['revision']], ['audition',['revision','blind']],
     ['decide',['revision','vote','reason','simulated']], ['restore',['revision']]
   ])
@@ -22,7 +23,8 @@ export function run(command, song, folder, args, root) {
     'Unknown command or invalid flags for ' + command)
   if (command === 'analyze') {
     check(song === 'theory-riff', 'Use analyze theory-riff')
-    return readPhrase(fixture())
+    check(['0','2'].includes(opt.transpose ?? '0'), 'Use --transpose 0 or 2')
+    return analyze(fixture(),Number(opt.transpose ?? 0))
   }
   if (command === 'inventory' && song !== 'lab-riff') return inventory(folder)
   check(song === 'lab-riff', 'Use inventory <song-id> --dry-run or fixture lab-riff')
