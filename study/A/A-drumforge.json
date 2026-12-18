@@ -1,0 +1,217 @@
+{
+  "version": 4,
+  "title": "Astropolaris A",
+  "genre": "grunge",
+  "drummer": "studio",
+  "personaId": "main",
+  "personas": [
+    {
+      "id": "main",
+      "name": "Astropolaris",
+      "style": "grunge",
+      "feel": "studio",
+      "virtuoso": true
+    }
+  ],
+  "drumMap": "gm",
+  "meter": {
+    "numerator": 7,
+    "denominator": 8,
+    "grouping": [
+      3,
+      2,
+      2
+    ]
+  },
+  "tempo": 108,
+  "swing": 0,
+  "humanize": 26,
+  "fillIntensity": 0,
+  "seed": 5123,
+  "sections": [
+    {
+      "id": "s0",
+      "type": "A section",
+      "bars": 1,
+      "energy": 37,
+      "fill": false,
+      "seed": 707,
+      "steps": {
+        "0:36:0": 118,
+        "36:10": true
+      },
+      "meter": {
+        "numerator": 7,
+        "denominator": 8,
+        "grouping": [
+          3,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "s1",
+      "type": "B section",
+      "bars": 1,
+      "energy": 36,
+      "fill": false,
+      "seed": 708,
+      "steps": {
+        "0:36:0": 109,
+        "36:12": true
+      },
+      "meter": {
+        "numerator": 9,
+        "denominator": 8,
+        "grouping": [
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "type": "A section",
+      "bars": 1,
+      "energy": 37,
+      "fill": false,
+      "seed": 709,
+      "steps": {
+        "36:7": false,
+        "0:36:0": 118,
+        "36:10": true,
+        "0:36:12": 81
+      },
+      "meter": {
+        "numerator": 7,
+        "denominator": 8,
+        "grouping": [
+          3,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "type": "B section",
+      "bars": 1,
+      "energy": 36,
+      "fill": false,
+      "seed": 710,
+      "steps": {
+        "0:36:0": 109,
+        "36:12": true
+      },
+      "meter": {
+        "numerator": 9,
+        "denominator": 8,
+        "grouping": [
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "type": "A section",
+      "bars": 1,
+      "energy": 38,
+      "fill": false,
+      "seed": 711,
+      "steps": {
+        "0:42:14": 0,
+        "0:42:22": 0,
+        "0:36:0": 118,
+        "36:10": true,
+        "0:42:0": 0,
+        "0:49:0": 96
+      },
+      "meter": {
+        "numerator": 7,
+        "denominator": 8,
+        "grouping": [
+          3,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "type": "B section",
+      "bars": 1,
+      "energy": 38,
+      "fill": false,
+      "seed": 712,
+      "steps": {
+        "36:9": false,
+        "0:36:0": 109,
+        "36:12": true,
+        "0:36:12": 81
+      },
+      "meter": {
+        "numerator": 9,
+        "denominator": 8,
+        "grouping": [
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "type": "A section",
+      "bars": 1,
+      "energy": 37,
+      "fill": false,
+      "seed": 713,
+      "steps": {
+        "36:7": false,
+        "0:36:0": 118,
+        "36:10": true,
+        "0:42:0": 0,
+        "0:49:0": 81
+      },
+      "meter": {
+        "numerator": 7,
+        "denominator": 8,
+        "grouping": [
+          3,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "type": "B section",
+      "bars": 1,
+      "energy": 22,
+      "fill": false,
+      "seed": 714,
+      "steps": {
+        "42:8": false,
+        "42:10": false,
+        "42:12": false,
+        "42:14": false,
+        "42:16": false,
+        "0:36:0": 109,
+        "36:6": true
+      },
+      "meter": {
+        "numerator": 9,
+        "denominator": 8,
+        "grouping": [
+          3,
+          3,
+          3
+        ]
+      }
+    }
+  ]
+}

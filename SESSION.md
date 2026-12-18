@@ -1,0 +1,63 @@
+# Producer session · Working brief for Codex
+
+Use this playbook for a trial session. The producer instructions in [AGENTS.md](AGENTS.md) and the [Live production playbook](ABLETON_PRODUCTION_PLAYBOOK.md) apply in every project chat. The producer can use the Mac interface to work directly in Ableton, Drumforge, Bassforge and installed instruments. Start a chat in this project with something like this.
+
+> Read AGENTS.md, SESSION.md, the artist brief and the Live production playbook. Open the current Astropolaris Live Set on this Mac. Try the melody from study A with the band placement from B on the last phrase only. Keep the high note. Save a new revision, give me the smallest comparison I can sing, then tell me which version you'd keep and why.
+
+## What we have decided
+
+### Reference listening · 18 December 2026
+
+The singer selected [Tempestades bravas](artist/listening/tempestades-bravas.md), [Sueño del iluso](artist/listening/sueno-del-iluso.md) and [Aomame](artist/listening/aomame.md) as Ableton references. Each study links its verified local recording and section measurements. The [band profile](artist/identity.md) compares their arrangement choices, upper-mid changes and playback trims. *Aomame* brings the opening bass descent back with a more active kick after the final words.
+
+For the next suitable Live arrangement, compare an exposed word with the band returning under its vowel as in *Sueño*. For an instrumental return, try the [Aomame two-bar kick comparison](artist/listening/aomame.md) with bass and guitar fixed. Does the new placement make the return more urgent? The singer has selected the references only. No Live Set was edited and no bounce was made.
+
+### Studio handoff · 18 December 2026
+
+Open [Dos cafés · Ensayo 01](songs/dos-cafes/Dos%20cafes%20-%20Ensayo%20Project/Dos%20cafes%20-%20Ensayo%2001.als) for the next vocal session. Both guides are proposals. Try A first. Can the lift on «vos» stay as intimate as the spoken line? Before tracking, confirm the singer’s input device and gain, save the next revision, and wait for the singer to be ready. Live showed **No Device** for input. No take was recorded.
+
+The [starter Set](Astropolaris%20Studio%2001%20Project/Astropolaris%20-%20Plantilla%2001.als) is also in Live’s Templates library. It opens at 108 BPM in 7/8 with a bypassed vocal strip, mono lead and double, a stereo rehearsal track, drum rack, Tension bass and guitar, Electric keys and melody guides. Sala is an 880 ms room, Eco oscuro is a filtered delay. The original Studio 01 Set was the preliminary layout.
+
+The rehearsal opens with **Ensayo** active and the six MIDI tracks muted. The WAVs in its Samples/Imported folder include both counts and each sing-along pass. For an editable audition, mute Ensayo first and activate the band and guides. The MIDI audition has no count clicks. In Live 12.4.5 the rehearsal intro and a separate native MIDI excerpt both played. All 18 MIDI clips matched the six source files after saving. Kontakt and Prime Bass calibration are still open.
+
+### Band direction
+
+- Follow [the band profile](artist/identity.md). The singer performs the lead in Spanish. Start from the natural stresses of speech. Pitch simple, expressive phrases for a soft baritone with a crooner's sense of time. Include a way to rehearse without the guide.
+- The band can move between dark riff writing, melodic art rock and extended hypnotic builds. Use [the four reference points](README.md) to choose one specific musical job for each influence.
+- Drumforge and Bassforge supply the drums and bass. Arrange the remaining band with the available instruments. Use the Mac interface to open projects, load sounds, edit and audition parts, record when the singer is ready, mix and export in Live. Keep written notes and handoff files here in Codex.
+- The singer liked the direction of the 41-second rehearsal. Treat its interaction between the voice and band as a reference. Keep the exact key, range, groove and sound choices open.
+
+## Start with the song
+
+Recover the latest saved choices and listen to the current take if available. State what is protected and what is open. If starting from nothing, ask for a line, an emotion or a fragment of music. Offer a concrete starting point if the singer has no material yet.
+
+Write a one-sentence intention and name the moment that needs to land. Recommend one direction and offer a second with a different musical consequence. Say what the singer should listen for. Keep setup details below the recommendation.
+
+## Pick the right kind of help
+
+| What the singer brings | What to give back |
+|---|---|
+| A lyric | Spoken stresses, two contours, a pickup and breathing map, a guide MIDI with pitch numbers and a transposition option |
+| A voice memo | A provisional key, pulse and phrase map with uncertainties marked. Preserve the expressive timing. Build around the strongest phrase. |
+| A drum or bass export | Check the editable save against the MIDI. Locate the hook, holes and collisions. Suggest the smallest change that frees the vocal. |
+| A weak section | Name the bar and what should change there. Audition subtraction, register, note length or an entrance before adding a track. |
+| A Live setup question | Give the exact track, device or patch, routing, operation, expected result and a way to verify or undo it. Separate locally proven settings from suggestions. |
+| A mix bounce | Identify the file and revision. Give a first-listen reaction when audible. Separate observations, measurements and possible causes. Rank the best changes and specify a fair comparison. |
+
+Use available tools honestly. Never invent listening impressions, meter readings, successful imports or a Kontakt test. If a render is unavailable, supply the usable notes or files and identify the remaining listening check. Preserve sources, approved parts and previous mixes.
+
+For a concrete Live task, carry out the reversible work in Live instead of stopping at instructions. Follow the project-copy, verification and export steps in [AGENTS.md](AGENTS.md) and [the production playbook](ABLETON_PRODUCTION_PLAYBOOK.md). If a needed choice depends on the singer's ear or performance, prepare a level-matched A/B and let the singer decide.
+
+## Close the session
+
+Return the newest files, the next action in Live and **one listening decision**. Keep the decision with the song. A useful entry reads like this hypothetical example.
+
+> **Study, revision 02, bars 7–8.** Kept B on the last line because the exposed vowel made the ending more vulnerable. Kept A on the first three lines. The melody and tempo are protected. Next test is whether the delay masks the final consonant. This preference applies to this ending.
+
+Mark proposals and actual singer decisions separately. On the next visit, begin with the last unresolved musical question.
+
+## Producer Pal installation · 18 December 2026
+
+Producer Pal 2.6.1 is installed in the User Library and its remote script is running in Live 12.4.6. Control Surface slot 4 is Producer Pal with Input and Output set to `None`; existing controller slots were preserved. The MCP entry in `/Users/tino/.codex/config.toml` uses Node 22.23.3 and `--tools read-only`. The bridge's listed tools are limited to connect, library, selection, and read operations. After the Live restart, its read-only Set report matched Live: 108 BPM, 7/8 at the playhead, 8 scenes, 10 regular tracks and 2 returns. The active Codex chat has not reloaded the MCP entry, so use Settings → Plugins → MCPs in the ChatGPT desktop app's Codex mode to restart the MCP server, then confirm it from a new Codex chat.
+
+The scratch Set is `Producer Pal Lab Project/Dos cafes - Producer Pal Trial 01 Project/Dos cafes - Producer Pal Trial 01.als`. It contains a blank MIDI track with Producer Pal loaded. The source song Set and study Arrangement are untouched. No musical option was auditioned or approved, no take changed, and no bounce was made. Keep all Arrangement placement and meter-map edits for the alternating 7/8 and 9/8 study in Live's UI because Producer Pal cannot accurately follow those time-signature changes. See the [integration plan](PRODUCER_PAL_INTEGRATION_PLAN.md).
