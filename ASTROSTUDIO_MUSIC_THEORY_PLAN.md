@@ -139,6 +139,19 @@ Provisional lyric and E3–D4 melody at 110 BPM. Start “guar” on the last ei
 - **Audition** — Play `compare-harmony.wav` and `compare-phrasing.wav`. Each contains bars 5–8 twice with a second of tail per pass. The second starts at 9.73 seconds. Each order is independently shuffled once and saved in the manifest. For the full eight bars use `reference.wav`, `harmony.wav` or `phrasing.wav`. Sing with `backing-major.wav` or `backing-minor.wav` for the guide-free versions.
 - **Verification** — Measured excerpt differences below 0.025 LU at unity gain. Verified the edit boundaries, excerpt order and five full-length WAV hashes on repeat rendering. Listening, actual range, articulation and artist preference remain open. No recording or Live Set change. Next in Live, try the preferred backing in a separate working revision and capture a dry take when the singer is ready.
 
+## T08 · Extended rhythm
+
+Run `node studio.mjs meter first-study` for a [read-only timing check](studio/theory/meter.mjs) of the [first study](study/README.md). It checks eight MIDI files against the proposed 108 quarter-note BPM and alternating meter maps, plus four Forge projects for bar order and grouping. Seven counts as 3+2+2 and nine as 3+3+3. The report uses absolute ticks at 960 PPQ.
+
+| Phrase | A second bar | “voz” in both | B second bar | Both return |
+|---|---:|---:|---:|---:|
+| 1 | 3360 | 3840 | 4320 | 7680 |
+| 2 | 11040 | 11520 | 12000 | 15360 |
+| 3 | 18720 | 19200 | 19680 | 23040 |
+| 4 | 26400 | 26880 | 27360 | 30720 |
+
+The voice and chime notes match across takes. In B, “voz” sustains across the second downbeat in every phrase. Both versions leave at least two eighths for breath. The drum and bass performances can differ. The [regression tests](studio/theory/meter.test.mjs) keep both maps outside the production 4/4 clock. Live placement and the singer’s preference remain open.
+
 ## Listening gates
 
 1. **Lab riff** — Prove the exact edit and recall mechanically. A synthetic tone can establish timing. Instrument realism requires a performed or rendered part.
