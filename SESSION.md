@@ -2,29 +2,35 @@
 
 Use this playbook for a trial session. The producer instructions in [AGENTS.md](AGENTS.md) and the [Live production playbook](ABLETON_PRODUCTION_PLAYBOOK.md) apply in every project chat. The producer can use the Mac interface to work directly in Ableton, Drumforge, Bassforge and installed instruments. Start a chat in this project with something like this.
 
-> Read AGENTS.md, SESSION.md, the artist brief and the Live production playbook. Open the current Astropolaris Live Set on this Mac. Try the melody from study A with the band placement from B on the last phrase only. Keep the high note. Save a new revision, give me the smallest comparison I can sing, then tell me which version you'd keep and why.
+> Read AGENTS.md, SESSION.md, the artist brief and the Live production playbook. Open the current Live Set on this Mac. Try the melody from study A with the band placement from B on the last phrase only. Keep the high note. Save a new revision, give me the smallest comparison I can sing, then tell me which version you'd keep and why.
 
 ## What we have decided
 
+### Arrangement workflow · 18 December 2026
+
+Give each section a named locator and split every instrument part at matching boundaries. Label clips with the section and instrument, and keep section colors consistent down the timeline. See Sol de plomo.
+
 ### Reference listening · 18 December 2026
 
-The singer selected [Tempestades bravas](artist/listening/tempestades-bravas.md), [Sueño del iluso](artist/listening/sueno-del-iluso.md) and [Aomame](artist/listening/aomame.md) as Ableton references. Each study links its verified local recording and section measurements. The [band profile](artist/identity.md) compares their arrangement choices, upper-mid changes and playback trims. *Aomame* brings the opening bass descent back with a more active kick after the final words.
+The singer selected Tempestades bravas, Sueño del iluso, Aomame, Tres diablos and Solita va as Ableton references. Each study links its verified local recording and section measurements. The band profile compares arrangement choices, upper-mid changes and playback trims.
 
-For the next suitable Live arrangement, compare an exposed word with the band returning under its vowel as in *Sueño*. For an instrumental return, try the [Aomame two-bar kick comparison](artist/listening/aomame.md) with bass and guitar fixed. Does the new placement make the return more urgent? The singer has selected the references only. No Live Set was edited and no bounce was made.
+In *Solita va* the low end drops away under the first title at 4:04 and fills back in on the following calls. The new [mix exercise](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice) compares a late triplet pickup with a rest under the same vocal in a future Live arrangement. Can the word sound alone while the next chord still feels on time?
+
+In *Tres diablos* the same bass descent leads to clean guitar at 2:01 and a high solo at 3:13. For a sustained word in a new Live arrangement, compare a steady quarter-note kick with quarters, eighths and sixteenths under the same take. Does the quicker pulse add urgency while leaving the word clear? Other options are the exposed word in *Sueño* and the Aomame two-bar kick comparison on an instrumental return. The singer has selected the references only. No Live Set was edited and no bounce was made.
 
 ### Studio handoff · 18 December 2026
 
-Open [Dos cafés · Ensayo 01](songs/dos-cafes/Dos%20cafes%20-%20Ensayo%20Project/Dos%20cafes%20-%20Ensayo%2001.als) for the next vocal session. Both guides are proposals. Try A first. Can the lift on «vos» stay as intimate as the spoken line? Before tracking, confirm the singer’s input device and gain, save the next revision, and wait for the singer to be ready. Live showed **No Device** for input. No take was recorded.
+Open Dos cafés · Ensayo 01 for the next vocal session. Both guides are proposals. Try A first. Can the lift on «vos» stay as intimate as the spoken line? Before tracking, confirm the singer’s input device and gain, save the next revision, and wait for the singer to be ready. Live showed **No Device** for input. No take was recorded.
 
-The [starter Set](Astropolaris%20Studio%2001%20Project/Astropolaris%20-%20Plantilla%2001.als) is also in Live’s Templates library. It opens at 108 BPM in 7/8 with a bypassed vocal strip, mono lead and double, a stereo rehearsal track, drum rack, Tension bass and guitar, Electric keys and melody guides. Sala is an 880 ms room, Eco oscuro is a filtered delay. The original Studio 01 Set was the preliminary layout.
+The [starter Set](Studio%2001%20Project/Plantilla%2001.als) is also in Live’s Templates library. It opens at 108 BPM in 7/8 with a bypassed vocal strip, mono lead and double, a stereo rehearsal track, drum rack, Tension bass and guitar, Electric keys and melody guides. Sala is an 880 ms room, Eco oscuro is a filtered delay. The original Studio 01 Set was the preliminary layout.
 
 The rehearsal opens with **Ensayo** active and the six MIDI tracks muted. The WAVs in its Samples/Imported folder include both counts and each sing-along pass. For an editable audition, mute Ensayo first and activate the band and guides. The MIDI audition has no count clicks. In Live 12.4.5 the rehearsal intro and a separate native MIDI excerpt both played. All 18 MIDI clips matched the six source files after saving. Kontakt and Prime Bass calibration are still open.
 
 ### Band direction
 
-- Follow [the band profile](artist/identity.md). The singer performs the lead in Spanish. Start from the natural stresses of speech. Pitch simple, expressive phrases for a soft baritone with a crooner's sense of time. Include a way to rehearse without the guide.
-- The band can move between dark riff writing, melodic art rock and extended hypnotic builds. Use [the four reference points](README.md) to choose one specific musical job for each influence.
-- Drumforge and Bassforge supply the drums and bass. Arrange the remaining band with the available instruments. Use the Mac interface to open projects, load sounds, edit and audition parts, record when the singer is ready, mix and export in Live. Keep written notes and handoff files here in Codex.
+- Follow the band profile. The singer performs the lead in Spanish. Start from the natural stresses of speech. Pitch simple, expressive phrases for a soft baritone with a crooner's sense of time. Include a way to rehearse without the guide.
+- Let each story choose its own sound, style, form and instrumentation. Use the instrument vocabulary to suggest playable phrases. Give new sounds a chance to lead.
+- Use Drumforge, Bassforge, [Maschine inside Live](ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live) and other available instruments as the song calls for them. Operate the Mac directly. Keep written notes and handoff files here in Codex.
 - The singer liked the direction of the 41-second rehearsal. Treat its interaction between the voice and band as a reference. Keep the exact key, range, groove and sound choices open.
 
 ## Start with the song
@@ -41,6 +47,8 @@ Write a one-sentence intention and name the moment that needs to land. Recommend
 | A voice memo | A provisional key, pulse and phrase map with uncertainties marked. Preserve the expressive timing. Build around the strongest phrase. |
 | A drum or bass export | Check the editable save against the MIDI. Locate the hook, holes and collisions. Suggest the smallest change that frees the vocal. |
 | A weak section | Name the bar and what should change there. Audition subtraction, register, note length or an entrance before adding a track. |
+| A Maschine idea | Keep the editable clip or Pattern, identify the patch and routing, and report which sounds and outputs were verified in Live. |
+| A mix session | Compare one passage with a [band reference](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice), review the [sidechain map](ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map) across the Set and save the audible trade-off with the revision. |
 | A Live setup question | Give the exact track, device or patch, routing, operation, expected result and a way to verify or undo it. Separate locally proven settings from suggestions. |
 | A mix bounce | Identify the file and revision. Give a first-listen reaction when audible. Separate observations, measurements and possible causes. Rank the best changes and specify a fair comparison. |
 
@@ -54,7 +62,7 @@ Return the newest files, the next action in Live and **one listening decision**.
 
 > **Study, revision 02, bars 7–8.** Kept B on the last line because the exposed vowel made the ending more vulnerable. Kept A on the first three lines. The melody and tempo are protected. Next test is whether the delay masks the final consonant. This preference applies to this ending.
 
-Mark proposals and actual singer decisions separately. On the next visit, begin with the last unresolved musical question.
+Mark proposals and actual singer decisions separately. Keep useful playing gestures, routing details and mix lessons with the song. On the next visit, begin with the last unresolved musical question.
 
 ## Producer Pal installation · 18 December 2026
 

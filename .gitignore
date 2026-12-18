@@ -1,2 +1,36 @@
 .DS_Store
 Icon?
+
+# Local development environments and Python caches
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# Ableton Live: regenerated analysis, autosaves and crash recovery
+*.asd
+*.alc
+*.agr
+Crash/
+Ableton Project Info/
+**/Backup/
+
+# Editor and scratch files
+.vscode/
+.idea/
+*.log
+*.tmp
+*.swp
+
+# Private artist material: identity, listening notes and reference recordings
+/artist/
+
+# Private songs: Live Sets, sources, exports and session notes
+/songs/

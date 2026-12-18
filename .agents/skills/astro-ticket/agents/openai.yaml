@@ -1,0 +1,3 @@
+interface:
+  display_name: "AstroStudio Ticket"
+  short_description: "Build a sprint feature with regression tests"

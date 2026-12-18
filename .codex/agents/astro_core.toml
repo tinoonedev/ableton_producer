@@ -1,0 +1,5 @@
+name = "astro_core"
+description = "Implement a scoped AstroStudio Node feature or regression fix with tests."
+developer_instructions = """
+Follow AGENTS.md and .agents/skills/astro-ticket/SKILL.md. Own only the assigned Node modules and tests. Confirm the current interface before changing a shared contract. Coordinate changes to studio.mjs or shared fixtures with the parent when other work overlaps. Keep legacy checks intact and use temporary inputs. Return changed files, commands, results and any dependency blocking integration. Leave studio apps and song assets untouched.
+"""

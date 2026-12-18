@@ -1,0 +1,95 @@
+# AstroStudio AI · Music Theory and Composition Engine
+
+**Proposed companion to [product plan v2.0](AstroStudio_AI_Bedroom_Producer_Plan_v2.0.md)** · [Roadmap](ASTROSTUDIO_ROADMAP.md) · [Sprint 01](ASTROSTUDIO_SPRINT_01.md)
+
+## The first musical decision
+
+> “Keep my guitar and the last word exactly where they are. Can the bass make the chorus feel like an admission?”
+
+Start with an eight-bar original sketch in D minor at 110 BPM. The narrator has been avoiding a difficult sentence. The band leaves the final beat empty for the voice. Listen to the current take, then change only the bass in bars 7–8. The harmony for the exercise is F moving to C, returning to D minor on the next pass.
+
+| Take | Performance at sounding pitch | What to listen for |
+|---|---|---|
+| A · Direct | F2 to C2 on the two downbeats. Let each attack reinforce the kick. | Does a firm landing make the admission sound deliberate? |
+| B · Descending | F2 to E2, putting the third under C. Imagine the line continuing to D2 on the return. | Does that small downward step make the voice feel more vulnerable? |
+| C · Withdrawal | Keep A's F2. Release before bar 8 and leave C to the guitar. | Does the longer absence make the last word more exposed, or does the song lose momentum? |
+
+Use the same bass tone, attack and release schedule for A and B. Change only the second pitch. Compare C against A separately. Never insert an extra D2 outside the edit. The vocal is an intended space in this fixture, not a recorded performance. Ask the singer to try the line before interpreting its effect.
+
+**First milestone** — Deliver editable bass candidates, a short explanation of each, a matched comparison against the same backing and the ability to keep the original. Reopen the choice and regenerate only the last two bars. The singer can reject every alternative.
+
+## How a request becomes music
+
+1. **Read the session.** Load the brief, tempo, meter, authorized source events, locked parts and prior decisions. Separate an artist-supplied chord chart from an inference. If only audio exists, keep time estimates and alternative readings until confirmed.
+2. **Describe the phrase.** Identify the notes held across changes, accent groups, rests, motif landmarks, phrase boundaries, vocal stresses and player roles. Retain performed timing alongside grid positions.
+3. **Choose a musical question.** Identify the part allowed to change and a listening test. For a weak chorus, first compare the last two bars of the verse with the entrance. The useful change might be a rest before the chorus.
+4. **Compose candidates.** Generate a bounded set of voicings, rhythms or melodic gestures. Include a conservative version and a more adventurous one. Keep the unedited reference separate. For a targeted test, change one variable at a time.
+5. **Check and explain.** Reject violations of protected material, timing or physical limits. Rank remaining choices by the stated intention, preserving meaningful contrasts. Show changed notes and likely trade-offs in plain language. Return fewer options if the alternatives are duplicates.
+6. **Perform and review.** Translate sounding notes through a verified player profile, print in context and check recall. Save measurements, listening impressions, hypotheses and artist decisions separately. A preferred take applies only to the selected passage unless the artist broadens it.
+
+## Musical capabilities
+
+| Area | First implementation | Later development and proof |
+|---|---|---|
+| Pitch and harmony | Spelled notes, intervals, scale degrees, triads, sevenths, slash chords, pedal tones and local centers | Modes, extensions, borrowed chords, secondary dominants, substitutions and modulation. Compare two harmonizations under an unchanged melody. |
+| Voice leading and counterpoint | Track each voice through chord changes. Offer common tones, contrary motion, suspensions and independent releases. | Generate countermelodies around breath windows. Report crossings, leaps and parallel motion as choices. Keep deliberate power-chord movement available. |
+| Melody and motifs | Store contour, intervals, onset pattern, important pitches and long vowels. Develop a short answer by changing its ending. | Sequence, fragment, invert, displace or stretch the motif. Ask which version still sounds like the same idea. |
+| Rhythm and groove | Beat hierarchy, subdivision, anticipation, syncopation, swing, rests and kick–bass relationships | Compound and changing meters, additive groups, cross-rhythms and polymeter. Distinguish shared pulse from different cycle lengths. Verify each return to alignment. |
+| Form and storytelling | Compare entry, register, density, harmonic rhythm and silence across sections. Map the narrator's turning point. | Develop a whole arrangement from one motif. Compare a larger return with one that removes the band under the same lyric. |
+| Spanish prosody | Map syllables, spoken stress, pickups, vowel holds, breaths and provisional tessitura. Accept the singer's Argentine pronunciation and phrasing corrections. | Handle joined vowels, melisma, harmony parts and transposition. Compare two contours against a spoken phrase and an actual sung take. |
+| Orchestration | Assign foreground, support and reply by register, attack, length and space. Find competing entrances. | Compare a register change, a delayed answer and omission separately. Confirm suspected masking by listening to the audio. |
+| Producer critique | Point to a specific bar, describe the evidence, propose one change and predict what might be lost. | Compare versions across a full song and remember rejected directions. Keep confidence in harmonic analysis separate from artistic preference. |
+
+### How to handle ambiguity
+
+A guitar playing only D and A leaves the third open. Report the two notes and possible interpretations. Do not silently add F or F♯. Offer an open-fifth bass treatment, or ask which color matters if the requested part must establish the mode. Allow changing centers and passages without an agreed key. A deliberate dissonance, irregular bar or unstressed downbeat is never an automatic error.
+
+### Write for the players
+
+- **Drumforge** — Map hand and foot assignments, ghost notes, hat state, fills and cymbal releases. Compare a fill that anticipates the harmony with a straight pulse under the vocal.
+- **Bassforge** — Choose chord targets, approaches, pedals, string positions, damping and kick alignment. Preserve the editable save and neutral MIDI. Keep universal pitches away from Prime Bass until the loaded patch's register and switches are verified.
+- **Guitar** — Represent tuning, capo, fret, string, reach, pick order, sustains, bends and mutes. Separate playable notes from pattern triggers. Offer the artist a DI recording cue if a library cannot deliver the gesture.
+- **Keys, strings and textures** — Use hand spans and independent releases, bow direction and breathing space, or evolving sustain. Revoice when changing players. Check sampler tracking and the actual release in Live.
+- **Voice** — Offer a guide, a backing without the guide and a short performance cue. Preserve dry recordings, consonants and expressive timing. The singer owns the lead and the final decision.
+
+## Integration design
+
+Start with pure Node ESM modules in a proposed `studio/theory/` directory. Reuse the [contracts](studio/contracts/index.mjs), [clock](studio/timeline.mjs), [revision store](studio/store.mjs) and [fixture](studio/lab.mjs). The fixture currently constructs its own events and accepts a limited workflow. Add an adapter with explicit validation before connecting a new provider. Keep the existing fixture deterministic.
+
+| Proposed record | Essential fields |
+|---|---|
+| TheoryContext | Parent hash, 960 PPQ, section and bar IDs, musical span, context on both sides, sounding events, chord alternatives, evidence source, locks, player ranges and phrase anchors |
+| MusicalIntent | Story moment, allowed role and span, protected gaps, invariant notes, desired contrast, candidate budget and seed |
+| Candidate | Stable ID, parent, rule version, event delta, spelling and sounding pitch, timing, gesture, explanation, unresolved assumptions and compatibility warnings |
+| Review | Reference and candidate IDs, render hashes, playback gains, blind order, heard result, artist vote, reason and scope |
+
+Keep theory data in a versioned companion file. Preserve schema 1 and strict legacy Forge checks. Expose a read-only analysis operation first, followed by proposal, comparison and explicit selection. Only a separate verified render step may produce audio. For audio models, pass supported controls and assess the returned material independently. A prompt alone cannot enforce note-level locks.
+
+**Search policy.** Start with deterministic enumeration for the two-bar example. Sort eligible candidates by the requested musical priority, then stable ID. Deduplicate identical event sequences and retain contrasting strategies. For longer phrases, bound the number of partial paths retained per chord and record why they survived. Never silently relax locks. If nothing fits, report the smallest conflict and offer a narrower change.
+
+**Dependency decisions.** Test a small pitch and interval module against Tonal.js before adopting a library. Evaluate music21 separately for richer symbolic analysis and librosa for audio-derived hypotheses. Add a Python dependency only when a named test improves enough to justify maintaining it. Keep MIDI timing in the shared tick representation.
+
+## Implementation backlog
+
+These tickets extend [Sprint 01](ASTROSTUDIO_SPRINT_01.md). Begin with T01–T04 alongside the existing synthetic workflow. Real Live playback and model benchmarking remain separate gates.
+
+| Ticket | Depends on | Acceptance case |
+|---|---|---|
+| T01 · Read the phrase | S02, S04 | Build a standalone eight-bar test with explicit Dm–B♭–F–C repeated twice. Accept incomplete chords. Preserve raw pitches, spelling, note IDs and timing. |
+| T02 · Explain harmony | T01 | Identify E under C as the third and label C/E. Keep D–A ambiguous. Transpose the fixture up two semitones and preserve interval relationships. |
+| T03 · Compose three endings | T02, S05 | Produce A/B/C above. MIDI F2 = 41, C2 = 36 and E2 = 40 with C4 = 60. A/B differ by exactly one pitch. C removes the second event. |
+| T04 · Protect and replay | T03, S03 | Edit only [23040, 30720). Preserve the last beat [29760, 30720) as a rest. Test notes spanning either edge, frozen roles, stale parent, impossible range and identical reruns. |
+| T05 · Audition in context | T04, S06–S09 | Compare the three edits against the original, save a scoped choice or rejection, then reopen. Inspect a real bass patch for correct octave, attack and tail. |
+| T06 · Rhythm partners | T04 | Fix bass and vary the drums. Then reverse roles. Verify Forge save/export round trips and preserve unedited events. |
+| T07 · Voice and harmony | T02, T04 | Hold the sung contour fixed through two chord treatments. Then fix harmony and vary only the phrasing. Compare comfort and clarity with the singer. |
+| T08 · Extended rhythm | T06 | Build a separate symbolic meter-map test. Preserve the existing 4/4 clock's rejection of unsupported maps until a replacement is verified. |
+| T09 · Arrangement and critique | T05–T07 | Develop one whole song. Explain a weak transition with a bar-specific hypothesis. Replace only the bridge and verify the chosen verse survives. |
+
+## Listening gates
+
+1. **Lab riff** — Prove the exact edit and recall mechanically. A synthetic tone can establish timing. Instrument realism requires a performed or rendered part.
+2. **[First listening study](study/README.md)** — Keep the proposed 108 BPM, E-minor center and E3–E4 working range provisional. Compare 7/8 then 9/8 with the reverse order. At 960 PPQ the second bars start at ticks 3360 and 4320 and both pairs end at 7680. Keep “voz” fixed. Ask whether the band supports the vowel or rushes the singer. Use Live's UI for changing-meter Arrangement placement.
+3. **Sol de plomo** — In a future Save As revision, compare one shorter cello release in bars 53–56 against the same keyboard reply. Protect bass and drums. Ask whether the reply gains clarity without weakening the cello line.
+4. **Unseen material** — Use the roadmap's six-genre evaluation set. Compare the existing workflow with theory-assisted versions under equal time and attempt budgets. Record takes kept, time to first useful part, manual corrections, protected-part failures and artist comments. A no-change decision is valid.
+
+**Ready for wider use** when protected edits pass every regression, the singer keeps a real contribution after reopening, and a second song demonstrates a different musical solution. Until then, label outputs as proposals.

@@ -1,4 +1,4 @@
-# Astropolaris · Where does the word land?
+# Where does the word land?
 
 ## First rehearsal
 

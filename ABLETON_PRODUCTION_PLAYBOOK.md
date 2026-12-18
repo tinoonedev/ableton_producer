@@ -1,6 +1,6 @@
 # Ableton Live production playbook
 
-This guide is the working reference for a producer who can operate Live directly on this Mac. It is an applied workflow for Astropolaris, not a substitute for checking the actual Set or installed plug-ins. The local build notes last recorded Live 12.4.5; Ableton's release page lists 12.4.7 as of this playbook's review on 2026-12-18. Confirm the installed version in Live before relying on version-specific menus. The workflow targets Live 12 Suite.
+This guide is the working reference for a producer who can operate Live directly on this Mac. It is an applied workflow for this band, not a substitute for checking the actual Set or installed plug-ins. The local build notes last recorded Live 12.4.5; Ableton's release page lists 12.4.7 as of this playbook's review on 2026-12-18. Confirm the installed version in Live before relying on version-specific menus. The workflow targets Live 12 Suite.
 
 ## 1. Start by listening and protecting the song
 
@@ -48,13 +48,13 @@ Arrangement recording creates take lanes on armed tracks. Show them from a track
 
 Arrangement View is the song timeline; Session View is useful for trying combinations of clips, scenes and live alternatives. Commit a useful improvisation into the Arrangement, then check **Back to Arrangement** if Session launches have overridden it.
 
-For Astropolaris, build the arrangement in this order:
+Begin with the strongest idea. A texture, a drum entrance, the last line or a stretch of silence can organize the whole piece. Explore these possibilities in any order.
 
-1. **Voice and harmonic anchor.** Speak the lyric in rhythm, mark stress and breath, then audition two contrasting but singable melodic contours. Establish the line that gives the lyric its meaning.
-2. **Bass and drums.** Make the groove feel like one band with the vocal. Give the bass a hook and independent note lengths; choose which kick hits it supports. Keep ghosts, pickups, rests and phrase endings intentional. In compound or changing meter, state the beat groups and test every bar line in Live.
-3. **Guitar or harmonic instrument.** Add a riff, drone, chord color or short reply that complements the voice's register. Let a guitar answer the end of a word only if it does not obscure the consonant or breath.
-4. **Section contrast.** Create contrast through density, register, rhythm, note length, dynamics, entrance and exit. A return can be smaller, interrupted, harmonically reharmonized or instrumentally answered. Do not add a layer just to make the waveform larger.
-5. **Automation and ear candy.** Automate for a section-level purpose: build tension, open the stereo field, remove a delay before a lyric, or make the return feel earned. Keep gestures repeatable and easy to undo.
+- **Voice and harmony.** Speak the lyric in rhythm, mark stress and breath, then audition two singable contours. Try changing the chord while the melody stays still.
+- **Bass and drums.** Choose which kick hits the bass supports and where its note lengths set the pace. Listen for ghosts, pickups and rests against the vocal. In compound or changing meter, state the beat groups and check each bar line in Live.
+- **Guitar or keys.** Try a riff, drone, chord color or short reply in a register that gives the voice space. Listen through the consonant and the breath that follows.
+- **Section contrast.** Change density, register, rhythm, note length, dynamics or the timing of an entrance. A return can shrink, break off or take on a different harmony.
+- **Sound and automation.** Let a delay become a second voice, move the room around a stationary singer or narrow the stereo field as the tension rises. Keep the gesture editable.
 
 Use locators for sections and important transitions. Check the last bar into the next first bar, the final stop, the first vocal entry and every meter/tempo change. For MIDI clip edits, keep notes that cross bar lines intact. Grid quantization, Groove Pool and MIDI Tools are options, not a default correction; compare against the original feel.
 
@@ -65,17 +65,65 @@ Live's Arrangement time-signature markers control the bar grid. For the study, i
 ## 5. Build sounds and signal paths deliberately
 
 - Identify the job of the sound before loading a patch: attack, sustain, range, role, articulation, mono/stereo behavior, and whether it needs to sit in front or behind the voice.
+- Draw on the instrument vocabulary. Write the part so another musician can play it. Keep the notes or performance alongside the patch and automation that give it character.
 - When loading Kontakt, verify that the instrument actually appears and sounds. Check MIDI note octave, playable range, velocity response, keyswitches, sustain behavior, channel, output and patch name. A preset's marketing label is not a test.
 - Keep MIDI source tracks and a plainly pitched guide beside specialized articulation tracks. A keyswitch instrument can respond to a note as a switch rather than a bass pitch. Check low notes against a tuner and by ear before committing the performance.
 - For an audio clip, choose Warp on purpose. Turn it off for a rehearsal bounce or non-rhythmic performance that must keep its original timing. Use Beats for transient-heavy rhythm, Tones for monophonic pitched material, Texture for sustained/noisy material, and Complex/Complex Pro for full mixes or polyphonic material when needed; audition the result because each algorithm colors the sound.
 - Put shared reverbs/delays on return tracks when that gives coherent space and saves CPU. Use sends to place parts in the same acoustic world. Check the result in mono and make sure the dry path is not duplicated by multichannel Kontakt routing.
 - Use group tracks for related material and a clear routing scheme. Name tracks by role and part. Keep Guide, Reference, and scratch tracks clearly labeled and exclude them from final prints.
 
+### Maschine inside Live
+
+The local VST3 bundle reports Maschine 3.7.3. An Audio Unit is also present. The earlier rehearsal used samples from Maschine Central offline. Plug-in playback and recall in Live still need an audition.
+
+1. **Host the instrument.** In a working revision, load Maschine 3 VST3 on a MIDI track. Preserve the format of an existing instance. Load one instrument into a Sound slot or a kit into a Group. Note the library, preset, Group and slot. Start with stereo output.
+2. **Choose where the notes live.** For Live clips, stop any Maschine Pattern playing the same notes. For a Maschine performance, retain the Pattern and its scene changes, disable duplicate Live notes and check playback from a locator midway through the song.
+3. **Map the part.** For a pitched Sound, use its MIDI input with Host as source and a dedicated channel. On a separate Live MIDI track, set MIDI To to the Maschine track and the matching plug-in channel. Give additional instruments distinct channels. For a kit, use Group MIDI input in Drumkit mode or map the start note manually. Record actual MIDI note numbers for the pads used. Audition soft and loud notes, pitch, sustain and release. Verify that only the intended Sound responds.
+4. **Separate audio where it helps.** For example, send the kick from Sound → Output → Audio to an available external pair such as Ext. 2. On a Live audio track named Kick, choose Audio From → Maschine host track → matching plug-in output and Monitor In. Solo the kick, then mute the receiving track in the full mix. Check for a second dry kick, lost Group processing or changed ambience. Keep a single dry path and any intentional sends.
+5. **Check recall.** Save and reopen the working revision after protecting other edits. Replay the phrase, including its pickup and tail. Confirm the same patch, routing, groove and automation. Log missing content or an unverified step. A sample played in Simpler is a separate fallback.
+
+See [NI’s MIDI routing example](https://support.native-instruments.com/support/solutions/articles/69000879801-native-instruments-triggering-maschine-instruments-from-midi-tracks-in-ableton-live) and [Live’s routing guide](https://www.ableton.com/en/live-manual/12/routing-and-i-o/). NI illustrates Maschine 2. Confirm the controls and output labels in the installed version.
+
+### Sidechain map
+
+Review each audio and instrument track, individual drum outputs, groups, parallel paths, returns and Main. Mark each as a trigger, a target, both or independent. Keep guides and references out of musical triggers. Trace the signal up to Main so the same phrase does not accidentally duck twice. The routes below are proposals.
+
+| When listening reveals… | Try this route | Back off if… |
+|---|---|---|
+| Kick attack vanishes under a held bass note | Isolated kick → Compressor on bass. Compare against shortening just the overlapping note. | The bass loses its pitch or the next pickup dips. |
+| Guitar or keys obscure words only while the singer is active | Lead → external input of a compatible dynamic EQ on the competing part. Limit the cut to the range found by ear. A phrase ride is another option. | The chord turns hollow or breaths move the whole band. |
+| Echoes cover the next line | Lead → Compressor after the wet delay on Eco oscuro. Let the repeats rise between lines. Try Sala separately if the room masks the words. | The first useful echo disappears or the room surges between syllables. |
+| A sustained texture needs a pulse | A Maschine percussion output → sidechain of Gate on the texture. Adjust hold and release to shape each opening. | Quiet hits chatter or the texture clips off the next vocal pickup. |
+
+**Set up the route.** Insert [Compressor or Gate](https://www.ableton.com/en/live-manual/12/live-audio-effect-reference/) on the target, unfold Sidechain, enable the external source and select the key track and tap. Choose Pre FX for raw audio where available, Post FX for processed audio independent of fader rides, or Post Mixer to follow the mix. For a virtual instrument, pick a point where audio exists. For [third-party effects](https://help.ableton.com/hc/en-us/articles/209775325-Sidechaining-a-third-party-plug-in), select the source in Live’s plug-in panel and enable external triggering inside the plug-in where required.
+
+**Hear what triggers it.** Audition the key where possible, then turn key monitoring off. Filtering the detector changes which events trigger compression. Live Compressor still turns down the whole target. To move only one frequency region, use a dynamic band with confirmed external key support or automate an EQ band.
+
+**Tune in context.** Loop a collision and a nearby gap. For compression, set threshold and ratio for the smallest useful change, then tune attack to the onset and release to the next phrase. Watch gain reduction while the key plays and rests. For a gate, check which hits open it and how long it stays open. Compare at matched loudness across a quiet and a busy section. Check that muting, rides and requested stems behave as intended. A deliberate pumping effect can follow its own rhythm.
+
+Keep a short entry with the song for each active route. Include section, key and tap, target and device position, key filter, settings, observed response and listening decision. Group independent tracks in one line.
+
 ## 6. Mix in an order that protects the performance
+
+### Mix practice
+
+Listen through once before looping. Name the moment that draws attention and the moment that needs help. Choose one lesson from the singer’s recordings or another reference that fits this song. These exercises use the existing listening notes.
+
+| Passage | Skill to develop | What to listen for in our mix |
+|---|---|---|
+| Sueño del iluso around 1:06 and 2:34–2:48 | Keep an intimate vocal present as the band enters. Compare a phrase ride with a change in the backing level. | Can you hear the word start, feel the drums enter under the vowel and still hear the breath afterwards? |
+| Tempestades bravas at 1:28–1:45 | Pass the foreground between voice and guitar. Compare an automated guitar entrance with an EQ change. | Does the guitar take over cleanly and give the next line back to the singer? |
+| Aomame at 0:04 and 3:16 | Preserve bass pitch as the kick grows busier. Compare note lengths and keyed compression in separate passes. | Can you follow the low melody and feel the extra push without the bottom dropping out? |
+| Tres diablos at 0:37–0:55 | Compare the first line, guitar answer and repeated line at matched loudness. In our mix, try opening the guitar tone only for the answer. | Does the refrain gain bite while the voice stays close and the next word comes through clearly? |
+| Solita va at 4:04, 4:11 and 4:19 | Follow the low part under the same word. Compare a late kick pickup with a rest under an unchanged take. | Does the word sound more exposed while the next chord still feels on time? |
+
+Match the perceived level of comparable sections with playback trim. Keep the reference clear of the song’s bus processing. Use the same lead-in for A and B, compensate for device gain and change one variable at a time. Listen before looking at meters. Check the winning move in the full arrangement, in mono and on a second available playback system when practical. Keep system volume and device settings intact.
+
+Save a short lesson with the revision. Note the bars, what was heard, what changed, the trade-off, where the improvement held up and the singer’s decision if given. Revisit that lesson on the next similar passage. A useful lesson might be “The ride kept the consonant clear but brought the breath forward. End the ride before the inhale.” Treat that example as hypothetical.
 
 ### First balance
 
-1. Start from the best arrangement and the dry vocal. Balance levels and pans before adding processing.
+1. Establish the focal sound and balance levels and pans around it. Keep the dry vocal available for comparison. Retain any effects that carry the composition.
 2. Listen quietly at a consistent monitoring level. Make the vocal intelligible without making every instrument small. Check at the loudest section, the quietest line, and the transition into the ending.
 3. Mute groups to find the source of a problem. First try an arrangement change, level ride, note length or register change; then use EQ, compression, saturation, ambience or width for a specific reason.
 4. Match loudness before judging A/B choices. A louder version often sounds more exciting even when its balance or tone is worse.
@@ -88,7 +136,7 @@ Live's Arrangement time-signature markers control the bar grid. For the study, i
 - **Space:** use a short room/early reflection to place a part, and longer reverb or delay for a specific emotional tail. Filter returns and automate them so they do not mask the next lyric. Preserve the dry center of the lead.
 - **Stereo:** keep the low end stable and check compatibility in mono. Make width from distinct parts, timing, modulation or ambience; avoid simply widening the lead until it sounds impressive on headphones.
 - **Automation:** ride the arrangement into a chorus and shape individual phrases. Automated mutes, send changes and effect tails can create drama more effectively than extra tracks.
-- **Master bus:** preserve headroom and avoid using a limiter to disguise arrangement or balance problems. Keep an unmastered mix print alongside a separate loud listening version.
+- **Master bus:** preserve headroom and avoid using a limiter to disguise arrangement or balance problems. If a loud listening version is requested, keep the mix before limiting recoverable.
 
 There is no universal track peak, LUFS target or compressor setting that makes this song sound professional. Establish headroom, avoid clipping, compare at matched level, and choose final loudness for the release context after the mix works at ordinary listening level.
 
