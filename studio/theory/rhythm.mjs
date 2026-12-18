@@ -1,6 +1,10 @@
+import { spawnSync } from 'node:child_process'
+import { randomInt } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isDeepStrictEqual as same } from 'node:util'
+import { inventory } from '../inventory.mjs'
 import { store } from '../store.mjs'
 import { forgeCore } from '../synthetic-song.mjs'
 import { requireThat as check } from '../contracts/index.mjs'
@@ -59,4 +63,55 @@ export function rhythm(root) {
   const saved = db.load('r01')
   check(saved.data.kind === 'rhythm' && saved.data.sourceHash === parent.files['theory.json'],'Stale rhythm pack')
   return {folder:saved.folder,revision:saved.revision,hash:saved.hash,pairings:saved.data.pairings}
+}
+
+function shuffle(ids) {
+  const keys = [...ids]
+  for (let i=keys.length-1;i>0;i--) {
+    const j = randomInt(i+1)
+    ;[keys[i],keys[j]] = [keys[j],keys[i]]
+  }
+  return ['reference',...keys]
+}
+
+export function hearRhythm(root) {
+  const pack = rhythm(root)
+  const db = store('theory-rhythm',root)
+  const backing = store('lab-riff',root).load('r01')
+  const print = store('theory-listen',root).load('r01')
+  check(print.data.theoryHash === recall(root).files['theory.json'] && print.data.backingHash === backing.hash &&
+    print.data.printHash === print.files['bass.wav'],'Review T05 sources before rendering')
+  if (db.head().hash === pack.hash) db.commit(pack.hash,({stage,write}) => {
+    const ids = pack.pairings.map(p => p.id)
+    const orders = { drums:shuffle(ids.slice(1,4)), bass:shuffle(ids.slice(4)) }
+    const kits = {}
+    for (const {drums} of pack.pairings) {
+      const file = join(pack.folder,'drums-'+drums+'.mid')
+      kits[drums] = forgeCore().parseMidiFile(readFileSync(file)).tracks[0].notes
+    }
+    const job = {kits,orders,pairings:pack.pairings,bass:join(print.folder,'bass.wav'),guitar:join(backing.folder,'guitar.wav')}
+    const path = name => fileURLToPath(new URL('../../'+name,import.meta.url))
+    const result = spawnSync(path('.venv/bin/python'),[path('workers/audio/rhythm.py')],{
+      cwd:stage,input:JSON.stringify(job),encoding:'utf8',timeout:60000
+    })
+    if (result.error) throw result.error
+    check(result.status === 0,result.stderr || 'Rhythm worker stopped')
+    const qc = JSON.parse(result.stdout)
+    const rendered = inventory(stage)
+    for (const key of [...ids,'compare-drums','compare-bass']) {
+      const frames = key.startsWith('compare-') ? 4*qc.excerptFrames : qc.frames
+      const audio = rendered.find(a => a.path === key+'.wav')
+      check(audio?.frames === frames && audio.channels === 2 && audio.sampleRate === 48000,
+        'Missing or invalid rhythm preview '+key)
+    }
+    check(store('lab-riff',root).load('r01').hash === backing.hash &&
+      store('theory-listen',root).load('r01').hash === print.hash,'Backing or print changed')
+    write('qc.json',qc)
+    return { kind:'rhythm-comparison', orders, backingHash:backing.hash, printHash:print.hash }
+  })
+  const head = db.head()
+  check(head.data.kind === 'rhythm-comparison' && head.data.backingHash === backing.hash &&
+    head.data.printHash === print.hash && head.parentHash === pack.hash,'Stale rhythm comparison')
+  return { revision:head.revision, drums:join(head.folder,'compare-drums.wav'), bass:join(head.folder,'compare-bass.wav'),
+    order:'Reference then three blind endings per file', project:pack.folder }
 }

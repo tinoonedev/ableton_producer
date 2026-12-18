@@ -1,4 +1,4 @@
-import { rhythm } from './theory/rhythm.mjs'
+import { rhythm, hearRhythm } from './theory/rhythm.mjs'
 import { listen, choose } from './theory/listen.mjs'
 import { saveEndings, recall } from './theory/archive.mjs'
 import { compose } from './theory/endings.mjs'
@@ -16,10 +16,10 @@ export function run(command, song, folder, args, root) {
   const string = { type: 'string' }, flag = { type: 'boolean' }
   const { values: opt } = parseArgs({ args, options: {
     transpose: string, request: string, revision: string, provider: string, vote: string, reason: string,
-    blind: flag, 'dry-run': flag, ending: flag, simulated: flag
+    audio: flag, blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
-    ['rhythm',[]], ['listen',[]], ['choose',['revision','vote','reason','simulated']],
+    ['rhythm',['audio']], ['listen',[]], ['choose',['revision','vote','reason','simulated']],
     ['analyze',['transpose']], ['propose',[]], ['save-endings',[]], ['recall',[]],
     ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
     ['render',['request','provider']], ['resume',[]], ['qc',['revision']], ['audition',['revision','blind']],
@@ -29,7 +29,7 @@ export function run(command, song, folder, args, root) {
     'Unknown command or invalid flags for ' + command)
   if (command === 'rhythm') {
     check(song === 'theory-riff','Use rhythm theory-riff')
-    return rhythm(root)
+    return opt.audio ? hearRhythm(root) : rhythm(root)
   }
   if (command === 'listen' || command === 'choose') {
     check(song === 'theory-riff','Use theory-riff for the T05 comparison')
