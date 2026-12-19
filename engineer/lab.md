@@ -1,5 +1,9 @@
 # Listening and calibration log
 
+## Engineer Lab 08
+
+19 December 2026 · [Recorded music comparisons and controls](lab08.md). Tested eight MixBox modules individually and recalled a three-slot rack. Checked both Scaler audio detectors against known chords and two mixes. Learned both Ozone suggestions on one refrain and checked transfer on four other mixes. Private evidence in `artist/listening/lab08.md` and `artist/studio/mixbox-lab08.tsv`. No song edits, artist approvals or delivery bounces. Next in Live, compare the lighter rack on a guitar answer and verify VST3 recall on a duplicate.
+
 ## Engineer Lab 07
 
 19 December 2026 · Live 12.4.17 Suite at 48 kHz · [Tuning notes, versions and decisions](third-party.md). Five new Sets in `~/Music/AstroStudio/Engineer Lab 01 - Wavetable Raum Project/` named `Engineer Lab 07A.als` through `07E.als`. VST3 under test. The effects follow Komplete Kontrol AU Suitcase. Main 1/2. Play Arrangement from 1.1.1 at 120 BPM, 4/4. Each example occupies three bars with space for the release. Peaks below are Live track readings in dB. They establish signal and gain differences. Tone comparisons also used separate RMS-matched mono auditions of 44.1 kHz renders.

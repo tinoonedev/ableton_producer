@@ -2,7 +2,7 @@
 
 Use **Detect** to identify incoming harmony, **Sketch** to compare ideas, **Capture MIDI** to keep the timing of a performance and **Export** to transfer a sequenced arrangement.
 
-Based on the Desktop Scaler 3 User Guide (page references below) and Scaler Detector User Guide. Installed standalone versions checked on this Mac are 3.4.0 and 1.2.0 respectively. These are manual-based workflows. [Lab 07](lab.md#engineer-lab-07) documents earlier playback checks. The successful four-chord detection test there used ScalerAudio 2. Scaler 3 transcription, Live MIDI routing and recall of the steps below still need a hands-on check.
+Based on the Desktop Scaler 3 User Guide (page references below) and Scaler Detector User Guide. Installed standalone versions checked on this Mac are 3.4.0 and 1.2.0 respectively. These are manual-based workflows. [Lab 07](lab.md#engineer-lab-07) documents earlier playback checks. The successful four-chord detection test there used ScalerAudio 2. [Lab 08](lab08.md) checks both audio detectors against an inversion, a seventh and two recorded passages. Live MIDI routing and recall of the steps below remain open.
 
 ## Find the harmony under a phrase · pp. 16, 28–31, 49
 
