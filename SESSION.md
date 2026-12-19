@@ -101,3 +101,11 @@ Track 19 starts at bar 49 and compares bass. Track 20 starts at bar 65 and compa
 | Bat | 65 | 69 | 73 | 77 |
 
 Played the edited bar in all eight passes after reopening. The shorter bass leaves more of the guide vowel exposed. Moving the kick later adds a second accent before the coda. Which version lets “pie” finish naturally before “Hoy”? No artist choice or vocal recording. Left stopped at 49.1.1 with Voz seca unarmed. Next, hold the chosen bass fixed for the drum review in a new revision. The isolated WAV and MIDI alternatives, order and measurements are in `~/.astrostudio/sessions/fui-yo-players/r01/`.
+
+## Fui yo · Piano 04 · 19 December 2026
+
+Live 12.4.16 · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Piano 04.als`. Saved from Ritmo 03, whose checksum is unchanged. Reopened at 110 BPM in 4/4. Left stopped at bar one with Voz seca unarmed and the post-song comparisons muted. No recording, new bounce or artist approval.
+
+Track 4 uses the shorter Bass B WAV with the original drums on 6. The matching MIDI is in the project as `12 Bajo B.mid`. Both choices are provisional. Track 5 plays `13 Piano vertical.mid` through the installed Upright Piano by Spitfire Audio pack and Utility at 55% width, with the track fader at +1.1 dB. The [performance](studio/theory/upright.mjs) keeps the exposed bridge pitches, softens the inner voice and lifts fingers separately. Verified all 132 saved pitches, starts, lengths and velocities, looping off, rack recall and playback. The original bass remains muted on 3. For the demo piano mute 5 and activate 8. Keep 7 muted and leave the guide on 9 unchanged for comparison.
+
+Listening to the intro and bars 32–34, the softer attack and room decay give the narrator a little time before the return. The low piano note rings longer than the demo. Check that against a sung consonant when available. Played the shorter bass into the coda at bars 40–41. On six-second onset-aligned 24 kHz system captures, demo and upright measured −28.51 and −28.73 LUFS at the opening, −20.87 and −20.91 LUFS at the bridge. Narrowing the upright reduced the opening stereo-to-mono RMS difference from 4.07 to 1.67 dB before the fader trim. These are passage checks only. Next in Live, compare the drum room sound under the last chorus in a separate revision, keeping piano and bass fixed.
