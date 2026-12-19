@@ -169,3 +169,9 @@ Four independent Kontakt 8 VST3 tracks to Main. Hypha October Evening, AR70s Ope
 ## Groove and melodic replies · 19 December 2026
 
 Tino approved loop-based rock with evolving melodic colour as an optional approach. See the private study in `artist/listening/groove-study.md`, linked from `artist/identity.md`. Verified five recording hashes, compared energy patterns and replayed excerpts. Next in Live, audition the same twelve bars with and without the third guitar reply using Komplete Ultimate. Does the exposed bass answer the voice? The sketch is untested. No Live edits, bounce or take selection.
+
+## Rock Band Multitrack · 19 December 2026
+
+[Template and input guide](engineer/rock-band.md). Built a separate overdub proposal from native Set and preset data. The Live browser index lists the template. Its User Library file matches the Studio 01 Project copy. Checked the saved hierarchy, inputs, arm states, sends and empty map offline. Tino asked to keep Engineer Lab open. No template recall or listening test, recording, bounce, default change or artist sound decision.
+
+Next in Live, open the template when the lab is free. Check return routing by muting Mix Bus, confirm headphone monitoring with the MK3, then compare one dry word with the short stereo slap.
