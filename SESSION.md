@@ -215,3 +215,11 @@ Next compare Filled and Missing in 14 with the same vocal pickup on beat four. D
 Tino picked Andén and Cable for exploration. No take chosen. Private `songs/AstroPolaris MIDI/Mareas/Ensayo 01/` holds Anden/anden AB.wav and Cable/cable AB.wav with paired four-track MIDI files. Eight bars each, A then B at 22.82 s and 16.61 s respectively. Synthesized rehearsal guides at −23 LUFS. Scores, player exchanges and guide-free A.wav and B.wav in `~/.astrostudio/sessions/band-mareas-{anden,cable}-turn/r01/`.
 
 Heard bars 3–5 with the source melodies. I favor Andén A at 88 for the guitar lingering over the D pedal’s release. Cable B at 123 drops beat four and leaves the D–B vocal clear over G. Both reinterpret the Scaler rhythm. Originals untouched. Next in Live, audition with Komplete, mute guide and sing across bar five. Does Cable’s pause keep the pulse in your body? No Set edits or instrument recall test.
+
+## Cable · Demo 01 · 19 December 2026
+
+Producer proposal from Cable B, 123 BPM in 4/4. Private `songs/AstroPolaris MIDI/Mareas/Cable - Demo 01 Project/` contains `Cable - Demo 01 Live.als`, the earlier assembly Set and `Cable - Demo 01.wav` (90.93 s, stereo 48 kHz 24-bit, −16.4 LUFS, estimated −2.65 dBTP). The WAV has extra bus gain and soft saturation.
+
+Kontakt 8 AU prints in Samples/Imported, rendered externally. AR70s Open Kit Full, Prime Bass Melody (+24), Electric Mint Melody (+12), Electric Ruby Deluxe Melody (+12), Atlantis and Piano Uno Dark. Preset slot warnings during rendering, all six produced audio. Kick events briefly dip the bass by up to 2.3 dB. Mint repeats at three sixteenths. Both chorus pickups cut on beat four. No live plug-in dependencies. Checked all 796 sounding MIDI notes on muted tracks 7–12, 48 unwarped clips and eight locators. Heard bars 12–14 and replayed the second return after reopening in Live 12.4.17. Stopped at 1.1.1. Preserved unsaved lab work as Engineer Lab 07E - Before Cable in its project.
+
+Tino selected Cable for exploration. No vocal or arrangement approval. Next mute track 6, sing from bar 5 and check whether the D–B answer still feels natural after the silence at bar 12.
