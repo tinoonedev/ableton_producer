@@ -311,3 +311,7 @@ Saved and reopened `songs/la-gravedad-de-las-cosas/La gravedad de las cosas - Gr
 ### La gravedad de las cosas · Guitar 02 · 20 December 2026
 
 Saved and replayed Guitar 02 in the Groove 01 Project. Electric Mint at −5 dB with dark 450 ms repeats leaves the bass pickup clear. Both bass openings remain. No singer decision or bounce. Next check the answer under the first vocal. Details in the private song README.
+
+### La gravedad de las cosas · Tino’s A edit
+
+Guitar 02 now contains Tino’s beat-three melody in A. Preserve it when revising. B retains the earlier figure. Heard A against previous B playback and left the four-bar loop running as found. No final selection.
