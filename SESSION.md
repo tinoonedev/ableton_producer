@@ -307,3 +307,7 @@ Private `songs/la-gravedad-de-las-cosas/` holds the 108-bar chart and Verse AB.m
 ### La gravedad de las cosas · Groove 01 · 20 December 2026
 
 Saved and reopened `songs/la-gravedad-de-las-cosas/La gravedad de las cosas - Groove 01 Project/La gravedad de las cosas - Groove 01.als`. Verified 110 Abbey Road hits and 32 Prime Bass notes. Played through the wrap at 100 BPM. I favor A for the drop from the pickup, B for the clear descent. Singer choice open. Next try A–D–F above the loop. Stopped at 1.1.1, unarmed. No bounce.
+
+### La gravedad de las cosas · Guitar 02 · 20 December 2026
+
+Saved and replayed Guitar 02 in the Groove 01 Project. Electric Mint at −5 dB with dark 450 ms repeats leaves the bass pickup clear. Both bass openings remain. No singer decision or bounce. Next check the answer under the first vocal. Details in the private song README.
