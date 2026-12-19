@@ -31,3 +31,25 @@ Click the five-pin **MIDI Capture** icon to begin immediately. Play the phrase, 
 - For an independent answer, choose **+ → Create User Track**, double-click the empty clip and draw notes. To compare section order, select clips including at least one Main Track chord and choose **Create Scene**.
 - For separate editable parts choose **Export → MIDI → Loop** or **Arrangement**, then **Multi Track** for individual files. Single Track merges parts. For live routing the track header menu offers MIDI Output Channel. Check one receiver at a time before assuming Live separates the channels. Use separate files if parts merge.
 - Keep a preset (.s3p) for the working setup or a Main Track chord set (.xml) for just the harmony. Reopen the working revision and check sound, bindings, loop position and the last release against the captured take.
+
+## Standalone tutorial · 19 December 2026
+
+Reviewed all 38 cards in the installed app. These are instructions from the walkthrough. Recording, playback, plug-in hosting and Live sync were not tested in this pass. To repeat the tour, click the Scaler logo → Help → Start Tutorial.
+
+### Compare loops before arranging them
+
+For three verse and chorus pairs, try Sketch lanes 1–2, 3–4 and 5–6. Reserve 7 for a different turnaround. Keep the same sound, tempo and chord duration while comparing. Sing one line across the last chord and the return to beat one. If the loop feels too final, change just the last chord or keep its top note ringing into the next pass. These are writing suggestions.
+
+| Cards | Task | Controls and consequences |
+|---|---|---|
+| 1–3 | Find the next chord or change the current one | Switch between Browse, Create and Arrange in the header. The lightbulb opens Suggest. Discover offers continuations and the dice refreshes them. Variations searches or replaces a selected chord. Edit Chord toggles individual notes by keyboard or MIDI. |
+| 4–7 | Compare sets in one key | Browse → All Scales or search Current Scale. Section A holds the chosen set. B ranks scale matches and shows diatonic chords. Names and colours depend on the scale. Lock A to transpose incoming sets to the current scale. Click Triads to open Colors. |
+| 8–12 | Keep alternatives editable | Section C on Browse and Create can show Main Track or any of seven eight-slot Sketch lanes. Use + for a blank slot and the lane menu for Chord Duration. Create → Sketch shows all lanes. Copy a lane to Main via its three-dot menu for independently resizable chords and accompaniment in Arrange. |
+| 13–15 | Play a progression by hand | In a DAW, right-click header Play for DAW Sync. Only Main follows sync. Turn sync off if playback doubles a bound performance. Bind maps chords to single keys. Binding additional Arrange tracks also triggers their Motions. |
+| 16–18 | Separate sound from rhythm | Click the sound name for internal or third-party instruments and the dial for settings. The Motion switch activates the pattern and its name opens the browser. Arrange → + adds a track named for its first Motion category. Later patterns can come from other categories. |
+| 19–21 | Record a rhythmic version | Choose Articulations → User, select the track header to monitor MIDI, bind it for Main chords and arm it. Start with track Play or header Play. Keys Lock and chord triggers can be recorded. Mixer handles pan, level, instruments and effects per track. |
+| 22–25 | Change one ending without losing chord following | A chord clip shows underlying chord tones even with Motion enabled. A Motion clip shows the performed notes. Use sidebar timing, length, register or pattern controls to stay linked. Direct MIDI edits detach the Motion. **Re-Attach discards manual edits.** Preserve a copy first. Set Division finer than one bar and split with scissors to isolate the ending. |
+| 26–28 | Rehearse one section | Drag-select Main chords and choose Create Scene above them or from the context menu. Rename, move, resize or duplicate the scene. Right-click its name → Set Loop Area. Delete Scene and Delete Scene And Content are separate actions. Browse → Main Track → scene Bind limits triggers to that section. |
+| 29–31 | Preserve a bass or top note | In Circle of Fifths, select a root for variants or search above the bottom row. The top inversion, semitone and octave controls affect the selected Main chord. Check the selection first. |
+| 32–34 | Change harmonic direction | Modulation → Progression or Secondary Scale for a new key. Modal Interchange for a borrowed chord. Try Mediants or Neo-Riemannian for a different harmonic relationship, then check the return to the first chord. |
+| 35–38 | Compare colour | Explore filters by genre and mood. Inner choices are safer, outer ones more adventurous, left darker and right brighter. Dynamic Scale recalculates the scale and colours after a chord click. Leave it off for a fixed reference. Colors stacks five selectable rows per scale degree. Compare down a column for voicings. Help also links to the manual, videos and forum. |

@@ -193,3 +193,7 @@ Next, open a song copy, loop Sketch 4 then add Sketch 3. Check LFO movement, the
 [Scene and recording guide](engineer/loop-garden.md). Live indexed the new template. Private backup in `artist/studio/templates/`. Eight scenes, 20 MIDI clips and 166 notes. Verified the identical 03/04 performances with different Mint loop lengths. Auditioned scene 07 instrument states in an offline AU host and adjusted the kick, snare, hats, bass and Suitcase balance. All five source states and test events remained identical after the trim pass. Kontrol flagged a missing preset slot despite audible Suitcase playback.
 
 Kept Engineer Lab open. No Live recall, recorded take, delivery bounce or artist approval. Next check the split outputs, Suitcase, returns and prints in a song copy. Sing the same line over six bars each of Square and Slip.
+
+## Scaler 3 standalone · 19 December 2026
+
+Completed [all 38 tutorial cards](engineer/scaler-3.md#standalone-tutorial--19-december-2026). Returned to Browse with an empty Main Track and transport stopped. No song edits, audition, bounce or artist decision. Next writing test when requested, compare verse and chorus pairs in Sketch before moving a choice to Main for Live.
