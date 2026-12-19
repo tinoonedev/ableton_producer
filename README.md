@@ -6,6 +6,8 @@
 
 Imagine a narrator who can’t bring himself to say goodbye. In one song, the band keeps playing the same four bars long after he’s run out of words. In another, we hear his voice through a wall until a door clicks shut. Either could be us.
 
+[Write full-song drums and bass with León and Simón](BAND.md#full-song-rhythm-section)
+
 **Meet the band** · **Sing Dos cafés** · **[Hear the first rehearsal](study/audio/vocal-rehearsal.m4a)**
 
 **Open Dos cafés in Live** · [Empty studio Set](Studio%2001%20Project/Plantilla%2001.als). For a new song, choose **Plantilla 01** in Live’s Templates library. For this song, start the rehearsal at bar one and sing after the second count.

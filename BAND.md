@@ -25,3 +25,33 @@ The [example](studio/band-example.json) is a scripted two-bar exercise. For a re
 - Each player gives a gesture and draft rows in the format above. A reply replaces that entire part for B. Omission keeps A. An empty array means sit out and produces no MIDI file. Bass is monophonic. Drums use channel 10. Pitched notes use channel 1. Check instrument mapping before routing.
 - List locked roles, protected rests as half-open tick pairs across the ensemble, and required B attacks as [tick, role, pitch]. Use empty lists when appropriate. For later rounds put the returned hash in parent, copy B to the new draft, keep existing locks and protected rests, then negotiate fresh replies. Start another room for a different clock or new constraints that conflict with prior locks.
 - Files live under `~/.astrostudio/sessions/band-<id>/rNN/`. Keep the original score and compare A (draft) to B (agreement). The optional audio flag needs the environment in DEVELOPMENT.md. It saves raw and level-matched mono 48 kHz WAVs with one second of trailing space. These sketches use synthesized plucks, kick, snare and short noise for other percussion. Listen in Live with the actual instruments before judging tone. Keep approval in the song decision log.
+
+## Full-song rhythm section
+
+León owns Drumforge and Simón owns Bassforge. For a rhythm duo session, bring both into the same conversation. The host runs the engines. Each player reads the resulting part, challenges the other and confirms the response. Use the full band procedure above when guitar is part of the rehearsal.
+
+1. Recall the song. Give both players the story, vocal stresses and breaths, meter groups, chords and any kept passages. Agree on who moves the song forward in each section.
+2. Generate a draft. Send Simón the kick ticks from León's drum MIDI, also embedded in each Bassforge project's `guides.drums.notes`. Show León the active bass take and its performed MIDI. Include releases, since a bass note that rings through the next kick can change the groove.
+3. Ask each player to name a shared attack and where the other could lead. Have them reply directly, then capture the exchange and their actual choices in the plan. The CLI runs the local engines. It never calls agents. The Hook take can add one kick per section near an early bass attack. Its automatic proposals are labeled separately. The host can override that suggestion with a player agreement.
+4. Check the exports and send the result back to both players. Compare one disputed move at matched level. Keep the singer's decision separate. Preserve a chosen pair with its reason when revising.
+5. In a working Live revision, import the pair at one origin. Verify GM kit mapping and use a plain pitched instrument for the universal bass. Test any Kontakt mapping separately. Check the kick and bass soloed together, then with the singer. Listen in mono for a disappearing fundamental, a double attack or a bass tail hiding the next kick. Try damping or a change of register first. Compare any bass ducking keyed from kick with bypass at matched level and check recovery before the solo pickup.
+
+### Run the engines
+
+Use Node 20 and the trusted adjacent checkouts described in [the adapter notes](ASTROSTUDIO_MUSIC_THEORY_PLAN.md). For another installation set DRUMFORGE_CORE to the core file beside the HTML and presets and BASSFORGE_DIR to the Bassforge directory. Audio uses [the local Python environment](DEVELOPMENT.md).
+
+```sh
+node studio.mjs forge my-demo
+node studio.mjs forge my-demo --request studio/forge-example.json --audio
+node studio.mjs forge my-demo
+```
+
+The first command returns null for a new ID. Generation saves a private revision under `~/.astrostudio/sessions/forge-my-demo/rNN/`. Recall checks the file hashes. For a revision, copy plan.json outside the revision, set its top-level parent to the latest hash and submit that copy. Never edit the archived files. For a chosen pair, put `"keep":{"take":"hook","reason":"Leave the fifth exposed"}` on the relevant section in each new plan. This copies that pair to all three alternatives. It checks their actual notes including overlaps. Keep the same section position, clock, ID, type and chords. A conflicting transition can fail the check. An omitted keep allows regeneration.
+
+- The [example](studio/forge-example.json) uses a fixed quarter BPM, a positive seed and a Drumforge style key. Each section has a unique ID, Drumforge type, 1–32 bars, energy from 0 to 100 and a Bassforge chord chart. Short charts repeat. Use link to develop an earlier section's motif. Set both meter and group for changes, for example `"meter":"7/8","group":"3+2+2"`. The default is 4/4 grouped 2+2. Optional top-level vocal spans are absolute [start, end) tick pairs at 960 PPQ. They guide phrasing without exporting a voice. The host translates the written brief into these controls.
+- For a repeating agreement choose pocket, hook or melodic. Supply both sides of the exchange, sorted kick sixteenth indices starting at zero and bass bars of [start, end exclusive, pitch, velocity] relative to each bar. The bass pattern must divide the section evenly. The exporter rejects drift from this exact agreement, including swung kick positions. The generated bass draft remains selectable. With audio, the first active agreement with draftKick produces A (draft kick) and B (agreed kick) over the same bass and remaining kit.
+- Each direction has editable drums and bass JSON, separate MIDI files, a two-track pair MIDI and the pre-response drum MIDI. The audio option renders matched mono 48 kHz synthetic previews with a second of tail, plus raw versions. Compare the three full songs separately from the isolated A/B. Browser recall, instrument tone and Live import require their own checks.
+
+### Out Loud · demo r01
+
+The [plan](studio/forge-example.json) tests whether the first chorus feels more decisive when the fifth escapes the kick. In the private session `~/.astrostudio/sessions/forge-out-loud/r01/`, pocket.wav, hook.wav and melodic.wav run 121 seconds each. A.wav and B.wav isolate the eight-bar chorus. The two players agreed on B. The first two bars of each preview were auditioned and the bass pickup was easier to follow in B. Tino has made no selection. The next Live check is hook-pair.mid at 104 BPM, bars 17–24, with the proposed bass release against the snare. No Live Set or vocal recording was changed.
