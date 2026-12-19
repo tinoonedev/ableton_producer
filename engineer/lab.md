@@ -1,5 +1,30 @@
 # Listening and calibration log
 
+## Engineer Lab 07
+
+19 December 2026 · Live 12.4.17 Suite at 48 kHz · [Tuning notes, versions and decisions](third-party.md). Five new Sets in `~/Music/AstroStudio/Engineer Lab 01 - Wavetable Raum Project/` named `Engineer Lab 07A.als` through `07E.als`. VST3 under test. The effects follow Komplete Kontrol AU Suitcase. Main 1/2. Play Arrangement from 1.1.1 at 120 BPM, 4/4. Each example occupies three bars with space for the release. Peaks below are Live track readings in dB. They establish signal and gain differences. Tone comparisons also used separate RMS-matched mono auditions of 44.1 kHz renders.
+
+### 07A · players and gain
+
+- Bars 1 and 4. MODO BASS 2 at Muting 0 and 100. MIDI 40, 41, 42, 40, 40, 47, 52, 47 at velocities 48, 80, 112, 90, 90, 85, 77, 64. One attack per beat, duration 0.72 beats. First peaks −16.5 and −17.8. Replay −16.2 and −18.0.
+- Bars 7 and 10. Scaler 2 and ScalerAudio 2 peaked at −16.2 and −34.3 on both passes. Two beats per chord, velocity 78, release at 1.65 beats. MIDI 60/64/67, 57/60/64, 53/57/60 and 55/59/62. ScalerAudio identified all four in order on the first pass.
+- Bars 13 and 16. AmpliTube 5 with PreAmp 1.5 and 6, peaks −26.3 and −14.6 on both passes. Same eight-note gesture as bass, eight semitones higher. Bars 19 and 22. MixBox empty rack at unity and half output. Initial trim failed to persist and both peaked at −27.4. Corrected saved rack gained the expected separation on replay, −27.4 and −33.4.
+
+### 07B and 07C · processing
+
+- First pass in 07B, same eight-note keys gesture. Dry −27.4, Ozone 12 Equalizer −27.4, Ozone Imager 2 −29.5, Trash −27.1, Vinyl Disc −23.4, Vinyl Warp −27.4, Ozone 11 Elements and Ozone 12 Elements both −27.4. Disc generated noise across the other examples. Saved muted and confirmed clean rests on reopening. The final Elements slot was outside the second capture.
+- **Use 07C for EQ.** The first two examples played at −27.4 and −30.5 after making the 240 Hz bell visible. The low notes lost weight. 07B preserves the ineffective hidden band. Both Elements assistants reached their results screens and accepted Auto Gain in a separate AU host. These learned settings are absent from the Live comparisons.
+
+### 07D and 07E · later Scaler installation
+
+The four new VST3 entries appeared after a rescan. Same four chords as 07A. In 07D Scaler 3 was silent. Scaler 3 Audio, Scaler Detector and Scaler Detector Audio peaked at −29.5, −17.5 and −29.5. A fresh Scaler 3 instance in 07E played at −17.5. The other three repeated their readings. Heard both instrument and insert pairs. The new detector readouts and a second launch of 07E remain unverified.
+
+### Format and session checks
+
+In separate hosts, MODO and AmpliTube AU produced audio. Scaler 2 AU was silent while ScalerAudio 2 AU passed the source. MixBox AU passed Apple validation and metered in a native editor but crashed the separate Python host twice. Prefer the tested VST3 path. The six iZotope AUs passed audio. Intel VST2 tests gave nonzero samples on the three IK products, both Scaler 2 variants, Vinyl and Imager. Omnisphere AU and VST2 both returned silence. Do not infer format interchangeability or library availability.
+
+Left 07E stopped at bar one with Link off. No song, recording or artist decision changed. No bounces. Next verify a named MixBox module chain against dry playback and check the new detectors on a known inversion before trusting a chart.
+
 ## Engineer Lab 06
 
 19 December 2026 · Live 12.4.17 Suite. [Routing and tuning steps](ni-routing.md). Two new Sets in `~/Music/AstroStudio/Engineer Lab 01 - Wavetable Raum Project/`. Start at 1.1.1 in 4/4 at 120 BPM. Each passage lasts three bars including space for release. Use track meters to separate overlapping tails. Heard both first passes through system output. Values below are Live track peaks on replay in dB.

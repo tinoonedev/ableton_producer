@@ -54,6 +54,10 @@ Live browser index, checked against the application and local folders. See [fiel
 | Plugin Boutique | Scaler2 | instrument | VST |
 | Plugin Boutique | ScalerAudio 2 | audio FX | AU, VST3 |
 | Plugin Boutique | ScalerAudio2 | audio FX | VST |
+| Scaler Music | Scaler 3 | instrument | AU, VST, VST3 |
+| Scaler Music | Scaler 3 Audio | audio FX | AU, VST, VST3 |
+| Scaler Music | Scaler Detector | instrument | AU, VST, VST3 |
+| Scaler Music | Scaler Detector Audio | audio FX | AU, VST, VST3 |
 | Spectrasonics | Omnisphere | instrument | AU |
 | iZotope | Ozone 11 Elements | audio FX | AU, VST3 |
 | iZotope | Ozone 12 Elements | audio FX | AU, VST3 |
@@ -61,6 +65,8 @@ Live browser index, checked against the application and local folders. See [fiel
 | iZotope | Ozone Imager 2 | audio FX | AU, VST3 |
 | iZotope | Trash | audio FX | AU, VST3 |
 | iZotope | Vinyl | audio FX | AU, VST3 |
+
+The evening rescan added four Scaler Music rows to the original 55. Their VST and VST3 entries were confirmed in the plug-in database. AU bundles were found on disk. The separate Scaler Control MIDI components are outside this instrument and audio effect count. See [Lab 07](lab.md#engineer-lab-07) for playback limits, including silent Omnisphere tests.
 
 ## Instruments · 24
 
