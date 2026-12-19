@@ -2,9 +2,43 @@
 
 [NI MK3 manual, software 2.8](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf) · February 2019. Printed pages match the PDF viewer. Start with the [controller diagram](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=49). Page links require the local PDF and a viewer supporting page fragments.
 
-These are manual-based procedures and suggested listening tests. For Maschine 3.7.3 use the [local kit measurements](native-instruments.md) and [tested AU and VST3 routes](ni-routing.md#separate-maschine-outputs). Verify controls against the running version. The Remote Script installation on pp. 115–116 describes an older Live setup.
+Use the [online software manual](https://docs.native-instruments.com/online-guides/maschine-software-manual/en/index-en) for signal flow and the [online MK3 manual](https://docs.native-instruments.com/online-guides/maschine-mk3-manual/en/welcome-to-maschine-mk3) for button sequences. Numbered pages refer to 2.8 unless labeled otherwise. These are documented procedures and proposed listening tests. For Maschine 3.7.3 use the [local kit measurements](native-instruments.md) and [tested AU and VST3 routes](ni-routing.md#separate-maschine-outputs). Verify controls against the running version. The Remote Script installation on pp. 115–116 describes an older Live setup.
 
-[Control](#control) · [Play](#play) · [Edit](#edit) · [Arrange](#arrange) · [Sample](#sample) · [Mix](#mix) · [Live](#live) · [Recall](#recall)
+[Live controls](#live-controls) · [Practice](#practice) · [Control](#control) · [Play](#play) · [Edit](#edit) · [Arrange](#arrange) · [Sample](#sample) · [Mix](#mix) · [Live](#live) · [Recall](#recall)
+
+## Live controls
+
+**Check the target before REC.** The [2016 template manual](../MASCHINE_Ableton_Live_Template_Manual_English_2016_12_09.pdf#page=6) covers Live 9.1 and earlier controller models. Its Clip, Pad and Control layouts do not establish MK3 mappings.
+
+For **Live 12.1+ on Mac**, follow the MK3-specific section of [NI’s installation guide](https://support.native-instruments.com/support/solutions/articles/69000879783-native-instruments-how-to-install-maschine-templates-for-ableton-live). The MK3 script uses both `_NativeInstruments` and `Maschine_Mk3`. Select the MK3 control surface with its Input and Output set to None. These are control surface settings. Keep musical MIDI routing separate. With other instances open, SHIFT + PLUG-IN → select Ableton Live → press encoder. SHIFT + CHANNEL instead uses a Controller Editor MIDI template.
+
+| In Live control surface mode | MK3 gesture |
+| --- | --- |
+| Session Record / Arrangement Record | REC / SHIFT + REC |
+| Automation arm / loop / click | AUTO / SHIFT + RESTART / SHIFT + TAP |
+| Select track / clip slot | Tilt encoder left or right / up or down |
+| Select track in bank / change bank | B1–8 / page arrows |
+| Pan / volume across bank | SHIFT + tilt up / down, then K1–8. Hold SHIFT while turning for fine moves. |
+| Mute / solo track | MUTE or SOLO + corresponding screen button |
+| Undo / redo / quantize | SHIFT + pad 1 / 2 / 5 |
+
+**Clip launch needs a local check.** The [MK3 cheat sheet, Live side](https://docs.native-instruments.com/pdf-guides/maschine_278/MASCHINE_MK3_Cheat_Sheet_English_091018.pdf#page=1) shows plain push for start/stop. The [online host table](https://docs.native-instruments.com/online-guides/maschine-mk3-manual/en/basic-concepts#integration-with-ableton-live) gives SHIFT + push for start/stop in one row and plain push to launch, SHIFT + push to stop in another. In a scratch Set with all tracks unarmed and one disposable Session clip selected, try plain push from stopped. Check the slot indicator after the launch boundary. Try SHIFT + push while running and note the result. Use Live’s on-screen launch and stop controls until confirmed.
+
+## Practice
+
+A short adaptation of [Getting Started 2.8](https://docs.native-instruments.com/pdf-guides/maschine_2_8/MASCHINE_MK3_Getting_Started_English_2_8.pdf), chapters 4–11. Use an empty practice Project.
+
+1. Load a kit. Leave both +Patterns and +Routing off to keep the destination sequence and wiring ([Group loading](https://docs.native-instruments.com/online-guides/maschine-mk3-manual/en/browser#loading-groups-with-routing)). Record one bar, keeping the last beat sparse.
+2. Copy to a free Pattern slot. On the copy, **Double** repeats the content inside the same slot. The tutorial uses SHIFT + DUPLICATE (p. 69). The [online Pattern guide](https://docs.native-instruments.com/online-guides/maschine-mk3-manual/en/working-with-patterns-and-clips) uses PATTERN → select pad → B3 Double. Check for two populated bars, then change only the second ending.
+3. Add bass in another Group (pp. 80–99). Try a held note across the first kick and a short answer after the second. On the drums, hold one step and change its decay (pp. 118–119). Listen for a clearer bass entrance. [Arp and Note Repeat](https://docs.native-instruments.com/online-guides/maschine-mk3-manual/en/playing-on-the-controller#creating-arpeggios-and-repeated-notes) act on incoming pad gestures. Record the result to keep the notes.
+4. Build two Scenes, append both, and change only the second ending (pp. 124–148). Reopen and check that the first ending survived, the second differs, and the bass returns in time.
+
+### Online features beyond the 2.8 exercises
+
+- [Auto-Growing Pattern](https://docs.native-instruments.com/online-guides/maschine-mk3-manual/en/working-with-patterns-and-clips#using-auto-growing-pattern) captures a phrase of uncertain length. Check for Auto in Record Prepare. Choosing a fixed length disables growth for that Pattern.
+- [Song Clips](https://docs.native-instruments.com/online-guides/maschine-mk3-manual/en/working-with-patterns-and-clips#working-with-clips) can cover a Pattern in the same Group. Only the Clip sounds during overlap. For a one-time fill, keep any continuing hits in the Clip. PATTERN → B1 edits Patterns, B2 edits Clips. Check the target before clearing notes.
+- [Convert to Clips](https://docs.native-instruments.com/online-guides/maschine-mk3-manual/en/working-with-patterns-and-clips#converting-patterns-into-clips) on a copy when a passage needs independent edits. For a Scene, SHIFT + SCENE → K2 choose Scene → B3 Convert. For everything under the loop brace, hold SHIFT + RESTART → B3 Convert. Verify the range first.
+- [Auto Sampler](https://docs.native-instruments.com/online-guides/maschine-mk3-manual/en/sampling-and-sample-mapping#auto-sampler) captures a playable instrument. Test a small key range, set Sample longer than Note On to retain release, then choose note and velocity strides separately. Compare adjacent notes and soft/loud transitions before expanding. A larger stride reduces captures and increases the range each sample covers.
 
 ## Control
 
@@ -106,7 +140,7 @@ In the Audio plug-in, **Loop** runs while the Group has an active Pattern. **Gat
 [Routing, pp. 589–635](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=589) · [Studio procedure](../ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live)
 
 1. **Choose the sequencer.** For Live MIDI, start with an empty Maschine Scene. For Maschine Patterns silence duplicate Live clips. Test from a locator midway through the phrase. To move MIDI out, use Pattern Editor Group view for the kit or Keyboard for a single Sound. Check Output MIDI Channel and Transpose before dragging (pp. 576–580).
-2. **Map deliberately.** Group → Input → MIDI → Drumkit starts at C2 (48) in 2.8. Manual maps Start Note through Start + 15 to slots 1–16. The local Dusty setup uses Manual, Host, All, C1 (36), Thru off. Probe 36 kick, 37 snare, then 51 and 52 to test the upper boundary. Check the responding Sound, since an empty slot can be silent. For melody send a dedicated channel to a single Sound and test consecutive pitches. Change focus and repeat to detect accidental focus-dependent routing (pp. 618–620).
+2. **Map deliberately.** [Group → Input → MIDI](https://docs.native-instruments.com/online-guides/maschine-software-manual/en/audio-routing,-remote-control,-and-macro-controls#triggering-sounds-via-midi-notes) → Drumkit starts at C2 (48) in 2.8. Manual maps Start Note through Start + 15 to slots 1–16. The local Dusty setup uses Manual, Host, All, C1 (36), Thru off. Probe 36 kick, 37 snare, then 51 and 52 to test the upper boundary. Check the responding Sound, since an empty slot can be silent. For melody send a dedicated channel to a single Sound and test consecutive pitches. Change focus and repeat to detect accidental focus-dependent routing (pp. 618–620).
 3. **Separate control messages.** A Scene trigger can take priority over a Sound or Lock on the same channel. Give control changes their own channels. Lock slots 1–64 map to notes 0–63. Confirm whether the host displays programs from 0 or 1 (pp. 326–327, 620–623, 856–858).
 4. **Trace one dry path.** Start in stereo. If a kick needs its own processing, Sound → Output → Audio → Ext. 2. In Live receive the corresponding plug-in pair on an audio track, Monitor In. Mute the receiver and listen for a second dry kick. Check Aux returns separately. Direct output bypasses Group processing. Compare at matched level using the [format-specific output names](ni-routing.md#separate-maschine-outputs).
 5. **Separate apps.** Link shares phase and tempo across applications. Start playback independently. In 2.8 Link takes precedence over incoming MIDI Clock. A hosted instance already follows Live (pp. 112, 156–160).
