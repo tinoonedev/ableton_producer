@@ -133,3 +133,11 @@ Live 12.4.16 · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Bajo 07
 Track 5 plays Guitar and Bass’s Electric Bass Open at −5 dB into Pistas. For the demo mute 5 and activate 4. Keep 3 muted. The upright is now on 6, MultirodDry on 8 and the guide on 11. The source is `12 Bajo B.mid`. At its original MIDI pitches the rack played D at 36.8 Hz and missed B-flat. Transposed the new clip up 12 semitones and checked all six sounding pitches against the demo at bars 5–8 and 39–40. Verified all 64 starts, lengths and velocities, including the 300-tick final A, and the full 44 bars with looping off.
 
 I prefer the rounder attack and audible string release on “pie”. The bass steps forward a little in the verse. Six-second onset-aligned system captures from bar 5 measured −23.71 dBFS stereo RMS for the demo and −23.06 for the rack. From bar 39 they measured −22.58 and −22.69. Next in Live, compare the verse without the guide and check whether the bass needs a small level ride under “Guardé los pedazos”.
+
+## Fui yo · Banda 08 · 19 December 2026
+
+Live 12.4.16 · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Banda 08.als`. Saved from Bajo 07 and reopened at 110 BPM in 4/4. Left stopped at 5.1.1 with Voz seca unarmed. Track 11 is muted. Enable it for the melody cue. No vocal recorded, bounce made or artist decision.
+
+Track 5 volume moves from −5 to −6.5 dB for bars 5–12 and 21–28. Verified the four boundaries in the saved envelope, with MIDI, audio clip placement and sends preserved. Played the transitions at bars 13, 21 and 29 and the band return at 35. No sidechain changes.
+
+Six seconds from bar 5 measured −26.43 and −26.83 dBFS stereo RMS without the guide before and after the ride. Listening to both at matched RMS, I prefer the quieter second bass note between piano chords. The snare still marks the way into the next line. Next, start from bar 1 for the piano lead-in and try “Guardé los pedazos” on the last eighth of bar 5. Check the bass against the sung line before settling the level.
