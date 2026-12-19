@@ -12,7 +12,7 @@ Imagine a narrator who can’t bring himself to say goodbye. In one song, the ba
 
 You sing lead and make the final musical decisions. The producer works with you in Codex on original melodies, phrasing, harmony, parts, sounds and mixes. We can write drums and bass in Drumforge and Bassforge, play [Maschine instruments inside Live](ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live) or build a song from sounds we record ourselves. The first song can be recalled and checked with [the local studio tools](BUILD_PLAN.md#1-make-one-song-recallable).
 
-Explore the instrument vocabulary, [sidechain map](ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map) and [mix exercises based on your recordings](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice).
+Explore the instrument vocabulary and free writing exercises for [guitar](GUITAR.md), [bass](BASS.md) and [piano](PIANO.md). See the [sidechain map](ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map) and [mix exercises based on your recordings](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice).
 
 **Start with [the two takes](study/README.md)** · **Read the [producer instructions](AGENTS.md)** · **Open the [Live production playbook](ABLETON_PRODUCTION_PLAYBOOK.md)** · **Read [the build plan](BUILD_PLAN.md)** · **Try [a session in Codex](SESSION.md)**
 

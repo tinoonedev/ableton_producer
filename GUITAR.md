@@ -1,0 +1,72 @@
+# Writing guitar parts a player could perform
+
+Start with the end of the sung line. Do we want the guitar to interrupt, answer or leave the singer alone? Before picking a preset, sing the guitar rhythm with a separate sound for a ringing note, a muted scrape and a stop. If the rhythm already says something, try it on two strings.
+
+## First rehearsal · change only the release
+
+Original exercise in D minor, 4/4. Use 110 BPM if helpful. This is a proposal for practice, independent of any song. Standard tuning, no capo. String 1 is the thin high E. Pitches below are sounding pitches with middle C = MIDI 60.
+
+Fret **G string 7 and B string 6** with middle and index. These are D4 and F4 (62 and 65). Keep the pick inside those two strings. Rest the fretting index lightly against the high E to prevent sympathetic noise. The bass player has room to imply the root.
+
+| Count | Pick and fretting hand | A · clipped | B · lingering |
+|---|---|---|---|
+| 1 through 2 | Keep time in the air under the voice | Silence | Silence |
+| & of 2 | Upstroke from B to G | Stop on 3 | Stop on 3 |
+| 3 | Ease pressure, keep skin touching both strings | Silence | Silence |
+| & of 3 | Upstroke on the same pair | Stop on 4 | Ring through 4 |
+| & of 4 | Touch both strings before the next pickup | Still silent | Stop here |
+
+For a MIDI sketch, place F4 just ahead of D4 on each upstroke. Keep the two releases together. In B extend only the second pair by an eighth. Check the actual tail of the patch. Compare under the same vocal at matched level. Does the longer answer feel reluctant to let go, or does it cover the singer taking a breath? Keep silence as a third option.
+
+## Free study shelf
+
+Links lead to the free material or its publisher's download page. Some sites also sell extras. Study one example, close it and write a different phrase. Shared tabs are fingering suggestions. Check tuning, rhythm and part assignments against the record.
+
+| When the part needs work | Resource | Exercise for the next draft |
+|---|---|---|
+| Everything rings until the next chord | [Joe Gore · The End of the Note](https://www.premierguitar.com/lessons/joe-gores-the-subversive-guitarist-the-end-of-the-note) · printable notation | Start at examples 2 and 6. Write down when each sound stops. Try a silent rest where the pick had been brushing muted strings. |
+| A heavy riff has no accents | [Premier Guitar · How to Master Heavy Metal Rhythms](https://www.premierguitar.com/lessons/rock/master-heavy-metal-rhythms) | Keep the low root under the edge of the picking palm near the bridge. Add the fifth and lift the palm only for the accent. Then try the same rhythm clean. |
+| A syncopated part sounds stiff | [Premier Guitar · How to Play Funk Guitar](https://www.premierguitar.com/lessons/rhythm/how-to-play-funk-guitar) | Examples 4 and 9. Move the wrist in sixteenths. Choose which passes miss, which scratch and which sound a chord. |
+| The guitar crowds the piano | [Applied Guitar Theory · Spread Triads](https://appliedguitartheory.com/lessons/spread-triads/) · diagrams and tab | Lift the middle voice an octave. Locate the skipped string. Pluck individually or work out how to silence that string. |
+| Full chords overwhelm the singer | [FretJam · Double Stops](https://www.fretjam.com/guitar-double-stops.html) | Reduce a chord to two voices. Keep one stationary through the change. Compare neighbouring strings with a wider pair. |
+| The lead sounds like separate keystrokes | [JustinGuitar · String Bending](https://www.justinguitar.com/guitar-lessons/string-bending-technique-te-106) and [vibrato on bends](https://www.justinguitar.com/guitar-lessons/adding-vibrato-to-string-bends-bl-604) | Play the target fret first. Bend up to match it, settle, then introduce vibrato. Decide if the return should be audible. |
+| We need a structured method | [The Guitar Classroom · Beginning Guitar](https://www.theguitarclassroom.com/beginning-guitar-complete) · [book PDF](https://www.theguitarclassroom.com/uploads/6/6/7/2/66720013/beginning_book_1.pdf) | Follow an exercise with its audio, mark string changes and reproduce its picking motion with a new rhythm. |
+| The acoustic part needs independence | [Bradford Werner · Classical Guitar Method Vol. 1](https://www.thisisclassicalguitar.com/free-classical-guitar-method-book-pdf/) · free 102-page PDF | Practise separate thumb and finger attacks. Hold a treble note across a bass change, then reverse the roles. |
+| We need longer examples | [Carcassi · 25 Études Op. 60](https://imslp.org/wiki/Etudes%2C_Op.60_%28Carcassi%2C_Matteo%29) · scores and [tab edition](https://s9.imslp.org/files/imglnks/usimg/5/58/IMSLP680383-PMLP3629-Carcassi_Op.60_tab.pdf) | Trace one upper melody through the moving accompaniment. Mark the fingers that must stay down. |
+| We want to see a whole tune on one guitar | [Guitar Downunder · fingerstyle tabs](https://www.guitardownunder.com/fingerstyle.php) | Pick a familiar traditional tune. Play only its bass and highest notes. Restore one inner note where it clarifies the harmony. |
+
+### Three tabs for our reference listening
+
+- [Patricio Rey · Ji Ji Ji](https://acordes.lacuerda.net/patricio_rey/ji_ji_ji.shtml) — Clap the entrances against the bass. Where can a short reply create urgency without adding another continuous rhythm?
+- [Pearl Jam · Black](https://www.songsterr.com/a/wsa/pearl-jam-black-tab-s15712) — Map the distance from each vocal ending to the next guitar response. Try a longer wait under a new lyric.
+- [Audioslave · Like a Stone, solo](https://www.songsterr.com/a/wsa/audioslave-like-a-stone-solo-tab-s1859t4) — The part is labelled for a Whammy effect. Separate fretted movement from processed pitch before judging reach.
+
+### Real performance data for AstroStudio
+
+[GuitarSet](https://guitarset.weebly.com/) pairs acoustic performances with separate string recordings, pitch contours, string and fret annotations, chords and beats. For a future comparison, choose one accompaniment excerpt. Mark the order of string attacks, how long common tones survive and how often the player skips the bass. Compare our own sketch with those observations. Check annotations by ear. Acoustic measurements alone cannot tell us how a distorted electric part should decay. Check the dataset licence before incorporating data in software.
+
+## Reading the local blues scan
+
+The user-supplied `blues-guitar-101-blues-licks-you-must-know.pdf` starts at printed page 6. Use PDF page numbers below. These are selected visual checks from the 36-page scan. Keep the book local and use its analytical ideas for original material.
+
+| PDF page | What to look for | Transfer to a new part |
+|---|---|---|
+| 1 | The analysis legend separates the job of a pitch from the shape of a phrase. | Label one target, its approach and the response. A repeated figure can ask twice before it resolves. |
+| 2–3 | Examples 1–5 place chord symbols and scale choices above rhythm and tab. | Cover the tab, clap the pickups and rests, then choose a new destination on the next chord. |
+| 18 | Examples 46–49 show bends, vibrato and a turnaround. Look at the D minor pentatonic heading over D7 in 46. | Decide whether the minor third rubs against a major third or belongs to the underlying minor chord. The same fret can mean either. |
+| 27 | A Dorian and D major pentatonic examples sit on the same page. | Compare the available pitches with the underlying chords. Try a shared tone as the link between phrases. |
+| 35–36 | Tuning instructions change between examples. The last page marks a slow 12/8 turnaround. | Reset tuning before reading fret numbers. Count four groups of three and choose which subdivision leads back to beat one. |
+
+## Two more original sketches
+
+**Keep the top note while the bass changes.** In standard tuning, read these shapes from low E to high E. An x means omit the string. Play one bar each of Dm **xxx765**, B♭maj7 **xxx765** over a B♭ bass, F **xxx565** over F bass, then Am **xxx555** over A bass. The guitar voices are D–F–A, D–F–A, C–F–A and C–E–A. The first change belongs entirely to the bass. Keep A on string 1 fret 5 with the index. Use ring and middle for 7 and 6, then flatten the index across the top three strings as the others lift. For a continuous A, plant the small barre from the start. Try letting the upper note outlive the lower pair.
+
+**Answer with one attack.** Over Dm, after the last sung consonant, pick C4 on string 2 fret 1 with the index. Hammer to D4 on fret 3 with the ring finger an eighth later. Hold for a quarter and damp. Compare with a slide from fret 1 to 3 using one finger. The hammer gives the destination a second impact. The slide exposes the journey. Leave the next pickup clear.
+
+## Before committing a guitar take
+
+1. Write tuning, capo, sounding pitches, strings and frets. Standard open strings 6→1 are MIDI 40, 45, 50, 55, 59, 64. Add the fret number for standard tuning without a capo. Confirm the patch's actual octave separately.
+2. Sketch the fretting hand through the transition. A new fret on a string ends its previous ordinary note. Count fingers, barres and time to shift. Check whether a sustained note survives the move.
+3. Name the attack and the stop. A palm-muted pitched note, a dead-string scratch and a silent rest need different playback. Releasing fret pressure alone cannot stop an open string.
+4. Choose the playback method. For a pattern instrument, audition the built-in strokes and releases before adding offsets. For individual notes, verify same-string legato, pitch range and mute mapping on the loaded patch. If a bend moves a held neighbour too, isolate the bent voice or use a supported per-note articulation.
+5. Play the transition at tempo with voice, bass and drums. Compare a single change at matched level. Record what was actually heard and leave the final choice with the singer.
