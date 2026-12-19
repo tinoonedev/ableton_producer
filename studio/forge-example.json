@@ -1,0 +1,34 @@
+{
+  "title": "Out Loud",
+  "brief": "Someone finally speaks after holding back. Let the pickup escape the kick in the first chorus.",
+  "bpm": 104,
+  "seed": 2903,
+  "style": "alternative-rock",
+  "sections": [
+    {"id":"intro","type":"Intro","bars":4,"energy":24,"chords":"Am | Am | Fmaj7 | Fmaj7"},
+    {"id":"verse","type":"Verse","bars":8,"energy":40,"chords":"Am | Em | Fmaj7 | C/E"},
+    {"id":"rise","type":"Pre-chorus","bars":4,"energy":62,"chords":"Dm | Em | F | G","fill":true},
+    {"id":"say","type":"Chorus","bars":8,"energy":78,"chords":"Fmaj7 | C | Am | G",
+      "agreement":{
+        "take":"hook",
+        "exchange":[
+          ["drums","Simón, share 0 and 8 (ticks 0,1920), leave 6 (1440) to kick, take step 10 (2400) solo if needed."],
+          ["bass","I propose we hit 0 and 8 together. Leave 6 (tick 1440) to bass alone as a short fifth pulling us into beat 3."],
+          ["drums","Final GM 36 only steps [0,8] each bar, omit 6,10 and beat 4."],
+          ["bass","Index–middle–index, damp before both snares."]
+        ],
+        "kick":[0,8],
+        "bass":[
+          [[0,840,29,105],[1440,1740,36,76],[1920,2700,29,98]],
+          [[0,840,36,105],[1440,1740,43,76],[1920,2700,36,98]],
+          [[0,840,33,105],[1440,1740,40,76],[1920,2700,33,98]],
+          [[0,840,31,105],[1440,1740,38,76],[1920,2700,31,98]]
+        ]
+      }
+    },
+    {"id":"verse2","type":"Verse","bars":8,"energy":51,"chords":"Am | Em | Fmaj7 | C/E","link":"verse"},
+    {"id":"bridge","type":"Bridge","bars":8,"energy":35,"chords":"Dm | Am | F | E7","fill":true},
+    {"id":"return","type":"Final chorus","bars":8,"energy":91,"chords":"Fmaj7 | C | Am | G","link":"say"},
+    {"id":"outro","type":"Outro","bars":4,"energy":26,"chords":"Fmaj7 | C | Am | Am"}
+  ]
+}

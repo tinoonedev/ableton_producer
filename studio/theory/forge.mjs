@@ -21,7 +21,7 @@ function between(code,start,end) {
   return code.slice(a,b)
 }
 
-function bassRuntime() {
+export function bassRuntime() {
   const sources = ['midi','music','performance','composer','audio'].map(name => read(join(bassDir,name+'.js')))
   const actions = read(join(bassDir,'actions.js'))
   return runInNewContext([
@@ -30,7 +30,7 @@ function bassRuntime() {
     between(actions,'function validGroup(', 'function addTakes('),
     between(actions,'function midiFor(', 'function exportFiles('),
     `let project
-    ;({section, roster, defaultRig, exportSong(json) {
+    ;({section, roster, defaultRig, generate, exportSong(json) {
       project = validate(JSON.parse(json))
       return midiFor(project.sections.map(s=>({s,t:active(s)})),project.rig)
     }})`
@@ -62,7 +62,9 @@ export function bassProject(key, events) {
     tempos:[{tick:0,bpm:110}],guides:{},rig:{...api.defaultRig,profile:2,offset:0}})
 }
 
-export function exportProject(role, project) {
+export function exportProject(role, project, clock = {
+  bpm:110, end:30720, sections:[{start:0,meter:'4/4'}]
+}) {
   const core = forgeCore()
   const json = JSON.stringify(project)
   let midi
@@ -75,9 +77,20 @@ export function exportProject(role, project) {
     midi = bassRuntime().exportSong(json)
   }
   const clip = core.parseMidiFile(midi)
-  check(clip.sourcePpq === 960 && clip.endTick === 30720 && clip.tempos.length === 1 &&
-    Math.abs(clip.tempos[0].bpm-110) < .001 && clip.meters.length === 1 &&
-    clip.meters[0].numerator === 4 && clip.meters[0].denominator === 4,'Unexpected Forge clock')
+  check(clip.sourcePpq === 960 && clip.endTick === clock.end && clip.tempos.length === 1 &&
+    clip.tempos[0].tick === 0 && Math.abs(clip.tempos[0].bpm-clock.bpm) < .001,'Unexpected Forge clock')
+  const expected = new Map(clock.sections.map(s=>[s.start,s.meter]))
+  const changes = new Map()
+  for (const m of clip.meters) {
+    const meter = m.numerator+'/'+m.denominator
+    check(expected.get(m.tick) === meter,'Unexpected Forge meter at '+m.tick)
+    changes.set(m.tick,meter)
+  }
+  let active
+  for (const [tick,meter] of expected) {
+    active = changes.get(tick) ?? active
+    check(active === meter,'Missing Forge meter at '+tick)
+  }
   return { bytes:Buffer.from(midi), notes:clip.tracks.flatMap(t => t.notes) }
 }
 
