@@ -139,7 +139,7 @@ Counts of selected extensions on disk, including variations. Samples inside cont
 | ~/Music/Ableton/Factory Packs/String Quartet by Spitfire Audio | 50 alc, 20 adg, 9 aif, 3 amxd |
 | ~/Music/Ableton/Factory Packs/Upright Piano by Spitfire Audio | 50 alc, 5 aif, 3 amxd, 1 adg |
 | ~/Music/Ableton/Factory Packs/Voice Box | 1106 aif, 138 adg, 113 alc |
-| ~/Music/Ableton/User Library | 5 adg, 4 adv, 3 amxd, 2 aupreset |
+| ~/Music/Ableton/User Library | 5 adg, 4 adv, 3 amxd, 33 aupreset |
 | ~/Desktop/Loops | 8402 wav, 108 mid, 10 pdf |
 | /Users/Shared/Abbey Road 70s Drummer Library | 2000 mid, 4 nki, 1 pdf |
 | /Users/Shared/Acoustic Drums Library | 160 wav |

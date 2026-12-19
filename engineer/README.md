@@ -2,7 +2,7 @@
 
 Start with the sound the passage needs. Search the [inventory](inventory.md) for the exact browser spelling and format, then consult [instruments and libraries](instruments.md), [effects and routing](mix.md) and the [listening log](lab.md). Preserve the plug-in format of existing Sets. Choose by playing the actual phrase, including its pickup and the silence after it.
 
-See [Lab 02 operating notes](six-additions.md) for Picked Nylon, Vintage Organs, String Quartet, Granulator III, MIDI Tools and PitchLoop89. For new Kontakt sounds use the [tested AU workflow and MIDI maps](kontakt.md).
+See [Lab 02 operating notes](six-additions.md) for Picked Nylon, Vintage Organs, String Quartet, Granulator III, MIDI Tools and PitchLoop89. For Kontakt use the [AU workflow and playing guide](kontakt.md) and [31 replayed Lab 04 tracks](lab.md#engineer-lab-04). The private patch index is `artist/studio/kontakt-previews.tsv`.
 
 ## Owned collections available on demand
 
@@ -31,8 +31,8 @@ Search a basename in Live with Cmd F. Look inside the host for NKI (Kontakt), EN
 
 - **Indexed** means Live lists the name in its local browser database. **On disk** means the file or bundle exists. Neither establishes licensing, complete content, correct audio or recall.
 - **Guide** entries suggest operating steps and tests. Links point to vendor documentation. **Played** and **reopened** apply only to the combinations recorded in the log. Song choices stay local.
-- The 19 December 2026 snapshot covers Live 12.4.17 Suite, 55 distinct vendor/name/role rows (including Apple and alternate names), 88 built-in entries including Max shells, Core Library and 20 installed factory packs. Variants share code and sounds. There are 64,687 selected paths, including manuals, presets and samples. Opaque sample containers and internal plug-in browsers have no exhaustive patch listing here.
-- The Loops place has 34 collections, 8,402 WAVs and 108 MIDI files. Search by musician, instrument, BPM and key. The User Library includes nine rack/device presets, two Kontakt AU presets and three Producer Pal Max devices. The bridge was unavailable in the lab. Live’s own browser worked. Keep bridge settings intact.
+- The 19 December 2026 snapshot covers Live 12.4.17 Suite, 55 distinct vendor/name/role rows (including Apple and alternate names), 88 built-in entries including Max shells, Core Library and 20 installed factory packs. Variants share code and sounds. There are 64,718 selected paths, including manuals, presets and samples. Opaque sample containers and internal plug-in browsers have no exhaustive patch listing here.
+- The Loops place has 34 collections, 8,402 WAVs and 108 MIDI files. Search by musician, instrument, BPM and key. The User Library includes nine rack/device presets, 33 Kontakt AU presets and three Producer Pal Max devices. The bridge was unavailable in the lab. Live’s own browser worked. Keep bridge settings intact.
 
 ## Maintain the notebook
 

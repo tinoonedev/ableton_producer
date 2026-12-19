@@ -1,5 +1,20 @@
 # Listening and calibration log
 
+## Engineer Lab 04
+
+**19 December 2026 · Kontakt 8.15.2 AU in Live 12.4.17 Suite.** [Performance and tuning notes](kontakt.md#lab-04-playing-guide). Open the lettered Sets in `~/Music/AstroStudio/Engineer Lab 01 - Wavetable Raum Project/`. The unlettered Kontakt palette is the scratch source. Four new comparisons use the existing lab's MIDI tracks with single AU states and editable Arrangement clips. No song edits, artist approvals, sidechain changes or bounces.
+
+Play from 1.1.1 at 120 BPM in 4/4. Each entry starts two bars after the last, one track at a time. Allow for overlapping tails. Signal goes to Main 1/2. Track faders at −5.19 dB, Main at unity. Returns stayed silent. Heard the first passes through computer audio. Saved in Live, reopened every Set and replayed all 31 tracks. Values below are Live track peaks in dB on replay, in order. The closed B–D files subsequently received only opening view or transport adjustments, checked against the saved data.
+
+| Set | Bars 1 / 3 | Bars 5 / 7 | Bars 9 / 11 | Bars 13 / 15 |
+|---|---|---|---|---|
+| 04A · Bass and electrics, Melody then pattern | Prime Bass −17.9 / −13.5 | Electric Mint −14.7 / −15.8 | Electric Ruby Deluxe −10.8 / −11.9 | Electric Storm Deluxe −19.0 / −19.1 |
+| 04B · Acoustics and kits | Strummed Acoustic −14.1 / SA2 six −22.4 | SA2 twelve −15.9 / Picked Nylon −15.6 | Open Full −7.0 / Tight Full −12.8 | Open Lite −6.6 / Tight Lite −13.8 |
+| 04C · Piano and tonewheels | Piano Uno −19.9 / Bright −18.8 | Dark −19.6 / Concert −19.3 | Celestial −20.3 / Outer Space −22.6 | C3 −18.7 / M3 −19.0 |
+| 04D · Hypha and transistors | Colourful Bass −11.0 / Atlantis −19.0 | Chimes −14.1 / Bare Minimum −12.2 | Bird Song −10.1 / Continental −26.3 | Compact −20.3 / spare |
+
+Bare Minimum first peaked at −9.13 dB. All other first-pass peaks were within 0.5 dB of replay. Use these for headroom. Match by ear on the same musical passage before choosing. Next test Storm with the amp bypassed and a clean single string before translating a bass or guitar line.
+
 ## Engineer Lab 03
 
 **19 December 2026 · played after a full restart.** Live 12.4.17 Suite, Kontakt 8.15.2 AU, 120 BPM, 4/4. Open `~/Music/AstroStudio/Engineer Lab 01 - Wavetable Raum Project/Engineer Lab 03 - Kontakt control.als`. Tracks 7 and 8 each feed Main 1/2. Launch individual clips. Scenes 1 and 2 also contain earlier lab parts. See [preset workflow and MIDI maps](kontakt.md).
