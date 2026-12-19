@@ -4,6 +4,8 @@ Start with the sound the passage needs. Search the [inventory](inventory.md) for
 
 See [Lab 02 operating notes](six-additions.md) for Picked Nylon, Vintage Organs, String Quartet, Granulator III, MIDI Tools and PitchLoop89. For Kontakt use the [AU workflow and playing guide](kontakt.md) and [31 replayed Lab 04 tracks](lab.md#engineer-lab-04). The private patch index is `artist/studio/kontakt-previews.tsv`.
 
+For Maschine hardware, use the [MK3 controller and sampling guide](maschine-mk3.md) based on the 2.8 manual. Check the local routing tests for Maschine 3 in Live.
+
 For the other eight NI products use the [Native Instruments tuning guide](native-instruments.md) and [Lab 05 recall results](lab.md#engineer-lab-05). See [Massive X in Kontrol, Maschine outputs and formats](ni-routing.md) and [Lab 06](lab.md#engineer-lab-06) for the follow-up. Search the local browser index in `artist/studio/ni-plugins.tsv`.
 
 See [Lab 08](lab08.md) for eight MixBox modules, chord detection errors and Ozone assistant comparisons on recorded music.
