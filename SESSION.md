@@ -287,3 +287,7 @@ Saved and loaded `songs/AstroPolaris MIDI/Mareas/Cable - Demo 01 Project/Cable -
 13 Arrangement envelopes at bars 21–28, 45–52 and 65–80. Prime down 1 dB. Drum A send rises from −27 to −21/−20/−19 dB, easing off before transitions. On the stereo kit, relax the 320 Hz cut at MIDI snare hits and lift 8.5 kHz after crashes. Wider opposing keyboard pans and more Chorus-Ensemble wet signal. Atlantis up 1.5 dB at 73, B3 drive 8→11 dB with output compensation and a fader lift into 77. Main untouched.
 
 Heard the gap into 21, the exposed pulse at 53 and the clearer synth reply at 73. Verified bridge mixer reset and saved envelope bounds. Short Live capture around 76–77 lost 0.18 dB RMS in mono. Stopped at 1. Next check 73–80 under the vocal before committing to the B3 lift.
+
+## Cable · Vintage 07 listening pass · 20 December 2026
+
+Compared 24 kHz Live playback with the Vintage 06 Main WAV at matched loudness. I prefer 07 for the fuller backbeat at 21 and 45. The bass still carries the hook. Bars 73–80 lost about 0.22 dB RMS in mono. The keyboard lift adds colour but the drum fill at 69 still draws more attention. Try the lead over 73–80 before deciding on the B3 level. No singer approval, Set edits or new bounce.
