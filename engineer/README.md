@@ -4,6 +4,8 @@ Start with the sound the passage needs. Search the [inventory](inventory.md) for
 
 ## Owned collections available on demand
 
+Consult the [download shortlist and Live Packs](downloads.md) and [Komplete 26 Ultimate register](komplete.md) for candidates. Recheck the local inventory and current needs before installing.
+
 Tino owns **Ableton Live 12 Suite** and **Komplete 26 Ultimate**. He authorizes downloading and installing any included Pack or instrument that serves the music. Consider both catalogs even when a sound is absent from the local index. This permission covers included content only. Ownership comes from Tino. Confirm each title in his account before installing.
 
 1. Name the musical job and what the candidate could add. For example, a bowed line that swells through a chord change may benefit from recorded legato transitions. Compare that possibility with the instruments already here.
