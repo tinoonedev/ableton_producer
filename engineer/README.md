@@ -6,6 +6,8 @@ See [Lab 02 operating notes](six-additions.md) for Picked Nylon, Vintage Organs,
 
 For the other eight NI products use the [Native Instruments tuning guide](native-instruments.md) and [Lab 05 recall results](lab.md#engineer-lab-05). See [Massive X in Kontrol, Maschine outputs and formats](ni-routing.md) and [Lab 06](lab.md#engineer-lab-06) for the follow-up. Search the local browser index in `artist/studio/ni-plugins.tsv`.
 
+For chord detection, comparing changes under a vocal and capturing editable MIDI, see the [Scaler 3 writing guide](scaler-3.md).
+
 For IK, Scaler, iZotope and Omnisphere, check the [third-party tuning guide](third-party.md) and [Lab 07](lab.md#engineer-lab-07). Use 07A for IK and Scaler 2, 07C for iZotope and 07E for the newer Scaler tools. The local index `artist/studio/ik-presets.tsv` covers 534 AmpliTube 5 presets, 280 MODO BASS 2 presets and 490 MixBox racks plus 519 individual effects. Check the loaded modules and licensing before relying on a preset.
 
 ## Choose by ear
