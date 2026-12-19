@@ -245,3 +245,11 @@ Tino chose 118 BPM, warm physical groove with subtle dark movement. This 16-bar 
 60 of 62 kicks share a bass onset. Two early pickups remain. Ruby enters at 5, B3, Atlantis and reversed Ruby at 9. In Live the break made bar 13 land clearly. Trimmed bass 1 dB for the kick and heard the loop resolve. Kontakt AU slot warnings during printing. Six audio channels with EQ, compression and saturation, five silent MIDI tracks, 345 performance notes, all 17 clip paths verified. Kick ducking printed into bass. Mint absent.
 
 Same folder, `Cable - 118 Ensayo 04.wav` is Live Main, 48 kHz stereo 24-bit, 1,562,034 frames. `Cable - 118 Ensayo 04 Mix.wav` adds gain and peak limiting for comparison with Pulso 03 Mix, −17.53 LUFS, −1.64 dBTP estimated. Next, loop 9–16 into 1 in Live and decide whether the chorus needs more lift before expanding.
+
+## Cable · Demo 05 · 19 December 2026
+
+Tino liked the 04 groove and requested a harder chorus in a full demo. Preserved 04 with Live Save As to `Cable - 118 Base 05.als`. New `Cable - 118 Demo 05.als` in `songs/AstroPolaris MIDI/Mareas/Cable - Demo 01 Project/`. Room `cable-118-chorus` r01. In the matched sketch, the doubled G and A picked up momentum. Ruby releases before those extra hits. 319 exact kick and bass attacks and eight 16 ms bass leads. A♯ leads to B, F♯ repeats into G.
+
+Choruses at 21, 45 and 65, floor tom bridge at 53 and sustained Ruby variation at 73. New Kontakt prints under `Samples/Imported/Cable 05 *.wav`, with slot warnings during rendering. Six audio tracks with Live effects, kick dip printed into bass, five silent MIDI tracks. Verified all 1,998 performance notes and 105 audio references. The full arrangement still awaits Tino’s verdict.
+
+Tino requested English throughout. Verified English locators, clip labels and channels in Demo 05. Keep future names in English. Live Main `Cable - 118 Demo 05.wav` and listening copy `Cable - 118 Demo 05 Mix.wav` in the same folder. 48 kHz stereo 24-bit, 2:55.42. Listening copy −17.67 LUFS, estimated −1.47 dBTP. Heard the break, harder chorus and ending. Next, try a vocal over bars 17–28 to test the space between guitar strokes.
