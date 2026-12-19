@@ -279,3 +279,11 @@ Saved AstroPolaris - Hipnosis 96 - D-M in Scaler 3 User presets. ABC untouched. 
 Heard the instrumental in Live. Existing 48 kHz Vintage 06 Main WAV measured −23.3 LUFS integrated and about −5.3 dBTP. Mono preserved the bass figure. At matched loudness against Aomame 3:16, Cable keeps the bass in front through the chorus. I prefer the handoff to Atlantis at bar 53.
 
 Keep the dry opening and bridge. In a new revision, try a 1.5 dB lift on one Atlantis reply at bar 73 and check against the sung line. No singer decision, Set edit or new bounce.
+
+## Cable · Vintage 07
+
+Saved and loaded `songs/AstroPolaris MIDI/Mareas/Cable - Demo 01 Project/Cable - 118 Vintage 07.als` in Live 12.4.17. Tino requested the review moves. Mix choice pending. Vintage 06 and its prints remain intact. No new bounce.
+
+13 Arrangement envelopes at bars 21–28, 45–52 and 65–80. Prime down 1 dB. Drum A send rises from −27 to −21/−20/−19 dB, easing off before transitions. On the stereo kit, relax the 320 Hz cut at MIDI snare hits and lift 8.5 kHz after crashes. Wider opposing keyboard pans and more Chorus-Ensemble wet signal. Atlantis up 1.5 dB at 73, B3 drive 8→11 dB with output compensation and a fader lift into 77. Main untouched.
+
+Heard the gap into 21, the exposed pulse at 53 and the clearer synth reply at 73. Verified bridge mixer reset and saved envelope bounds. Short Live capture around 76–77 lost 0.18 dB RMS in mono. Stopped at 1. Next check 73–80 under the vocal before committing to the B3 lift.
