@@ -79,3 +79,12 @@ Live 12.4.16 reopened the new Set at 110 BPM in 4/4. The six locators mark bars 
 Played both guides across bars 32–33. The piano figure cues the return. Without it the held note stands alone before “Fui yo”. Try the exposed version first with the singer. Does the entrance still feel natural? No artist choice, vocal take or new bounce. Preserved pending edits from the previously open Set separately as `~/Music/AstroStudio/AstroStudio Lab 01 Project/T05 Bass Comparison 02 - Preserved.als`.
 
 CoreAudio showed No Device for input, only the MacBook Pro microphone available, MacBook Pro Speakers for output, 44.1 kHz and 512 samples. Settings unchanged. Voz seca is unarmed, Ext. In 1, Monitor Off, routed to Main. When the singer is ready, Save As Ensayo 02, confirm the intended mic and headphones, check mono signal and gain, then try one dry pass over track 5 from bar 29.
+
+## Fui yo · Pistas 02 · 19 December 2026
+
+Live 12.4.16 · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Pistas 02.als` · 110 BPM · 4/4. Saved separately and reopened. Ensayo 01 retained its checksum. Left stopped at 1.1.1 with the six section markers intact. No vocal recorded, audio settings changed or new bounce made.
+
+- **Pistas** routes bass, drums, one piano and the instrumental guide to Main. Tracks 5 and 6 are alternatives. Track 6 leaves “mí” exposed and is active for rehearsal. Track 5 plays the rising reply. Mute track 7 for a guide-free pass. Keep the four stereo mixes in **Referencias** muted when playing Pistas.
+- **MIDI editable** holds five muted clips with no instruments or output. Live initially ended bass and drums at bar 41. Restored the final four bars of silence and disabled looping on all five. Verified all 821 saved notes against the score at 960 PPQ for pitch, onset, duration and velocity. All five clips span bars 1–44. The five individual and four reference WAVs start together, unwarped, and include the one-second tail.
+- Compared Pistas with the matching stereo guide across bars 12–13. Four seconds of onset-aligned 24 kHz system playback measured 0.9988 correlation and less than 0.001 dB RMS difference. This checks the passage only. Auditioned both piano parts across bars 32–33. The exposed version leaves a clear held note before the return. The reply gives a stronger cue. Neither is approved.
+- Next in Live, save a new revision before edits. Try a single bass release adjustment with drums fixed. Leave Voz seca unarmed until the singer is ready and the intended input is confirmed.

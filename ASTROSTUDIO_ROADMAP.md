@@ -135,7 +135,7 @@ Run `node studio.mjs stems fui-yo` after `node studio.mjs arrange fui-yo --audio
 
 - Start every WAV at 1.1.1, 110 BPM, 4/4, Warp off, centered at unity. Use bass and drums plus **one** piano file. Choose `keys.wav` for the three-note reply or `space.wav` for the exposed vowel. Add `guide.wav` for the instrumental melody. Mute the stereo rehearsal mixes when playing these tracks.
 - The five MIDI files match the score through bar 44. Bass uses sounding pitches. Its WAV contains the original Live print in bars 5–12 and synthesized bass elsewhere. Each stereo float32 WAV spans 4,656,000 frames at 48 kHz including a one-second tail. No normalization, limiting or dither was applied to the individual exports.
-- The [renderer](workers/audio/stems.py) checks all four combinations against the T09 stereo files. The largest measured absolute sample error was 2.98 × 10⁻⁸ of full scale. A second render matched every file hash, and recall rejected an altered test copy. The manifest lists the combinations and source hashes. See `qc.json` for peaks and residuals. The separate tracks still need a Live playback check in a new revision.
+- The [renderer](workers/audio/stems.py) checks all four combinations against the T09 stereo files. The largest measured absolute sample error was 2.98 × 10⁻⁸ of full scale. A second render matched every file hash, and recall rejected an altered test copy. The manifest lists the combinations and source hashes. See `qc.json` for peaks and residuals. The [Pistas 02 playback check](SESSION.md#fui-yo--pistas-02--19-december-2026) verified the saved MIDI, compared the separate tracks with a stereo reference across bars 12–13 and auditioned both piano parts at the bridge.
 
 ### Six-genre evaluation set
 
