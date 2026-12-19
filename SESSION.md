@@ -117,3 +117,11 @@ Live 12.4.16 reopened `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - S
 Toggle **A Sala bateria** off for dry or on for room. Only track 6 feeds this post-fader return at 0 dB. Live Reverb is fully wet with both input cuts on, 9 ms predelay, size 38, 480 ms decay, Reflect +4 dB, Diffuse 0 dB and chorus off. Verified the drum signal in solo and restored full playback. All paths remain independent of sidechain triggers.
 
 The first −10 dB send was hard to hear. I prefer the stronger reflections for the slight space behind the snare while the pause before “Hoy” stays clear. Six onset-aligned seconds from bar 39 measured −22.37 dBFS stereo RMS in both versions and −22.50 dBFS folded to mono on 24 kHz system captures. This checks the guide mix only. Next in Live, compare the snare under “Fue el silencio” from bar 35 with the guide muted before deciding whether to keep the room.
+
+## Fui yo · Bateria 06 · 19 December 2026
+
+Live 12.4.16 · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Bateria 06.als`. Saved separately, reopened and played bars 35–41. Left stopped at 35.1.1 with Voz seca unarmed. Sala 05 retained its checksum. No new bounce, vocal take or singer approval.
+
+Track 7 plays Session Drums Studio’s Kit-MultirodDry at +0.4 dB. For the original acoustic one-shots mute 7 and activate 6. Use one at a time. Both route to Pistas and send to A Sala bateria at 0 dB. The guide is now track 10. Verified all 364 pitches, starts, lengths and velocities against the archived MIDI, with looping off for all 44 bars. Bass B and upright are unchanged.
+
+I favor the softer snare on “Fue el silencio”. The closed hat recedes, making the last pulse into “Hoy” less explicit. Six onset-aligned seconds of system playback from bar 39 measured −22.38 and −22.58 dBFS stereo RMS for original and multirod, −22.50 and −22.71 folded to mono. Next in Live, mute the guide and compare whether the quieter hat still cues “y comí de pie”.
