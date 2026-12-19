@@ -2,6 +2,14 @@
 
 Start with the sound the passage needs. Search the [inventory](inventory.md) for the exact browser spelling and format, then consult [instruments and libraries](instruments.md), [effects and routing](mix.md) and the [listening log](lab.md). Preserve the plug-in format of existing Sets. Choose by playing the actual phrase, including its pickup and the silence after it.
 
+## Owned collections available on demand
+
+Tino owns **Ableton Live 12 Suite** and **Komplete 26 Ultimate**. He authorizes downloading and installing any included Pack or instrument that serves the music. Consider both catalogs even when a sound is absent from the local index. This permission covers included content only. Ownership comes from Tino. Confirm each title in his account before installing.
+
+1. Name the musical job and what the candidate could add. For example, a bowed line that swells through a chord change may benefit from recorded legato transitions. Compare that possibility with the instruments already here.
+2. When there is a concrete benefit, use Live’s Packs browser or Native Access. Check compatibility, download and installed sizes, free space and the configured destination. Keep existing libraries and working plug-in versions in place.
+3. Verify the new content appears in Live or its host, then update the inventory and private index. Play the intended phrase, save and reopen the working revision, and record what actually worked in the listening log. Track any incomplete download or missing samples separately.
+
 ## Find a sound on this Mac
 
 The private index lives under `artist/studio/` on the studio Mac. From the project root try these read-only searches.
