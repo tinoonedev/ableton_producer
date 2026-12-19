@@ -44,6 +44,7 @@ Let the story choose the players, the space and the form. Even a familiar voice 
 2. **The bass can take the lead.** Let it carry the tune for a moment while the guitar keeps time. Try a single held note if the scene needs stillness.
 3. **The room can tell the story.** Stretch a harmonic, breath or cymbal tail into the distance. A delay can be the hook. A sudden dry voice can bring the listener closer.
 4. **A return can change the meaning.** Try a familiar verse hook under the biggest lyric, a refrain that gets smaller, or an instrument answering a line the singer never finishes.
+5. **The groove can stay while the colours change.** Tino likes bringing hip-hop’s use of loops into rock. A verse or chorus can repeat a drum and bass figure while guitars, strings, brass or keys trade melodic replies. Keep the loop only where it serves the story.
 
 **A listening question** — What changed for the narrator, and which sound made you feel it? Protect that detail, even if it only happens once.
 
