@@ -187,3 +187,9 @@ Next in Live, test both keys, check Mix Bus mute and print one short wet throw. 
 [Guide and 3:4 exercise](engineer/polyrhythmic-indie.md). Live indexed the Suite template alongside both previous templates. Matching local backup under `artist/studio/templates/`. Checked 12 upper and 16 lower attacks over four bars, the separate 12-note Scale Lab, local Max and sample paths, arm states and Instrumentals send D envelope offline. The 132 BPM F minor sketch is a proposal. Kept Engineer Lab open. No template playback, recording, bounce or artist approval.
 
 Next, open a song copy, loop Sketch 4 then add Sketch 3. Check LFO movement, the Melissa sample, Low Shadow and the return mute test. Does the upper guitar stay distinct in mono?
+
+## Loop Garden · Maschine + Komplete · 19 December 2026
+
+[Scene and recording guide](engineer/loop-garden.md). Live indexed the new template. Private backup in `artist/studio/templates/`. Eight scenes, 20 MIDI clips and 166 notes. Verified the identical 03/04 performances with different Mint loop lengths. Auditioned scene 07 instrument states in an offline AU host and adjusted the kick, snare, hats, bass and Suitcase balance. All five source states and test events remained identical after the trim pass. Kontrol flagged a missing preset slot despite audible Suitcase playback.
+
+Kept Engineer Lab open. No Live recall, recorded take, delivery bounce or artist approval. Next check the split outputs, Suitcase, returns and prints in a song copy. Sing the same line over six bars each of Square and Slip.
