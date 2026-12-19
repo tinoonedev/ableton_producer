@@ -229,3 +229,11 @@ Tino selected Cable for exploration. No vocal or arrangement approval. Next mute
 Tino rejected the Mint pattern for crowding the other parts. Kept Mint and the already muted piano guide off. In `songs/AstroPolaris MIDI/Mareas/Cable - Demo 01 Project/`, Mezcla 02.als preserves the starting balance. Live quit loading an EQ experiment. Moved that test out of the project. Saved and reopened `Cable - Balance 02.als` with four separate EQ prints and editable clip trims and pans. Live 12.4.17 stopped at 1.1.1.
 
 Compared the intro and first return at matched level. I prefer B for the clearer bass articulation and Ruby notes after the gap. Kit −1.7 dB at 71 Hz, bass +2.1 at 680 Hz, Ruby −3.1 at 148 Hz, Atlantis −1.8 at 310 Hz. Heard bars 12–14 and the second return after recall. Kept existing bass ducking, no new sends. Offline listening copies `Cable - A Sin Mint.wav` and `Cable - B Mezcla 02.wav` use the same soft saturation and match within 0.04 LU. No mix approval yet. Next sing over bar 13 and check Ruby against the first vowel.
+
+## Cable · Pulso 03 · 19 December 2026
+
+Tino called Balance 02 plastic and asked for more drum drive, texture and individual processing. No approval of 03 yet. Saved Pulso 03 Base from Balance 02, then saved and reopened `Cable - Pulso 03.als` in `songs/AstroPolaris MIDI/Mareas/Cable - Demo 01 Project/`. Stopped operating when the open track list changed during playback. Later edits are outside this recall check.
+
+Verified 627 Abbey Road drum hits and 87 B3 notes against the new performances. Mint and guide muted in the saved pass. Kontakt AU slot warnings, both new prints audible. Six active audio tracks have Live EQ Eight, Compressor and Saturator. See Pulso 03.md for settings, room, delay and reverse swells. Heard the tom pickup into the ride after reopening. At matched level the snare carries the first verse more clearly, with less empty space for the vocal. Next try singing bars 9–16 with B3 on and off.
+
+`Cable - Pulso 03.wav` is Live Main at 48 kHz, 24-bit. One sample reached full scale at 73.67 s. The separate `Cable - Pulso 03 Mix.wav` adds offline gain and peak limiting, −17.57 LUFS and estimated −1.34 dBTP. Both are 93.66 s. Balance 02 listening copy measured −17.37 LUFS.
