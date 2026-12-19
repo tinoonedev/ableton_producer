@@ -209,3 +209,9 @@ Next open a copy of 05. Compare Interrupt and Wait under one spoken line, then c
 [Six templates and scene comparisons](engineer/templates-13-18.md). Live indexed all six. Installed files match the private copies in `artist/studio/templates/`. Checked MIDI and print routing offline. All 26 NI instrument instances produced audio in an independent AU host. Preset-slot and Maschine directory warnings remain. Engineer Lab left untouched. No in-Live playback or recall test, singer decision, recording or bounce.
 
 Next compare Filled and Missing in 14 with the same vocal pickup on beat four. Does the bass rest help the first word land?
+
+## Mareas · Ensayo 01 · 19 December 2026
+
+Tino picked Andén and Cable for exploration. No take chosen. Private `songs/AstroPolaris MIDI/Mareas/Ensayo 01/` holds Anden/anden AB.wav and Cable/cable AB.wav with paired four-track MIDI files. Eight bars each, A then B at 22.82 s and 16.61 s respectively. Synthesized rehearsal guides at −23 LUFS. Scores, player exchanges and guide-free A.wav and B.wav in `~/.astrostudio/sessions/band-mareas-{anden,cable}-turn/r01/`.
+
+Heard bars 3–5 with the source melodies. I favor Andén A at 88 for the guitar lingering over the D pedal’s release. Cable B at 123 drops beat four and leaves the D–B vocal clear over G. Both reinterpret the Scaler rhythm. Originals untouched. Next in Live, audition with Komplete, mute guide and sing across bar five. Does Cable’s pause keep the pulse in your body? No Set edits or instrument recall test.
