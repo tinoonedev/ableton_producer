@@ -181,3 +181,9 @@ Next in Live, open the template when the lab is free. Check return routing by mu
 [Template guide and bar map](engineer/piano-texture.md). Live indexed the new User Library template beside Rock Band Multitrack. Matching private backup in `artist/studio/templates/` keeps the Kontakt AU state local. Verified the two Lab 04C state buffers, room impulse path, seven locator/clip pairs, three automation targets, send exclusions and arm states offline. Left Engineer Lab open. No template recall, audition, recording, bounce or artist sound approval.
 
 Next in Live, test both keys, check Mix Bus mute and print one short wet throw. Compare the lift at bar 13 with guitar width fixed. Does the piano still carry the change?
+
+## Suite - Polyrhythmic Indie-Rock · 19 December 2026
+
+[Guide and 3:4 exercise](engineer/polyrhythmic-indie.md). Live indexed the Suite template alongside both previous templates. Matching local backup under `artist/studio/templates/`. Checked 12 upper and 16 lower attacks over four bars, the separate 12-note Scale Lab, local Max and sample paths, arm states and Instrumentals send D envelope offline. The 132 BPM F minor sketch is a proposal. Kept Engineer Lab open. No template playback, recording, bounce or artist approval.
+
+Next, open a song copy, loop Sketch 4 then add Sketch 3. Check LFO movement, the Melissa sample, Low Shadow and the return mute test. Does the upper guitar stay distinct in mono?
