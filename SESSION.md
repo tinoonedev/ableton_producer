@@ -141,3 +141,9 @@ Live 12.4.16 · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Banda 0
 Track 5 volume moves from −5 to −6.5 dB for bars 5–12 and 21–28. Verified the four boundaries in the saved envelope, with MIDI, audio clip placement and sends preserved. Played the transitions at bars 13, 21 and 29 and the band return at 35. No sidechain changes.
 
 Six seconds from bar 5 measured −26.43 and −26.83 dBFS stereo RMS without the guide before and after the ride. Listening to both at matched RMS, I prefer the quieter second bass note between piano chords. The snare still marks the way into the next line. Next, start from bar 1 for the piano lead-in and try “Guardé los pedazos” on the last eighth of bar 5. Check the bass against the sung line before settling the level.
+
+## Aomame · Guitar chart · 19 December 2026
+
+Prepared private `artist/listening/Aomame-guitar.pdf` and matching `.txt`. Checked low-note changes against the decoded stereo spectrum and inspected both PDF pages. Standard tuning, clipped grips over the descent and two short lead reductions are proposals. No isolated guitar, listening comparison, singer approval, Live edits or bounce. Next, play the opening grips against 0:04–0:18 with Warp off and check whether C should stay on the G string. The extended solo remains untranscribed.
+
+Saved Aomame-guitar-Em.pdf and .txt alongside the originals. Verified chord shapes and page layout. The break uses a full F#m barre to correct the source Gm diagram. Next, audition the descent with the reference pitched down 100 cents. No audio or Set changes.
