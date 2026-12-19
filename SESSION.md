@@ -88,3 +88,16 @@ Live 12.4.16 · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Pistas 
 - **MIDI editable** holds five muted clips with no instruments or output. Live initially ended bass and drums at bar 41. Restored the final four bars of silence and disabled looping on all five. Verified all 821 saved notes against the score at 960 PPQ for pitch, onset, duration and velocity. All five clips span bars 1–44. The five individual and four reference WAVs start together, unwarped, and include the one-second tail.
 - Compared Pistas with the matching stereo guide across bars 12–13. Four seconds of onset-aligned 24 kHz system playback measured 0.9988 correlation and less than 0.001 dB RMS difference. This checks the passage only. Auditioned both piano parts across bars 32–33. The exposed version leaves a clear held note before the return. The reply gives a stronger cue. Neither is approved.
 - Next in Live, save a new revision before edits. Try a single bass release adjustment with drums fixed. Leave Voz seca unarmed until the singer is ready and the intended input is confirmed.
+
+## Fui yo · Ritmo 03 · 19 December 2026
+
+Live 12.4.16 · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Ritmo 03.als`. Saved from Pistas 02 and reopened at 110 BPM in 4/4. The source checksum stayed unchanged. Verified the nine existing audio clip positions and Warp states and compared MIDI note events with Pistas 02. The song still occupies bars 1–44. **Exclude the tests after the coda from any song export.**
+
+Track 19 starts at bar 49 and compares bass. Track 20 starts at bar 65 and compares drums. Each plays bars 39–42 four times with the original partner, piano and instrumental melody. Both unwarped comparison WAVs are in the Live project. O is the original. A, B and C are shuffled independently for each instrument. Jump to the corresponding locator to hear the passage.
+
+| Part | O | A | B | C |
+|---|---:|---:|---:|---:|
+| Bajo | 49 | 53 | 57 | 61 |
+| Bat | 65 | 69 | 73 | 77 |
+
+Played the edited bar in all eight passes after reopening. The shorter bass leaves more of the guide vowel exposed. Moving the kick later adds a second accent before the coda. Which version lets “pie” finish naturally before “Hoy”? No artist choice or vocal recording. Left stopped at 49.1.1 with Voz seca unarmed. Next, hold the chosen bass fixed for the drum review in a new revision. The isolated WAV and MIDI alternatives, order and measurements are in `~/.astrostudio/sessions/fui-yo-players/r01/`.

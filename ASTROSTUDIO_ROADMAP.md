@@ -129,13 +129,19 @@ Store immutable revisions with explicit parents. Stage output in a fresh directo
 
 ### Independent tracks · Fui yo
 
-The [T09 arrangement](ASTROSTUDIO_MUSIC_THEORY_PLAN.md#t09--fui-yo) provides a local test for pilots B and D. The singer has yet to select a part. This test covers reconstruction and recall. It leaves the three-way player comparisons and the performance review open.
+The [T09 arrangement](ASTROSTUDIO_MUSIC_THEORY_PLAN.md#t09--fui-yo) provides a local test for pilots B and D. The singer has yet to select a part. This test covers reconstruction and recall. The first player comparisons follow below. The artist selection and performance review remain open.
 
 Run `node studio.mjs stems fui-yo` after `node studio.mjs arrange fui-yo --audio`. The [command](studio/stems.mjs) checks the source revisions and creates or reopens `~/.astrostudio/sessions/fui-yo-stems/r01/`. It requires the archived T05 bass print, T07 guide revision and T09 score and mixes. A fresh render also uses the local Core Library kit and Python audio environment.
 
 - Start every WAV at 1.1.1, 110 BPM, 4/4, Warp off, centered at unity. Use bass and drums plus **one** piano file. Choose `keys.wav` for the three-note reply or `space.wav` for the exposed vowel. Add `guide.wav` for the instrumental melody. Mute the stereo rehearsal mixes when playing these tracks.
 - The five MIDI files match the score through bar 44. Bass uses sounding pitches. Its WAV contains the original Live print in bars 5–12 and synthesized bass elsewhere. Each stereo float32 WAV spans 4,656,000 frames at 48 kHz including a one-second tail. No normalization, limiting or dither was applied to the individual exports.
 - The [renderer](workers/audio/stems.py) checks all four combinations against the T09 stereo files. The largest measured absolute sample error was 2.98 × 10⁻⁸ of full scale. A second render matched every file hash, and recall rejected an altered test copy. The manifest lists the combinations and source hashes. See `qc.json` for peaks and residuals. The [Pistas 02 playback check](SESSION.md#fui-yo--pistas-02--19-december-2026) verified the saved MIDI, compared the separate tracks with a stereo reference across bars 12–13 and auditioned both piano parts at the bridge.
+
+### Pilot B · Fui yo rhythm comparisons
+
+Run `node studio.mjs players fui-yo` after the stem pack is available. The [score edits](studio/players.mjs) target “pie” on beat three of bar 40. Compare a shorter release, a longer release or an octave lift on the last bass note. Separately, move the last kick an eighth early or late, or omit it. The original bass remains the drum test reference pending a choice.
+
+The [worker](workers/audio/players.py) saves six full-length isolated WAVs alongside the corresponding MIDI files and two comparison WAVs in `~/.astrostudio/sessions/fui-yo-players/r01/`. Play each comparison from the beginning. Passes start at 0, 8.73, 17.45 and 26.18 seconds. The original comes first, then A/B/C in the order stored in the manifest. The same four-bar window measured within 0.10 LU across bass passes and 0.03 LU across drum passes at unity. Verified each excerpt against the stem sum and checked [Live recall](SESSION.md#fui-yo--ritmo-03--19-december-2026). Record a preference or rejection separately for each instrument.
 
 ### Six-genre evaluation set
 
