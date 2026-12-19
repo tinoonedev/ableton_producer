@@ -273,3 +273,9 @@ Producer pick B. The repeated E keeps the verse tense. Try singing across the ch
 ## Hipnosis 96 · D–M · 19 December 2026
 
 Saved AstroPolaris - Hipnosis 96 - D-M in Scaler 3 User presets. ABC untouched. Main Track starts Sal, Aire, Hilo, Patio, Pulso, Cristal, Umbral, Niebla, Norte and Isla at bars 1, 9, 17, 25, 33, 41, 49, 57, 65 and 73. Four bars each verse and chorus. Heard Sal opening with Felt Piano and Non ×1. Stopped and rewound. Verified all 344 saved chord pitches. Private songs/hipnosis/Hipnosis.zip includes the preset, map, chord import and separate editable MIDI guides. Checked MIDI timing and 140 melody onsets. No full audition, bounce or artist decision. Next in Live, try J-Umbral.mid with the guide on and off across the held E in bars 5–6.
+
+## Cable · Vintage 06 mix review · 19 December 2026
+
+Heard the instrumental in Live. Existing 48 kHz Vintage 06 Main WAV measured −23.3 LUFS integrated and about −5.3 dBTP. Mono preserved the bass figure. At matched loudness against Aomame 3:16, Cable keeps the bass in front through the chorus. I prefer the handoff to Atlantis at bar 53.
+
+Keep the dry opening and bridge. In a new revision, try a 1.5 dB lift on one Atlantis reply at bar 73 and check against the sung line. No singer decision, Set edit or new bounce.
