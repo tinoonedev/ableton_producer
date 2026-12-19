@@ -1,5 +1,25 @@
 # Listening and calibration log
 
+## Engineer Lab 05
+
+**19 December 2026 · [Native Instruments outside Kontakt](native-instruments.md).** Reopened all 13 named AU presets in fresh instances outside Live and measured non-silent stereo output at 44.1 kHz. Listening used RMS-adjusted mono folds of the comparisons. Values below are unadjusted stereo sample peaks in dBFS on final recall, independent of Live faders. No artist decisions, song edits, new Live Set, routing changes or bounces.
+
+| Source or insert | Test | Peak |
+|---|---|---|
+| Maschine Dusty Host C1 | Notes 36–47, velocity 90 | −0.3 |
+| Kontrol Suitcase ADSR | Keys | −21.9 |
+| Massive X Drone Focus / Lift | Keys | −24.5 / −14.7 |
+| Guitar Rig Round / Pulse / Bass | Suitcase. Factory peaks −6.8 / −0.9 / −6.3 | −17.0 / −21.6 / −18.5 |
+| Raum Close / Lift | Dusty FX | −12.6 / −12.1 |
+| Replika Wide / Dark | Dusty FX | −10.7 / −11.3 |
+| Supercharger Punch / Dirt | Dusty FX | −9.0 / −12.8 |
+
+Keys used 48, 49, 50, 48, 48, 55, 60, 55 at velocities 48, 80, 112, 92, 92, 85, 74, 57. Attacks every 43 blocks of 512 samples, gate 30 blocks. Dusty FX used the first eight kit hits at quarter amplitude, then two seconds of silence. Dry peak −12.4, RMS −29.5 dBFS. At full input Replika and Supercharger crossed zero by 1.3 and 0.9 dB respectively. With trim, Punch and Dirt measured −27.7 and −25.4 RMS. Raum Close and Lift measured −113 and −77 dBFS RMS in the last half second on the left.
+
+Three matching MIDI files in `~/Music/Ableton/User Library/Presets/NI Lab/` approximate the block timings at 120 BPM with 670-tick gates at 960 PPQ. Verified note numbers, velocities and timings with AudioToolbox. The private catalog and path index live in `artist/studio/`.
+
+**Open checks.** Live 12.4.17 stalled during Core Audio device queries. No Live recall claim for this batch. Reaktor stalled in the library scan. Only eight browser previews auditioned there. Kontrol sampler worked, nested Massive X failed. Next use a separate Live lab, confirm transport and audio devices, load each AU, check automation, stereo and mono, then save, reopen and replay. Test Reaktor instrument and FX separately and retry Kontrol after the scan. Alternate formats and multi-output routing remain unverified.
+
 ## Engineer Lab 04
 
 **19 December 2026 · Kontakt 8.15.2 AU in Live 12.4.17 Suite.** [Performance and tuning notes](kontakt.md#lab-04-playing-guide). Open the lettered Sets in `~/Music/AstroStudio/Engineer Lab 01 - Wavetable Raum Project/`. The unlettered Kontakt palette is the scratch source. Four new comparisons use the existing lab's MIDI tracks with single AU states and editable Arrangement clips. No song edits, artist approvals, sidechain changes or bounces.
