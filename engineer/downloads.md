@@ -1,6 +1,6 @@
 # What to download for Astropolaris
 
-19 December 2026 · Studio recommendations, pending listening. Tino owns both collections. No install or artist decision in this review.
+19 December 2026 · The first six are installed. See the [lab log](lab.md) for listening evidence. The musical tests below remain proposals.
 
 ## First six
 
@@ -15,7 +15,7 @@ Start with **String Quartet** and **Picked Nylon**. They let us write a second v
 | 5 | [MIDI Tools by Philip Meyer](https://www.ableton.com/en/packs/midi-tools/) | 2.4 MB | Try Polyrhythm on a percussion copy against a steady kick. Keep one accent that gives the lyric momentum. Leave the played guitar and voice untouched. |
 | 6 | [PitchLoop89](https://www.ableton.com/en/packs/pitchloop89/) | 1.6 MB | On a wet return, catch the last guitar note with Hold. Release before the next consonant. Choose a simple Replika repeat if the frozen note steals focus. |
 
-**About 8.44 GB of published downloads** in decimal units. Live displays about 1.21 GB for its four items together. Browser sizes and transfer sizes differ. NI lists download sizes, so check actual free space and temporary installation space in Native Access. The internal volume showed 69 GiB available. Confirm each included title in the signed-in account. If time is short install the four Live tools first (about 615 MB transferred).
+**Measured after installation** using disk blocks in the six library folders. The four Live Packs used 1.18 GiB, Picked Nylon 6.02 GiB and Vintage Organs 1.38 GiB. Total 8.57 GiB (9.21 GB), excluding installer caches and indexes. The original published downloads totaled about 8.44 GB. Both NI titles showed Installed in Native Access. All four Packs appeared in Live’s installed list.
 
 These tests draw on the quiet final name in *Aomame*, the guitar’s independent reply in *Tempestades bravas*, the changing space around *sideral* in *Tres diablos*, the shifting guitar color in *Sueño del iluso* and the pulse inside the heavier beat of *Solita va*. These are starting points for original writing.
 
@@ -27,9 +27,9 @@ These tests draw on the quiet final name in *Aomame*, the guitar’s independent
 - **A string arrangement that needs evolving processed layers** earns [LCO Producer Strings](https://www.native-instruments.com/products/lco-producer-strings) at 8.23 GB. For hand percussion that must change pattern with the singer, compare Latin Percussion with [Session Percussionist](https://www.native-instruments.com/products/session-percussionist) before spending 5.8 GB.
 - **A solo piano carrying an entire song** earns an audition of [Noire](https://www.native-instruments.com/products/noire). First compare the installed Spitfire upright, Grand Piano and Piano Uno Dark. Save the 16 GB library for a part those cannot deliver.
 
-## Live 12 Suite · 31 available Packs
+## Live 12 Suite · 31 Packs at review · four since installed
 
-Read directly in Live 12.4.17 on this Mac. Sizes below are the browser values. Nine updates were separate. For the 16 installed Packs, Core Library, native instruments and Max devices see [inventory](inventory.md) and [instrument choices](instruments.md). The [public Pack catalog](https://www.ableton.com/en/packs/) also lists paid titles outside this account.
+Read directly in Live 12.4.17 on this Mac. Sizes below are the browser values. Nine updates were separate. For the 20 installed Packs, Core Library, native instruments and Max devices see [inventory](inventory.md) and [instrument choices](instruments.md). The [public Pack catalog](https://www.ableton.com/en/packs/) also lists paid titles outside this account.
 
 | Pack | Live size | Decision |
 |---|---:|---|
@@ -44,23 +44,23 @@ Read directly in Live 12.4.17 on this Mac. Sizes below are the browser values. N
 | Generators by Iftah | 1.4 MB | Wait until we need more pattern generation beyond MIDI Tools. |
 | Glitch and Wash | 1.4 GB | Wait for a beat built from broken textures. |
 | Golden Era Hip-Hop Drums by Sound Oracle | 64.2 MB | Wait for a deliberately sampled backbeat. |
-| Granulator III | 203.3 MB | First six. |
+| Granulator III | 203.3 MB | Installed. |
 | Inspired by Nature by Dillon Bastan | 101.5 MB | Next for a slow irregular pulse in sustained arrangements. |
 | Lost and Found | 2.9 GB | Next for narrative sound design. |
 | M4L Granulator II | 6.5 MB | Keep for legacy Set recall. |
 | Microtuner | 6 MB | Wait for alternate tuning or deliberate pitch beating. |
-| MIDI Tools by Philip Meyer | 2.6 MB | First six. |
+| MIDI Tools by Philip Meyer | 2.6 MB | Installed. |
 | Orchestral Brass | 3.1 GB | Wait for large sectional writing. |
 | Orchestral Mallets | 2.9 GB | Try Collision and Prism before a sampled mallet part. |
 | Orchestral Strings | 4.4 GB | Next for solo cello or larger sections. |
 | Orchestral Woodwinds | 7.6 GB | Wait for a featured wind line. Compare NI solo choices first. |
 | Performance Pack by Iftah | 10.5 MB | Wait for live arrangement control. |
-| PitchLoop89 | 1.7 MB | First six. |
+| PitchLoop89 | 1.7 MB | Installed. |
 | Probability Pack by Sonic Faction | 66.2 MB | Try clip probability and MIDI Tools first. |
 | Punch and Tilt | 662.8 MB | Wait for a club-driven low end. |
 | Sequencers | 55.5 MB | Wait for a sequencer-led piece. |
 | Skitter and Step | 927.8 MB | Wait for syncopated electronic drums beyond Maschine Central. |
-| String Quartet by Spitfire Audio | 1 GB | First six. |
+| String Quartet by Spitfire Audio | 1 GB | Installed. |
 | Surround Panner | 623 KB | Wait for a multichannel mix. |
 | Synth Essentials | 732.8 MB | Explore Massive X, Wavetable, Meld and Drift first. |
 | Trap Drums by Sound Oracle | 128.8 MB | Wait for a specific hat or sub part. |

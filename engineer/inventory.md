@@ -127,12 +127,16 @@ Counts of selected extensions on disk, including variations. Samples inside cont
 | ~/Music/Ableton/Factory Packs/Drum Essentials | 1257 aif, 183 alc, 107 adg |
 | ~/Music/Ableton/Factory Packs/Electric Keyboards | 115 alc, 32 adg, 15 aif |
 | ~/Music/Ableton/Factory Packs/Grand Piano | 121 alc, 23 adg, 4 aif |
+| ~/Music/Ableton/Factory Packs/Granulator III | 59 aif, 59 adv, 1 amxd |
 | ~/Music/Ableton/Factory Packs/Guitar and Bass | 60 alc, 29 aif, 20 adg |
 | ~/Music/Ableton/Factory Packs/Latin Percussion | 371 adg, 345 aif, 258 alc |
 | ~/Music/Ableton/Factory Packs/Loopmasters Mixtape | 3833 aif, 2289 alc, 94 adg, 16 adv |
+| ~/Music/Ableton/Factory Packs/MIDI Tools by Philip Meyer | 5 amxd |
 | ~/Music/Ableton/Factory Packs/Mood Reel | 2246 aif, 317 adg, 162 alc |
+| ~/Music/Ableton/Factory Packs/PitchLoop89 | 18 adv, 1 amxd |
 | ~/Music/Ableton/Factory Packs/Session Drums Club | 334 adg, 224 aif, 20 alc |
 | ~/Music/Ableton/Factory Packs/Session Drums Studio | 513 adg, 342 aif, 50 alc |
+| ~/Music/Ableton/Factory Packs/String Quartet by Spitfire Audio | 50 alc, 20 adg, 9 aif, 3 amxd |
 | ~/Music/Ableton/Factory Packs/Upright Piano by Spitfire Audio | 50 alc, 5 aif, 3 amxd, 1 adg |
 | ~/Music/Ableton/Factory Packs/Voice Box | 1106 aif, 138 adg, 113 alc |
 | ~/Music/Ableton/User Library | 5 adg, 4 adv, 3 amxd |
@@ -147,8 +151,10 @@ Counts of selected extensions on disk, including variations. Samples inside cont
 | /Users/Shared/Session Guitarist - Electric Mint Library | 2 nki, 1 pdf, 1 mid |
 | /Users/Shared/Session Guitarist - Electric Ruby Deluxe Library | 2 nki, 1 pdf, 1 mid |
 | /Users/Shared/Session Guitarist - Electric Storm Deluxe Library | 2 nki, 1 pdf, 1 mid |
+| /Users/Shared/Session Guitarist - Picked Nylon Library | 2 nki, 1 pdf, 1 mid |
 | /Users/Shared/Session Guitarist - Strummed Acoustic 2 Library | 2 mid, 2 nki, 1 pdf |
 | /Users/Shared/Session Guitarist - Strummed Acoustic Library | 1 pdf, 1 mid, 1 nki |
+| /Users/Shared/Vintage Organs Library | 100 nki, 1 pdf |
 | /Users/Shared/Monark | 1 ens, 1 pdf |
 | /Users/Shared/Mikro Prism | 1 rkplr, 1 pdf |
 | /Users/Shared/Prism | 2 rkplr, 1 pdf |

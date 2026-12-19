@@ -34,7 +34,7 @@ Use the upright and Piano Uno first. For a piano-led recording audition Noire fo
 
 Vintage Organs adds sustained movement between piano chords. The existing Electric Keyboards pack covers the first electric piano pass.
 
-**First** — Vintage Organs
+**Local** — Vintage Organs
 
 **Hold** — Alicia's Electric Keys · Electric Keys - Diamond · Electric Keys - Ember · Electric Keys - Jade · Electric Keys - Moonshell · Electric Keys - Phoenix · Electric Keys - Teak
 
@@ -52,9 +52,7 @@ Prime Bass and MODO BASS 2 cover most first takes. Upright Bass adds a genuinely
 
 Picked Nylon fills the fingerpicked nylon gap. Picked Acoustic is the steel alternative. Test the existing three electric players before adding another electric.
 
-**Local** — Session Guitarist - Electric Mint · Session Guitarist - Electric Ruby Deluxe · Session Guitarist - Electric Storm Deluxe · Session Guitarist - Strummed Acoustic · Session Guitarist - Strummed Acoustic 2
-
-**First** — Session Guitarist - Picked Nylon
+**Local** — Session Guitarist - Electric Mint · Session Guitarist - Electric Ruby Deluxe · Session Guitarist - Electric Storm Deluxe · Session Guitarist - Picked Nylon · Session Guitarist - Strummed Acoustic · Session Guitarist - Strummed Acoustic 2
 
 **Conditional** — Session Guitarist - Picked Acoustic
 
