@@ -127,6 +127,16 @@ Store immutable revisions with explicit parents. Stage output in a fresh directo
 
 **Proposed expansion rule.** Require technical checks to pass, an artist-kept example for each core workflow and one full song recalled after reopening. If two rounds fail for the same musical reason, change the arrangement, provider or performance method before generating more. Keep failures in the denominator. Compare against an authorized baseline such as Suno only on equivalent briefs with equal selection budgets. No parity claim from a pilot.
 
+### Independent tracks · Fui yo
+
+The [T09 arrangement](ASTROSTUDIO_MUSIC_THEORY_PLAN.md#t09--fui-yo) provides a local test for pilots B and D. The singer has yet to select a part. This test covers reconstruction and recall. It leaves the three-way player comparisons and the performance review open.
+
+Run `node studio.mjs stems fui-yo` after `node studio.mjs arrange fui-yo --audio`. The [command](studio/stems.mjs) checks the source revisions and creates or reopens `~/.astrostudio/sessions/fui-yo-stems/r01/`. It requires the archived T05 bass print, T07 guide revision and T09 score and mixes. A fresh render also uses the local Core Library kit and Python audio environment.
+
+- Start every WAV at 1.1.1, 110 BPM, 4/4, Warp off, centered at unity. Use bass and drums plus **one** piano file. Choose `keys.wav` for the three-note reply or `space.wav` for the exposed vowel. Add `guide.wav` for the instrumental melody. Mute the stereo rehearsal mixes when playing these tracks.
+- The five MIDI files match the score through bar 44. Bass uses sounding pitches. Its WAV contains the original Live print in bars 5–12 and synthesized bass elsewhere. Each stereo float32 WAV spans 4,656,000 frames at 48 kHz including a one-second tail. No normalization, limiting or dither was applied to the individual exports.
+- The [renderer](workers/audio/stems.py) checks all four combinations against the T09 stereo files. The largest measured absolute sample error was 2.98 × 10⁻⁸ of full scale. A second render matched every file hash, and recall rejected an altered test copy. The manifest lists the combinations and source hashes. See `qc.json` for peaks and residuals. The separate tracks still need a Live playback check in a new revision.
+
 ### Six-genre evaluation set
 
 Reserve three original, unseen briefs per genre and three candidates per brief, **54 candidates per approach**. Start small and expand only after the pilots. These are listening questions, never rules for this band.
