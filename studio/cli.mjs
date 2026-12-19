@@ -1,3 +1,4 @@
+import { stems } from './stems.mjs'
 import { arrange, hearArrangement } from './theory/arrangement.mjs'
 import { readStudy, verifyStudy } from './theory/meter.mjs'
 import { voice, hearVoice } from './theory/voice.mjs'
@@ -22,7 +23,7 @@ export function run(command, song, folder, args, root) {
     audio: flag, blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
-    ['arrange',['audio']], ['meter',[]], ['voice',['audio']], ['rhythm',['audio']], ['listen',[]], ['choose',['revision','vote','reason','simulated']],
+    ['stems',[]], ['arrange',['audio']], ['meter',[]], ['voice',['audio']], ['rhythm',['audio']], ['listen',[]], ['choose',['revision','vote','reason','simulated']],
     ['analyze',['transpose']], ['propose',[]], ['save-endings',[]], ['recall',[]],
     ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
     ['render',['request','provider']], ['resume',[]], ['qc',['revision']], ['audition',['revision','blind']],
@@ -30,6 +31,10 @@ export function run(command, song, folder, args, root) {
   ])
   check(allowed.has(command) && Object.keys(opt).every(k => allowed.get(command).includes(k)),
     'Unknown command or invalid flags for ' + command)
+  if (command === 'stems') {
+    check(song === 'fui-yo','Use stems fui-yo')
+    return stems(root)
+  }
   if (command === 'arrange') {
     check(song === 'fui-yo','Use arrange fui-yo')
     return opt.audio ? hearArrangement(root) : arrange(root)
