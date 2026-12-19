@@ -22,7 +22,7 @@ Search `artist/studio/ni-plugins.tsv` by bank and preset. Each row gives format,
 
 For NI Dusty FX put Utility **before** the effect at −12 dB. The raw kit peaked at −0.3 dBFS at velocity 90. A downstream fader cannot protect the insert. For separate outputs follow the [Maschine routing checks](../ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live).
 
-**Kontrol Suitcase ADSR** · Komplete Kontrol 3.5.5. Choose One-shots → 70s Suitcase Tremolo C3 V2. Switch the sampler from One-shot to ADSR, Tune 0, loop off, attack 0, decay 217 ms, sustain 1, release 217 ms. NI Keys and Amps gave a rounded pulsing attack and distinct releases. The first three dominant frequencies measured 131, 139 and 147 Hz on notes 48–50. For tighter gaps shorten release first. With full sustain the decay knob has little leverage. Check a longer hold before using this single sample as a sustained piano. Massive X failed to load inside Kontrol during the scan. Use its own AU for now.
+**Kontrol Suitcase ADSR** · Komplete Kontrol 3.5.5. Choose One-shots → 70s Suitcase Tremolo C3 V2. Switch the sampler from One-shot to ADSR, Tune 0, loop off, attack 0, decay 217 ms, sustain 1, release 217 ms. NI Keys and Amps gave a rounded pulsing attack and distinct releases. The first three dominant frequencies measured 131, 139 and 147 Hz on notes 48–50. For tighter gaps shorten release first. With full sustain the decay knob has little leverage. Check a longer hold before using this single sample as a sustained piano. The two Release slots in this AU both displayed 217 ms. Changing ID 116 to 60.7 ms shortened the sound. Changing ID 128 alone to the same value left every sample unchanged. Verify by playback before mapping. Massive X failed to load inside Kontrol during the scan. Use its own AU for now.
 
 **Massive X Drone Focus / Massive X Drone Lift** · Massive X 1.7.2+12, Agonic Drone. Wait for named macros and actual sound. Early reads showed generic macros and silence. Shared settings are Spread 20.9%, Width 50.3%, Reso, Shift and Seq zero. Focus uses Cutoff 164 Hz, Delay 6%, Reverb 8%. Lift opens to 1.35 kHz, 19% and 22%. Focus sounded hollow and rounded. Lift swelled into a brassy buzz with a moving tail. If the line needs to emerge slowly, first automate only Cutoff between those values. Raise Delay and Reverb in the gap if there is room. Replay several times and trim Lift separately. Even with identical macro readback, its peaks varied by about 5 dB.
 
@@ -40,7 +40,7 @@ Three factory racks were loaded through the AU while the browser stalled. The co
 | **Guitar Rig Pulse** | 60s Crunch, AC Box XV Volume 10 → 6.5, Depth 3.75 → 2.2, Preset Volume 0 → −15 dB. Tremolo free at 3.1 Hz, Tone Cut 8.4, cabinet room 7% | Sustained edge and a distinct pulse. Listen through several bars for drift against the tempo. Reduce depth if the pulse swallows a pickup |
 | **Guitar Rig Bass** | Clean Bass, Fast Comp into Bass Pro, Gain −28.8 → −31.1 dB, Drive 0, Control Room Pro, Preset Volume −2 → −12 dB | Forward low mids and a quick drop on upper notes. Check bottom octave and mono before blending with dry bass |
 
-On Pulse the reopened AU reported AC Box XV Depth 2.20 and the separate Depth macro still at 0.375 normalized. Automate the component directly until you have checked the macro mapping and first movement for a jump.
+On Pulse the reopened AU reported AC Box XV Depth 2.20 and the separate Depth macro still at 0.375 normalized. At the midpoint of the phrase, a move to 0.90 on the macro and a separate move to 9.00 on the amp gave identical output. Start from the actual component value to avoid an unintended jump. The MFX also reproduced this FX rack on the same stereo input in the AU host.
 
 ### Raum 1.3.7
 
@@ -56,7 +56,27 @@ Input Trim and Output 0 dB, sidechain off. **Supercharger Punch 48** uses Compre
 
 ## Reaktor 6.5.2
 
-**Preview and manual study only.** The AU initialized empty and the ensemble editor stalled scanning folders. The local index includes 1,476 ENS/RKPLR rows. The following starting points use short factory previews and the installed manuals. No ensemble MIDI, routing, parameter changes or recall verified yet.
+**Use Lab 05C2 with MPE off for these Reaktor patches.** With MPE on, Monark, Carbon 2 and Lazerbass stayed silent through two passes even though adjacent tracks played. Turning off MPE on the devices restored all three on the same clips. Check the note channel before replacing an apparently silent ensemble. Preserve expressive settings on unrelated instruments.
+
+Eight installed ensembles plus Prism FX were tested. Use the AU instrument for pitched parts and the MFX for incoming audio. If a drag fails, expand the product under Player and double-click the ensemble in the lower list. Wait for the panel and snapshot to change. Save an AU preset separately and decline changes to the shared factory file. The local index includes 1,476 ENS/RKPLR rows.
+
+The following are measured changes and listening observations in the AU host. Values follow the instrument displays. All preset names in this section begin with `NI Reaktor `. The six melodic tracks use the edited versions.
+
+| Source → saved version | Tuning and musical use |
+|---|---|
+| Monark from Maschine Central Balsamic → **Monark Short** | Master 78 → 50, LP1 Cutoff 35 → 26, Resonance 7.6 → 3.6, Contour 3.8 → 5.2, filter decay 36 → 24, amp decay 39 → 27, sustain 6.6 → 3.8. The sharp downward whistle became a short, blunt attack. Leave gaps for repeated accents. With Legato glide 3.4 and about 81 ms overlap the first attack gave way to a continuous softer line |
+| Prism from Alati → **Prism Close** | TIME 73.6 → 52.4, HI AMT −1.55 → −2.25, RELEASE 36 → 59, reverb mix 0.76 → 0.18. The distant, almost vocal wash turned into short pitched replies. Left-channel final half second fell from −42 to −69 dBFS RMS |
+| **Mikro Planet Bell** → **Bell Short** | TIME 78.8 → 51.6, HI AMT −0.90 → −2.25, RELEASE 4 → 58, reverb mix 0.63 → 0.19. A low bloom became discrete hollow knocks. Final half second −17 → −90 dBFS left RMS. Check mono, which lost about 3.2 dB on the short version |
+| **TRK Future B** → **Future Round** | FM oscillator. Filt Cut 0.37 → 0.24, AuxEnv to Filt Cut 0.65 → 0.34. Firm plucked front, quick stop. Peak dropped from −3.8 to −6.2 dBFS. Leave space for the kick before programming ducking |
+| **Carbon Missing Man** → **Carbon Soft** | Missing Man Formation. Cutoff 34 → 2, modulation amount 0.654 → 0.283. Rounded, moving notes with a small answer behind them. Still peaks near −1 dBFS. Trim before any drive |
+| **Lazerbass Decromium** → **Lazer Narrow** | Dispersion amount 0.68 → 0.10 with partial beating off. The bright, spreading sweep focused into a nasal pitch bend. Mono loss fell from 1.4 to 0.1 dB, RMS rose 3.5 dB. Match before judging |
+| **Newscool Amnesia** | 4 Simple Gliders, length 16, step 1/16, Run on. Independent AU playback without host clock was silent. Live transport started the pattern without a clip. Try changing the step before changing the sound |
+| **Space Polar Wind** → **Polar Short** | Attack 80 → 42, Decay 80 → 47, Gain 0.98 → 0.60, Space Release 72 → 41. Allow several seconds for onset. This generator can sound with transport stopped. Mute its track before opening up Main |
+| Prism FX → **Deep Seven MFX** | Factory Deep Seven was silent on the test input even with notes. Set detector threshold 0.58 → 0.12, In Gain 0.48 → 0.64, EXT 0 → 0.85. On the trimmed kit the effect now rang with audio alone (−10.9 dBFS peak). Adding MIDI strongly emphasized the pitched lows (−3.2 dBFS). Start with extra input trim and verify both feeds. Tested in the AU host only |
+
+## Other candidates from the manuals
+
+These original preview candidates and further experiments are separate from the tested settings above.
 
 | Preview candidate | First controlled test |
 |---|---|
@@ -69,4 +89,4 @@ Input Trim and Output 0 dB, sidechain off. **Supercharger Punch 48** uses Compre
 | Newscool · Amnesia | Check the Life sequencer with transport stopped, started and restarted from the same bar. Compare successive cycles |
 | Space Drone · All Come Down | Isolate the generator from its reverb. Verify silence after stop before using long tails |
 
-For the last four consult the installed Reaktor Factory Selection R2 manual. Once the editor responds, load one ensemble per fresh instance, confirm its snapshot, check neighboring notes or sequencer start, adjust one control, save and reopen in a disposable Live Set. Record exceptions in the lab log.
+For the last four consult the installed Reaktor Factory Selection R2 manual. For new patches, load one ensemble per fresh instance, confirm its snapshot, check neighboring notes or sequencer start, adjust one control, save and reopen in a disposable Live Set. Record exceptions in the lab log.

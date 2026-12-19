@@ -2,7 +2,7 @@
 
 ## Engineer Lab 05
 
-**19 December 2026 · [Native Instruments outside Kontakt](native-instruments.md).** Reopened all 13 named AU presets in fresh instances outside Live and measured non-silent stereo output at 44.1 kHz. Listening used RMS-adjusted mono folds of the comparisons. Values below are unadjusted stereo sample peaks in dBFS on final recall, independent of Live faders. No artist decisions, song edits, new Live Set, routing changes or bounces.
+**19 December 2026 · [Native Instruments outside Kontakt](native-instruments.md).** Reopened all 13 named AU presets in fresh instances outside Live and measured non-silent stereo output at 44.1 kHz. Listening used RMS-adjusted mono folds of the comparisons. Values below are unadjusted stereo sample peaks in dBFS on final recall, independent of Live faders. The first table covers the original batch. See below for Live playback.
 
 | Source or insert | Test | Peak |
 |---|---|---|
@@ -18,7 +18,16 @@ Keys used 48, 49, 50, 48, 48, 55, 60, 55 at velocities 48, 80, 112, 92, 92, 85, 
 
 Three matching MIDI files in `~/Music/Ableton/User Library/Presets/NI Lab/` approximate the block timings at 120 BPM with 670-tick gates at 960 PPQ. Verified note numbers, velocities and timings with AudioToolbox. The private catalog and path index live in `artist/studio/`.
 
-**Open checks.** Live 12.4.17 stalled during Core Audio device queries. No Live recall claim for this batch. Reaktor stalled in the library scan. Only eight browser previews auditioned there. Kontrol sampler worked, nested Massive X failed. Next use a separate Live lab, confirm transport and audio devices, load each AU, check automation, stereo and mono, then save, reopen and replay. Test Reaktor instrument and FX separately and retry Kontrol after the scan. Alternate formats and multi-output routing remain unverified.
+### Live playback and recall
+
+Live 12.4.17 Suite recovered 04A after a forced restart. Saved a separate 04A Recovered 1914 revision. Core Audio eventually started without a service restart. No device or monitoring adjustments. In the same `~/Music/AstroStudio/Engineer Lab 01 - Wavetable Raum Project/` folder, open the following 05 Sets. Start at 1.1.1, 120 BPM, 4/4, one entrance every three bars. Session meters show track peaks in dB. No song work, artist approvals or bounces.
+
+- **05A – Keys kit and amps** saved, reopened and heard. Maschine, Kontrol, Focus, Lift, Round, Pulse and Bass peaked at −7.29, −25.6, −30.0, −18.4, −20.8, −24.1 and −21.9. The kit’s last pitched hit sustained across the quiet keys. Solo Kontrol for a clean check. Do not copy the whole map into a groove.
+- **05B – Space and dynamics** saved, reopened and heard. Dry Suitcase, Raum Close / Lift, Replika Wide / Dark, Supercharger Punch / Dirt peaked at −25.6, −25.6, −25.6, −25.8, −25.6, −20.7 and −19.9. Same readings on both passes. The repeated attacks were clearer in Wide. For a level comparison on these keys start by attenuating Punch 4.3 dB or Dirt 9.4 dB after processing, based on independent stereo RMS. The kit needs different trims.
+- **05C – Reaktor** diagnostic copy. With MPE on, two passes missed Monark, Carbon 2 and Lazerbass. Prism, Mikro Prism and TRK-01 sounded. Newscool and Space Drone generated signal on muted tracks. Use the channel 1 revision for music.
+- **05C2 – Reaktor channel 1** uses the same six clips with MPE disabled. All six sounded. First peaks in order were Monark Short −14.7, Prism Close −16.0, Bell Short −11.3, Future Round −13.3, Carbon Soft −7.51 and Lazer Narrow −8.21. The two generators have no clips. With transport running, Newscool gave ticking and pitched percussion after the final phrase. With transport stopped, Polar Short produced a faint, shifting whistle. Saved, reopened and replayed. The six melodic peaks were −14.8, −15.7, −10.3, −13.3, −7.48 and −8.13 dB, with generator meters at −14.4 and −37.7. Both generators recalled deactivated. Enable only one at a time and mute it after auditioning. Allow about 45 seconds for this eight-instance Set to load on this Mac.
+
+**Scope.** 27 NI AU presets in the User Library include 14 Reaktor states. Prism FX Deep Seven MFX and Guitar Rig MFX were tested independently. Maschine Dusty and Kontrol Suitcase had signal on the main output and silence on output pair 2 in separate AU passes. Discrete rerouting, VST3 parity and Massive X nested in Kontrol remain unverified. Use Massive X directly. Standalone Kontrol stopped responding during its scan and required a force quit after normal quit failed. No global audio service restart was needed. Final Settings showed Maschine MK3 input, MacBook Pro Speakers output, 48 kHz and 512 samples. Recheck latency before tracking. Live stopped at bar 1 on 05C2.
 
 ## Engineer Lab 04
 
