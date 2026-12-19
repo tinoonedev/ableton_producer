@@ -223,3 +223,9 @@ Producer proposal from Cable B, 123 BPM in 4/4. Private `songs/AstroPolaris MIDI
 Kontakt 8 AU prints in Samples/Imported, rendered externally. AR70s Open Kit Full, Prime Bass Melody (+24), Electric Mint Melody (+12), Electric Ruby Deluxe Melody (+12), Atlantis and Piano Uno Dark. Preset slot warnings during rendering, all six produced audio. Kick events briefly dip the bass by up to 2.3 dB. Mint repeats at three sixteenths. Both chorus pickups cut on beat four. No live plug-in dependencies. Checked all 796 sounding MIDI notes on muted tracks 7–12, 48 unwarped clips and eight locators. Heard bars 12–14 and replayed the second return after reopening in Live 12.4.17. Stopped at 1.1.1. Preserved unsaved lab work as Engineer Lab 07E - Before Cable in its project.
 
 Tino selected Cable for exploration. No vocal or arrangement approval. Next mute track 6, sing from bar 5 and check whether the D–B answer still feels natural after the silence at bar 12.
+
+## Cable · Balance 02 · 19 December 2026
+
+Tino rejected the Mint pattern for crowding the other parts. Kept Mint and the already muted piano guide off. In `songs/AstroPolaris MIDI/Mareas/Cable - Demo 01 Project/`, Mezcla 02.als preserves the starting balance. Live quit loading an EQ experiment. Moved that test out of the project. Saved and reopened `Cable - Balance 02.als` with four separate EQ prints and editable clip trims and pans. Live 12.4.17 stopped at 1.1.1.
+
+Compared the intro and first return at matched level. I prefer B for the clearer bass articulation and Ruby notes after the gap. Kit −1.7 dB at 71 Hz, bass +2.1 at 680 Hz, Ruby −3.1 at 148 Hz, Atlantis −1.8 at 310 Hz. Heard bars 12–14 and the second return after recall. Kept existing bass ducking, no new sends. Offline listening copies `Cable - A Sin Mint.wav` and `Cable - B Mezcla 02.wav` use the same soft saturation and match within 0.04 LU. No mix approval yet. Next sing over bar 13 and check Ruby against the first vowel.
