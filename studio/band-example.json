@@ -1,0 +1,34 @@
+{
+  "parent": null,
+  "brief": "Synthetic rehearsal. Keep a D minor shape over a falling bass. Make the second downbeat feel inevitable.",
+  "bpm": 110,
+  "meter": "4/4",
+  "bars": 2,
+  "locked": ["bass"],
+  "rests": [[6720, 7680]],
+  "anchors": [[3840, "drums", 36], [3840, "bass", 34]],
+  "exchange": [
+    ["producer", "drums", 3840, "Save the weight for the second downbeat."],
+    ["bass", "drums", 3360, "Leave the C pickup to me."],
+    ["drums", "guitar", 3360, "I'll drop the kick. Can you damp before the pickup?"],
+    ["guitar", "bass", 3300, "Both strings stop here so your C is alone."],
+    ["drums", "producer", 3840, "Kick returns on the B flat."],
+    ["producer", "guitar", 3300, "Keep that cut and leave the final beat empty."]
+  ],
+  "players": {
+    "bass": {
+      "gesture": "Alternate fingers on the A string, frets 5, 3, 1.",
+      "draft": [[0, 2800, 38, 89], [3360, 3780, 36, 76], [3840, 6520, 34, 96]]
+    },
+    "drums": {
+      "gesture": "Heel down kick 36, snare 38 and closed hat 42. Save the heavy foot for bar two.",
+      "draft": [[0, 160, 36, 88], [480, 560, 42, 63], [960, 1120, 38, 88], [1920, 2000, 42, 67], [2880, 3040, 38, 82], [3360, 3520, 36, 95], [3840, 4000, 36, 105], [4320, 4400, 42, 64], [4800, 4960, 38, 90], [5760, 5840, 42, 68]],
+      "reply": [[0, 160, 36, 88], [480, 560, 42, 63], [960, 1120, 38, 88], [1920, 2000, 42, 67], [2880, 3040, 38, 82], [3840, 4000, 36, 105], [4320, 4400, 42, 64], [4800, 4960, 38, 90], [5760, 5840, 42, 68]]
+    },
+    "guitar": {
+      "gesture": "Brush G7 and B6 down, lift pressure together.",
+      "draft": [[480, 3760, 62, 78], [508, 3760, 65, 72], [4320, 6500, 62, 77], [4348, 6500, 65, 68]],
+      "reply": [[480, 3300, 62, 78], [508, 3300, 65, 72], [4320, 6500, 62, 77], [4348, 6500, 65, 68]]
+    }
+  }
+}

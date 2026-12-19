@@ -1,3 +1,4 @@
+import { band } from './band.mjs'
 import { players } from './players.mjs'
 import { stems } from './stems.mjs'
 import { arrange, hearArrangement } from './theory/arrangement.mjs'
@@ -24,6 +25,7 @@ export function run(command, song, folder, args, root) {
     audio: flag, blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
+    ['band',['request','audio']],
     ['players',[]], ['stems',[]], ['arrange',['audio']], ['meter',[]], ['voice',['audio']], ['rhythm',['audio']], ['listen',[]], ['choose',['revision','vote','reason','simulated']],
     ['analyze',['transpose']], ['propose',[]], ['save-endings',[]], ['recall',[]],
     ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],
@@ -32,6 +34,7 @@ export function run(command, song, folder, args, root) {
   ])
   check(allowed.has(command) && Object.keys(opt).every(k => allowed.get(command).includes(k)),
     'Unknown command or invalid flags for ' + command)
+  if (command === 'band') return band(song,opt,root)
   if (command === 'players') {
     check(song === 'fui-yo','Use players fui-yo')
     return players(root)
