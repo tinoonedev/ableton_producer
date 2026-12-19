@@ -291,3 +291,7 @@ Heard the gap into 21, the exposed pulse at 53 and the clearer synth reply at 73
 ## Cable · Vintage 07 listening pass · 20 December 2026
 
 Compared 24 kHz Live playback with the Vintage 06 Main WAV at matched loudness. I prefer 07 for the fuller backbeat at 21 and 45. The bass still carries the hook. Bars 73–80 lost about 0.22 dB RMS in mono. The keyboard lift adds colour but the drum fill at 69 still draws more attention. Try the lead over 73–80 before deciding on the B3 level. No singer approval, Set edits or new bounce.
+
+## Cable · Bass Depth 08 · 20 December 2026
+
+Tino hears the bass as detached in 07. Saved Cable - 118 Bass Depth 08.als beside 07 as a proposal. Compared input trim, EQ and shared room from bar 2. Restored trim. Prime Bass EQ Eight at 820 Hz went from +2.55 to +0.50 dB and A-Reverb from −45 to −23 dB. Verified saved values. At matched loudness over bars 21–24 the pluck sits closer to the kit with a slight loss of bite. Check the bridge for excess sustain before choosing. Bridge audition interrupted at bar 53, stopped. No approval or bounce.
