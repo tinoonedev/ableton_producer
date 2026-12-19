@@ -1,5 +1,7 @@
 # Kontakt 8 in Live · working method
 
+See the [NI performance guide](ni-performance.md) for Prime Bass, Electric Mint, Electric Ruby Deluxe and Abbey Road 70s Drummer MIDI controls and phrasing.
+
 ## Load a tested sound
 
 In Live search `K8 .aupreset`. Live listed 33 User Library presets under `Presets/Kontakt Lab`. The two below survived a Mac restart. See [Lab 04](lab.md#engineer-lab-04) for the other 31. The [Lab 03 log](lab.md#engineer-lab-03) identifies the original project presets that played.
