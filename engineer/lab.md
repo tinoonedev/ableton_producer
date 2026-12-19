@@ -1,5 +1,24 @@
 # Listening and calibration log
 
+## Engineer Lab 02 · 19 December 2026
+
+**Saved, reopened and replayed** in Live 12.4.17 Suite. `~/Music/AstroStudio/Engineer Lab 01 - Wavetable Raum Project/Engineer Lab 02 - Six additions.als`. Original lab and artist Sets preserved. Session View, 120 BPM, 4/4, 44.1 kHz. Launch scenes separately. Tested tracks feed Main. Stopped, unarmed, Arrangement control restored. No artist decision or bounce. See [operating notes](six-additions.md).
+
+| Scene and track | Recalled setup | Playback through system output · track peak |
+|---|---|---|
+| 1 · 2 | MIDI Tools → Phase Pattern on Kit-MultirodDry | Eight distinct high, hollow taps. −15.0 dB. One bar, MIDI 60, velocity 100, eighth-note spacing and length. |
+| 2 · 5 | Long Super Sul Tasto - String Quartet. Dynamics 127, Attack 30 ms, Reverb Level −6 dB, Time 800 ms, rack Volume 0 dB | Soft bow swell, quiet repeated ending. −39.3 dB. Short keyboard taps had barely spoken. |
+| 3 · 6 | Granulator III → Dream Bow. Classic, 250 ms grains, LFO → Position 52 | The pitch changes bloom into one another with an audible moving tail. −25.5 dB. Allow time for decay. |
+| 4 · 4 | Upright Piano → PitchLoop89 Fifths Square. DryWet 73% reduced to 28%, feedback 53% on each side, both Holds off | The lower wet setting left the piano onset clearer in the keyboard check. Pitched repeats still filled the rests on the clip. −10.6 dB. A faint Dream Bow tail registered on track 6. |
+
+**Reproduce.** The adjacent file `Touch 48 80 112.mid` is original test material. Scenes 2–4 contain identical editable two-bar clips. Checked all three in the saved Set. In quarter-note beats, starts 0, 1.5, 2.5, 4, 5.5, 6.25. Pitches 60, 61, 62, 67, 60, 60. Durations 1.4, 0.9, 1.7, 1.25, 0.6, 1. Velocities 48, 80, 112, 80, 80, 112. Listen for overlap into 67 and the repeated 60. These are signal checks at different levels. Match levels and vary velocity alone before judging dynamics or choosing a patch.
+
+**MIDI Tools pitfall.** Polyrhythm opened with all six densities at zero and produced an empty clip. Switched to Phase Pattern and applied it. The Groove Pool carries a separate 16-event MIDI 36 pattern. Inspect the track’s MainSequencer → ClipSlotList and listen to the launched clip. Counting all MIDI events in the Set misidentified the groove as generated notes.
+
+**Kontakt evidence.** Native Access reported both installed. Kontakt 8’s local index lists Picked Nylon 1.1.0.0 (2 instruments, 100 snapshots) and Vintage Organs 1.5.3.0 (100 instruments). Compared short peak-normalized factory previews. Picked Nylon Melody, Dead Muted and Dark Matter each opened with a resonant picked tone. The excerpts alone did not establish damping behavior. Tonewheel B3 had a rolling swell, Transistor Continental a more constant bright edge and Basic Rock 1 a more cutting, moving top.
+
+**Next in Live.** Kontakt 8.15.2 VST3 loaded, but its floating editor was inaccessible. Both standalone hosts timed out and opening the Melody file directly gave no verifiable playback. Removed the empty instance from the lab. Test the two NKIs separately on fresh tracks with the Touch clip, confirm pitch, then test guitar switches and organ rotary speed as described in the guide. Reopen and replay from the middle before marking either as played.
+
 ## Engineer Lab 01 · 19 December 2026
 
 **Played in Live 12.4.17 Suite.** Separate scratch Set at `~/Music/AstroStudio/Engineer Lab 01 - Wavetable Raum Project/Engineer Lab 01 - Wavetable Raum.als`. Session View, 120 BPM, 4/4, 44.1 kHz, Main 1/2. Manual keyboard probes only. No clips required. Arm one MIDI track, click its header and use the computer MIDI keyboard. Return to C3–D4 and unarm afterwards. No artist decision or bounce.

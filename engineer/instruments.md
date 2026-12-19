@@ -2,6 +2,8 @@
 
 These are audition directions. See [playback evidence](lab.md) before assuming a mapping works. Use the [Live instrument reference](https://www.ableton.com/en/live-manual/12/live-instrument-reference/) for device controls.
 
+See [Lab 02](six-additions.md) for nylon articulations, organ manuals, quartet bowing, granular motion and clip generators.
+
 ## Choose a player
 
 | Need | First comparison on this Mac | What to play and change |

@@ -151,7 +151,7 @@ Counts of selected extensions on disk, including variations. Samples inside cont
 | /Users/Shared/Session Guitarist - Electric Mint Library | 2 nki, 1 pdf, 1 mid |
 | /Users/Shared/Session Guitarist - Electric Ruby Deluxe Library | 2 nki, 1 pdf, 1 mid |
 | /Users/Shared/Session Guitarist - Electric Storm Deluxe Library | 2 nki, 1 pdf, 1 mid |
-| /Users/Shared/Session Guitarist - Picked Nylon Library | 2 nki, 1 pdf, 1 mid |
+| /Users/Shared/Session Guitarist - Picked Nylon Library | 100 nksn, 2 nki, 1 pdf, 1 mid |
 | /Users/Shared/Session Guitarist - Strummed Acoustic 2 Library | 2 mid, 2 nki, 1 pdf |
 | /Users/Shared/Session Guitarist - Strummed Acoustic Library | 1 pdf, 1 mid, 1 nki |
 | /Users/Shared/Vintage Organs Library | 100 nki, 1 pdf |
