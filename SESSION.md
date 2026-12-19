@@ -197,3 +197,9 @@ Kept Engineer Lab open. No Live recall, recorded take, delivery bounce or artist
 ## Scaler 3 standalone · 19 December 2026
 
 Completed [all 38 tutorial cards](engineer/scaler-3.md#standalone-tutorial--19-december-2026). Returned to Browse with an empty Main Track and transport stopped. No song edits, audition, bounce or artist decision. Next writing test when requested, compare verse and chorus pairs in Sketch before moving a choice to Main for Live.
+
+## AstroPolaris templates 05–12 · 19 December 2026
+
+[Eight templates, listening comparisons and recall checklist](engineer/templates-05-12.md). Live indexed all eight. The installed Sets match the private copies under `artist/studio/templates/`. Checked MIDI, routing and the 7/8–9/8 map offline. Auditioned short dry tests of all 36 NI instrument instances in an independent AU host. Some preset-slot and directory warnings. Spitfire sample paths checked only. Engineer Lab left open. No in-Live template recall, singer approval, recording or delivery bounce.
+
+Next open a copy of 05. Compare Interrupt and Wait under one spoken line, then check the print paths and reopen. Does the later guitar leave room for the final consonant?
