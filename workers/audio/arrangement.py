@@ -35,16 +35,20 @@ def verify(a, b, original):
     return levels
 
 
+def add_drums(out, notes, kit):
+    for n in notes:
+        start = frame(n["startTick"]/960)
+        hit = kit[n["pitch"]]
+        out[start:start+len(hit)] += hit * (n["velocity"]/90)
+
+
 def run(job):
     parts = job["parts"]
     original = verse(job["verse"])
     backing = verse(job["backing"])
     kit, records = samples()
     bed = play(parts["bass"], "bass", BEATS)
-    for n in parts["drums"]:
-        start = frame(n["startTick"]/960)
-        hit = kit[n["pitch"]]
-        bed[start:start+len(hit)] += hit * (n["velocity"]/90)
+    add_drums(bed, parts["drums"], kit)
     lead = play(parts["guide"], "guide", BEATS)
     mixes, beds = {}, {}
     for key in ("keys", "space"):
