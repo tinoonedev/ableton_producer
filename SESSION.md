@@ -259,3 +259,17 @@ Tino requested English throughout. Verified English locators, clip labels and ch
 Tino chose dry verses and explosive chorus drums, selective lo-fi and a warm, dangerous feel with dreamlike passages. No guitar including reverse FX. Preserved his open edits via Save As. Removed remaining guitar MIDI and reverse audio from both 06 Sets. In `songs/AstroPolaris MIDI/Mareas/Cable - Demo 01 Project/`, A is `Cable - 118 Mix 06 Source.als`, B is `Cable - 118 Vintage 06.als`. Each has a same-name Live Main WAV and a separate ` Mix.wav` listening copy at −17.84 LUFS, 48 kHz, 24-bit. B estimated −1.86 dBTP.
 
 B recalls four printed `Samples/Imported/Cable 06` tracks plus 1,728 inactive MIDI notes. Verified no guitar references. Parallel saturated drum room rises in choruses, bass retains printed kick dip and gains midrange drive. Organ and synth move to opposite sides. Tape filtering and drift strongest at 53–60. Live drum send −27 dB, 8.5 kHz boost reduced to 0.25 dB, reverb 865 ms and 23 ms pre-delay, delay feedback 28%. Heard a drier verse snare and wider chorus decay in matched comparisons. Bridge pulse survived narrowing. Tino has yet to choose the mix. Next compare bars 52–65 in Live and check bridge depth against the vocal.
+
+## Hipnosis 96 · Scaler 3 standalone · 19 December 2026
+
+Saved User preset **AstroPolaris - Hipnosis 96 - ABC**. Create → Sketch, 96 BPM, 4/4, one bar per chord. Play each row with its triangle. Felt Piano, Expressions → Rhythms → Andante → Non ×1. Toggle Motion off for sustained chords. Plain backup saved as New Preset. Heard all six lanes, verified names and chord labels, stopped. Recall after relaunch untested.
+
+- A verse Em7 → Cmaj9. Chorus G → Dsus4 → Am7 → Cadd9.
+- B verse Em → Fmaj7/E. Chorus Fmaj7 → Am/E → Dm → Em.
+- C verse Am9 → D/A. Chorus Fmaj7 → G6 → Am9 → D/A.
+
+Producer pick B. The repeated E keeps the verse tense. Try singing across the chorus ending and the first verse bar, both Em. No artist decision, Live edits or bounce. Next test the chosen pair over an unchanged two-bar drum loop in Live.
+
+## Hipnosis 96 · D–M · 19 December 2026
+
+Saved AstroPolaris - Hipnosis 96 - D-M in Scaler 3 User presets. ABC untouched. Main Track starts Sal, Aire, Hilo, Patio, Pulso, Cristal, Umbral, Niebla, Norte and Isla at bars 1, 9, 17, 25, 33, 41, 49, 57, 65 and 73. Four bars each verse and chorus. Heard Sal opening with Felt Piano and Non ×1. Stopped and rewound. Verified all 344 saved chord pitches. Private songs/hipnosis/Hipnosis.zip includes the preset, map, chord import and separate editable MIDI guides. Checked MIDI timing and 140 melody onsets. No full audition, bounce or artist decision. Next in Live, try J-Umbral.mid with the guide on and off across the held E in bars 5–6.
