@@ -203,3 +203,9 @@ Completed [all 38 tutorial cards](engineer/scaler-3.md#standalone-tutorial--19-d
 [Eight templates, listening comparisons and recall checklist](engineer/templates-05-12.md). Live indexed all eight. The installed Sets match the private copies under `artist/studio/templates/`. Checked MIDI, routing and the 7/8–9/8 map offline. Auditioned short dry tests of all 36 NI instrument instances in an independent AU host. Some preset-slot and directory warnings. Spitfire sample paths checked only. Engineer Lab left open. No in-Live template recall, singer approval, recording or delivery bounce.
 
 Next open a copy of 05. Compare Interrupt and Wait under one spoken line, then check the print paths and reopen. Does the later guitar leave room for the final consonant?
+
+## Post-punk and dark synth-pop 13–18 · 19 December 2026
+
+[Six templates and scene comparisons](engineer/templates-13-18.md). Live indexed all six. Installed files match the private copies in `artist/studio/templates/`. Checked MIDI and print routing offline. All 26 NI instrument instances produced audio in an independent AU host. Preset-slot and Maschine directory warnings remain. Engineer Lab left untouched. No in-Live playback or recall test, singer decision, recording or bounce.
+
+Next compare Filled and Missing in 14 with the same vocal pickup on beat four. Does the bass rest help the first word land?
