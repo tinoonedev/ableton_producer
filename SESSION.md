@@ -299,3 +299,7 @@ Tino hears the bass as detached in 07. Saved Cable - 118 Bass Depth 08.als besid
 ## Cable · Bass Depth 08 playback check · 20 December 2026
 
 Live played 08 through the tail and stopped. Heard the first minute directly. The audio connection failed during review, leaving only an approximate reconstruction for later listening. In the actual 08 capture, 35–155 Hz fell about 21 dB into bar 53 beat 4 and 24 dB into bar 54 beat 2. No evidence of bass filling those rests. Replay 53–57 directly against 07 before deciding whether to hold the chorus bass level through 56. No Set edits, approval or bounce.
+
+## La gravedad de las cosas · Writing 01
+
+Private `songs/la-gravedad-de-las-cosas/` holds the 108-bar chart and Verse AB.mid at 100 BPM. Verified two four-bar passes with a single opening bass change, D1 to D2. Lyrics and parts are proposals. Next in Live, check kit and bass mappings and compare the two registers under the first line. No playback, Set edits or bounce.
