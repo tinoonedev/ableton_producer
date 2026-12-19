@@ -6,6 +6,15 @@ See [Lab 02 operating notes](six-additions.md) for Picked Nylon, Vintage Organs,
 
 For the other eight NI products use the [Native Instruments tuning guide](native-instruments.md) and [Lab 05 recall results](lab.md#engineer-lab-05). See [Massive X in Kontrol, Maschine outputs and formats](ni-routing.md) and [Lab 06](lab.md#engineer-lab-06) for the follow-up. Search the local browser index in `artist/studio/ni-plugins.tsv`.
 
+## Choose by ear
+
+Listen to the new passage before looking up a patch. On the studio Mac, use the opening table in `artist/listening/engineer.md` to find a related moment in the singer’s recordings. Follow its song link for the audio. The private notebook pairs five listening comparisons with tone experiments and possible Live moves. If the music calls for something different or the files are absent, work from the current performance.
+
+1. Name the word or instrumental gesture that should hold attention and when the listener should turn to someone else. Compare the lead-in, the change and the next entrance at matched loudness.
+2. Decide what needs changing. If a voice should feel alone, try stopping the low rhythm while the upper chord rings. If the singer needs support halfway through a vowel, try a rounded low attack before bringing in bright percussion. Listen for what the change costs.
+3. Choose the player by the shape of the phrase. A picked note can mark a reply precisely. A held tone can carry an unfinished thought across a breath. Program the releases for each player and check the next word. If a good reply only gets lost in one gap, try a local ride before brightening the whole part.
+4. Compare against untouched playback in the full mix and mono. Keep the original when it tells the story as well. Record the result privately with the timestamp, settings, audible tradeoff and any artist decision. Add counterexamples when a different approach wins.
+
 ## Owned collections available on demand
 
 Consult the [download shortlist and Live Packs](downloads.md) and [Komplete 26 Ultimate register](komplete.md) for candidates. Recheck the local inventory and current needs before installing.
