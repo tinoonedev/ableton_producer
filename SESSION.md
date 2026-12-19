@@ -237,3 +237,11 @@ Tino called Balance 02 plastic and asked for more drum drive, texture and indivi
 Verified 627 Abbey Road drum hits and 87 B3 notes against the new performances. Mint and guide muted in the saved pass. Kontakt AU slot warnings, both new prints audible. Six active audio tracks have Live EQ Eight, Compressor and Saturator. See Pulso 03.md for settings, room, delay and reverse swells. Heard the tom pickup into the ride after reopening. At matched level the snare carries the first verse more clearly, with less empty space for the vocal. Next try singing bars 9–16 with B3 on and off.
 
 `Cable - Pulso 03.wav` is Live Main at 48 kHz, 24-bit. One sample reached full scale at 73.67 s. The separate `Cable - Pulso 03 Mix.wav` adds offline gain and peak limiting, −17.57 LUFS and estimated −1.34 dBTP. Both are 93.66 s. Balance 02 listening copy measured −17.37 LUFS.
+
+## Cable · Ensayo 04 · 19 December 2026
+
+Tino chose 118 BPM, warm physical groove with subtle dark movement. This 16-bar rehearsal awaits his verdict. In `songs/AstroPolaris MIDI/Mareas/Cable - Demo 01 Project/`, preserved `Cable - Pulso 03 antes de 118.als` and saved `Cable - 118 Ensayo 04.als`. Band room `cable-118-groove` r01.
+
+60 of 62 kicks share a bass onset. Two early pickups remain. Ruby enters at 5, B3, Atlantis and reversed Ruby at 9. In Live the break made bar 13 land clearly. Trimmed bass 1 dB for the kick and heard the loop resolve. Kontakt AU slot warnings during printing. Six audio channels with EQ, compression and saturation, five silent MIDI tracks, 345 performance notes, all 17 clip paths verified. Kick ducking printed into bass. Mint absent.
+
+Same folder, `Cable - 118 Ensayo 04.wav` is Live Main, 48 kHz stereo 24-bit, 1,562,034 frames. `Cable - 118 Ensayo 04 Mix.wav` adds gain and peak limiting for comparison with Pulso 03 Mix, −17.53 LUFS, −1.64 dBTP estimated. Next, loop 9–16 into 1 in Live and decide whether the chorus needs more lift before expanding.
