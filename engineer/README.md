@@ -1,0 +1,29 @@
+# The Ableton engineer’s field guide
+
+Start with the sound the passage needs. Search the [inventory](inventory.md) for the exact browser spelling and format, then consult [instruments and libraries](instruments.md), [effects and routing](mix.md) and the [listening log](lab.md). Preserve the plug-in format of existing Sets. Choose by playing the actual phrase, including its pickup and the silence after it.
+
+## Find a sound on this Mac
+
+The private index lives under `artist/studio/` on the studio Mac. From the project root try these read-only searches.
+
+```sh
+rg -i 'prime bass.*melody|piano uno|hypha.*/pad/|electric mint.*melody' artist/studio/paths.txt
+rg -i 'brush|tenor|telecaster|muted' artist/studio/paths.txt | head -30
+rg -i 'multiroddry.*(kick|hihat)' artist/studio/drums.tsv
+rg -i 'funk|rock|brush' artist/studio/loops.txt
+```
+
+Search a basename in Live with Cmd F. Look inside the host for NKI (Kontakt), ENS or RKPLR (Reaktor), NKSF (check the bank), MXGRP and MXSND (Maschine). ADG loads a rack, ADV a device preset and ALC a clip that may bring its own devices. Inspect the chain before adding processing. Load WAV or AIF in a separate clip or Simpler when you want to play a hit. For a loop, check downbeat, original tempo, end seam and Warp against the unwarped phrase. Check rights separately before release.
+
+## What the evidence means
+
+- **Indexed** means Live lists the name in its local browser database. **On disk** means the file or bundle exists. Neither establishes licensing, complete content, correct audio or recall.
+- **Guide** entries suggest operating steps and tests. Links point to vendor documentation. **Played** and **reopened** apply only to the combinations recorded in the log. Song choices stay local.
+- The 19 December 2026 snapshot covers Live 12.4.17 Suite, 55 distinct vendor/name/role rows (including Apple and alternate names), 88 built-in entries including Max shells, Core Library and 16 installed factory packs. Variants share code and sounds. There are 64,255 selected paths, including manuals, presets and samples. Opaque sample containers and internal plug-in browsers have no exhaustive patch listing here.
+- The Loops place has 34 collections, 8,402 WAVs and 108 MIDI files. Search by musician, instrument, BPM and key. The User Library includes nine rack/device presets and three Producer Pal Max devices. The bridge was unavailable in the lab. Live’s own browser worked. Keep bridge settings intact.
+
+## Maintain the notebook
+
+After installs or updates, compare the Plug-Ins, Packs, Instruments and Effects lists in Live with the inventory. Check both system and user Audio/Plug-Ins, Live's configured custom paths and the hosts' library browsers. The snapshot used the current Plugins place in Live-files-12300.db read-only, deduplicating Local and Custom VST aliases. Old database records can outlive a bundle. Confirm against Live before relying on them. Keep filenames, personal folders and individual song evidence local. Refresh changed roots in the private index and check that retrieved files still exist.
+
+After a useful trial append the exact version, format, patch, signal path, MIDI inputs or source, changed controls and units, evidence from playback, failure modes, recall and next uncertainty to [lab.md](lab.md). Put reusable technique in the corresponding guide. Keep artist decisions in the song notes and promote a preference only at Tino’s request.
