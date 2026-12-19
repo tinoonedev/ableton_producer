@@ -175,3 +175,9 @@ Tino approved loop-based rock with evolving melodic colour as an optional approa
 [Template and input guide](engineer/rock-band.md). Built a separate overdub proposal from native Set and preset data. The Live browser index lists the template. Its User Library file matches the Studio 01 Project copy. Checked the saved hierarchy, inputs, arm states, sends and empty map offline. Tino asked to keep Engineer Lab open. No template recall or listening test, recording, bounce, default change or artist sound decision.
 
 Next in Live, open the template when the lab is free. Check return routing by muting Mix Bus, confirm headphone monitoring with the MK3, then compare one dry word with the short stereo slap.
+
+## Alt-Rock Piano & Texture · 19 December 2026
+
+[Template guide and bar map](engineer/piano-texture.md). Live indexed the new User Library template beside Rock Band Multitrack. Matching private backup in `artist/studio/templates/` keeps the Kontakt AU state local. Verified the two Lab 04C state buffers, room impulse path, seven locator/clip pairs, three automation targets, send exclusions and arm states offline. Left Engineer Lab open. No template recall, audition, recording, bounce or artist sound approval.
+
+Next in Live, test both keys, check Mix Bus mute and print one short wet throw. Compare the lift at bar 13 with guitar width fixed. Does the piano still carry the change?
