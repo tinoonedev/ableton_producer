@@ -125,3 +125,11 @@ Live 12.4.16 · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Bateria
 Track 7 plays Session Drums Studio’s Kit-MultirodDry at +0.4 dB. For the original acoustic one-shots mute 7 and activate 6. Use one at a time. Both route to Pistas and send to A Sala bateria at 0 dB. The guide is now track 10. Verified all 364 pitches, starts, lengths and velocities against the archived MIDI, with looping off for all 44 bars. Bass B and upright are unchanged.
 
 I favor the softer snare on “Fue el silencio”. The closed hat recedes, making the last pulse into “Hoy” less explicit. Six onset-aligned seconds of system playback from bar 39 measured −22.38 and −22.58 dBFS stereo RMS for original and multirod, −22.50 and −22.71 folded to mono. Next in Live, mute the guide and compare whether the quieter hat still cues “y comí de pie”.
+
+## Fui yo · Bajo 07 · 19 December 2026
+
+Live 12.4.16 · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Bajo 07.als`. Saved separately and reopened at 110 BPM in 4/4. Bateria 06 retained its checksum. Left stopped at 35.1.1 with Voz seca unarmed. No vocal take, bounce or singer approval.
+
+Track 5 plays Guitar and Bass’s Electric Bass Open at −5 dB into Pistas. For the demo mute 5 and activate 4. Keep 3 muted. The upright is now on 6, MultirodDry on 8 and the guide on 11. The source is `12 Bajo B.mid`. At its original MIDI pitches the rack played D at 36.8 Hz and missed B-flat. Transposed the new clip up 12 semitones and checked all six sounding pitches against the demo at bars 5–8 and 39–40. Verified all 64 starts, lengths and velocities, including the 300-tick final A, and the full 44 bars with looping off.
+
+I prefer the rounder attack and audible string release on “pie”. The bass steps forward a little in the verse. Six-second onset-aligned system captures from bar 5 measured −23.71 dBFS stereo RMS for the demo and −23.06 for the rack. From bar 39 they measured −22.58 and −22.69. Next in Live, compare the verse without the guide and check whether the bass needs a small level ride under “Guardé los pedazos”.
