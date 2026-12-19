@@ -1,6 +1,6 @@
 # Lab 02 · choosing and playing the six additions
 
-Use the [listening log](lab.md) for what actually played and the [inventory](inventory.md) for installed files. The following are ways to try a sound in a song. Tino decides what stays.
+For the subsequent guitar and B3 playback tests see [Kontakt 8 in Live](kontakt.md). Use the [listening log](lab.md) for what actually played and the [inventory](inventory.md) for installed files. The following are ways to try a sound in a song. Tino decides what stays.
 
 ## Give the singer an answering voice
 
@@ -8,7 +8,7 @@ Use the [listening log](lab.md) for what actually played and the [inventory](inv
 
 **[Session Guitarist – Picked Nylon](https://docs.native-instruments.com/ni-tech-manuals/picked-nylon-manual/en/using-picked-nylon)** · Picked Nylon (Melody).nki for written pitches. Picked Nylon.nki for chord-driven patterns. Search the matching Snapshots subfolder for the same song in each version. The local index includes 50 snapshots per instrument. A snapshot name alone does not establish the active articulation.
 
-- Manual mapping to check in Kontakt’s keyboard panel before recording. Yellow C1 through D♯1 select open, muted, flageolet and tremolo in order. Blue plays pitches. Red triggers patterns, purple controls endings and green handles slides. Check host octave labels before sending switches.
+- Lab 03 verified the four melody switches. Yellow C1 through D♯1 select open, muted, flageolet and tremolo in order. Blue plays pitches. Red triggers patterns, purple controls endings and green handles slides. Check host octave labels before sending switches.
 - Try open, muted, open on one repeated blue key. Place each switch just ahead of the attack, including a reset at any locator. Compare against a reference pitch before transposing. Keep the Electric Mint offset local to Mint.
 - For a close answer, stagger two picked strings and damp the second early. Test the same gesture with the note held. For accompaniment, listen across a chord change and the last downbeat when releasing a pattern. A final pluck can land under the next word.
 

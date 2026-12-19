@@ -1,5 +1,24 @@
 # Listening and calibration log
 
+## Engineer Lab 03
+
+**19 December 2026 · played after a full restart.** Live 12.4.17 Suite, Kontakt 8.15.2 AU, 120 BPM, 4/4. Open `~/Music/AstroStudio/Engineer Lab 01 - Wavetable Raum Project/Engineer Lab 03 - Kontakt control.als`. Tracks 7 and 8 each feed Main 1/2. Launch individual clips. Scenes 1 and 2 also contain earlier lab parts. See [preset workflow and MIDI maps](kontakt.md).
+
+| Track · scene | Clip | Reopened track peak | Heard on playback |
+|---|---|---:|---|
+| 7 · 1 | Touch 48 80 112 | −8.93 dB | Clear change of attack on the last two repeated notes |
+| 7 · 5 | Nylon gestures | −10.6 dB | Open, damped, open, harmonic, sustained tremolo and a clean return to open |
+| 7 · 7 | Nylon open reset | −12.7 dB | A separate launch produced three distinct open notes |
+| 8 · 2 | Touch 48 80 112 | −13.6 dB | Steadier body than guitar, audible overlap and separate releases |
+| 8 · 6 | Rotor slow fast slow | −13.3 dB | Held fifth accelerated and slowed without a new attack |
+| 8 · 8 | Rotor fast restart | −12.8 dB | Faster pulsing developed from a separate launch |
+
+**Checks.** Two Kontakt instances restored in Live’s log. Checked the saved AU states, six Session clips and rotor envelopes in the Set. On the guitar, a semitone scan of the isolated system audio put the strongest components for 60, 61, 62 and 67 at 48, 49, 50 and 55. Input 64 shifted from 52 to 64 on the harmonic. The organ showed both 60 and 48 on input 60. In scene 6 CC1 went from 0 to 127 at beat offset 4 and back to 0 at 12. Scene 8 began at 127 and reset at 7.625. These were independent Session launches. An Arrangement start inside a held note remains untested.
+
+**Audio.** Maschine MK3 disappeared before the restart and returned afterward. Verified CoreAudio input Maschine MK3, output MacBook Pro Speakers, 44.1 kHz and 128 samples after playback. Live reported 2.90 ms input, 6.05 ms output and 8.96 ms overall. Speaker output alone had shown 14.8 ms at 512 samples. No obvious dropouts in the short checks. No physical input or round-trip measurement. Stopped, unarmed, Arrangement control restored. No artist decision or bounce.
+
+**Files and next use.** Project presets Lab 03 Picked Nylon Melody and Lab 03 Tonewheel B3, four new MIDI files named after the gesture and restart clips, and the earlier Touch MIDI. Both K8 library copies appeared in Live’s search. For the next song audition the desired phrase with explicit resets and verify the actual section entrance.
+
 ## Engineer Lab 02 · 19 December 2026
 
 **Saved, reopened and replayed** in Live 12.4.17 Suite. `~/Music/AstroStudio/Engineer Lab 01 - Wavetable Raum Project/Engineer Lab 02 - Six additions.als`. Original lab and artist Sets preserved. Session View, 120 BPM, 4/4, 44.1 kHz. Launch scenes separately. Tested tracks feed Main. Stopped, unarmed, Arrangement control restored. No artist decision or bounce. See [operating notes](six-additions.md).
@@ -17,7 +36,7 @@
 
 **Kontakt evidence.** Native Access reported both installed. Kontakt 8’s local index lists Picked Nylon 1.1.0.0 (2 instruments, 100 snapshots) and Vintage Organs 1.5.3.0 (100 instruments). Compared short peak-normalized factory previews. Picked Nylon Melody, Dead Muted and Dark Matter each opened with a resonant picked tone. The excerpts alone did not establish damping behavior. Tonewheel B3 had a rolling swell, Transistor Continental a more constant bright edge and Basic Rock 1 a more cutting, moving top.
 
-**Next in Live.** Kontakt 8.15.2 VST3 loaded, but its floating editor was inaccessible. Both standalone hosts timed out and opening the Melody file directly gave no verifiable playback. Removed the empty instance from the lab. Test the two NKIs separately on fresh tracks with the Touch clip, confirm pitch, then test guitar switches and organ rotary speed as described in the guide. Reopen and replay from the middle before marking either as played.
+**Initial blocker, resolved in [Lab 03](#engineer-lab-03).** Kontakt 8.15.2 VST3 loaded, but its floating editor was inaccessible. Both standalone hosts timed out and opening the Melody file directly gave no verifiable playback. Removed the empty instance from the lab. Test the two NKIs separately on fresh tracks with the Touch clip, confirm pitch, then test guitar switches and organ rotary speed as described in the guide. Reopen and replay from the middle before marking either as played.
 
 ## Engineer Lab 01 · 19 December 2026
 
