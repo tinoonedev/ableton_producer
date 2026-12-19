@@ -83,3 +83,42 @@ test('the duo leaves the fifth to bass and clears beat four in all eight chorus 
     assert.equal(last.tick+last.duration-at,2700)
   }
 })
+
+test('paired MIDI and matched WAVs share the absolute clock',{skip:!installed},t=>{
+  const generate = setup(t)
+  const rev = generate(plan,'--audio')
+  const levels = Object.values(rev.data.audio).map(a=>a.lufs)
+  assert.ok(Math.max(...levels)-Math.min(...levels)<.5)
+  for (const key of ['pocket','hook','melodic']) {
+    assert.equal(rev.data.audio[key].frames,1088000)
+    const clip = forgeCore().parseMidiFile(read(rev,key+'-pair.mid'))
+    assert.deepEqual(clip.tracks.map(t=>t.notes[0].channel),[9,0])
+    assert.equal(clip.endTick,37440)
+  }
+  assert.throws(()=>generate(null,'--audio'),/Supply a plan/)
+})
+
+test('the comparison changes the kick only after the shared attack',{skip:!installed},t=>{
+  const generate = setup(t)
+  const q = JSON.parse(readFileSync(new URL('./forge-example.json',import.meta.url)))
+  q.sections = [q.sections[3]]
+  q.sections[0].bars = 4
+  const rev = generate(q,'--audio')
+  const {A,B} = rev.data.comparison.audio
+  assert.ok(Math.abs(A.lufs-B.lufs)<.5)
+  const a = read(rev,'A-raw.wav'), b = read(rev,'B-raw.wav')
+  const first = a.indexOf('data')+8
+  const tick1440 = first+4*41538
+  assert.deepEqual(a.subarray(first,tick1440),b.subarray(first,tick1440))
+  assert.notDeepEqual(a.subarray(tick1440,tick1440+256),b.subarray(tick1440,tick1440+256))
+})
+
+test('a silent player comparison fails without publishing a revision',{skip:!installed},t=>{
+  const generate = setup(t)
+  const q = JSON.parse(readFileSync(new URL('./forge-example.json',import.meta.url)))
+  q.sections = [q.sections[3]]
+  q.sections[0].bars = 4
+  q.sections[0].agreement.bass = [[]]
+  assert.throws(()=>generate(q,'--audio'),/Empty or late bass/)
+  assert.equal(generate(),null)
+})

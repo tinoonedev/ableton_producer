@@ -12,6 +12,12 @@ def mix(events, frames):
     for note in events:
         start, end = note["start"], note["end"]
         pitch = note["pitch"]
+        if not 0 <= start < end <= frames:
+            raise ValueError("Note outside preview")
+        if note.get("oneShot") and note["role"] == "drums":
+            # GM note-offs end the trigger. Give the drum its own decay.
+            tail = .95 if pitch in (46, 49, 51, 53, 55, 57) else .28
+            end = min(frames, start + round(RATE*tail))
         t = np.arange(end-start)/RATE
         phase = 2*np.pi*440*2**((pitch-69)/12)*t
         if note["role"] == "drums":
@@ -21,6 +27,11 @@ def mix(events, frames):
                 signal = .32*np.sin(2*np.pi*51*t + 7*(1-np.exp(-90*t)))*np.exp(-22*t)
             elif pitch in (38, 40):
                 signal = (.18*np.sin(2*np.pi*185*t)+.21*noise)*np.exp(-28*t)
+            elif note.get("oneShot") and pitch in (41, 43, 45, 47, 48, 50):
+                tone = 85*2**((pitch-41)/12)
+                signal = .22*np.sin(2*np.pi*tone*t + 3*(1-np.exp(-55*t)))*np.exp(-15*t)
+            elif note.get("oneShot") and pitch in (46, 49, 51, 53, 55, 57):
+                signal = .042*np.diff(noise, prepend=0)*np.exp(-6*t)
             else:
                 signal = .08*np.diff(noise, prepend=0)*np.exp(-65*t)
         elif note["role"] == "bass":
@@ -34,7 +45,8 @@ def mix(events, frames):
 
 def run(job):
     raw = {}
-    for label in ("A", "B"):
+    labels = ("pocket", "hook", "melodic") if job.get("forge") else ("A", "B")
+    for label in labels:
         samples, _ = save(label+"-raw.wav", mix(job[label], job["frames"]))
         raw[label] = loudness(samples)
     report = {}

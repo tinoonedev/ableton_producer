@@ -17,6 +17,7 @@
           ["drums","Final GM 36 only steps [0,8] each bar, omit 6,10 and beat 4."],
           ["bass","Index–middle–index, damp before both snares."]
         ],
+        "draftKick":[0,6,8],
         "kick":[0,8],
         "bass":[
           [[0,840,29,105],[1440,1740,36,76],[1920,2700,29,98]],

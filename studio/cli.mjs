@@ -26,7 +26,7 @@ export function run(command, song, folder, args, root) {
     audio: flag, blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
-    ['forge',['request']],
+    ['forge',['request','audio']],
     ['band',['request','audio']],
     ['players',[]], ['stems',[]], ['arrange',['audio']], ['meter',[]], ['voice',['audio']], ['rhythm',['audio']], ['listen',[]], ['choose',['revision','vote','reason','simulated']],
     ['analyze',['transpose']], ['propose',[]], ['save-endings',[]], ['recall',[]],

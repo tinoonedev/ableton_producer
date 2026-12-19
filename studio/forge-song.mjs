@@ -1,3 +1,5 @@
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isDeepStrictEqual as same } from 'node:util'
@@ -184,12 +186,13 @@ function build(q,clock,key,index,previous) {
 export function forgeSong(song,opt,root) {
   const db = store('forge-'+song,root)
   const previous = db.head()
+  check(!opt.audio || opt.request,'Supply a plan to render')
   if (!opt.request) return previous
   const plan = read(opt.request)
   check((plan.parent ?? null) === (previous?.hash ?? null),'Stale parent. Recall the latest forge revision.')
   const clock = timeline(plan)
   const versions = Object.keys(takes).map((key,i)=>[key,build(plan,clock,key,i,previous)])
-  return db.commit(previous?.hash ?? null,({write})=>{
+  return db.commit(previous?.hash ?? null,({write,stage})=>{
     const replies = []
     write('plan.json',plan)
     for (const [key,v] of versions) {
@@ -198,8 +201,80 @@ export function forgeSong(song,opt,root) {
       write(key+'-drums.mid',v.drums.bytes)
       write(key+'-bass.mid',v.line.bytes)
       write(key+'-draft.mid',v.draft.bytes)
+      write(key+'-pair.mid',pair(v,clock))
       replies.push(...v.replies.map(r=>({take:key,...r})))
     }
-    return {plan,clock,replies,status:'proposal'}
+    const audio = opt.audio ? render(stage,clock,versions,true) : null
+    const comparison = opt.audio ? compare(stage,plan,clock,versions) : null
+    return {plan,clock,replies,audio,comparison,status:'proposal'}
   })
+}
+
+// Both writers emit format 0, one MTrk apiece. Preserve every delta and note-off.
+function pair({drums,line},clock) {
+  for (const {bytes} of [drums,line]) {
+    check(bytes.readUInt32BE(4)===6 && bytes.readUInt32BE(8)===1 && bytes.toString('ascii',14,18)==='MTrk' &&
+      bytes.readUInt32BE(18)===bytes.length-22,'Expected a single format 0 track')
+  }
+  const bytes = Buffer.concat([drums.bytes,line.bytes.subarray(14)])
+  bytes.writeUInt16BE(1,8)
+  bytes.writeUInt16BE(2,10)
+  const clip = forgeCore().parseMidiFile(bytes)
+  check(clip.endTick === clock.end && same(clip.tracks.map(t=>t.notes),[drums.notes,line.notes]),
+    'Changed notes in two-track MIDI')
+  return bytes
+}
+
+function render(stage,clock,versions,forge) {
+  // Round each absolute boundary once, ties toward the later sample.
+  const frame = tick=>Math.round(tick*60*48000/(960*clock.bpm))
+  const job = {forge,frames:frame(clock.end)+48000}
+  check(job.frames<=48000*601,'Preview limit is ten minutes')
+  for (const [label,v] of versions) {
+    job[label] = []
+    for (const [role,clip] of [['drums',v.drums],['bass',v.line]]) {
+      for (const {tick,duration,pitch,velocity} of clip.notes) {
+        job[label].push({role,pitch,velocity,oneShot:true,start:frame(tick),end:frame(tick+duration)})
+      }
+    }
+  }
+  const path = name=>fileURLToPath(new URL('../'+name,import.meta.url))
+  const result = spawnSync(path('.venv/bin/python'),[path('workers/audio/band.py')],{
+    cwd:stage,input:JSON.stringify(job),encoding:'utf8',timeout:180000
+  })
+  if (result.error) throw result.error
+  check(result.status===0,result.stderr || 'Forge preview failed')
+  const report = JSON.parse(result.stdout)
+  const labels = versions.map(([key])=>key)
+  const levels = labels.map(key=>report[key].lufs)
+  check(Math.max(...levels)-Math.min(...levels)<=.5 &&
+    labels.every(key=>report[key].frames===job.frames),'Check preview lengths and loudness')
+  return report
+}
+
+// Isolate the players' disagreement. Keep the very same bass, kit and velocities
+// for every unchanged hit. Only the proposed kick positions differ.
+function compare(stage,plan,clock,versions) {
+  const i = plan.sections.findIndex(s=>!s.keep && s.agreement?.draftKick)
+  if (i<0) return null
+  const m = clock.sections[i]
+  const {take,draftKick} = plan.sections[i].agreement
+  check(draftKick.every(step=>int(step,0,m.bar/240-1)) && new Set(draftKick).size===draftKick.length,
+    'Invalid draft kick')
+  const v = versions.find(([key])=>key===take)[1]
+  const local = clip=>inside(clip.notes,m).map(n=>({...n,tick:n.tick-m.start}))
+  const line = {notes:local(v.line)}
+  const notes = local(v.drums)
+  const draft = notes.filter(n=>n.pitch!==36)
+  for (let bar=0; bar<m.end-m.start; bar+=m.bar) {
+    for (const step of draftKick) {
+      const tick = bar+step*240
+      draft.push(notes.find(n=>n.pitch===36 && n.tick===tick) ??
+        {tick,pitch:36,velocity:86,duration:150})
+    }
+  }
+  const audio = render(stage,{bpm:clock.bpm,end:m.end-m.start},[
+    ['A',{line,drums:{notes:draft}}],['B',{line,drums:{notes}}]
+  ],false)
+  return {section:m.id,take,audio}
 }
