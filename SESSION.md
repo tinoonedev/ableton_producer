@@ -303,3 +303,7 @@ Live played 08 through the tail and stopped. Heard the first minute directly. Th
 ## La gravedad de las cosas · Writing 01
 
 Private `songs/la-gravedad-de-las-cosas/` holds the 108-bar chart and Verse AB.mid at 100 BPM. Verified two four-bar passes with a single opening bass change, D1 to D2. Lyrics and parts are proposals. Next in Live, check kit and bass mappings and compare the two registers under the first line. No playback, Set edits or bounce.
+
+### La gravedad de las cosas · Groove 01 · 20 December 2026
+
+Saved and reopened `songs/la-gravedad-de-las-cosas/La gravedad de las cosas - Groove 01 Project/La gravedad de las cosas - Groove 01.als`. Verified 110 Abbey Road hits and 32 Prime Bass notes. Played through the wrap at 100 BPM. I favor A for the drop from the pickup, B for the clear descent. Singer choice open. Next try A–D–F above the loop. Stopped at 1.1.1, unarmed. No bounce.
