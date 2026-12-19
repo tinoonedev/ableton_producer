@@ -295,3 +295,7 @@ Compared 24 kHz Live playback with the Vintage 06 Main WAV at matched loudness. 
 ## Cable · Bass Depth 08 · 20 December 2026
 
 Tino hears the bass as detached in 07. Saved Cable - 118 Bass Depth 08.als beside 07 as a proposal. Compared input trim, EQ and shared room from bar 2. Restored trim. Prime Bass EQ Eight at 820 Hz went from +2.55 to +0.50 dB and A-Reverb from −45 to −23 dB. Verified saved values. At matched loudness over bars 21–24 the pluck sits closer to the kit with a slight loss of bite. Check the bridge for excess sustain before choosing. Bridge audition interrupted at bar 53, stopped. No approval or bounce.
+
+## Cable · Bass Depth 08 playback check · 20 December 2026
+
+Live played 08 through the tail and stopped. Heard the first minute directly. The audio connection failed during review, leaving only an approximate reconstruction for later listening. In the actual 08 capture, 35–155 Hz fell about 21 dB into bar 53 beat 4 and 24 dB into bar 54 beat 2. No evidence of bass filling those rests. Replay 53–57 directly against 07 before deciding whether to hold the chorus bass level through 56. No Set edits, approval or bounce.
