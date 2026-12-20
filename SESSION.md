@@ -323,3 +323,7 @@ Saved and reopened Verse 03 in the Groove 01 Project. Tino’s A runs through th
 ### La gravedad de las cosas · Chorus 04 · 20 December 2026
 
 Saved and reopened Chorus 04 in the Groove 01 Project. Preserved bars 1–24 and added chorus 25–32 plus Drop D riff 33–36. Heard the stop into B♭ and checked the guitar ride back to the verse. Producer proposal. Next try the title pickup at 24. No vocal or bounce.
+
+### La gravedad de las cosas · Return 05 · 20 December 2026
+
+Tino prefers drums at −2 dB and questioned the Storm riff. Kept his balance, trimmed Main 4 dB. Bass leads 33–36, verse 2 at 37, second chorus at 57. Heard corrected Ordered playback. Return 05 is an identical copy. Skip Trial. Desktop disconnected before final transport confirmation. Next compare the break with 04 before the bridge. No bounce.
