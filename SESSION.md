@@ -377,3 +377,7 @@ Tino likes the scratches. Raised track 14 by 2 dB and added phrases at 12, 56 an
 ### La gravedad de las cosas · Chorus Punch 17 · 20 December 2026
 
 Tino likes Scratch Lift 16. Compared two rhythm takes offline at matched levels. Tightened the opening B♭, kept the F ringing and added kick accents at 73–76 and 97–100. Lifted the chorus guitar 1.25 dB. Verified only seven rhythm clips and their track volume automation changed. Live loaded 17. Next hear 36–39 and 97–101 in Live for attack and headroom. No bounce or approval of 17.
+
+### La gravedad de las cosas · Voltage 18 · 20 December 2026
+
+Tino felt the chorus rhythm guitar did not fit. Kept the intro riff and high Mint answers. Replaced the seven rhythm clips with piano attacks and an editable stereo synth on track 15. Verified 12 new samples and unaffected parts. Compared the first chorus offline at matched levels and confirmed Live loaded 18. Check 36–40 and 101–104 in Live. No bounce or approval.
