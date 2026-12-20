@@ -331,3 +331,7 @@ Tino prefers drums at −2 dB and questioned the Storm riff. Kept his balance, t
 ### La gravedad de las cosas · Bridge 06 · 20 December 2026
 
 Built Bridge 06 offline from the 01:43 Return 05 Ordered save. Verified the existing clips and device chains. Bridge at 65, solo at 73. Heard an approximate AU rehearsal. Live connection unavailable. Next verify playback from 63 and the balance before the final chorus. No bounce or approval.
+
+### La gravedad de las cosas · Final Chorus 07 · 20 December 2026
+
+Built Final Chorus 07 from Bridge 06. Final chorus 81–92, outro 93–96, loop off. Verified 470 new notes and preserved earlier clips and device chains. Heard the ending offline. Next check Live recall and headroom from bar 79, then test the title. No vocal, bounce or approval.
