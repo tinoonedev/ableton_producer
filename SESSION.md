@@ -357,3 +357,7 @@ Opened 11 with two new detail tracks. Verified eight samples and the existing MI
 ### La gravedad de las cosas · Glass and Wire 12 · 20 December 2026
 
 Tino rejected Wood. Removed that track and its 30 accents in 12. Verified remaining MIDI and mixer levels against 11 and confirmed Live loaded 12. Next listen for space around Wire at 45–48. No bounce.
+
+### La gravedad de las cosas · Motor 13 · 20 December 2026
+
+Added held stereo tones, reversed Mint reverb and a light industrial rhythm following selected kicks. Verified 12 sample references and retained tracks. Heard approximate offline transitions and confirmed Live loaded 13. Tino wants to revisit the Heavy pair. No bounce.
