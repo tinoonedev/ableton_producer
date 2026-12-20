@@ -365,3 +365,7 @@ Added held stereo tones, reversed Mint reverb and a light industrial rhythm foll
 ### La gravedad de las cosas · Open Chords 14 · 20 December 2026
 
 Kept the Heavy pair in 13 for comparison. In 14 one lower-gain Rock amp and 2×12 plays open voicings. Heard approximate riff and chorus previews. Preserved the other tracks. No bounce or approval.
+
+### La gravedad de las cosas · Scratch 15 · 20 December 2026
+
+Made four gated, variable-speed cuts from the Mint riff AU preview under Samples/Imported/Gravity Textures. Five scratch replies at 6, 8, 46, 48 and 84 on track 14. Heard the riff and hook offline, verified retained MIDI and levels, and confirmed Live loaded 15. Next compare the cuts at 46–48 against 14 and check the solo pickup. No bounce or approval.
