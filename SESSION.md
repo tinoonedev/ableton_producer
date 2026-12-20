@@ -345,3 +345,7 @@ Tino removed Storm throughout. Preserve his live edits. The 02:05 save of 08 sti
 ### La gravedad de las cosas · Opening 09 Trial · 20 December 2026
 
 Drafted the 12-bar opening using Tino’s paired Heavy guitars from the 02:05 save of 08. Removed Storm in the trial. Verified 117 retained clips and heard an offline preview. Live still holds the newer edits. Reconcile the next 08 save before using the trial. No bounce or approval.
+
+### La gravedad de las cosas · Details 10 · 20 December 2026
+
+Live loaded 09 and Details 10. Verified the existing MIDI and levels. Added Glass - Details with four original samples and nine notes. Heard the opening and transition offline. Next compare track 10 on and off at 36–37 in Live. No bounce or approval.
