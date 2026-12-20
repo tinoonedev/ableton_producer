@@ -315,3 +315,7 @@ Saved and replayed Guitar 02 in the Groove 01 Project. Electric Mint at −5 dB 
 ### La gravedad de las cosas · Tino’s A edit
 
 Guitar 02 now contains Tino’s beat-three melody in A. Preserve it when revising. B retains the earlier figure. Heard A against previous B playback and left the four-bar loop running as found. No final selection.
+
+### La gravedad de las cosas · Verse 03 · 20 December 2026
+
+Saved and reopened Verse 03 in the Groove 01 Project. Tino’s A runs through the 16-bar verse. Piano Uno Dark answers in 10 and 14. Pre-chorus at 17, stop at 24 beat 4. Verified the guitar and replayed the piano entrance. Producer proposal. Next test the title pickup into B♭ at 25. No vocal or bounce.
