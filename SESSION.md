@@ -361,3 +361,7 @@ Tino rejected Wood. Removed that track and its 30 accents in 12. Verified remain
 ### La gravedad de las cosas · Motor 13 · 20 December 2026
 
 Added held stereo tones, reversed Mint reverb and a light industrial rhythm following selected kicks. Verified 12 sample references and retained tracks. Heard approximate offline transitions and confirmed Live loaded 13. Tino wants to revisit the Heavy pair. No bounce.
+
+### La gravedad de las cosas · Open Chords 14 · 20 December 2026
+
+Kept the Heavy pair in 13 for comparison. In 14 one lower-gain Rock amp and 2×12 plays open voicings. Heard approximate riff and chorus previews. Preserved the other tracks. No bounce or approval.
