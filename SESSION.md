@@ -327,3 +327,7 @@ Saved and reopened Chorus 04 in the Groove 01 Project. Preserved bars 1–24 and
 ### La gravedad de las cosas · Return 05 · 20 December 2026
 
 Tino prefers drums at −2 dB and questioned the Storm riff. Kept his balance, trimmed Main 4 dB. Bass leads 33–36, verse 2 at 37, second chorus at 57. Heard corrected Ordered playback. Return 05 is an identical copy. Skip Trial. Desktop disconnected before final transport confirmation. Next compare the break with 04 before the bridge. No bounce.
+
+### La gravedad de las cosas · Bridge 06 · 20 December 2026
+
+Built Bridge 06 offline from the 01:43 Return 05 Ordered save. Verified the existing clips and device chains. Bridge at 65, solo at 73. Heard an approximate AU rehearsal. Live connection unavailable. Next verify playback from 63 and the balance before the final chorus. No bounce or approval.
