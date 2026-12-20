@@ -381,3 +381,7 @@ Tino likes Scratch Lift 16. Compared two rhythm takes offline at matched levels.
 ### La gravedad de las cosas · Voltage 18 · 20 December 2026
 
 Tino felt the chorus rhythm guitar did not fit. Kept the intro riff and high Mint answers. Replaced the seven rhythm clips with piano attacks and an editable stereo synth on track 15. Verified 12 new samples and unaffected parts. Compared the first chorus offline at matched levels and confirmed Live loaded 18. Check 36–40 and 101–104 in Live. No bounce or approval.
+
+### La gravedad de las cosas · Studio Mix 19 · 20 December 2026
+
+Adapted Tino’s blueprint to Voltage 18. Six groups, eight returns, shared Prime Bass rack, filtered kit trigger, depth automation and empty unarmed vocal chains. Preserved the 184 MIDI clips. Verified Live load and heard approximate offline excerpts. Check actual gain reduction and Main headroom at 37 and 101. See Studio-Mix-19.md in the song folder. No vocal, approval or bounce.
