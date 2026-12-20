@@ -349,3 +349,7 @@ Drafted the 12-bar opening using Tino’s paired Heavy guitars from the 02:05 sa
 ### La gravedad de las cosas · Details 10 · 20 December 2026
 
 Live loaded 09 and Details 10. Verified the existing MIDI and levels. Added Glass - Details with four original samples and nine notes. Heard the opening and transition offline. Next compare track 10 on and off at 36–37 in Live. No bounce or approval.
+
+### La gravedad de las cosas · Wood and Wire 11 · 20 December 2026
+
+Opened 11 with two new detail tracks. Verified eight samples and the existing MIDI and levels. Heard the hook, second verse and solo offline. Next compare tracks 11 and 12 in Live at 45, 53 and 85. No bounce or approval.
