@@ -339,3 +339,5 @@ Built Final Chorus 07 from Bridge 06. Final chorus 81–92, outro 93–96, loop 
 ### La gravedad de las cosas · Chorus Echo 08 · 20 December 2026
 
 Tino likes Mint in the verses and chorus replies. Reworked both pre-choruses and replaced Ruby and Storm in the choruses with two amped Mint parts based on his verse. Kept drums at −2 dB. Heard an offline approximation and confirmed Live loaded 08. Next check bars 17–25 in Live for tone and headroom. Intro deferred. No bounce or approval of 08.
+
+Tino removed Storm throughout. Preserve his live edits. The 02:05 save of 08 still shows Storm at 93–96. Verify the latest save before branching.
