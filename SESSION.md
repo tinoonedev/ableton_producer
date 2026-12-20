@@ -353,3 +353,7 @@ Live loaded 09 and Details 10. Verified the existing MIDI and levels. Added Glas
 ### La gravedad de las cosas · Wood and Wire 11 · 20 December 2026
 
 Opened 11 with two new detail tracks. Verified eight samples and the existing MIDI and levels. Heard the hook, second verse and solo offline. Next compare tracks 11 and 12 in Live at 45, 53 and 85. No bounce or approval.
+
+### La gravedad de las cosas · Glass and Wire 12 · 20 December 2026
+
+Tino rejected Wood. Removed that track and its 30 accents in 12. Verified remaining MIDI and mixer levels against 11 and confirmed Live loaded 12. Next listen for space around Wire at 45–48. No bounce.
