@@ -335,3 +335,7 @@ Built Bridge 06 offline from the 01:43 Return 05 Ordered save. Verified the exis
 ### La gravedad de las cosas · Final Chorus 07 · 20 December 2026
 
 Built Final Chorus 07 from Bridge 06. Final chorus 81–92, outro 93–96, loop off. Verified 470 new notes and preserved earlier clips and device chains. Heard the ending offline. Next check Live recall and headroom from bar 79, then test the title. No vocal, bounce or approval.
+
+### La gravedad de las cosas · Chorus Echo 08 · 20 December 2026
+
+Tino likes Mint in the verses and chorus replies. Reworked both pre-choruses and replaced Ruby and Storm in the choruses with two amped Mint parts based on his verse. Kept drums at −2 dB. Heard an offline approximation and confirmed Live loaded 08. Next check bars 17–25 in Live for tone and headroom. Intro deferred. No bounce or approval of 08.
