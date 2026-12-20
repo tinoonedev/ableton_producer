@@ -319,3 +319,7 @@ Guitar 02 now contains Tino’s beat-three melody in A. Preserve it when revisin
 ### La gravedad de las cosas · Verse 03 · 20 December 2026
 
 Saved and reopened Verse 03 in the Groove 01 Project. Tino’s A runs through the 16-bar verse. Piano Uno Dark answers in 10 and 14. Pre-chorus at 17, stop at 24 beat 4. Verified the guitar and replayed the piano entrance. Producer proposal. Next test the title pickup into B♭ at 25. No vocal or bounce.
+
+### La gravedad de las cosas · Chorus 04 · 20 December 2026
+
+Saved and reopened Chorus 04 in the Groove 01 Project. Preserved bars 1–24 and added chorus 25–32 plus Drop D riff 33–36. Heard the stop into B♭ and checked the guitar ride back to the verse. Producer proposal. Next try the title pickup at 24. No vocal or bounce.
