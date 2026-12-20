@@ -369,3 +369,7 @@ Kept the Heavy pair in 13 for comparison. In 14 one lower-gain Rock amp and 2×1
 ### La gravedad de las cosas · Scratch 15 · 20 December 2026
 
 Made four gated, variable-speed cuts from the Mint riff AU preview under Samples/Imported/Gravity Textures. Five scratch replies at 6, 8, 46, 48 and 84 on track 14. Heard the riff and hook offline, verified retained MIDI and levels, and confirmed Live loaded 15. Next compare the cuts at 46–48 against 14 and check the solo pickup. No bounce or approval.
+
+### La gravedad de las cosas · Scratch Lift 16 · 20 December 2026
+
+Tino likes the scratches. Raised track 14 by 2 dB and added phrases at 12, 56 and 107. Verified only the fader and three clips changed. Heard offline excerpts and confirmed Live loaded 16. Next check the last brake into 108 in Live. No bounce.
