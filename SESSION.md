@@ -373,3 +373,7 @@ Made four gated, variable-speed cuts from the Mint riff AU preview under Samples
 ### La gravedad de las cosas · Scratch Lift 16 · 20 December 2026
 
 Tino likes the scratches. Raised track 14 by 2 dB and added phrases at 12, 56 and 107. Verified only the fader and three clips changed. Heard offline excerpts and confirmed Live loaded 16. Next check the last brake into 108 in Live. No bounce.
+
+### La gravedad de las cosas · Chorus Punch 17 · 20 December 2026
+
+Tino likes Scratch Lift 16. Compared two rhythm takes offline at matched levels. Tightened the opening B♭, kept the F ringing and added kick accents at 73–76 and 97–100. Lifted the chorus guitar 1.25 dB. Verified only seven rhythm clips and their track volume automation changed. Live loaded 17. Next hear 36–39 and 97–101 in Live for attack and headroom. No bounce or approval of 17.
