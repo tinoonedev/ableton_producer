@@ -6,6 +6,10 @@ Use this playbook for a trial session. The producer instructions in [AGENTS.md](
 
 ## What we have decided
 
+### Song form before production · 22 December 2026
+
+Tino felt *La luz del palier* ended too soon. For future songs, start with the producer’s [style-specific form and dynamics plan](ABLETON_PRODUCTION_PLAYBOOK.md#plan-the-song-form). Tino prefers pre-choruses and bridges in most songs. Explore the intro, solo, outro and distinctive sounds early. Duration stays song-specific. Ascensor 10 remains unchanged.
+
 ### Arrangement workflow · 18 December 2026
 
 Give each section a named locator and split every instrument part at matching boundaries. Label clips with the section and instrument, and keep section colors consistent down the timeline. See Sol de plomo.

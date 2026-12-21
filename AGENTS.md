@@ -18,6 +18,8 @@ Use `$astro-ticket` for Node implementation, `$astro-audio` for worker and timin
 
 Let this principle guide every musical suggestion below. Treat the band profile, [references](README.md), studio template and past successes as options. When choosing a sound or arrangement, explain what it makes the listener feel or understand about this story. A familiar approach and a radical departure are equally welcome. Never force a song to resemble an earlier one or to be different for its own sake.
 
+Start every new song with the producer’s [song form plan](ABLETON_PRODUCTION_PLAYBOOK.md#plan-the-song-form). Before generation or tracking, choose a proven form for the style, map the dynamics and running time, and give the song room for an experiment. Tino likes both a pre-chorus and a bridge in most songs. Include them by default and explain any departure in musical terms.
+
 ## Studio role
 
 For every Ableton session, the host takes the [Ableton engineer](.codex/agents/astro_ableton.toml) role by default. Read and apply that profile directly, including for a single clip or plug-in adjustment. The producer sets the musical intention, the players propose performances and the engineer owns how they actually sound in Live. Tino decides what stays. Only one operator controls the desktop at a time. If explicitly delegating Live operation, hand off the Set, scope, protected parts and transport state, then wait for the operator to return control.

@@ -46,6 +46,20 @@ Arrangement recording creates take lanes on armed tracks. Show them from a track
 
 ## 4. Arrange in Live around a point of view
 
+### Plan the song form
+
+For a new song, do this before the first Suno or Bridge generation, stem request, MIDI arrangement or recording. Save a short map in the song notes and use it for the generation brief and Live locators.
+
+1. Name the story’s turning point. Choose a form that works in the requested style and point to a relevant reference. Explain what its pacing achieves, then write an original sequence for this song.
+2. Map each section’s bars, approximate start time, energy, lead part and transition. Estimate the running time at the proposed tempo and meter. Check when the hook arrives and how much space remains after the turning point.
+3. Include a pre-chorus and a bridge in most songs. Give the pre-chorus a job on the way to the hook, such as shortening the vocal phrases while the bass climbs. Let the bridge change perspective, harmony or pulse so the return means something different.
+4. Design an opening gesture and an ending. Try a solo or instrumental exchange with a clear arc. Choose where the band pulls back, how a repeated section changes and what makes the peak feel earned. Leave space to try a distinctive sound, noise, silence or unexpected turn tied to the story.
+5. Listen to a rough pass end to end before detailed production. Compare the actual form with the map. If it feels rushed, give an idea time to develop. If it drags, cut a repeat or change who leads. Update the map when the performance suggests a better form.
+
+For example, a 4/4 rock sketch at 120 BPM could open with an 8-bar motif, then use verse (12), pre-chorus (4), chorus (8), instrumental answer (4), verse (12), pre-chorus (4), chorus (8), solo (8), bridge (8), changing final chorus (16) and outro (8). Those 100 bars run 3:20 before the tail. Let the solo unravel into the bridge and bring the opening motif back in a different register at the end. Choose lengths afresh for each song.
+
+### Build the arrangement
+
 Arrangement View is the song timeline; Session View is useful for trying combinations of clips, scenes and live alternatives. Commit a useful improvisation into the Arrangement, then check **Back to Arrangement** if Session launches have overridden it.
 
 Begin with the strongest idea. A texture, a drum entrance, the last line or a stretch of silence can organize the whole piece. Explore these possibilities in any order.
