@@ -4,6 +4,8 @@
 
 **AstroStudio AI** · [Product plan v2.0](AstroStudio_AI_Bedroom_Producer_Plan_v2.0.md) · [Build roadmap](ASTROSTUDIO_ROADMAP.md) · [Music theory and composition](ASTROSTUDIO_MUSIC_THEORY_PLAN.md) · [Sprint 01 · One riff, three takes](ASTROSTUDIO_SPRINT_01.md)
 
+**[Al otro lado · Session study](study/AstroStudio-Session/)** · Three 96-bar arrangements in E minor at 104 BPM, six eight-bar benchmarks and two Kontakt calibration clips. Open [Studio.html](study/AstroStudio-Session/Studio.html) locally to switch arrangements and save listening notes. Audition the [calibration clips](study/AstroStudio-Session/Calibration/) at 90 BPM first. Use one bass route at a time. See the [Mac session instructions](study/AstroStudio-Session/Skydive.txt) for playback and Bridge checks.
+
 Imagine a narrator who can’t bring himself to say goodbye. In one song, the band keeps playing the same four bars long after he’s run out of words. In another, we hear his voice through a wall until a door clicks shut. Either could be us.
 
 [Write full-song drums and bass with León and Simón](BAND.md#full-song-rhythm-section)

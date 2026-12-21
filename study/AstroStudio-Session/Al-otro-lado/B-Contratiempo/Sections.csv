@@ -1,0 +1,11 @@
+First bar,Last bar,Part,Chords (one per bar),Repeats
+1,8,Cold chorus,Cmaj7 | G | Dadd9 | Em9,2
+9,20,Verse 1,Em9 | Em9 | Cmaj7 | Am7,3
+21,24,Break,Em9 | Em9 | Am7 | B7,1
+25,40,Verse 2,Em9 | Em9 | Cmaj7 | Am7,4
+41,48,Lift,Am7 | Cmaj7 | Dadd9 | B7,2
+49,56,Chorus 2,Cmaj7 | G | Dadd9 | Em9,2
+57,72,Instrumental,Am7 | Cmaj7 | Em9 | Em9,4
+73,76,Turn,Am7 | Cmaj7 | Dadd9 | B7,1
+77,88,Final chorus,Cmaj7 | G | Dadd9 | Em9,3
+89,96,Coda,Cmaj7 | Am7 | Em9 | Em9,2
