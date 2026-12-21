@@ -9,6 +9,8 @@ import re
 import subprocess
 import sys
 from dashboard import page, hub
+import pocket
+import room
 from ensemble import arrange, probes
 from mixdesk import album, pair_trial
 from rebuild import rebuild
@@ -56,7 +58,15 @@ def run(args):
     files = {}
     if cmd == 'hub':
         return hub(args.folder)
-    if cmd == 'probe':
+    if cmd == 'pocket':
+        files,report = pocket.build(args.take)
+    elif cmd == 'compare':
+        files,report = room.audition(args.stems,args.bpm,args.span or [(10,15),(63,66)])
+    elif cmd == 'room':
+        files,report = room.room(args.stems,args.bpm,*args.span,args.oh_db,args.room_db)
+    elif cmd == 'balance':
+        files,report = room.balance(args.stems,args.bpm,*args.span)
+    elif cmd == 'probe':
         files,report = probes()
     elif cmd == 'rebuild':
         files,report = rebuild(read(args.source),args.role,args.bpm,args.bars,args.rest,
@@ -108,13 +118,23 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--home', default=str(Path.home()/'.astrostudio'/'producer'))
     subs = p.add_subparsers(dest='command',required=True)
-    for cmd in ['hub','probe','arrange','rebuild','mix','album','remember','recall','scan','annotate','search','library','adopt']:
+    for cmd in ['hub','pocket','room','balance','compare','probe','arrange','rebuild','mix','album','remember','recall','scan','annotate','search','library','adopt']:
         sub = subs.add_parser(cmd)
-        if cmd in ('probe','arrange','rebuild','mix','album','library'):
+        if cmd in ('pocket','room','balance','compare','probe','arrange','rebuild','mix','album','library'):
             sub.add_argument('--out',required=True)
         if cmd in ('arrange','recall','library'):
             sub.add_argument('--song',required=cmd!='arrange')
             sub.add_argument('--genre',default='')
+        if cmd == 'pocket':
+            sub.add_argument('take',choices=pocket.TAKES)
+        if cmd in ('compare','balance','room'):
+            sub.add_argument('stems',nargs={'compare':2,'balance':4,'room':3}[cmd])
+            sub.add_argument('--bpm',type=float,default=120)
+            sub.add_argument('--span',type=int,nargs=2,action='append' if cmd=='compare' else 'store',
+                             required=cmd!='compare',metavar=('FIRST','LAST'))
+            if cmd=='room':
+                sub.add_argument('--oh-db',type=float,default=-6)
+                sub.add_argument('--room-db',type=float,default=-12)
         if cmd == 'hub':
             sub.add_argument('folder')
         elif cmd == 'arrange':

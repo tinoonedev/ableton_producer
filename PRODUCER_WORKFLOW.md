@@ -82,3 +82,24 @@ Album reports preserve the requested order and compare integrated levels, spectr
 ## Remaining listening checks
 
 Use two contrasting original excerpts, one sparse and one dense. Time manual entry versus reconstruction. Check the quietest hits, isolated bass, final beat, phase in mono, blind choice, offline recovery, and reopen with the actual Kontakt patches. Record the result through the Bridge verify action. Keep the source, reject unusable takes and preserve the singer's decision. Software tests cannot sign off on this listening session.
+
+## Live room and rhythm comparisons
+
+In the exported comparison pack, open Studio.html after unzipping. Each of the three proposals covers 96 bars at 104 BPM in 4/4. The pages describe MIDI edits. Sound comes from your instruments in Live.
+
+1. In a copy of the Live set, start with A-Pulso. Place Originals/A-Pulso/Kit-Tight.mid and Bass-sounding.mid at 1.1.1. Use the individual guide tracks for context if needed. Parts.mid overlaps those tracks.
+2. Duplicate the drum and bass tracks with identical devices and levels. Replace their clips with A-Pulso/Kit.mid and Bass.mid. Only one pair should play at a time. Leave quantization off. Check the Abbey Road 70s mapping for hat notes 42, 68 and 76.
+3. For Prime Bass Melody, substitute Prime-Bass-candidate.mid and Prime-candidate.mid for the two sounding bass clips. These candidates send notes two octaves higher. With Octave Down off, verify a sustained note against the intended sounding pitch before playback. Avoid stacking both bass versions.
+4. Loop bars 21–32. Listen through the break at bar 24 into the first chorus. Does the bass release leave enough space? Do the ghost notes add movement without taking attention from the melody? Switch drums alone, then bass alone, then both. Keep the same kit while comparing performances.
+5. Repeat with B-Contratiempo and C-Umbral. Sticking.json and Fingering.json show proposed physical movements. The original files remain separate.
+
+### Optional local audio tests
+
+The commands below require the patched producer repository and its existing Python environment. Run from the repository root with fresh output folders. Replace the WAV paths with your own. Each export must start at 1.1.1, at the same sample rate and constant tempo in 4/4. Preserve tails and relative levels. Disable normalization. Use aligned dry stems for room and balance. Open index.html in each output folder.
+
+    .venv/bin/python workers/audio/producer.py pocket A-Pulso --out ~/Music/Pulso-revision
+    .venv/bin/python workers/audio/producer.py compare "07.wav" "08.wav" --out ~/Music/Palier-AB
+    .venv/bin/python workers/audio/producer.py room Close.wav Overheads.wav Room.wav --bpm 104 --span 21 32 --out ~/Music/Pulso-room
+    .venv/bin/python workers/audio/producer.py balance Kick.wav Bass.wav Guitar.wav Vocal.wav --bpm 104 --span 21 32 --out ~/Music/Pulso-balance
+
+For La luz del palier, export 07 Final Tight and 08 Live Room through bar 66 or later. The comparison defaults to 120 BPM and bars 10–15 and 63–66 inclusive. Save your listening notes before revealing the order. These mixes differ in processing too. To isolate the room sound, use the room command with three separate mic buses from one performance. It compares close plus overheads against the same blend with the room return, high-passed at 75 Hz. The balance report flags bars for listening. It cannot determine which mix you prefer.

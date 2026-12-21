@@ -11,7 +11,8 @@ def table(headers, rows):
 
 
 def page(kind, report, names):
-    title = dict(probe='Patch calibration',arrange='Band arrangement', rebuild='Performance reconstruction', mix='Matched comparison',
+    title = dict(pocket='Rhythm proposals', compare='Blind listening', room='Room return', balance='Stem balance',
+                 probe='Patch calibration',arrange='Band arrangement', rebuild='Performance reconstruction', mix='Matched comparison',
                  album='Album sequence', library='Studio library')[kind]
     html = ['''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -26,7 +27,62 @@ audio{display:block;margin:1em 0;width:100%}.files{display:grid;grid-template-co
 pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}meter{width:100px}footer{margin-top:3em;border-top:1px solid #bdc8bf;padding-top:1em}
 </style>''', '<title>'+title+'</title><body><header>ASTROSTUDIO &nbsp; / &nbsp; LOCAL SESSION</header><h1>'+title+'</h1>']
     r = report
-    if kind == 'probe':
+    if kind == 'pocket':
+        html.append(f'<p>{r["arrangement"]} · 104 BPM · 96 bars · 4/4</p>')
+        html.append(table(['Shank substitutions','New ghost notes','Kick-linked bass attacks'],
+                          [[r['hatChanges'], r['ghostNotes'], f"{r['linked']} / {r['bassNotes']}"]]))
+        html.append('<p>Use Kit.mid on the verified Abbey Road default map. Choose Bass.mid for sounding pitch '
+                    'or Prime-candidate.mid after checking the +24 mapping. Play only one bass. Keep other parts unchanged.</p>')
+    elif kind == 'balance':
+        html.append('<p>Four dry stems at original levels. The sum excludes returns and master processing.</p>')
+        html.append(table(['Source','LUFS','Peak estimate','Mono change'],[
+            [key, f"{v['integratedLufs']:.2f}" if v['integratedLufs'] is not None else '—',
+             round(v['estimatedPeakDbtp'],2),round(v['monoChangeDb'],2) if v['monoChangeDb'] is not None else 'null']
+            for key,v in list(r['stems'].items())+[('Sum',r['bus'])]]))
+        for key,check in r['checks'].items():
+            html.append(f'<h2>{key}</h2><p>Check shared energy in context before making EQ changes.</p>')
+            html.append(table(['Bar','Seconds into excerpt','Hz','Overlap %'],[
+                [s['bar'],round(s['seconds'],3),round(s['hz'],1),round(s['overlapPct'],1)] for s in check['hotspots']]))
+            if check['timing']:
+                t = check['timing']
+                html.append(f'<p>{t["matched"]} paired attacks. Median bass delay in ms: {t["medianMs"] if t["medianMs"] is not None else "insufficient pairs"}.</p>')
+    elif kind in ('compare','room'):
+        html.append('<p>One version order across all passages. Switch at the same playback position. '
+                    'Choose before opening the reveal. Changes in the full mix can affect your decision.</p>')
+        for t in r['trials']:
+            a,b = t['versions']
+            html.append(f"""<section data-a="{a}" data-b="{b}"><h2>Bars {t['start']}–{t['stop']}</h2>
+            <p>Level difference {t['deltaLu']:.2f} LU</p><button disabled>Switch version</button>
+            <strong>Version 1</strong><audio controls loop preload="metadata"></audio>
+            <label>Preference <select><option>Undecided</option><option>1</option><option>2</option><option>Neither</option></select></label>
+            <input aria-label="Listening note" placeholder="What changed?"></section>""")
+        key = 'Close + overheads' if kind=='room' else 'First source'
+        html.append(f'<p><button id="save">Download notes</button></p><details><summary>Reveal order</summary>'
+                    f'<p>{key} is version {r["order"].index(0)+1}.</p></details>')
+        html.append("""<script>
+const groups=[...document.querySelectorAll('section')];
+groups.forEach(group=>{
+ const audio=group.querySelector('audio'), button=group.querySelector('button');
+ let n=0;
+ function load(at,playing){
+   button.disabled=true;
+   audio.onloadedmetadata=()=>{audio.currentTime=Math.min(at,audio.duration);button.disabled=false;
+     if(playing)audio.play().catch(()=>{});};
+   audio.src=n?group.dataset.b:group.dataset.a;
+   group.querySelector('strong').textContent='Version '+(n+1);
+ }
+ audio.onplay=()=>groups.forEach(g=>{if(g!==group)g.querySelector('audio').pause()});
+ button.onclick=()=>{n=1-n;load(audio.currentTime,!audio.paused)};
+ load(0,false);
+});
+document.querySelector('#save').onclick=()=>{
+ const notes=groups.map(g=>({bars:g.querySelector('h2').textContent,choice:g.querySelector('select').value,
+ note:g.querySelector('input').value,files:[g.dataset.a,g.dataset.b]}));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(notes,null,2)],{type:'application/json'}));
+ a.download='Listening-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+};
+</script>""")
+    elif kind == 'probe':
         html.append('<p>Import each test clip separately at 90 BPM. Solo the destination. '
                     'Record the sounding note or drum hit at each velocity. Check pitch, '
                     'choke, release, routing and the first event after a mid-song start. '
@@ -114,7 +170,11 @@ def hub(folder):
         r = json.loads(manifest.read_text())
         if 'files' not in r:
             continue
-        if 'timeline' in r:
+        if 'hatChanges' in r:
+            summary = 'Drum and bass performance · '+r['arrangement']
+        elif r.get('mode') in ('compare','room','balance'):
+            summary = 'Listening session · '+r['mode']
+        elif 'timeline' in r:
             summary = f"{r['bars']} bars · {r['bpm']} BPM · three arrangements"
         elif 'noteCount' in r:
             summary = f"{r['noteCount']} notes · {r['role']} · check MIDI"
