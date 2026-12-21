@@ -72,6 +72,13 @@ Live's Arrangement time-signature markers control the bar grid. For the study, i
 - Put shared reverbs/delays on return tracks when that gives coherent space and saves CPU. Use sends to place parts in the same acoustic world. Check the result in mono and make sure the dry path is not duplicated by multichannel Kontakt routing.
 - Use group tracks for related material and a clear routing scheme. Name tracks by role and part. Keep Guide, Reference, and scratch tracks clearly labeled and exclude them from final prints.
 
+### Generating stems
+
+1. Request an isolated, dry performance from Suno Bridge or any other generator by default. Ask for no added reverb, delay, bus processing or mastering. Keep the playing and instrument character the song needs.
+2. Save the untouched file in the song project. Listen solo through a pause and the tail. Label it **Dry** only when verified. Use **Source** when uncertain and note audible effects or bleed. Keep any cleanup as a separate edit.
+3. Keep a **Processed reference** of the same performance when available. If a printed effect defines the part, preserve that version and request a dry companion when possible. A different generation is a separate take.
+4. Align source and reference to the same start in Live, or document the bar and source offset for excerpts. Keep original MIDI when available. Build mix effects on editable devices and returns. Match levels for comparison and mute the reference during normal playback.
+
 ### Maschine inside Live
 
 The local VST3 bundle reports Maschine 3.7.3. An Audio Unit is also present. The earlier rehearsal used samples from Maschine Central offline. Plug-in playback and recall in Live still need an audition.
