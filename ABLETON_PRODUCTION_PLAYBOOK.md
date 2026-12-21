@@ -58,6 +58,15 @@ For a new song, do this before the first Suno or Bridge generation, stem request
 
 For example, a 4/4 rock sketch at 120 BPM could open with an 8-bar motif, then use verse (12), pre-chorus (4), chorus (8), instrumental answer (4), verse (12), pre-chorus (4), chorus (8), solo (8), bridge (8), changing final chorus (16) and outro (8). Those 100 bars run 3:20 before the tail. Let the solo unravel into the bridge and bring the opening motif back in a different register at the end. Choose lengths afresh for each song.
 
+### Bridge and Skydive
+
+Both are required for every song. After the form plan, choose a passage where a different performance could change how the listener hears the story. Check prior results before repeating a trial.
+
+1. **Prepare in Skydive.** Preserve the current Live revision as A. Record the bars, tempo, meter changes, protected parts and one musical question. Use Skydive to prepare a separate project containing only the guides cleared for Bridge. Check the actual files, including muted tracks and unused media.
+2. **Generate in Suno Bridge.** Follow the [Bridge pilot](SUNO_BRIDGE.md) for upload scope, authorization, cost and attempt tracking. Opening the project in Bridge uploads its audio. Request an isolated dry alternative by default. Preserve the original return, prompt and source location. Check for a pending return before retrying an uncertain submission.
+3. **Compare through Skydive in Live.** Bring the return into a working revision as B. Check timing, meter changes and tail, then audition A and B at matched levels through the next entrance. Save, reopen and verify playback. A rejected take still counts as a completed comparison.
+4. **Log both steps.** Record the Bridge return and Skydive revision, passage heard, result and any decision from Tino. If either tool is unavailable, identify the pending step and next action. Continue independent work and resume there before final sign-off. An offline rehearsal alone leaves the comparison pending.
+
 ### Build the arrangement
 
 Arrangement View is the song timeline; Session View is useful for trying combinations of clips, scenes and live alternatives. Commit a useful improvisation into the Arrangement, then check **Back to Arrangement** if Session launches have overridden it.

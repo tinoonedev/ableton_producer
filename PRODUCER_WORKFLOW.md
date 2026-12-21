@@ -4,6 +4,8 @@ Run from the root of ableton_producer with Node 20+ and Python 3.12. See DEVELOP
 
 ## Open a first session
 
+Every song requires [Bridge and Skydive](ABLETON_PRODUCTION_PLAYBOOK.md#bridge-and-skydive) after the form plan. Use these local tools to prepare material and check results. Track the actual Bridge generation and Skydive comparison in the song log.
+
 Use a new output folder each time. The commands create editable MIDI and offline review pages. Select a variation and bring matching files into Live together at 1.1.1.
 
 ```sh

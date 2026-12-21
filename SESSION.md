@@ -6,6 +6,10 @@ Use this playbook for a trial session. The producer instructions in [AGENTS.md](
 
 ## What we have decided
 
+### Required production workflow
+
+Tino requires [Suno Bridge and Skydive](ABLETON_PRODUCTION_PLAYBOOK.md#bridge-and-skydive) for Una vuelta más and every future song. Check each song’s log for completed work and unresolved steps. The singer chooses which performances stay.
+
 ### Song form before production · 22 December 2026
 
 Tino felt *La luz del palier* ended too soon. For future songs, start with the producer’s [style-specific form and dynamics plan](ABLETON_PRODUCTION_PLAYBOOK.md#plan-the-song-form). Tino prefers pre-choruses and bridges in most songs. Explore the intro, solo, outro and distinctive sounds early. Duration stays song-specific. Ascensor 10 remains unchanged.
