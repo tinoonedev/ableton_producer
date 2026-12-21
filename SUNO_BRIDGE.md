@@ -87,3 +87,57 @@ Run restore with an earlier artist decision revision to recall it without rewind
 The lower-level interface is node studio.mjs bridge TRIAL ACTION [input.json]. Use a label instead of a file for sheet. The Python helper shows the exact fields. The parentHash returned on resume is the expected parent for the next write. The separate Bridge store under ~/.astrostudio/sessions/bridge-TRIAL retains immutable generations. Never edit manifests or use a real local-only request as an external brief. Other instruments require a fresh brief with the correct targetRole, approved guide hashes and three explicit prompts. The interactive wizard is intentionally specific to the bass pilot.
 
 For a manual regression pass, deliberately change window focus, set a wrong loop, select an occupied track, simulate a lost response and reopen a saved comparison. Stop before Generate during simulations. Verify refusal or recovery and record the actual result. The operator supplies these observations. Software tests cannot see the Mac.
+
+## Listening engine • First development pass
+
+Run make audio-setup once. All processing is local. No new dependencies. For a saved trial, finish any blind ballot first. List audio IDs with resume, then supply one to four IDs separated by commas. The example assumes the local control and performance print in the table above.
+
+```sh
+node studio.mjs bridge bridge-bass-01 resume
+node studio.mjs bridge bridge-bass-01 analyse local,print-a > "$HOME/Music/bass-check.json" &&
+  .venv/bin/python workers/audio/listening_report.py < "$HOME/Music/bass-check.json" > "$HOME/Music/bass-check.html" &&
+  open "$HOME/Music/bass-check.html"
+```
+
+Use fresh filenames to preserve earlier reports. For terminal output the guided helper also accepts analyse. Analysis verifies the saved media and reads the exact musical window. Declared release tails remain in the assets. Each bar starts at the nearest frame from the shared origin. A final rest louder than 20 dB below the passage RMS triggers a listening cue. Check whether the sound is intentional. The rule is a heuristic.
+
+For ordinary WAV exports with matching frame count, sample rate and alignment, run the standalone worker from the repository root. Replace the example paths.
+
+```sh
+.venv/bin/python workers/audio/listening.py "$HOME/Music/first.wav" "$HOME/Music/second.wav" > "$HOME/Music/compare.json" &&
+  .venv/bin/python workers/audio/listening_report.py < "$HOME/Music/compare.json" > "$HOME/Music/compare.html"
+```
+
+Standalone inputs are mono or stereo RIFF WAV up to 128 MiB each at 44.1, 48, 88.2 or 96 kHz. Whole files are measured unless --window FRAMES BPM BARS REST_TICK is provided for a fixed 4/4, 960 PPQ excerpt. Files are listed in argument order. Verify the same downbeat by ear. Matching duration alone cannot establish alignment.
+
+The JSON contains full-file SHA-256, measured frame count, integrated LUFS, sample and estimated 4× oversampled peaks, crest, DC, channel correlation, mono fold-down change, and energy shares from Welch spectra. The peak estimate is for screening only. Matching offsets attenuate to the quietest input. They apply to manual comparison and do not override existing blind ballot gains. No gain or EQ is written. Band differences are percentage points relative to the first take. Short or gated passages may have no reliable LUFS and cannot be auto-matched.
+
+For the first Mac trial, compare the local Prime Bass control and reconstructed take with identical patch and processing. Sing the pickup at 8.4.1 and repeat in mono. Record the artistic choice separately. The engine cannot certify stem quality, infer bleed, or decide which line serves the song.
+
+## Instrument relationships
+
+Use pair mode for two parts playing together. Export separate stems starting at the same point, with mix balances preserved. Disable normalization and verify the first transient. Inspect named takes only after a blind ballot closes.
+
+```sh
+node studio.mjs bridge bridge-bass-01 pair print-a > pair.json &&
+  .venv/bin/python workers/audio/listening_report.py < pair.json > pair.html &&
+  open pair.html
+```
+
+The pilot also offers pair. It finds the locked drum guide for a bass performance, or uses guitar and vocal in a compatible brief. The drum guide can contain cymbals, toms and snare, so the engine does not infer isolated kick attacks from it. Use standalone kick-bass for a dedicated kick WAV followed by bass. For guitar-vocal, pass the guitar first. Use fresh output paths.
+
+```sh
+.venv/bin/python workers/audio/listening.py --pair kick-bass --window 837818 110 8 29760 Kick.wav Bass.wav > groove.json
+.venv/bin/python workers/audio/listening_report.py < groove.json > groove.html
+.venv/bin/python workers/audio/listening.py --pair guitar-vocal Guitar.wav Vocal.wav > phrases.json
+```
+
+The example window is eight bars at 110 BPM, 48 kHz, 4/4. Omit the window for equal-length standalone exports without a known tempo. The four values are musical frames, BPM, bars and the first tick of the intended final rest. Use the end tick if there is no rest. Pair mode never matches gain.
+
+Review cues use 80 ms Hann windows every 20 ms within each bar. Search 35–180 Hz for rhythm parts and 1–5 kHz for guitar and vocal. Each bin contributes twice the smaller channel-averaged power divided by the combined power summed across the band. Bar values pool numerator and denominator before division. Windows below the energy floor are excluded. At most five strong windows above the 35% review threshold are shown, spaced at least half a second apart. Shared energy may be musically desirable. Check in context before changing a sound.
+
+For isolated kick and bass, positive offsets mean the bass follows the kick. Rises in 5 ms RMS bins are paired nearest first within 100 ms. Each attack can match once. At least three pairs are needed to report median and median absolute deviation. Legato, ghost notes and soft attacks may be missed. Timing is a screening aid, never an instruction to quantise. This version applies no correction and stores no musical preference.
+
+## Local production tools
+
+See [PRODUCER_WORKFLOW.md](PRODUCER_WORKFLOW.md) for the reconstruction, arrangement, calibration, library, review and mixing commands. When importing a separately aligned working print, provide the optional original native WAV path to preserve it with its own checksum. The aligned print must still pass the 48 kHz clock check. The native return accepts PCM/float WAV at 44.1, 48, 88.2 or 96 kHz. Its relationship to the working print is operator-declared.

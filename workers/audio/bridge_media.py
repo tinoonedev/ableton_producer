@@ -73,7 +73,15 @@ def notes(data, end, rest):
 if __name__ == '__main__':
     try:
         mode, length, extra = sys.argv[1:]
-        result = (measure if mode == 'wav' else notes)(sys.stdin.buffer.read(), int(length), int(extra))
+        data = sys.stdin.buffer.read()
+        if mode == 'native':
+            from listening import decode
+            rate, samples = decode(data)
+            if not np.any(samples):
+                raise ValueError('Silent native return')
+            result = dict(frames=len(samples), sampleRate=rate, channels=samples.shape[1])
+        else:
+            result = (measure if mode == 'wav' else notes)(data, int(length), int(extra))
         print(json.dumps(result, allow_nan=False))
     except Exception as error:
         sys.exit(f'Invalid bridge media: {error}')

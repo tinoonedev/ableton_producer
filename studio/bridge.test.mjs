@@ -45,7 +45,8 @@ function lab(t) {
     if (out.parentHash) hash = out.parentHash
     return out
   }
-  return { root,brief,run,wav,midi }
+  const analyse = keys => bridge(song,['analyse',keys],root)
+  return { root,brief,run,wav,midi,analyse }
 }
 const reserve = {id:'A',set:'demo',track:'bass-A',empty:true,focus:true,guidesVerified:true,
   loopStart:'1.1.1',loopEnd:'9.1.1',bpm:110,meter:'4/4',cost:10}
@@ -71,14 +72,23 @@ test('dry run, upload scope, wrong window, stale state and pending costs', t => 
 })
 
 test('WAV to transcribed MIDI to blind artist review and restore', t => {
-  const {run,brief,wav,midi} = lab(t)
+  const {run,root,brief,wav,midi,analyse} = lab(t)
+  brief.guides.push({role:'drums',rights:'original',...wav(110)})
   run('init',brief)
   run('reserve',reserve)
   run('receipt',{id:'A',status:'returned',charged:10,note:'arrived'})
-  const take = {kind:'take',sourceId:'A',id:'bass-a',file:wav(90).file,startTick:0}
+  const take = {kind:'take',sourceId:'A',id:'bass-a',file:wav(90).file,nativeFile:wav(95).file,startTick:0}
   assert.throws(() => run('import',{...take,tailFrames:1}),/frames/)
   const a = run('import',take)
   assert.equal(run('import',take).revision,a.revision)
+  assert.deepEqual(readFileSync(join(root,'bridge-pilot',a.revision,'bass-a-native.wav')),readFileSync(take.nativeFile))
+  assert.throws(() => run('import',{...take,nativeFile:wav(96).file}),/already used/)
+  const proposal = run('rebuild',{id:'draft',sourceId:'bass-a'})
+  assert.ok(existsSync(join(proposal.proposalFolder,'draft-corrected.mid')))
+  const detail = JSON.parse(readFileSync(join(proposal.proposalFolder,'draft-review.json')))
+  assert.equal(detail.estimated,true)
+  assert.equal(detail.role,'bass')
+  assert.throws(() => run('rebuild',{id:'draft',sourceId:'bass-a'}),/Duplicate/)
   const raw = {kind:'raw',sourceId:'bass-a',id:'raw',file:midi(43),startTick:0}
   run('import',raw)
   const corrected = {...raw,kind:'corrected',id:'clean',sourceId:'raw'}
@@ -88,7 +98,22 @@ test('WAV to transcribed MIDI to blind artist review and restore', t => {
   run('import',{...raw,kind:'performance',id:'play',sourceId:'clean',patch:'Prime Bass Melody'})
   run('import',{kind:'print',sourceId:'play',id:'print',startTick:0,patch:'Prime Bass',file:wav(110).file})
   const round = () => run('audition',{ids:['bass-a','print']})
+  const previous = run('resume')
+  const pair = bridge('pilot',['pair','bass-a'],root)
+  assert.equal(pair.interplay.profile,'drums-bass')
+  assert.equal(pair.interplay.timing,null)
+  assert.deepEqual(pair.tracks.map(t => t.label),['drums','bass-a'])
+  assert.equal(pair.interplay.bars.length,8)
+  assert.equal(pair.comparison,undefined)
+  const report = analyse('bass-a,print')
+  assert.equal(report.tracks[0].label,'bass-a')
+  assert.equal(report.tracks[1].bars[6].startFrame,628364)
+  assert.ok(report.comparison.gainDb.every(g => g <= 0))
+  assert.deepEqual(run('resume'),previous)
+  assert.throws(() => analyse('play'),/audio asset/)
+  assert.throws(() => analyse('print,print'),/distinct/)
   const first = round()
+  assert.throws(() => analyse('print'),/blind round/)
   assert.equal(run('resume').round,first.revision)
   assert.equal(first.choices.length,2)
   assert.ok(first.choices.every(c => existsSync(c.file) && c.gainDb <= 0))

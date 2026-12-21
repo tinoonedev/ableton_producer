@@ -58,6 +58,10 @@ def pilot(song, action):
                       bpm=110, bars=8, restTicks=960, maxCredits=30, targetRole='bass', guides=guides))
     state = invoke(song, 'resume')
     show(state)
+    if action == 'pair':
+        return invoke(song, action, ask('One performance audio ID to compare with its guide'))
+    if action == 'analyse':
+        return invoke(song, action, ','.join(ask('One to four audio IDs separated by spaces').split()))
     data = dict(parentHash=state['parentHash'])
     if action in ('sheet', 'reserve'):
         label = ask('Attempt A, B or C')
@@ -75,10 +79,18 @@ def pilot(song, action):
         data.update(id=ask('Attempt letter'), status=ask('returned, rejected or unknown'), note=ask('Observation'))
         if data['status'] != 'unknown':
             data['charged'] = int(ask('Actual credit charge'))
+    elif action == 'bassforge':
+        data.update(sourceId=ask('Corrected bass asset ID'), chords=ask('One chord per bar, separated by |'))
+    elif action == 'rebuild':
+        data.update(id=ask('New proposal ID'), sourceId=ask('Existing take or raw MIDI ID'))
     elif action == 'import':
         kind = ask('take, control, raw, corrected, performance or print')
         data.update(kind=kind, id=ask('New asset ID'), file=str(Path(ask('File')).expanduser().absolute()),
                     startTick=int(ask('Origin tick, expected 0')))
+        if kind == 'take':
+            native = input('Original WAV if importing a separate working print, otherwise Enter > ').strip()
+            if native:
+                data['nativeFile'] = str(Path(native).expanduser().absolute())
         if kind != 'control':
             data['sourceId'] = ask('Attempt letter for take, otherwise parent asset ID')
         if kind in ('control', 'performance', 'print'):

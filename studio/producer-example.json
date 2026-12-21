@@ -1,0 +1,11 @@
+{
+  "bpm": 110,
+  "meter": "4/4",
+  "sections": [
+    {"id":"intro","intent":"Let the guitar establish the question.","energy":30,"roles":["guitar"],"roots":[38,34,29,36]},
+    {"id":"verse","intent":"Protect the first sung line.","energy":44,"roots":[38,34,29,36,38,34,29,36],"vocal":[[0,5760],[15360,21120]],"rests":[[29760,30720]]},
+    {"id":"chorus","intent":"Widen the groove under the hook.","energy":84,"roots":[34,36,38,38,34,36,38,38]},
+    {"id":"break","intent":"Let the bass carry the tension.","energy":25,"roles":["bass"],"roots":[38,36,34,33]},
+    {"id":"return","intent":"Return with weight and leave the last beat open.","energy":90,"roots":[34,36,38,38,34,36,38,38],"rests":[[29760,30720]]}
+  ]
+}

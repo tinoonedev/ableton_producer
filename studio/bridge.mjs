@@ -1,3 +1,4 @@
+import { editableBass } from './bridge-forge.mjs'
 import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -91,13 +92,16 @@ function match(s, key) {
   check(item, 'Missing source asset')
   return item
 }
-function ingest(s, q, revision, files) {
+function ingest(s, q, revision, files, supplied) {
   check(id(q.id) && q.startTick === 0 && text(q.file), 'Provide an asset ID, file and shared origin 0')
-  const bytes = read(q.file)
+  const bytes = supplied ?? read(q.file)
   const hash = sha(bytes)
+  const original = q.nativeFile ? read(q.nativeFile) : null
+  if (original) check(q.kind === 'take', 'Native return is only valid for a take')
   const duplicate = s.media.find(m => m.id === q.id)
   if (duplicate) {
-    check(duplicate.sha256 === hash && duplicate.kind === q.kind && duplicate.sourceId === q.sourceId,
+    check(duplicate.sha256 === hash && duplicate.kind === q.kind && duplicate.sourceId === q.sourceId &&
+      (duplicate.original?.sha256 ?? duplicate.sha256) === (original ? sha(original) : hash),
       'Asset ID already used')
     return false
   }
@@ -112,6 +116,14 @@ function ingest(s, q, revision, files) {
       check(![...s.guides,...s.media].some(m => m.sha256 === hash), 'Duplicate audio')
       attempt.assetId = q.id
       item.source = 'Suno Bridge'
+      if (original && sha(original) !== hash) {
+        const native = spawnSync(tool('.venv/bin/python'),[tool('workers/audio/bridge_media.py'),'native','0','0'],
+          { input:original, timeout:30000, maxBuffer:1024*1024 })
+        check(native.status === 0, native.stderr?.toString().trim() || 'Invalid original WAV')
+        check(!s.media.some(m => (m.original?.sha256 ?? m.sha256) === sha(original)), 'Duplicate original')
+        item.original = { ...JSON.parse(native.stdout), sha256:sha(original), path:q.id+'-native.wav' }
+        files.set(item.original.path,original)
+      }
     } else {
       check(text(q.patch), 'Name the instrument and preset')
       if (q.kind === 'print') check(match(s,q.sourceId).kind === 'performance', 'Expected performance MIDI')
@@ -182,6 +194,37 @@ function mutate(action,s,q,files,db,revision) {
       }
       Object.assign(a,{ status: q.status, note: q.note, updated: now() })
       break
+    case 'bassforge': {
+      check(!s.round,'Finish the audition first')
+      const part = match(s,q.sourceId)
+      const {project,bytes} = editableBass(s,part,q.chords)
+      files.set('bassforge.json',project)
+      files.set('universal.mid',bytes)
+      s.checks.push({at:now(),result:'forge',note:'Verified neutral export of '+part.id,revision})
+      break
+    }
+    case 'rebuild': {
+      check(!s.round && ['bass','drums'].includes(s.targetRole),'Finish audition or choose bass or drums')
+      const input = match(s,q.sourceId)
+      check(['take','raw'].includes(input.kind) && id(q.id) && q.id.length <= 68,'Choose a take or raw MIDI and new ID')
+      const source = read(join(db.load(input.revision).folder,input.path))
+      check(sha(source) === input.sha256,'Source changed')
+      const child = spawnSync(tool('.venv/bin/python'),[tool('workers/audio/rebuild.py'),s.targetRole,
+        ...[s.bpm,s.endTickExclusive/3840,s.endTickExclusive-s.restFromTick,input.tailFrames ?? 0].map(String)],
+        { input:source, timeout:120000, maxBuffer:8*1024**2 })
+      check(!child.error && child.status === 0,child.stderr?.toString().trim() || 'Reconstruction failed')
+      const pack = JSON.parse(child.stdout)
+      check(pack.report.sourceHash === input.sha256,'Unmatched input')
+      let sourceId = input.id
+      for (const kind of input.kind === 'take' ? ['raw','corrected'] : ['corrected']) {
+        const key = q.id+'-'+kind
+        const blob = Buffer.from(pack.files[kind+'.mid'],'base64')
+        check(ingest(s,{id:key,sourceId,kind,file:key+'.mid',startTick:0},revision,files,blob),'Duplicate proposal')
+        sourceId = key
+      }
+      files.set(q.id+'-review.json',pack.report)
+      break
+    }
     case 'import': return ingest(s,q,revision,files)
     case 'audition': audition(s,q,files,db,revision); break
     case 'decide': {
@@ -232,6 +275,40 @@ export function bridge(song,args,root) {
     return { ...result(first), guideFolder: first.folder }
   }
   check(s?.provider === 'suno-bridge' && s.songId === song,'No Bridge trial here')
+  if (action === 'analyse' || action === 'pair') {
+    check(!s.round,'Finish the blind round before inspecting named takes')
+    const ids = (arg ?? '').split(',')
+    check(ids.length <= 4 && ids.every(id) && new Set(ids).size === ids.length,
+      'Specify one to four distinct comma-separated audio IDs')
+    const items = ids.map(key => match(s,key))
+    const options = []
+    if (action === 'pair') {
+      check(items.length === 1,'Select a single performance to pair with its guide')
+      const guide = s.guides.find(g => ['drums-bass','guitar-vocal','vocal-guitar'].includes(g.role+'-'+s.targetRole))
+      check(guide,'Need a drum guide with bass, or guitar with vocal')
+      const reference = { ...guide, revision:'r01' }
+      if (guide.role === 'vocal') items.push(reference)
+      else items.unshift(reference)
+      options.push('--pair',s.targetRole === 'bass' ? 'drums-bass' : 'guitar-vocal')
+    }
+    const paths = items.map(m => {
+      check(m.path.endsWith('.wav') && m.sampleRate === 48000, 'Expected a 48 kHz audio asset')
+      return safePath(join(db.load(m.revision).folder,m.path))
+    })
+    const window = [s.frames,s.bpm,s.endTickExclusive/3840,s.restFromTick].map(String)
+    const child = spawnSync(tool('.venv/bin/python'),
+      [tool('workers/audio/listening.py'),'--window',...window,...options,...paths],
+      { encoding: 'utf8', timeout: 120000, maxBuffer: 8*1024**2 })
+    check(!child.error && child.status === 0, child.stderr?.trim() || 'Check listening worker and make audio-setup')
+    const report = JSON.parse(child.stdout)
+    check(report.tracks.length === items.length,'Missing analysis')
+    report.tracks.forEach((row,i) => {
+      check(row.sha256 === items[i].sha256 && row.tailFrames === items[i].tailFrames,
+        'Asset changed during analysis')
+      row.label = items[i].id
+    })
+    return { song, revision: head.revision, ...report }
+  }
   if (action === 'sheet') return sheet(s,arg)
   if (action === 'resume') return { ...result(head), checks: s.checks,
     attempts: s.attempts.map(({id,status,charged,assetId}) => ({id,status,charged,assetId})),
@@ -249,8 +326,9 @@ export function bridge(song,args,root) {
   const files = new Map()
   const revision = 'r' + String(Number(head.revision.slice(1))+1).padStart(2,'0')
   if (!mutate(action,s,q,files,db,revision)) return result(head)
-  return result(db.commit(q.parentHash,({ write }) => {
+  const saved = db.commit(q.parentHash,({ write }) => {
     for (const [name,bytes] of files) write(name,bytes)
     return s
-  }))
+  })
+  return ['rebuild','bassforge'].includes(action) ? { ...result(saved), proposalFolder:saved.folder, files:[...files.keys()] } : result(saved)
 }
