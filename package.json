@@ -1,0 +1,15 @@
+{
+  "name": "astrostudio-local",
+  "private": true,
+  "scripts": {
+    "studio:watch": ".venv/bin/python workers/audio/render_watch.py watch",
+    "studio:analyse": ".venv/bin/python workers/audio/render_watch.py analyse",
+    "studio:compare": ".venv/bin/python workers/audio/render_watch.py compare",
+    "studio:history": ".venv/bin/python workers/audio/render_watch.py history",
+    "studio:show": ".venv/bin/python workers/audio/render_watch.py show",
+    "studio:note": ".venv/bin/python workers/audio/render_watch.py note",
+    "studio:doctor": ".venv/bin/python workers/audio/render_watch.py doctor",
+    "studio:install": ".venv/bin/python workers/audio/render_watch.py install",
+    "studio:uninstall": ".venv/bin/python workers/audio/render_watch.py uninstall"
+  }
+}

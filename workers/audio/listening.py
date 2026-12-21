@@ -23,11 +23,13 @@ def rms(x):
     return math.sqrt(float(np.mean(np.square(x))))
 
 
-def decode(data):
+def decode(data, *, allow_metadata=False):
     if data[:4] != b'RIFF' or int.from_bytes(data[4:8], 'little') + 8 != len(data):
         raise ValueError('Expected intact RIFF WAV')
     with warnings.catch_warnings():
         warnings.simplefilter('error')
+        if allow_metadata:
+            warnings.filterwarnings('ignore', 'Chunk .*not understood.*', wavfile.WavFileWarning)
         rate, x = wavfile.read(io.BytesIO(data))
     if rate not in (44100, 48000, 88200, 96000) or x.ndim > 2 or x.dtype.kind not in 'if':
         raise ValueError('Use PCM or float at 44.1, 48, 88.2 or 96 kHz')
@@ -59,8 +61,8 @@ def estimate_peak(x, rate):
     return maximum
 
 
-def analyse(data, frames=None, bpm=None, bars=None, rest=None):
-    rate, source = decode(data)
+def analyse(data, frames=None, bpm=None, bars=None, rest=None, *, allow_metadata=False):
+    rate, source = decode(data, allow_metadata=allow_metadata)
     frames = len(source) if frames is None else frames
     if not 256 <= frames <= len(source):
         raise ValueError('Invalid analysis window')
