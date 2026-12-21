@@ -419,3 +419,7 @@ Samples/Palier Sources holds the revised audio and three new rendered tracks. Mo
 ### Una vuelta más · Form 01
 
 New song, separate from Otra vuelta. Private map in `songs/una-vuelta-mas/README.md`. Tino chose to try the father and son story. Proposed D minor, 112 BPM, 92 bars. First hook at 21, address at 65, exposed return at 73. Test whether the same chorus changes meaning after the stop.
+
+### Una vuelta más · Contratiempo 02
+
+Tino requested more progressive playing and at least 4:30. In ~/Documents/Skydive/Una vuelta mas Project/ keep 01 Ensayo as the shorter control. Live 12.4.17 opened Una vuelta mas - 02 Contratiempo.als. 132 bars at 112, last clips end at beat 528 (4:42.86). Heard the new verse, 7/8 and 9/8 exchange at 77–84 and the exposed bridge into La llave. Playback stopped per Live log. Desktop connection dropped returning the last capture. Recheck from 105 to the tail and confirm recall before tracking. Guide on track 4, D3–D4, no take, bounce or final approval. Private chart and lyrics in songs/una-vuelta-mas/. Saved pending Ascensor changes separately as La luz del palier - 10 Ascensor - Resguardo.als before switching.
