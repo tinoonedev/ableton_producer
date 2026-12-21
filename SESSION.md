@@ -397,3 +397,11 @@ In `~/Documents/Skydive/La luz del palier Project/`, open `La luz del palier - 0
 Open `~/Documents/Skydive/La luz del palier Project/La luz del palier - 05 Kontakt AB.als`. 04 Base and probe are setup and calibration Sets. A retains the original audio, with original MIDI separate. B plays Kontakt 8 AU, Abbey Road 70s Tight +1 dB and Prime Bass Melody 0 dB through a +5 dB group. Main −4 dB for both. Measured E/F at 41/44 Hz from 52/53, heard muted 37 return to open 36. The bass answers the guitar and the sidestick opens verse two. A and B were within 0.2 dB K-weighted over nine seconds from bar 10 accounting for Main trim. Reopened B and heard the stop and return at 65. Stopped at one. No new bounce.
 
 Seven original Bridge WAVs verified byte for byte under Bridge Sources with Arrangement.tsv. Inherent effects unverified. Tino requested more interaction with guitar. No take approved. Next compare A and B at 10–15 and 25–29, one group active at a time.
+
+### La luz del palier · Live Room 08 · 22 December 2026
+
+In `~/Documents/Skydive/La luz del palier Project/`, use `La luz del palier - 08 Live Room.als`. Stopped at bar one. 06 Mix Source preserves the incoming state. 07 Final is the Tight comparison. 08 keeps A original rhythm audio and the six MIDI guides off, B Abbey Road 70s Open and Prime Bass Melody on, generated vocal audible. Aligned audio under Samples/Palier Sources. Source effects may remain.
+
+Tino asked for more punch. The Open backbeat stayed audible behind both guitars. Ten seconds from bar 10 measured within 0.3 dB RMS across the two Live captures. Varied hat strokes, stronger chorus accents, parallel Glue and saturation, automated Live room send. Bass compressor keyed from the drums post FX with a 73 Hz filter to leave space for the kick. Individual EQ, guitar, tenor and vocal rides, filtered delay, Main EQ, Glue and true peak limiting.
+
+Live Main bounce `La luz del palier - Master 08.wav`, stereo 48 kHz 24-bit, 158 s, −11.83 LUFS integrated, approximately −1.24 dBTP at 4×, mono RMS loss 0.18 dB. Heard the first chorus, return after “soy yo” and final hit on the render. Tino has not approved the kit or vocal. Next compare 07 and 08 at bars 10–15 and 63–66 before deciding on a singer take.
