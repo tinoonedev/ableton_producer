@@ -2,6 +2,8 @@
 
 Start with the sound the passage needs. Search the [inventory](inventory.md) for the exact browser spelling and format, then consult [instruments and libraries](instruments.md), [effects and routing](mix.md) and the [listening log](lab.md). Preserve the plug-in format of existing Sets. Choose by playing the actual phrase, including its pickup and the silence after it.
 
+For [ear training and engineering decisions](ear-training.md), start with the session method and choose one exercise. Use 1 and 5 for capture, 2–4 for balance and dynamics, 6–9 for space and production choices, and 10 for mastering. The Live examples cover drum ambience, bass masking, guitar layers and timed effects. Keep these proposals separate from verified lab results.
+
 See [Lab 02 operating notes](six-additions.md) for Picked Nylon, Vintage Organs, String Quartet, Granulator III, MIDI Tools and PitchLoop89. For Kontakt use the [AU workflow and playing guide](kontakt.md) and [31 replayed Lab 04 tracks](lab.md#engineer-lab-04). The private patch index is `artist/studio/kontakt-previews.tsv`.
 
 For Maschine hardware, use the [MK3 controller and sampling guide](maschine-mk3.md) with the online manuals, 2.8 exercises and Live control surface mappings. Check the local routing tests for Maschine 3 in Live.
