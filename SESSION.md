@@ -391,3 +391,9 @@ Adapted Tino’s blueprint to Voltage 18. Six groups, eight returns, shared Prim
 In `~/Documents/Skydive/La luz del palier Project/`, open `La luz del palier - 03 Studio.als`. The original Set holds the Bridge sketch and takes. 02 Montaje is an intermediate import. Stereo print from the six processed stems at unity is `La luz del palier - Studio 03.wav` in the same folder, 2:38 at 48 kHz/24-bit, −13.0 LUFS and about −1.05 dBTP. Reopened in Live 12.4.17, heard the first refrain and the exposed “soy yo” into the band and sax return. Stopped at 1.1.1.
 
 120 BPM, 4/4. Six silent M tracks match the files under MIDI. Verified starts, pitches and velocities. Bass and kit are programmed. Both guitars, sax and generated vocal are estimates. No Kontakt patches tested. Separate Safari generations use different arrangements. No singer approval yet. Next compare the vocal turn at 57–65 and audition a mapped Kontakt bass against the original.
+
+### La luz del palier · Kontakt A/B 05 · 21 December 2026
+
+Open `~/Documents/Skydive/La luz del palier Project/La luz del palier - 05 Kontakt AB.als`. 04 Base and probe are setup and calibration Sets. A retains the original audio, with original MIDI separate. B plays Kontakt 8 AU, Abbey Road 70s Tight +1 dB and Prime Bass Melody 0 dB through a +5 dB group. Main −4 dB for both. Measured E/F at 41/44 Hz from 52/53, heard muted 37 return to open 36. The bass answers the guitar and the sidestick opens verse two. A and B were within 0.2 dB K-weighted over nine seconds from bar 10 accounting for Main trim. Reopened B and heard the stop and return at 65. Stopped at one. No new bounce.
+
+Seven original Bridge WAVs verified byte for byte under Bridge Sources with Arrangement.tsv. Inherent effects unverified. Tino requested more interaction with guitar. No take approved. Next compare A and B at 10–15 and 25–29, one group active at a time.
