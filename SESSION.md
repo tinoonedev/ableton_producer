@@ -415,3 +415,7 @@ Live Main bounce `La luz del palier - Master 08.wav`, stereo 48 kHz 24-bit, 158 
 Tino wants more drive, scale and experimental sounds. In `~/Documents/Skydive/La luz del palier Project/`, 09 Producer Base preserves the starting state. `La luz del palier - 10 Ascensor.als` is open and stopped at one. The producer proposed staging the intro and changing the repeated sax section. Bass enters at 2, drums at 3, tenor at 21. Verse two strips back at 25. The guitar answer waits until 45. At 53 the climbing synth and relay take over, then stop for the photograph at 57. The high line returns at 69. Earlier choruses borrow “volver” from the final generated vocal. Restored the source tail of “salir” into 41.
 
 Samples/Palier Sources holds the revised audio and three new rendered tracks. Motor +1 dB, Vértigo +1 dB and Portero 0 dB. MIDI/7–9 are separate note guides and an FX cue map. The original six guides predate these edits. Heard the entire Live Main render `La luz del palier - Ascensor Master 10.wav`, 158 s stereo 48 kHz 24-bit, −11.88 LUFS integrated, estimated −1.24 dBTP, mono RMS loss 0.16 dB. No singer approval yet. Next compare 08 and 10 around bars 49–57 and 65–73 for scale and vocal space.
+
+### Una vuelta más · Form 01
+
+New song, separate from Otra vuelta. Private map in `songs/una-vuelta-mas/README.md`. Tino chose to try the father and son story. Proposed D minor, 112 BPM, 92 bars. First hook at 21, address at 65, exposed return at 73. Test whether the same chorus changes meaning after the stop.
