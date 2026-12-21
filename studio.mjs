@@ -99,7 +99,10 @@ if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
     const [, , command, id] = process.argv
     expect(validId(id), 'Use node studio.mjs <command> <song-id>')
     const folder = join(root, 'songs', id)
-    if (command !== 'check' && (command !== 'resume' || id === 'lab-riff')) {
+    if (command === 'bridge') {
+      const { bridge } = await import('./studio/bridge.mjs')
+      console.log(JSON.stringify(bridge(id, process.argv.slice(4)), null, 2))
+    } else if (command !== 'check' && (command !== 'resume' || id === 'lab-riff')) {
       const { run } = await import('./studio/cli.mjs')
       console.log(JSON.stringify(run(command, id, folder, process.argv.slice(4)), null, 2))
     } else {
