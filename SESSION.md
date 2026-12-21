@@ -385,3 +385,9 @@ Tino felt the chorus rhythm guitar did not fit. Kept the intro riff and high Min
 ### La gravedad de las cosas · Studio Mix 19 · 20 December 2026
 
 Adapted Tino’s blueprint to Voltage 18. Six groups, eight returns, shared Prime Bass rack, filtered kit trigger, depth automation and empty unarmed vocal chains. Preserved the 184 MIDI clips. Verified Live load and heard approximate offline excerpts. Check actual gain reduction and Main headroom at 37 and 101. See Studio-Mix-19.md in the song folder. No vocal, approval or bounce.
+
+### La luz del palier · Studio 03 · 21 December 2026
+
+In `~/Documents/Skydive/La luz del palier Project/`, open `La luz del palier - 03 Studio.als`. The original Set holds the Bridge sketch and takes. 02 Montaje is an intermediate import. Stereo print from the six processed stems at unity is `La luz del palier - Studio 03.wav` in the same folder, 2:38 at 48 kHz/24-bit, −13.0 LUFS and about −1.05 dBTP. Reopened in Live 12.4.17, heard the first refrain and the exposed “soy yo” into the band and sax return. Stopped at 1.1.1.
+
+120 BPM, 4/4. Six silent M tracks match the files under MIDI. Verified starts, pitches and velocities. Bass and kit are programmed. Both guitars, sax and generated vocal are estimates. No Kontakt patches tested. Separate Safari generations use different arrangements. No singer approval yet. Next compare the vocal turn at 57–65 and audition a mapped Kontakt bass against the original.
