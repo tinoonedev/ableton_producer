@@ -114,7 +114,15 @@ Keep a short entry with the song for each active route. Include section, key and
 
 ### Mix practice
 
-Listen through once before looping. Name the moment that draws attention and the moment that needs help. Choose one lesson from the singer’s recordings or another reference that fits this song. These exercises use the existing listening notes.
+Listen through once before looping. Name the moment that draws attention and the moment that needs help. Choose one lesson from the singer’s recordings or another reference that fits this song.
+
+For a finished song, take responsibility for the entire mix and master by default.
+
+1. Balance every active part in context. Follow the focal line through sparse and dense passages. Adjust performance, gain, pan and automation before adding devices.
+2. Check every channel, group, return and Main. Use EQ, dynamics, saturation, space and other plug-ins where they improve a specific passage. Compare at matched levels and keep clean paths when they work better. For drums, compare the kit and playing dynamics against the guitar and bass before compressing. Check the backbeat when the guitars enter and the decay in the gaps.
+3. Preserve editable sources and earlier versions. Check mono, transitions, dynamics, loudness and true peaks. Render Main with its tail, listen back to the actual file and log the revision, format, measurements and remaining decisions. Keep smaller edits within the requested scope.
+
+These exercises use the existing listening notes.
 
 | Passage | Skill to develop | What to listen for in our mix |
 |---|---|---|
