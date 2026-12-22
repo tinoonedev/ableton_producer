@@ -455,3 +455,7 @@ Tino requested a half-spoken Argentine baritone and Suno guitars following the a
 ### AstroPolaris Vintage 01 · 22 December 2026
 
 Installed six Instrument Racks and four Audio Effect Racks under the respective User Library preset folders in `AstroPolaris Vintage`. Search APV. [Guide and pairings](engineer/astro-polaris-vintage.md). Private archive in `artist/studio/AstroPolaris Vintage 01.zip` includes test MIDI. Live listed ten presets and loaded S1 Neon Keys in an untitled Set. Checked all 40 macro assignments on disk. Another operator reopened La ultima luz 08 during testing. No song edits or bounce. Next, audition all six staggered entries with the four inserts in a separate Set, match bypass levels and check saved recall. Tino requested the bank and has yet to select sounds.
+
+### Dos veces si sos vos · Suno ideas
+
+Tino wants Suno v6.1 in abletonAstro. Private form and original MIDI guide in songs/dos-veces-si-sos-vos. Verified 6/8 at 90 BPM for 4:32. Suno returned six v6.1 entries with the full Spanish lyric and custom 4:32 target. Four at 38/82 and two at 52/74. Check actual lengths and listen before extracting the reference, WAV stems and MIDI. Bridge guitar response and Skydive comparison pending. No selection or bounce yet.
