@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guitar Forge · AstroStudio</title>
+<style>/* STYLE */</style>
+<header>
+  <h1><svg width="31" height="34" viewBox="0 0 32 34"><path fill="currentColor" d="M16 1C7 1 1 4 1 10c0 9 10 23 15 23s15-14 15-23C31 4 25 1 16 1"/><path d="M9 11v5m4-9v13m5-11v14m4-12v5" stroke="#102520" stroke-width="2.5" stroke-linecap="round"/></svg>Guitar Forge</h1>
+  <div class="row transport">
+    <button id="back" title="Return to start" data-icon="back"></button>
+    <button id="play" class="primary" title="Play / stop (Space)" data-icon="play"></button>
+    <button id="loop" title="Loop selected bar" data-icon="loop"></button>
+    <b id="count">01.01</b><label class="tempo"><input id="tempo" type="number" aria-label="Beats per minute" min="40" max="240"> BPM</label>
+  </div>
+  <div class="row">
+    <button id="undo" title="Undo" data-icon="undo"></button><button id="redo" title="Redo" data-icon="redo"></button>
+    <input id="file" hidden type="file" accept=".json">
+    <button id="open" data-icon="folder">Open</button><button id="save" data-icon="save">Save</button>
+    <button id="export" class="primary" data-icon="export">Export MIDI</button>
+  </div>
+</header>
+<main>
+  <section class="summary row">
+    <div><small>DANTE / GUITAR TAKES</small><h2 id="title"></h2></div>
+    <div class="row" id="takes"></div>
+    <button id="new">＋ New take</button><button id="project">New project</button>
+  </section>
+  <nav id="bars" aria-label="Chord progression"></nav>
+  <div class="work">
+    <div class="left">
+      <section class="panel">
+        <div class="row heading"><h3>Fretboard</h3><span id="tuning"></span><div class="row modes">
+          <button id="listen">Audition</button><button id="move" class="active">Move note</button><button id="add">＋ Add</button>
+        </div></div>
+        <div class="scroll"><div id="neck"></div></div>
+      </section>
+      <section class="panel">
+        <div class="row heading"><h3>Tablature</h3><span id="range"></span>
+          <span class="push"></span><button id="reset" title="Revert the current bar to its generated pattern">Reset bar</button><button id="prev" title="Previous bars">‹</button><button id="next" title="Next bars">›</button>
+        </div>
+        <div class="scroll"><div id="tab"></div></div>
+      </section>
+    </div>
+    <aside class="panel">
+      <div class="row heading"><h3>Note editor</h3><button id="hear" title="Hear selected note" data-icon="speaker"></button><button id="delete" title="Delete note" data-icon="trash"></button></div>
+      <div id="note"></div>
+    </aside>
+  </div>
+  <section class="panel strumming">
+    <div class="row heading"><h3>Strumming</h3><select id="preset" aria-label="Strumming preset"></select>
+      <label class="row">Spread <input id="spread" type="range" min="0" max="30"><output id="ticks"></output></label>
+      <span class="push"></span><span id="legend">↓ Down　↑ Up　× Mute　· Skip</span>
+      <button id="apply" class="primary">New strum take</button>
+    </div>
+    <div id="steps"></div>
+  </section>
+  <footer class="row"><span id="status" role="status"></span><span class="push"></span>Space　Play / stop　　 ⌘ Z　Undo　　 ⌫　Delete</footer>
+</main>
+<dialog id="setup"><form id="start">
+  <h2>New guitar project</h2>
+  <label>Section ID<input id="section" required value="verse" maxlength="60" pattern="[a-z0-9][a-z0-9_\-]*"></label>
+  <div class="row">
+    <label>Key<input id="key" required value="E minor"></label>
+    <label>Tempo<input id="bpm" type="number" value="108" min="40" max="240" required></label>
+  </div>
+  <label>Chords · one per bar<input id="chords" required value="Em | C | G | D"></label>
+  <p>Standard tuning · 4/4 · 1–64 bars. Choose from these shapes or open a Dante project for custom voicings.</p>
+  <div id="library"></div>
+  <p id="warning" role="alert"></p>
+  <div class="row"><button type="button" id="dismiss">Cancel</button><button class="primary">Create project</button></div>
+</form></dialog>
+<dialog id="create"><form id="form">
+  <h2>Generate a take</h2>
+  <label>Take name<input id="name" required maxlength="60" pattern="[a-z0-9][a-z0-9_\-]*"></label>
+  <label>Playing pattern<select id="pattern"><option>arpeggio</option><option>lead</option><option>rhythm</option><option>chug</option><option>offbeat</option><option>strum</option></select></label>
+  <label>Tone for Dante<input id="tone" required value="clean electric"></label>
+  <p>Uses this project’s chords and tuning. Strum uses the current 16 steps.</p>
+  <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Generate</button></div>
+</form></dialog>
+<script type="module">/* SCRIPT */</script>
+</html>
