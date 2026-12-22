@@ -515,3 +515,7 @@ Tino chose 19 Hilo and kept bars 53–60 for now. Saved and reopened 20 Seda.als
 ### Dos veces si sos vos · 21 Vidrio
 
 Tino chose 20 Seda. Saved and reopened 21 Vidrio in the Skydive project. Verified 18 Guitar Rig component changes and unchanged MIDI. Final chorus retains the vocal and low end in mono. Notes/Listening/Final chorus - 20 Seda then 21 Vidrio.wav and Final chorus - 21 Vidrio stereo then mono.wav switch at 28.8 s. Stopped at bar 79. Vidrio pending Tino’s choice after checking the quieter verse and break.
+
+### Dos veces si sos vos · 25 Entrada
+
+Tino chose 21 Vidrio. 22 Bronce tests four amp and cabinet swaps. 23 Nácar shortens the break with the La mesa pickup intact. 24 Cobre expands Suitcase in Ruby’s place. Two failed gain tests isolated in Notes/Analysis after Live crashes. Added Utility directly in Live. 25 Entrada starts at Cobre bar 3 as requested, with kick and crash at zero. Verified MIDI attacks and bass and tempo automation after the cut. Reopened, heard the intro and La mesa, stopped at 1. See Skydive project README for the amp comparisons and Notes/Listening/Captures/25-{01,47}.wav. Review Suitcase at 27 next. Tone and phrase choices pending.
