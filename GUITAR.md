@@ -73,6 +73,22 @@ The user-supplied `blues-guitar-101-blues-licks-you-must-know.pdf` starts at pri
 
 ## Guitar Forge
 
+Double-click [Guitar Forge.command](Guitar%20Forge.command) on the Mac, or run `node studio/guitar/build.mjs` with Node 20 and open the resulting Guitar Forge.html. The generated file works offline. The browser starts with a demo on every launch. **Save** downloads an editable JSON copy of all takes. **Open** reads that copy or a Dante project.json. Keep the original revision folder unchanged.
+
+### Play and edit
+
+- Select **Answer** and bar 8 to try the slide and the final bend with vibrato. Space starts playback at the current bar. Loop repeats that bar. The moving line follows the audio clock. The browser uses a synthesized pluck for all takes.
+- Click a tab note to hear it. Move it by clicking the fretboard or change the fields in the note editor. Start and length use ticks within the bar. Use Audition to try a pitch without editing. Click empty tab space to position the cursor on a sixteenth, then a fret to add the note. Undo and redo stay in memory.
+- Select **Sweep** and choose a preset or cycle individual sixteenths through down, up, palm mute and skip. Skips let the previous stroke ring. Spread sets the delay between successive strings. Apply pattern changes the generated bars of this take and starts playback. Reset bar discards that bar’s manual edits and restores the pattern. On other takes, New strum take creates a separate proposal. Apply a pattern before saving or switching takes.
+- New project starts a standard-tuning progression with one chord per bar. New take adds a variation over the current project. These are local generators. To work with Dante, share the saved JSON and the desired musical change with the host.
+- Export MIDI downloads only the selected take. Expressive exports assign strings 1–6 to MIDI channels 1–6 and send RPN 0 for ±12 semitones. Check channel separation and bend range on the receiving instrument. A patch that merges channels can bend the whole chord. Palm muting is simulated with decay in the previews and has no universal MIDI switch.
+
+### Build and verify
+
+With Playwright resolvable by Node and Chrome installed, run `node studio/guitar/smoke.mjs` for the optional offline browser check. It builds in a temporary folder, detects a nonzero Web Audio signal, edits a note and a strum, tests looping and undo, and compares the downloaded MIDI against a fresh export from the saved JSON.
+
+### CLI example
+
 Use [the editable exercise](studio/guitar-example.json) to try three answers over the same eight bars. The high F stays put while D minor becomes B♭maj7. Compare the strum, the picked pattern and the line that waits until the second half of the bar. These are independent proposals. Try one under the voice at a time.
 
 From the project root with [development dependencies](DEVELOPMENT.md#first-run) installed, use a fresh lowercase ID for each new sketch.
@@ -91,6 +107,8 @@ The host shares the brief, vocal spaces, locks and current project and notes wit
 - Use 1–64 bars of 4/4 at a single 40–240 BPM. Each bar names a shape. Write tuning in MIDI pitches and each grip as six frets from low to high, with null for skipped strings. Supply at least three sounding strings for the generator. Shape names are labels. Check the actual harmony by ear.
 - Choose rhythm for brushed chords, offbeat for clipped treble strokes, chug for low muted pulses, arpeggio for overlapping fingerpicking or lead for a two-bar call and reply. Tone describes the requested instrument. The local guide uses a common synthetic pluck for all tones.
 - Replace any complete bar using its one-based number in edits. Each row is `[startTick, endTickExclusive, string, fret, velocity, hand]` relative to that bar. Use 960 ticks per quarter, string 1 for the highest string, frets 0–24, velocities 1–127 and down, up, finger or palm. An empty array rests the bar. For a double stop, write two rows and stagger the attacks. No notes carry over bar lines. restTicks reserves space at the end of the last bar.
+- For a strum take set pattern to `strum`, steps to a 16-character sequence such as `d---d-u---u-d-u-` and spread to 0–30 ticks. Use d for down, u for up, x for palm mute and - for skip.
+- An optional seventh row value such as `{"bend":2,"slide":0,"vibrato":30}` adds a pitch envelope. Bend rises 0–4 semitones, slide moves −12 to +12 frets and vibrato adds 0–100 cents at 5.5 Hz. Keep the slide on the neck and the combined motion within ±12 semitones. Playback, expressive MIDI and the CLI WAV guide use the same sampled curve.
 - Check grip changes, damping, finger count and audible tails manually. The generator screens simultaneous fret spans over four frets, string collisions and ambiguous unisons. Hand markings stay in notes.json. MIDI carries pitch, velocity and timing without patch switches.
 
 ### Keep the melody fixed through Suno
