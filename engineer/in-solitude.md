@@ -1,6 +1,6 @@
 # HiMMP · In Solitude
 
-[Cambridge-MT study](cambridge-mt.md) · 22 December 2026 · [Extracted session](file:///Users/tino/Downloads/HiMMP_InSolitude_Full/)
+[Cambridge-MT study](cambridge-mt.md) · 22 December 2026 · [Source ZIP](file:///Users/tino/Downloads/Ableton%20Project%20Downloads/HiMMP_InSolitude_Full.zip)
 
 **The same piano figure first opens a door and later closes it.** Listen to the rough mix on channel 43 from 2:29 and again from 4:46. Then compare 37 (piano and brass), 38 (reverse effects) and 39 (lead) by themselves. The sustained vocal overlaps both entrances. The different answers after the piano make the return feel final.
 

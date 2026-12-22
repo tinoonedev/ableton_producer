@@ -1,6 +1,8 @@
 # Cambridge-MT listening notebook
 
-[Local rock archive listening notes](rock-downloads.md) · 18 completed sessions with time-coded arrangement examples.
+[All 42 local projects](rock-sessions.md) · Arrangement comparisons, tempo notes and full-length activity maps for 1,342 main WAVs.
+
+[First batch listening notes](rock-downloads.md) · 18 completed sessions with time-coded arrangement examples.
 
 **Local session study** · [HiMMP · In Solitude](in-solitude.md) covers the two piano returns, the drum and orchestral tempo maps, and the difference between guitar takes and amp options.
 

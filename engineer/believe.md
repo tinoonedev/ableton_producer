@@ -1,6 +1,6 @@
 # I Am Cassettes · Believe
 
-[Local listening studies](rock-downloads.md) · [Extracted session](file:///Users/tino/Downloads/IAmCassettes_Believe/) · 22 December 2026
+[Local listening studies](rock-downloads.md) · [Source ZIP](file:///Users/tino/Downloads/Ableton%20Project%20Downloads/IAmCassettes_Believe.zip) · 22 December 2026
 
 **The last refrain feels like the singer is back in the room with one person.** The acoustic lead from the first refrain returns and the kick resumes its original spacing. In between, the same words have been carried by a crowd and then by a single line over sustained voices. The change in who seems to be speaking gives the repetitions a purpose.
 
