@@ -483,3 +483,7 @@ Open `~/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 13
 ### Dos veces si sos vos · 14 Estela
 
 Saved a separate candidate at `~/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 14 Estela.als`. 13 Aire remains the auditioned control. Added guitar and bass saturation, filtered echo movement, kit room rides and four string and synth clips from bar 76 through 86. Verified saved XML, preserved existing MIDI including all 803 kit and 303 bass events, checked track automation targets and Main. Desktop transport closed and Producer Pal absent. No Live opening, audition or render of 14 yet. Compare 19, 52 and 76–87 at matched levels, check the vocal and mono, then save and reopen. Project README has settings. Tino previously preferred the rhythm performances.
+
+### Dos veces si sos vos · Aire / Estela listening pass
+
+Reconnected Skydive. Preserved flagged changes as 13 Aire - Escucha in the song project. Live 12.4.17 opened 14 Estela. Captured bars 19–23, 52–57 and 76–89 in both Sets. Estela measured 0.46 dB quieter across the last window. Heard 21 seconds from 76 matched. Voices clear, early drums much fainter in Estela. Original 13 and 14 have identical drum device chains and bar 76 clip. Replay from 72 after loading. Connection closed before remaining matched replays. Last observed stopped at bar 57 in 14. No bounce, mix edit or artist decision. Details in project README.
