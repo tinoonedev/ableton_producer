@@ -47,3 +47,37 @@ test('Guitar Forge refuses overlapping strings, excessive stretches and unsuppor
   q.meter = '7/8'
   assert.throws(()=>composeGuitars(q),/4\/4/)
 })
+
+test('Dry guides preserve frame boundaries and pass local Bridge preview only after simulated approval',async t=>{
+  const {bridge} = await import('./bridge.mjs')
+  const {generate,root} = lab(t)
+  const q = example()
+  q.takes.heavy = {pattern:'chug',tone:'electric'}
+  q.takes.cut = {pattern:'offbeat',tone:'nylon'}
+  const {folder,guides} = generate(q,true)
+  const levels = Object.values(guides).map(g=>g.lufs)
+  assert.ok(Math.max(...levels)-Math.min(...levels)<=.5)
+  const file = join(folder,'bridge-answer.json')
+  const draft = JSON.parse(readFileSync(file))
+  assert.throws(()=>bridge('test',['preview',file],root),/approved/)
+  const wav = readFileSync(draft.guides[0].file)
+  const data = wav.indexOf('data')+8
+  assert.equal(guides.answer.frames,837818)
+  assert.equal(wav.length-data,837818*4)
+  assert.ok(wav.subarray(data,data+39273*4).every(x=>x===0))
+  assert.ok(wav.readFloatLE(data+39274*4)!==0)
+  assert.ok(wav.subarray(data+811636*4).every(x=>x===0))
+  const simulated = join(root,'simulated.json')
+  draft.guides[0].rights = 'original'
+  writeFileSync(simulated,JSON.stringify({...draft,set:'fixture',maxCredits:1,localOnly:false,approvedForUpload:true}))
+  assert.equal(bridge('test',['preview',simulated],root)[0].track,'guitar-A')
+})
+
+test('A silent guide fails the worker without publishing a revision',t=>{
+  const {generate} = lab(t)
+  const q = example()
+  q.takes = {silent:{pattern:'lead',tone:'clean',edits:{1:[[0,1,1,0,1,'down']]}}}
+  q.bars = ['Dm']
+  assert.throws(()=>generate(q,true),/Guitar guide failed/)
+  assert.equal(generate(),null)
+})
