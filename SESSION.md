@@ -459,3 +459,5 @@ Installed six Instrument Racks and four Audio Effect Racks under the respective 
 ### Dos veces si sos vos · Suno ideas
 
 Tino wants Suno v6.1 in abletonAstro. Private form and original MIDI guide in songs/dos-veces-si-sos-vos. Verified 6/8 at 90 BPM for 4:32. Suno returned six v6.1 entries with the full Spanish lyric and custom 4:32 target. Four at 38/82 and two at 52/74. Check actual lengths and listen before extracting the reference, WAV stems and MIDI. Bridge guitar response and Skydive comparison pending. No selection or bounce yet.
+
+All six ran 4:32 to 5:07. Before Tino’s reply, one Auto split started on the 4:32 experiment. Check existing stems before any retry. No downloads verified. Wait for Tino’s pick before further work. Links in the private Plan.md.
