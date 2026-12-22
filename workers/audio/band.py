@@ -20,6 +20,11 @@ def mix(events, frames):
             end = min(frames, start + round(RATE*tail))
         t = np.arange(end-start)/RATE
         phase = 2*np.pi*440*2**((pitch-69)/12)*t
+        if note.get("curve"):
+            ticks, offsets = zip(*note["curve"])
+            semitones = np.interp(np.arange(len(t)), ticks, offsets)
+            frequency = 440*2**((pitch-69+semitones)/12)
+            phase = 2*np.pi/RATE*np.cumsum(np.r_[0, frequency[:-1]])
         if note["role"] == "drums":
             # Seed by event so removing a hit doesn't change later hits.
             noise = np.random.default_rng(start*128+pitch).uniform(-1, 1, len(t))
@@ -38,6 +43,8 @@ def mix(events, frames):
             signal = .19*(np.sin(phase)+.35*np.sin(phase*2)+.18*np.sin(phase*3))*np.exp(-1.5*t)
         else:
             signal = .095*sum(np.sin(k*phase)*np.exp(-2*k*t)/k for k in range(1, 7))
+        if note.get("palm"):
+            signal *= np.exp(-24*t)
         envelope = np.minimum(1, np.minimum(t*1500, (len(t)/RATE-t)*120))
         out[start:end] += signal * envelope * note["velocity"]/100
     return out

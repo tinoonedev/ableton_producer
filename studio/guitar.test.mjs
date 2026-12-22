@@ -81,3 +81,36 @@ test('A silent guide fails the worker without publishing a revision',t=>{
   assert.throws(()=>generate(q,true),/Guitar guide failed/)
   assert.equal(generate(),null)
 })
+
+test('Strumming changes direction, mutes, spacing and keeps skipped strings silent',()=>{
+  const q = example()
+  q.takes.sweep = {pattern:'strum',tone:'steel',steps:'d---u---x-------',spread:18}
+  const {sweep} = composeGuitars(q)
+  assert.deepEqual(sweep.slice(0,8).map(n=>n.string),[4,3,2,1,1,2,3,4])
+  assert.equal(sweep[3].startTick,54)
+  assert.equal(sweep[8].hand,'palm')
+  assert.equal(sweep[8].endTickExclusive,2095)
+  q.takes.sweep.spread = 31
+  assert.throws(()=>composeGuitars(q),/spread/)
+})
+
+test('Independent pitch wheel and reset survive MIDI import, expressive guide renders',async t=>{
+  const {spawnSync} = await import('node:child_process')
+  const {generate} = lab(t)
+  const q = example()
+  q.takes = {answer:q.takes.answer}
+  q.takes.answer.edits[1] = [[0,1920,2,3,90,'down',{bend:2,slide:3,vibrato:33}],[0,1920,1,1,78,'finger']]
+  const {folder} = generate(q,true)
+  const r = spawnSync('.venv/bin/python',['-c',`
+import mido, sys
+track = mido.MidiFile(sys.argv[1]).tracks[0]
+assert sum(m.time for m in track)==30720
+wheel = [m for m in track if m.type=='pitchwheel']
+assert all(m.channel==1 for m in wheel)
+assert wheel[-1].pitch==0 and max(m.pitch for m in wheel)>3500
+assert any(m.type=='control_change' and m.control==6 and m.value==12 for m in track)
+`,join(folder,'answer.mid')],{encoding:'utf8'})
+  assert.equal(r.status,0,r.stderr)
+  q.takes.answer.edits[1][0][6].slide = -4
+  assert.throws(()=>composeGuitars(q),/slide/)
+})
