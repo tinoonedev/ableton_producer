@@ -551,3 +551,7 @@ Tino chose Madera and authorized further bass trials. Ámbar builds on Pulgar. B
 Tino chose 31 Ámbar. Heard the full 4:24 stereo mix through the decay and replayed bars 28–34 and 50–63 in Live. No Set edits or mastering. Notes/Listening/Captures/31 Ambar - listening.wav is the 48 kHz Main reference. Notes/Listening/31 Ambar - three mix checks.wav contains unadjusted excerpts starting at 0:00, 0:14 and 0:24. Approximate peak −2.94 dBTP at 1:35.385, mono change −0.26 LU. Live cued at bar one.
 
 Next test small snare rides at bars 29 and 31 first. Optional guide breath trim before “En el bolsillo” and a brief Storm dip behind “desde acá” for Cuarteto. Keep the pulse and piano space. These remain proposals.
+
+### Dos veces si sos vos · 32 Velo
+
+Tino approved Ámbar and requested a final mix comparison. Only three volume envelopes changed. Snare −1.5 and −2 dB at bars 29 and 31, Voz · Guía −1.8 dB on the breath before “En el bolsillo”, Storm up to −0.85 dB under the last “desde acá”. Verified MIDI and clip boundaries. The snare sits back before “De pibe”, the breath remains audible and the guitar change is subtle. Checked matched excerpts in Notes/Listening/Three rides - 31 Ambar then 32 Velo.wav, pairs beginning at 0:00, 0:28 and 0:48. Full Main in Notes/Listening/Captures/32 Velo - listening.wav, 48 kHz 24 bit, 264.042 s, estimated −3.77 dBTP, −23.7 LUFS, mono change −0.26 LU. Live open at bar one. Await Tino’s mix choice before mastering.
