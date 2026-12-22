@@ -545,3 +545,9 @@ Tino chose 29 Madera. Tested gentler attacks on upper Prime Bass phrases using L
 ### Dos veces si sos vos · 31 Ámbar
 
 Tino chose Madera and authorized further bass trials. Ámbar builds on Pulgar. Blended up to 10.5 dB more parallel Guitar Rig Bass Rage with up to 1.85 dB less direct signal on upper phrases. The first pass raised string noise. Used a 1.48 kHz shelf up to −4.6 dB and output trim up to −1.35 dB. Heard a subtle rounder climb, checked the chorus in mono and replayed the verse after reopening. All 248 bass events match Pulgar. Notes/Listening contains Bass solo, Bass climb and Final chorus, 30 Pulgar then 31 Ámbar with 0.8 s between matched passes. Live stopped at bar one. Compare the phrase after “día después” with Tino before mastering.
+
+### Dos veces si sos vos · Ámbar listening review
+
+Tino chose 31 Ámbar. Heard the full 4:24 stereo mix through the decay and replayed bars 28–34 and 50–63 in Live. No Set edits or mastering. Notes/Listening/Captures/31 Ambar - listening.wav is the 48 kHz Main reference. Notes/Listening/31 Ambar - three mix checks.wav contains unadjusted excerpts starting at 0:00, 0:14 and 0:24. Approximate peak −2.94 dBTP at 1:35.385, mono change −0.26 LU. Live cued at bar one.
+
+Next test small snare rides at bars 29 and 31 first. Optional guide breath trim before “En el bolsillo” and a brief Storm dip behind “desde acá” for Cuarteto. Keep the pulse and piano space. These remain proposals.
