@@ -1,0 +1,23 @@
+{
+  "parent": null,
+  "section": "reply",
+  "key": "D minor",
+  "bpm": 110,
+  "feel": "alternative rock, held back until the last answer",
+  "intent": "Let the top note hang over the bass change. Leave beat four empty at the end.",
+  "tuning": [40,45,50,55,59,64],
+  "shapes": {
+    "Dm": [null,null,0,2,3,1],
+    "Bbmaj7": [null,1,3,2,3,1],
+    "F": [1,3,3,2,1,1],
+    "Csus4": [null,3,3,0,1,1]
+  },
+  "bars": ["Dm","Bbmaj7","F","Csus4","Dm","Bbmaj7","Csus4","Dm"],
+  "restTicks": 960,
+  "takes": {
+    "pulse": {"pattern":"rhythm","tone":"crunch electric"},
+    "glass": {"pattern":"arpeggio","tone":"bright steel string acoustic"},
+    "answer": {"pattern":"lead","tone":"warm neck pickup electric",
+      "edits":{"8":[[480,960,2,1,82,"down"],[960,1440,2,3,94,"up"],[1440,2880,1,1,89,"down"]]}}
+  }
+}
