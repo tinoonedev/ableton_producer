@@ -1,5 +1,7 @@
 # Cambridge-MT listening notebook
 
+[Local rock archive listening notes](rock-downloads.md) · 18 completed sessions with time-coded arrangement examples.
+
 **Local session study** · [HiMMP · In Solitude](in-solitude.md) covers the two piano returns, the drum and orchestral tempo maps, and the difference between guitar takes and amp options.
 
 Use this with [ear training](ear-training.md) when a mix raises a specific question. The aim is to recognise a musical problem on unfamiliar material, then see whether the same question matters on our recording. Tino decides what stays.
