@@ -511,3 +511,7 @@ Tino asked for less repetitive Ruby. Saved 19 Hilo.als in the Skydive song proje
 ### Dos veces si sos vos · 20 Seda
 
 Tino chose 19 Hilo and kept bars 53–60 for now. Saved and reopened 20 Seda.als in the Skydive project. Tested smoother guitar releases, pick direction and four parallel Guitar Rig 7 chains. Preferred the lighter Bass Pro blend. Matched playback captures in Notes/Listening/{Opening,Chorus,Ruby} - 19 Hilo then 20 Seda.wav. Live stopped at 19. Seda pending Tino’s choice. Check the last chorus in stereo and mono next.
+
+### Dos veces si sos vos · 21 Vidrio
+
+Tino chose 20 Seda. Saved and reopened 21 Vidrio in the Skydive project. Verified 18 Guitar Rig component changes and unchanged MIDI. Final chorus retains the vocal and low end in mono. Notes/Listening/Final chorus - 20 Seda then 21 Vidrio.wav and Final chorus - 21 Vidrio stereo then mono.wav switch at 28.8 s. Stopped at bar 79. Vidrio pending Tino’s choice after checking the quieter verse and break.
