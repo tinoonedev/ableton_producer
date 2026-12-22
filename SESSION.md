@@ -507,3 +507,7 @@ Tino chose 17 Sala. Added section and kick-timed EQ on Prime Bass only. Live pla
 ### Dos veces si sos vos · 19 Hilo
 
 Tino asked for less repetitive Ruby. Saved 19 Hilo.als in the Skydive song project and verified 60 played notes, other MIDI unchanged. Heard opening and break. Matched captures in Notes/Listening/{Opening,Ruby} - 18 Fondo then 19 Hilo.wav. No bars cut. Live stopped at 51. Pending Tino’s guitar and length decisions, check the final chorus next.
+
+### Dos veces si sos vos · 20 Seda
+
+Tino chose 19 Hilo and kept bars 53–60 for now. Saved and reopened 20 Seda.als in the Skydive project. Tested smoother guitar releases, pick direction and four parallel Guitar Rig 7 chains. Preferred the lighter Bass Pro blend. Matched playback captures in Notes/Listening/{Opening,Chorus,Ruby} - 19 Hilo then 20 Seda.wav. Live stopped at 19. Seda pending Tino’s choice. Check the last chorus in stereo and mono next.
