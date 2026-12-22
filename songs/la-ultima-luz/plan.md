@@ -77,3 +77,7 @@ Heard all 120 bars of 07 in overlapping Live captures, then saved and reopened `
 Kontakt 8 AU Electric Mint Melody (−4 dB, 12L) opens alone, adds a higher reply in verse two and holds spread chorus chords. Prime Bass Melody (−4 dB, center) enters at 5. Written offsets +12/+24 respectively. Source bass confirmed off on reopen. Rock kit enters at 9 (−6 dB). Suno 2 proposal active only 97–100 (−11 dB, 10R). Its slide answers the guide on the drum return. Main peak −8.62 dB over the bar 96 transition, not a whole-song measurement. Heard selected 08 passages after edits and verified Kontakt playback on recall.
 
 Piano guide active at −5 dB, 359 notes with new verse, pre, bridge and final phrasing. Test the D4 peak (Live notation) and Spanish stresses with Tino. Singer Lead empty. No artist approval. Next hear the full revised pass with a sung take, compare local and Suno bridge at matched level and revisit guitar depth and kit ambience. No master.
+
+## Arrangement 09 · Abbey Road
+
+Saved `La ultima luz - Arrangement 09.als` beside 08. Tino confirmed Abbey Road and Prime Bass as studio defaults. Heard the Rock control and Kontakt 8 AR70s Open Kit Full at bar 40 into chorus one. Open gives the snare more body and room. Saved Open at −6 dB with Prime active and original bass muted. Verified identical MIDI against 08. TOZO T10 disconnected during the Tight Full test and Live showed No Device. Tight comparison, final balancing and playback after recall are pending. No kit variant approved or audio exported.
