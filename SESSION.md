@@ -523,3 +523,5 @@ Tino chose 21 Vidrio. 22 Bronce tests four amp and cabinet swaps. 23 Nácar shor
 ### Dos veces si sos vos · 27 Clara
 
 Tino chose 25 Entrada and disliked Suitcase. 26 Dos preserves the motif experiment. Saved 27 Clara without the Suitcase track, retaining all other MIDI. Heard Notes/Listening/Captures/27-01.wav. Live disabled audio after TOZO T10 reported 16 kHz. Recheck the headphones and audition the chorus through bar 27 before deciding on a replacement.
+
+Playback recovered at 44.1 kHz. Heard Clara bars 16–34 during Tino’s playback, saved in Notes/Listening/Captures/27-16.wav. No repeat of the pop at bar 27. Recommend keeping the bass and Mint answer open pending Tino’s choice.
