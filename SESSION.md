@@ -467,3 +467,7 @@ Tino selects by Suno thumbs-up. Verified [selected v6.1 take, 4:52](https://suno
 ### Dos veces si sos vos · 04 Reconstruccion
 
 Open `~/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 04 Reconstruccion.als`. Tino liked e5ea8a3e. Verified reference and nine WAV/MIDI pairs, 18 locators, F# minor MIDI tag, variable 6/8 grid and +185 ms working MIDI correction. Heard A and both v6 Bridge bass alternatives through verse three via Skydive. A active, B1 and B2 muted. Tino has not chosen a bass. Reopened 04 and heard the coda through the tail. Stopped at one. TOZO disconnected, restored Live’s initial MacBook Pro Speakers output. Project README and Notes/Bridge.md hold the details. No mix bounce. Next check drums and bass bars 9–21 before Kontakt.
+
+### Dos veces si sos vos · 07 Sienes
+
+Open `~/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 07 Sienes.als`. Tino chose the Suno take only. 05 Base preserves the stems. Heard both Kontakt parts solo in 06 Pulso. In 07 the firmer kick and opening hat lift the refrain while the longer bass leaves space for “sienes”. Heard 18–22, saved, reopened and heard 8–12. Stopped at one. Tracks 23–24 replace 2, 4 and 5. Low D raised an octave pending comparison. Next check the run at 22–23 and toms at 56–58. Project README updated. No bounce.
