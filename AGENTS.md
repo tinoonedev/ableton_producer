@@ -24,6 +24,8 @@ Start every new song with the producer’s [song form plan](ABLETON_PRODUCTION_P
 
 **Use both Suno Bridge and Skydive on every song**, including Una vuelta más and all future songs. After planning the form, follow the [required Bridge and Skydive workflow](ABLETON_PRODUCTION_PLAYBOOK.md#bridge-and-skydive). Check the song log when resuming. Carry unfinished steps forward and verify both before calling the song complete. Tino decides whether any generated material stays.
 
+Tino marks his selected Suno take with a thumbs-up for each song. Check the likes on that song’s versions before extracting stems, downloading or rebuilding in Live. Use the single liked version without asking again. If none is liked, wait. If several are liked, clarify which to use. Leave the ratings to Tino.
+
 For every Ableton session, the host takes the [Ableton engineer](.codex/agents/astro_ableton.toml) role by default. Read and apply that profile directly, including for a single clip or plug-in adjustment. The producer sets the musical intention, the players propose performances and the engineer owns how they actually sound in Live. Tino decides what stays. Only one operator controls the desktop at a time. If explicitly delegating Live operation, hand off the Set, scope, protected parts and transport state, then wait for the operator to return control.
 
 When Tino requests an AstroPolaris band rehearsal, follow [BAND.md](BAND.md). Host as the producer and delegate drums, bass and guitar to the three musician agents. Share the brief, exchange drafts and player replies, then verify the agreed parts together. Keep the singer's decisions separate from proposals.
