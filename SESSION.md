@@ -495,3 +495,7 @@ Skydive reconnected. Saved flagged state as 14 Estela - Escucha. Original mixes 
 ### Dos veces si sos vos · 15 Respiro - Arcos
 
 Tino chose 14 Estela. In 15 Respiro - Arcos I revised Cuarteto and Onda MIDI and volume in bars 80–86. Heard a clearer gap after “sirenas” and a subtle return. Played 72–89 in Live, checked the pair soloed, verified saved MIDI and automation and left the full mix at 80. Notes/Listening/14 Estela then 15 Respiro.wav has matched passes. Next confirm the repeat with Tino. No master.
+
+### Dos veces si sos vos · 17 Sala
+
+Tino chose 15 Respiro. 16 Pulso Fino splits all 803 hits across eight solo-tested Kontakt tracks. Early hits missing on first 16 playback returned on repeat. 17 Sala adds individual EQ, more recorded Room on snare and toms, a fuller Prime Bass and longer Storm chords. Verified the saved MIDI and heard the first chorus after reopening. Live stopped at 46. Song README lists settings. Notes/Listening holds Drums, Second chorus and Final chorus comparisons with 15 first. Next check bass under “La mesa” and full-song balance with Tino. Mix approval pending.
