@@ -435,3 +435,7 @@ Private songs/una-vuelta-mas/Ensayo.html uses Una vuelta mas - 02.m4a and 44 cue
 ### Una vuelta más · Guitar B preparation
 
 Prepared ~/Documents/Skydive/UV Guitar 01 Project/UV Guitar 01.als offline from the rehearsal drum and bass prints. Verified two 48 kHz 24-bit guides under Samples/Imported, 2,468,571 frames each, and the meter map. Heard both through the final exposed bass calls. Private prompt and alignment chart in songs/una-vuelta-mas/Bridge-01.md. 02 unchanged. No desktop connection after restart. Live verification, upload clearance, credit check, Bridge take and Skydive comparison pending. No upload or spend.
+
+### Donde termina el azul · Form and Bridge
+
+Tino supplied the Spanish lyric and authorized existing credits and a sung guide. Private chart in songs/donde-termina-el-azul. 168 bars at 144 BPM, 4/4. Keep the change from verte to verme audible. Skydive opened the isolated Azul Corriente Set. Bridge offered v6 Pro, wild and mini. v6 Pro returned two guitar sources for four credits. Saved both in Azul Corriente - Returns. Azul Voz is the separate vocal guide project. Compare the guitars into bar 125 and check the generated vocal against every line. No take selected by Tino.
