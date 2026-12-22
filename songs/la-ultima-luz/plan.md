@@ -69,3 +69,11 @@ Saved in Live 12.4.17 at `/Users/tino/Documents/Skydive/La ultima luz - Arrangem
 The picked attack obscured the backbeat. Set Harmony Guitar (Operator 12 String Guitar) to −12 dB and dropped bars 41–48 and 77–84 one octave for clearer guide separation. Kept the final chorus high. Verified all 32 pitches per changed clip shifted exactly 12 semitones. Reused the 41-note first hook at 77 for the repeated words. Upright guide at −10 dB, muted. The ending loses drums at 117 and bass at 119 via disabled clip segments. Guitar finishes alone without the last bass accent. Original bass source off. Suno 2 had audible repeats and was restored to muted. No singer recording or approvals.
 
 Next compare the local bridge and Suno at matched loudness, check the echo against the vocal, and test the hook and final lyric with Tino. No full playback, calibrated A/B, reopen check, final mix or master yet.
+
+## Arrangement 08 · Kontakt rehearsal mix
+
+Heard all 120 bars of 07 in overlapping Live captures, then saved and reopened `/Users/tino/Documents/Skydive/La ultima luz - Arrangement 01 Project/La ultima luz - Arrangement 08.als`. Stopped at bar 1, 88 BPM. Editable source parts in Parts 08, with Mint, Prime and Voz guia MIDI copies in User Library/Clips/Luz08. No audio export.
+
+Kontakt 8 AU Electric Mint Melody (−4 dB, 12L) opens alone, adds a higher reply in verse two and holds spread chorus chords. Prime Bass Melody (−4 dB, center) enters at 5. Written offsets +12/+24 respectively. Source bass confirmed off on reopen. Rock kit enters at 9 (−6 dB). Suno 2 proposal active only 97–100 (−11 dB, 10R). Its slide answers the guide on the drum return. Main peak −8.62 dB over the bar 96 transition, not a whole-song measurement. Heard selected 08 passages after edits and verified Kontakt playback on recall.
+
+Piano guide active at −5 dB, 359 notes with new verse, pre, bridge and final phrasing. Test the D4 peak (Live notation) and Spanish stresses with Tino. Singer Lead empty. No artist approval. Next hear the full revised pass with a sung take, compare local and Suno bridge at matched level and revisit guitar depth and kit ambience. No master.
