@@ -463,3 +463,7 @@ Tino wants Suno v6.1 in abletonAstro. Private form and original MIDI guide in so
 All six ran 4:32 to 5:07. Before Tino’s reply, one Auto split started on the 4:32 experiment. Check existing stems before any retry. No downloads verified. Wait for Tino’s pick before further work. Links in the private Plan.md.
 
 Tino selects by Suno thumbs-up. Verified [selected v6.1 take, 4:52](https://suno.com/song/e5ea8a3e-5214-4b45-93fb-77ba5f471deb) in abletonAstro, distinct from the earlier 4:52. Use this ID for the source WAV, stems and MIDI. No extraction on this selection yet.
+
+### Dos veces si sos vos · 04 Reconstruccion
+
+Open `~/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 04 Reconstruccion.als`. Tino liked e5ea8a3e. Verified reference and nine WAV/MIDI pairs, 18 locators, F# minor MIDI tag, variable 6/8 grid and +185 ms working MIDI correction. Heard A and both v6 Bridge bass alternatives through verse three via Skydive. A active, B1 and B2 muted. Tino has not chosen a bass. Reopened 04 and heard the coda through the tail. Stopped at one. TOZO disconnected, restored Live’s initial MacBook Pro Speakers output. Project README and Notes/Bridge.md hold the details. No mix bounce. Next check drums and bass bars 9–21 before Kontakt.
