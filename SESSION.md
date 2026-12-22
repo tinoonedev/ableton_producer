@@ -499,3 +499,7 @@ Tino chose 14 Estela. In 15 Respiro - Arcos I revised Cuarteto and Onda MIDI and
 ### Dos veces si sos vos · 17 Sala
 
 Tino chose 15 Respiro. 16 Pulso Fino splits all 803 hits across eight solo-tested Kontakt tracks. Early hits missing on first 16 playback returned on repeat. 17 Sala adds individual EQ, more recorded Room on snare and toms, a fuller Prime Bass and longer Storm chords. Verified the saved MIDI and heard the first chorus after reopening. Live stopped at 46. Song README lists settings. Notes/Listening holds Drums, Second chorus and Final chorus comparisons with 15 first. Next check bass under “La mesa” and full-song balance with Tino. Mix approval pending.
+
+### Dos veces si sos vos · 18 Fondo
+
+Tino chose 17 Sala. Added section and kick-timed EQ on Prime Bass only. Live played through the tail, reopened and replayed. MIDI preserved. Matched passages in Notes/Listening with 17 first. Tino questioned bars 53–60. I prefer skipping 56–58 in Fondo - Original then cut 56-58.wav. Preview only. Live stopped at 51 with full arrangement intact. Next settle the length and check the pickup into 59.
