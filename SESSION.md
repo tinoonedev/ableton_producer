@@ -555,3 +555,9 @@ Next test small snare rides at bars 29 and 31 first. Optional guide breath trim 
 ### Dos veces si sos vos · 32 Velo
 
 Tino approved Ámbar and requested a final mix comparison. Only three volume envelopes changed. Snare −1.5 and −2 dB at bars 29 and 31, Voz · Guía −1.8 dB on the breath before “En el bolsillo”, Storm up to −0.85 dB under the last “desde acá”. Verified MIDI and clip boundaries. The snare sits back before “De pibe”, the breath remains audible and the guitar change is subtle. Checked matched excerpts in Notes/Listening/Three rides - 31 Ambar then 32 Velo.wav, pairs beginning at 0:00, 0:28 and 0:48. Full Main in Notes/Listening/Captures/32 Velo - listening.wav, 48 kHz 24 bit, 264.042 s, estimated −3.77 dBTP, −23.7 LUFS, mono change −0.26 LU. Live open at bar one. Await Tino’s mix choice before mastering.
+
+### Dos veces si sos vos · 33 Roce
+
+Tino requested bass ghost notes and a reusable production workflow. Last explicit mix choice 31 Ámbar. 32 Velo and 33 Roce are proposals. Roce adds 16 short MIDI 46 dead strokes at velocities 27–42. Verified all original 248 bass events, other parts and clip boundaries against Velo. Restored lead guide to Velo’s active state for listening. Heard the muted pickup into “De pibe” solo and with the band. No new strokes at La mesa or in the whispers. Verified recall at bar 1.
+
+Listen in Notes/Listening to Ghost notes - 32 Velo then 33 Roce.wav and Captures/33 Roce - listening.wav. Compare before mastering. Installed AstroPolaris - Band and Amps.als under the Live User Library Templates folder. Empty template opened Untitled. Kick and hats missed the cold start, all 14 instruments played in the second line check. See Notes/Listening/Captures/33-starter3.wav. Diagnostic Sets are in Notes/Listening/Session copies.
