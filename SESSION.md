@@ -503,3 +503,7 @@ Tino chose 15 Respiro. 16 Pulso Fino splits all 803 hits across eight solo-teste
 ### Dos veces si sos vos · 18 Fondo
 
 Tino chose 17 Sala. Added section and kick-timed EQ on Prime Bass only. Live played through the tail, reopened and replayed. MIDI preserved. Matched passages in Notes/Listening with 17 first. Tino questioned bars 53–60. I prefer skipping 56–58 in Fondo - Original then cut 56-58.wav. Preview only. Live stopped at 51 with full arrangement intact. Next settle the length and check the pickup into 59.
+
+### Dos veces si sos vos · 19 Hilo
+
+Tino asked for less repetitive Ruby. Saved 19 Hilo.als in the Skydive song project and verified 60 played notes, other MIDI unchanged. Heard opening and break. Matched captures in Notes/Listening/{Opening,Ruby} - 18 Fondo then 19 Hilo.wav. No bars cut. Live stopped at 51. Pending Tino’s guitar and length decisions, check the final chorus next.
