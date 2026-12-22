@@ -6,6 +6,10 @@ Use this playbook for a trial session. The producer instructions in [AGENTS.md](
 
 ## What we have decided
 
+### Rhythm section defaults
+
+Tino starts AstroPolaris projects with Kontakt Abbey Road Drummer and Prime Bass. When a song uses drums and bass, audition the pair together early. Use Drumforge and Bassforge for performance ideas, retain their source MIDI and adapt a working copy to the [Kontakt mappings](engineer/ni-performance.md). Choose the kit, articulations and balance in context.
+
 ### Required production workflow
 
 Tino requires [Suno Bridge and Skydive](ABLETON_PRODUCTION_PLAYBOOK.md#bridge-and-skydive) for Una vuelta más and every future song. Check each song’s log for completed work and unresolved steps. The singer chooses which performances stay.
