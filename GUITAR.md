@@ -70,3 +70,35 @@ The user-supplied `blues-guitar-101-blues-licks-you-must-know.pdf` starts at pri
 3. Name the attack and the stop. A palm-muted pitched note, a dead-string scratch and a silent rest need different playback. Releasing fret pressure alone cannot stop an open string.
 4. Choose the playback method. For a pattern instrument, audition the built-in strokes and releases before adding offsets. For individual notes, verify same-string legato, pitch range and mute mapping on the loaded patch. If a bend moves a held neighbour too, isolate the bent voice or use a supported per-note articulation.
 5. Play the transition at tempo with voice, bass and drums. Compare a single change at matched level. Record what was actually heard and leave the final choice with the singer.
+
+## Guitar Forge
+
+Use [the editable exercise](studio/guitar-example.json) to try three answers over the same eight bars. The high F stays put while D minor becomes B♭maj7. Compare the strum, the picked pattern and the line that waits until the second half of the bar. These are independent proposals. Try one under the voice at a time.
+
+From the project root with [development dependencies](DEVELOPMENT.md#first-run) installed, use a fresh lowercase ID for each new sketch.
+
+```sh
+node studio.mjs guitar reply-study --request studio/guitar-example.json --audio
+node studio.mjs guitar reply-study
+```
+
+The second command recalls the latest folder and hash. Copy its project.json outside the revision, set parent to that hash, edit the copy and submit it with the same ID. Start new sketches with a null parent. Omit --audio for MIDI alone. Each revision keeps the request, notes.json with absolute ticks and sounding pitches, and one verified neutral MIDI file per take. The printed guides map links each take to its WAV.
+
+### Write a part with Dante
+
+The host shares the brief, vocal spaces, locks and current project and notes with Dante. Dante proposes a named take, its effect on the lyric and exact edits in chat. The host runs the CLI, compares the resulting notes with the proposal and preserves locked material. The singer decides what stays.
+
+- Use 1–64 bars of 4/4 at a single 40–240 BPM. Each bar names a shape. Write tuning in MIDI pitches and each grip as six frets from low to high, with null for skipped strings. Supply at least three sounding strings for the generator. Shape names are labels. Check the actual harmony by ear.
+- Choose rhythm for brushed chords, offbeat for clipped treble strokes, chug for low muted pulses, arpeggio for overlapping fingerpicking or lead for a two-bar call and reply. Tone describes the requested instrument. The local guide uses a common synthetic pluck for all tones.
+- Replace any complete bar using its one-based number in edits. Each row is `[startTick, endTickExclusive, string, fret, velocity, hand]` relative to that bar. Use 960 ticks per quarter, string 1 for the highest string, frets 0–24, velocities 1–127 and down, up, finger or palm. An empty array rests the bar. For a double stop, write two rows and stagger the attacks. No notes carry over bar lines. restTicks reserves space at the end of the last bar.
+- Check grip changes, damping, finger count and audible tails manually. The generator screens simultaneous fret spans over four frets, string collisions and ambiguous unisons. Hand markings stay in notes.json. MIDI carries pitch, velocity and timing without patch switches.
+
+### Keep the melody fixed through Suno
+
+Choose one take. Archive its MIDI and use its isolated 48 kHz guide from tick zero. Copy bridge-TAKE.json outside the revision. After confirming original rights, the exact Set, upload authorization and credit ceiling, fill guides[0].rights with original, set the Set ID in set, enter maxCredits, set localOnly to false and approvedForUpload to true. Keep the guide path and checksum intact. Use a fresh songId for each Bridge trial.
+
+```sh
+node studio.mjs bridge reply-study preview /path/to/approved-copy.json
+```
+
+Follow the [Bridge procedure](SUNO_BRIDGE.md) and [Skydive workflow](ABLETON_PRODUCTION_PLAYBOOK.md#bridge-and-skydive) for actual song work. Vary tone only. Align the returned stem to the original downbeat and compare each pitch, chord, attack, release and rest with the MIDI in Live. Keep the raw return. Mark added notes, omissions and timing drift. If an exact match is essential, use a verified instrument playing the original MIDI for any passage that fails. Bridge preview checks the guide and brief. It cannot guarantee a faithful performance.
