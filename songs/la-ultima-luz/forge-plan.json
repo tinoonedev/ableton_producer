@@ -1,0 +1,99 @@
+{
+  "title": "La última luz",
+  "brief": "A fragile light becomes a decision to move. Leave the vocal and breaths space; let bass lead the pre-chorus, keep drums restrained until the chorus, and pull back for the bridge.",
+  "bpm": 88,
+  "seed": 221226,
+  "style": "alternative-rock",
+  "sections": [
+    {
+      "id": "intro",
+      "type": "Intro",
+      "bars": 8,
+      "energy": 20,
+      "chords": "Em | Em | Cmaj7 | Cmaj7 | G | G | D | D"
+    },
+    {
+      "id": "verse1",
+      "type": "Verse",
+      "bars": 16,
+      "energy": 32,
+      "chords": "Em | Cmaj7 | G | D"
+    },
+    {
+      "id": "pre1",
+      "type": "Pre-chorus",
+      "bars": 16,
+      "energy": 48,
+      "chords": "C | D | Em | D",
+      "fill": true
+    },
+    {
+      "id": "chorus1",
+      "type": "Chorus",
+      "bars": 8,
+      "energy": 68,
+      "chords": "G | D | Em | C"
+    },
+    {
+      "id": "link",
+      "type": "Verse",
+      "bars": 4,
+      "energy": 42,
+      "chords": "Em | C | G | D"
+    },
+    {
+      "id": "verse2",
+      "type": "Verse",
+      "bars": 16,
+      "energy": 38,
+      "chords": "Em | Cmaj7 | G | D",
+      "link": "verse1"
+    },
+    {
+      "id": "pre2",
+      "type": "Pre-chorus",
+      "bars": 8,
+      "energy": 55,
+      "chords": "C | D | Em | D",
+      "fill": true
+    },
+    {
+      "id": "chorus2",
+      "type": "Chorus",
+      "bars": 8,
+      "energy": 76,
+      "chords": "G | D | Em | C",
+      "link": "chorus1"
+    },
+    {
+      "id": "exchange",
+      "type": "Verse",
+      "bars": 8,
+      "energy": 65,
+      "chords": "Em | C | G | D"
+    },
+    {
+      "id": "bridge",
+      "type": "Bridge",
+      "bars": 8,
+      "energy": 30,
+      "chords": "Am | C | Em | D",
+      "fill": true
+    },
+    {
+      "id": "final",
+      "type": "Final chorus",
+      "bars": 12,
+      "energy": 88,
+      "chords": "G | D | Em | C",
+      "link": "chorus1"
+    },
+    {
+      "id": "outro",
+      "type": "Outro",
+      "bars": 8,
+      "energy": 22,
+      "chords": "Em | Cmaj7 | G | Em"
+    }
+  ]
+}
