@@ -471,3 +471,7 @@ Open `~/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 04
 ### Dos veces si sos vos · 07 Sienes
 
 Open `~/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 07 Sienes.als`. Tino chose the Suno take only. 05 Base preserves the stems. Heard both Kontakt parts solo in 06 Pulso. In 07 the firmer kick and opening hat lift the refrain while the longer bass leaves space for “sienes”. Heard 18–22, saved, reopened and heard 8–12. Stopped at one. Tracks 23–24 replace 2, 4 and 5. Low D raised an octave pending comparison. Next check the run at 22–23 and toms at 56–58. Project README updated. No bounce.
+
+### Dos veces si sos vos · 11 Banda
+
+Open `~/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 11 Banda.als`. Tino preferred 07 drums and bass. Verified all 782 drum events and 303 bass events survived. Added 21 hat strokes on the kit after the separate lane in 10 produced silence. Heard the corrected part solo and under “No puede ser”. Ten active tracks, 81 populated MIDI clips, 27 vocal guide clips. 08 holds sources. 09 has clean guitars. 11 adds driven fifths under the refrain. Project README lists instruments. Live showed No Device during the session, restored MacBook Pro Speakers at 44.1 kHz and 512 samples. Reopened 11 and heard 19–22 and 93 through decay. Stopped at one, fitted Arrangement. Next compare guitar bends and releases to the source before fine mixing. No bounce.
