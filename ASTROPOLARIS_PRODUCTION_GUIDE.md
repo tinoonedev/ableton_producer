@@ -26,6 +26,16 @@
 | 9 • Mix | Fit the voice first. Check individual drums, room, bass, guitar rigs, depth, returns, groups and Main. Listen all the way through, then in mono. | Matched excerpts, full stereo listening copy and a short fix list |
 | 10 • Finish | Confirm final lead and mix choices. Master the full arrangement in Live when requested. Verify the actual files and reopen the editable mix. | Versioned mix, verified master, requested stems and decision log |
 
+### Band routing checks
+
+Use these checks at the band pass and again before handoff, including projects started outside the template. At an earlier transcription pass, carry unfinished routing forward explicitly. Keep the instrumentation, tone and balance specific to the song.
+
+1. **Preserve the performance.** Save a working revision. Keep the source Set and recordings. Compare the saved notes against the source by pitch, start, duration, velocity and duplicate count. Preserve controllers, articulation switches, automation, tempo changes, rests and tails. Check the first entrance, a busy transition and the final release in Live.
+2. **Drums.** Use the [eight-channel kit](#5-split-the-kit-before-detailed-mixing) as the starting layout. Map the actual parts to independent channels with individual EQ and level control. Keep choke partners together. Adapt the count to the played parts and available stems. Route each child only to the drum group, with Glue available there, then Main. Verify that the original combined track cannot double the kit. Compare the union of the split notes against the source and listen with group processing on and bypassed.
+3. **Bass.** For Prime Bass, start with deterministic Velocity before Kontakt, then parallel Directo and Guitar Rig 7 FX, Saturator and EQ Eight. Preserve clip velocities. Test the [touch, register and kick relationship](#tone-and-kick-relationship) before shaping the response. Keep Velocity neutral if the recorded accents already work.
+4. **Guitars and bass.** Give each applicable part its [own Directo and Guitar Rig rack](#build-three-independent-signal-paths). Check for printed amps and effects. Audition direct, Rig and blend at matched levels. Preserve the direct path and bypass processing that obscures the part. Check the low end in mono and the next vocal entrance.
+5. **Verify recall.** Reopen the saved revision. Verify actual device state, sound, group routing, source mutes, returns and Main. Log the result for every applicable path, including any bypass, unavailable check or exception and its reason. Carry unresolved checks into the next session.
+
 ### Minimize back-and-forth
 
 - **Tino owns taste, the lead performance, Suno ratings and final approval.** The producer owns form, dynamics and what each player should communicate. The engineer owns the Live session, instrument behavior, routing, monitoring, saving and recall. Only one person or agent drives the desktop at a time.
@@ -316,6 +326,7 @@ Clock anchors / lead-in / warp / locator map —
 Bridge question / approved guide files / attempt and cost —
 Bridge model / returns / timing / level match / A or B —
 Skydive revision / reopened playback / pending evidence —
+Band routing checks / source revision / MIDI comparison / exceptions or pending work —
 Kit map / room / routing / freezes / cold start check —
 Bass register / touch / ghosts / kick conflicts —
 Guitar and bass racks / cabinet / direct and wet levels —

@@ -24,6 +24,8 @@ Start every new song with the producer’s [song form plan](ABLETON_PRODUCTION_P
 
 For a new song or a production handoff, read the [AstroPolaris production guide](ASTROPOLARIS_PRODUCTION_GUIDE.md) and the current song log. Use the song sheet to preserve decisions. The Band and Amps template is an optional starting point. Rebuild the clock, performances and mix for each song.
 
+**Apply the [band routing checks](ASTROPOLARIS_PRODUCTION_GUIDE.md#band-routing-checks) on every song**, including imported Sets and resumed work. Before handing off a band revision, verify the drum group and individual channels, bass touch and processing, and independent parallel Guitar Rig paths for applicable bass and guitar parts. Preserve the source groove. Record the checks, any musical exceptions and unfinished work in the song log.
+
 **Use both Suno Bridge and Skydive on every song**, including Una vuelta más and all future songs. After planning the form, follow the [required Bridge and Skydive workflow](ABLETON_PRODUCTION_PLAYBOOK.md#bridge-and-skydive). Check the song log when resuming. Carry unfinished steps forward and verify both before calling the song complete. Tino decides whether any generated material stays.
 
 Tino marks his selected Suno take with a thumbs-up for each song. Check the likes on that song’s versions before extracting stems, downloading or rebuilding in Live. Use the single liked version without asking again. If none is liked, wait. If several are liked, clarify which to use. Leave the ratings to Tino.
