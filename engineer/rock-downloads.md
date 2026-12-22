@@ -1,5 +1,7 @@
 # Cambridge rock downloads · 22 December 2026
 
+[Believe · full arrangement study](believe.md) follows six statements of the hook and maps the changing roles of voices, strings and drums.
+
 First batch of 18 completed archives from Downloads. Start with the [In Solitude deep dive](in-solitude.md). The table covers the other 17. The 24 partial transfers present at the cutoff were left alone.
 
 I read each archive through to check integrity and measured activity across 463 main WAV files including HiMMP’s rough. Counts below include alternate signals. I heard short, gain-adjusted mono combinations of selected channels, generally 7–16 seconds per cue. They reveal parts and timing. Relative levels are mine. The original stereo mixes, processing and full performances remain unassessed. Cue times are minutes and seconds from the file start.
