@@ -1,5 +1,7 @@
 # AstroStudio • Local production session
 
+For the song workflow, studio template, sound checks and decision log, start with the [AstroPolaris production guide](ASTROPOLARIS_PRODUCTION_GUIDE.md). The commands below cover the local production tools.
+
 Run from the root of ableton_producer with Node 20+ and Python 3.12. See DEVELOPMENT.md for the adjacent Forge tools. Start with original material. All examples below operate on local files. Generating real audio through Bridge remains an observed Mac operation.
 
 ## Open a first session
