@@ -2,6 +2,8 @@
 
 Use with the [field guide](README.md) and [production playbook](../ABLETON_PRODUCTION_PLAYBOOK.md). Tino owns the musical decisions. Start with what this passage should communicate. Keep the approved performance and rough mix intact. All instrumentation, genres and settings below are optional. Follow the current brief, studio safety rules and verified local mappings.
 
+For [Cambridge-MT multitrack practice](cambridge-mt.md), choose a project by the musical question. The notebook compares seven preview openings and follows the engineering decisions behind Young Griffo’s “Facade”.
+
 ## How to run a session
 
 1. **Name the moment.** Identify the section, the listener’s focus, the quality to protect and one problem. If the brief is broad, pick the transition most likely to reveal the problem. Ask only for information that changes the next decision.
