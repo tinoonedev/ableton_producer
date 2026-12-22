@@ -439,3 +439,7 @@ Prepared ~/Documents/Skydive/UV Guitar 01 Project/UV Guitar 01.als offline from 
 ### Donde termina el azul · Form and Bridge
 
 Tino supplied the Spanish lyric and authorized existing credits and a sung guide. Private chart in songs/donde-termina-el-azul. 168 bars at 144 BPM, 4/4. Keep the change from verte to verme audible. Skydive opened the isolated Azul Corriente Set. Bridge offered v6 Pro, wild and mini. v6 Pro returned two guitar sources for four credits. Saved both in Azul Corriente - Returns. Azul Voz is the separate vocal guide project. Compare the guitars into bar 125 and check the generated vocal against every line. No take selected by Tino.
+
+### Donde termina el azul · Barítono 04
+
+Tino liked the MIDI arrangement and rejected the first vocals. He requested an Argentine baritone with attitude, and asked for Suno guitars following the MIDI. Bridge returned two baritone takes in `~/Documents/Skydive/Azul Voz Project/Azul Voz - Baritono 04.als`. `~/Documents/Skydive/Donde termina el azul Project/Azul - 04 Baritono Live.als` contains the band and both new takes, with the four earlier vocal tracks removed. Original takes remain in previous Sets and Samples/Imported. Barítono 1 is active and 2 is muted. The 156-bar returns start at bar 13. Playback and lyric alignment are unverified in this revision. The MIDI-guided guitar generation is pending. Next export the existing Mint performance as an isolated guide, make a clean Bridge project and compare the return against the MIDI in Live. No new mix bounce or singer approval.
