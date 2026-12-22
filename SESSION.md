@@ -519,3 +519,7 @@ Tino chose 20 Seda. Saved and reopened 21 Vidrio in the Skydive project. Verifie
 ### Dos veces si sos vos · 25 Entrada
 
 Tino chose 21 Vidrio. 22 Bronce tests four amp and cabinet swaps. 23 Nácar shortens the break with the La mesa pickup intact. 24 Cobre expands Suitcase in Ruby’s place. Two failed gain tests isolated in Notes/Analysis after Live crashes. Added Utility directly in Live. 25 Entrada starts at Cobre bar 3 as requested, with kick and crash at zero. Verified MIDI attacks and bass and tempo automation after the cut. Reopened, heard the intro and La mesa, stopped at 1. See Skydive project README for the amp comparisons and Notes/Listening/Captures/25-{01,47}.wav. Review Suitcase at 27 next. Tone and phrase choices pending.
+
+### Dos veces si sos vos · 27 Clara
+
+Tino chose 25 Entrada and disliked Suitcase. 26 Dos preserves the motif experiment. Saved 27 Clara without the Suitcase track, retaining all other MIDI. Heard Notes/Listening/Captures/27-01.wav. Live disabled audio after TOZO T10 reported 16 kHz. Recheck the headphones and audition the chorus through bar 27 before deciding on a replacement.
