@@ -525,3 +525,9 @@ Tino chose 21 Vidrio. 22 Bronce tests four amp and cabinet swaps. 23 Nácar shor
 Tino chose 25 Entrada and disliked Suitcase. 26 Dos preserves the motif experiment. Saved 27 Clara without the Suitcase track, retaining all other MIDI. Heard Notes/Listening/Captures/27-01.wav. Live disabled audio after TOZO T10 reported 16 kHz. Recheck the headphones and audition the chorus through bar 27 before deciding on a replacement.
 
 Playback recovered at 44.1 kHz. Heard Clara bars 16–34 during Tino’s playback, saved in Notes/Listening/Captures/27-16.wav. No repeat of the pop at bar 27. Recommend keeping the bass and Mint answer open pending Tino’s choice.
+
+### Dos veces si sos vos · 28 Marea
+
+Tino accepted Clara without Suitcase. Saved 28 Marea as a mix proposal with identical MIDI. Tamed Mint saturation, separated Storm and Mint, adjusted piano, quartet and synth depth, deepened the bass cut on kicks, shaped cymbals and added 480 ms snare ambience and Glue on drums and Main. Kontakt intermittently lost kick or snare on load. Replaced both with the same Tight Kit Full setting and froze them separately in Live. Both played on reopening. Unfreeze to edit devices and check both again before printing.
+
+In the song project, Notes/Listening contains Verse and Final chorus - 27 Clara then 28 Marea.wav pairs, 24 kHz system captures matched by loudness with 0.8 s between versions. Use Captures/27-69b and 28-69b for the comparison. Earlier tests missed drum hits. Final chorus excerpt lost 0.45 LU in mono, 0.17 dB at 30–120 Hz. Next decide whether the snare roll into the title is too prominent, then check the whole song before mastering. Live stopped at bar 1.
