@@ -541,3 +541,7 @@ Heard Marea throughout in overlapping Live captures and Madera throughout via No
 ### Dos veces si sos vos · 30 Pulgar
 
 Tino chose 29 Madera. Tested gentler attacks on upper Prime Bass phrases using Live Velocity before Kontakt and 1.3–2.1 dB of temporary Saturator output compensation. Verified all 248 bass MIDI events against Madera including velocity and timing. Heard a less pronounced attack after “día después” and some remaining string character in isolation. Checked the last chorus, ending and first verse after recall. Live stopped at bar one. Matched pairs in Notes/Listening are Bass solo, Bass climb, Final chorus and Una y Otra, each 29 Madera then 30 Pulgar with a 0.8 s gap. Compare the high climb with Tino before adopting Pulgar. No mastering.
+
+### Dos veces si sos vos · 31 Ámbar
+
+Tino chose Madera and authorized further bass trials. Ámbar builds on Pulgar. Blended up to 10.5 dB more parallel Guitar Rig Bass Rage with up to 1.85 dB less direct signal on upper phrases. The first pass raised string noise. Used a 1.48 kHz shelf up to −4.6 dB and output trim up to −1.35 dB. Heard a subtle rounder climb, checked the chorus in mono and replayed the verse after reopening. All 248 bass events match Pulgar. Notes/Listening contains Bass solo, Bass climb and Final chorus, 30 Pulgar then 31 Ámbar with 0.8 s between matched passes. Live stopped at bar one. Compare the phrase after “día después” with Tino before mastering.
