@@ -491,3 +491,7 @@ Reconnected Skydive. Preserved flagged changes as 13 Aire - Escucha in the song 
 ### Dos veces si sos vos · matched replay
 
 Skydive reconnected. Saved flagged state as 14 Estela - Escucha. Original mixes preserved. Live stopped on 13 Aire at 1.1.1 with Arrangement fitted. Song folder Notes/Listening holds 19, 52 and 72 Aire then Estela.wav, matched stereo playback captures. Both kits entered under “enterré” from 72. The previous discrepancy remains unexplained. I prefer Estela’s last refrain. Tino liked the earlier drums and bass and has yet to pick a mix. Next audition Cuarteto and Onda together on/off in a working copy of Estela.
+
+### Dos veces si sos vos · 15 Respiro - Arcos
+
+Tino chose 14 Estela. In 15 Respiro - Arcos I revised Cuarteto and Onda MIDI and volume in bars 80–86. Heard a clearer gap after “sirenas” and a subtle return. Played 72–89 in Live, checked the pair soloed, verified saved MIDI and automation and left the full mix at 80. Notes/Listening/14 Estela then 15 Respiro.wav has matched passes. Next confirm the repeat with Tino. No master.
