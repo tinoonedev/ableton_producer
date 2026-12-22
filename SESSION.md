@@ -487,3 +487,7 @@ Saved a separate candidate at `~/Documents/Skydive/Dos veces si sos vos Project/
 ### Dos veces si sos vos · Aire / Estela listening pass
 
 Reconnected Skydive. Preserved flagged changes as 13 Aire - Escucha in the song project. Live 12.4.17 opened 14 Estela. Captured bars 19–23, 52–57 and 76–89 in both Sets. Estela measured 0.46 dB quieter across the last window. Heard 21 seconds from 76 matched. Voices clear, early drums much fainter in Estela. Original 13 and 14 have identical drum device chains and bar 76 clip. Replay from 72 after loading. Connection closed before remaining matched replays. Last observed stopped at bar 57 in 14. No bounce, mix edit or artist decision. Details in project README.
+
+### Dos veces si sos vos · matched replay
+
+Skydive reconnected. Saved flagged state as 14 Estela - Escucha. Original mixes preserved. Live stopped on 13 Aire at 1.1.1 with Arrangement fitted. Song folder Notes/Listening holds 19, 52 and 72 Aire then Estela.wav, matched stereo playback captures. Both kits entered under “enterré” from 72. The previous discrepancy remains unexplained. I prefer Estela’s last refrain. Tino liked the earlier drums and bass and has yet to pick a mix. Next audition Cuarteto and Onda together on/off in a working copy of Estela.
