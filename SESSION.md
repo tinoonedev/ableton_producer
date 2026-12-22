@@ -479,3 +479,7 @@ Open `~/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 11
 ### Dos veces si sos vos · 13 Aire
 
 Open `~/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 13 Aire.als`. 12 Mezcla Base is the control. Six Ruby pitch envelopes, varied picking, filtered echo, two guitar rides and vocal clip trims. All drum and bass notes and faders verified unchanged. Heard opening, exposed break and last chorus, including level-matched opening and mono chorus comparisons. Reopened and ran full playback, then stopped at one with the Arrangement fitted. System capture −23.9 LUFS and −3.2 dBFS peak. Capture expired before a complete replay. See Notes/13 Aire.md. Tino preferred the rhythm section. New mix pending his ear, particularly bars 53–60. Suno vocal guides remain. No bounce.
+
+### Dos veces si sos vos · 14 Estela
+
+Saved a separate candidate at `~/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 14 Estela.als`. 13 Aire remains the auditioned control. Added guitar and bass saturation, filtered echo movement, kit room rides and four string and synth clips from bar 76 through 86. Verified saved XML, preserved existing MIDI including all 803 kit and 303 bass events, checked track automation targets and Main. Desktop transport closed and Producer Pal absent. No Live opening, audition or render of 14 yet. Compare 19, 52 and 76–87 at matched levels, check the vocal and mono, then save and reopen. Project README has settings. Tino previously preferred the rhythm performances.
