@@ -73,7 +73,7 @@ The user-supplied `blues-guitar-101-blues-licks-you-must-know.pdf` starts at pri
 
 ## Guitar Forge
 
-Double-click [Guitar Forge.command](Guitar%20Forge.command) on the Mac, or run `node studio/guitar/build.mjs` with Node 20 and open the resulting Guitar Forge.html. The generated file works offline. The browser starts with a demo on every launch. **Save** downloads an editable JSON copy of all takes. **Open** reads that copy or a Dante project.json. Keep the original revision folder unchanged.
+Double-click [Guitar Forge.command](Guitar%20Forge.command) on the Mac, or run `node studio/guitar/build.mjs` with Node 20 and open the resulting Guitar Forge.html. The generated file works offline. The launcher restores your project and selected take. The standalone HTML starts with a demo. Use [Band library](DEVELOPMENT.md#shared-band-library) in the launcher to share the selected performance and all editable alternatives. **Save** downloads an editable JSON copy of all takes. **Open** reads that copy or a Dante project.json. Keep the original revision folder unchanged.
 
 ### Dante’s acoustic vocabulary
 

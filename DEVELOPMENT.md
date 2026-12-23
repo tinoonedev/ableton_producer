@@ -49,18 +49,24 @@ Double-click the matching `.command` file in the project root on macOS. Keep cha
 |---|---|---|
 | Drum Forge | [studio/drums](studio/drums/) | Opens the Arranger. Choose Studio for the timeline editor. |
 | Bass Forge | [studio/bass](studio/bass/) | Opens the bass editor with disk autosave. |
-| Guitar Forge | [studio/guitar](studio/guitar/) | Builds and opens Guitar Forge.html. |
-| Keys Forge | [studio/keys](studio/keys/) | Builds and opens Keys Forge.html. |
+| Guitar Forge | [studio/guitar](studio/guitar/) | Restores the guitar project and selected take. |
+| Keys Forge | [studio/keys](studio/keys/) | Restores Sketch and Ensemble independently. |
 
-### Drum and bass autosave
+### Forge autosave
 
-Use **Drum Forge.command** and **Bass Forge.command** to resume on this Mac. With Node 20+, each launcher opens a private loopback session in the default browser. Reopen through the launcher after closing the tab. The temporary URL expires when the local process exits about a minute after the last tab closes. Opening index.html directly still uses separate browser storage.
+Use the four **Forge.command** launchers to resume on this Mac. With Node 20+, each launcher opens a private loopback session in the default browser. Reopen through the launcher after closing the tab. The temporary URL expires when the local process exits about a minute after the last tab closes. Opening an HTML file directly bypasses disk autosave and the band library.
 
-Both launchers save under `~/Library/Application Support/AstroStudio/Forge/`, independent of the repository, browser and profile. The Arranger, Drumforge Studio and Bassforge have separate drafts. Their libraries, groove collections, albums and bass rigs use separate folders too. Each folder keeps its first JSON snapshot and the ten most recent revisions. The highest number is current. A stale tab cannot replace a newer revision. On an autosave warning, export the open project before reloading.
+All four launchers save under `~/Library/Application Support/AstroStudio/Forge/`, independent of the repository, browser and profile. Each editor has its own draft. Drumforge keeps Arranger and Studio separate. Keys keeps the sketch and catalogue together and the ensemble and shelf together. Guitar retains all takes and the selected take. Drum and bass libraries, groove collections, albums and rigs use separate folders. Each autosave folder keeps its first JSON snapshot and the ten most recent revisions. The highest number is current. A stale tab cannot replace a newer revision. On an autosave warning, export the open project before reloading.
 
 Back up the whole Forge folder to preserve all revisions. On another Mac, close the editors and copy the backup into the same location under your account before the first launch. To recover one earlier project, open a copy of its numbered JSON in the matching editor. Edits made separately in legacy browser pages need an explicit JSON import.
 
-For the optional cross-browser test, make Playwright with Chromium and WebKit available to Node and run `node studio/forge/smoke.mjs`. It moves the editors between temporary paths and checks synthetic drafts.
+### Shared band library
+
+In any launched editor, open **Band library**, enter the same song ID as the producer and name the take. **Share take** saves a new proposal in `~/Library/Application Support/AstroStudio/Forge/Band/<song-id>/<revision>/`. Guitar sends the selected take, Bass sends the active takes with the project rig and Keys sends the visible workspace. The drum editors each send their own full arrangement. **Refresh** shows new contributions. Clear the song ID to see all songs.
+
+Use **MIDI** for a guide, **Project** for the original editor and **Notes** to inspect the recorded MIDI events on a 960 PPQ timeline. The selected guitar take is listed beside its revision. Check the mapping before interpreting keyswitches as sounding notes. Retain each revision for future rehearsals. See [the rehearsal protocol](BAND.md#shared-forge-takes) for producer and musician access. Sharing stays on this Mac.
+
+For the optional cross-browser test, make Playwright with Chromium and WebKit available to Node and run `node studio/forge/smoke.mjs`. It moves the editors between temporary paths and checks synthetic drafts and shared takes in Chromium and WebKit.
 
 Run `make test` from the root. Drumforge Studio rebuilds in a temporary directory during tests. After editing its source, refresh the bundled HTML with `npm --prefix studio/drums run build`. To generate optional Bassforge downloads under the ignored release folder, run `node studio/bass/package.mjs`.
 

@@ -1,10 +1,10 @@
 # Keys Forge
 
-Open **Keys Forge.command** on the Mac to rebuild and launch the offline editor. The generated HTML also opens directly. Try the four-bar intro, then switch variation to B. Does the earlier entrance leave the singer enough room? The synthetic example follows the top line in [PIANO.md](PIANO.md). Open a rhythm Forge JSON chart to use its tempo, section lengths, energy and chord cycles. Sections without a mode start on piano. Work on a copy and save a new project JSON before closing.
+Open **Keys Forge.command** on the Mac to rebuild and launch the offline editor. The launcher autosaves the sketch, catalogue, ensemble and shelf on this Mac. [Band library](DEVELOPMENT.md#shared-band-library) shares the visible workspace. Opening the generated HTML directly skips these features. Try the four-bar intro, then switch variation to B. Does the earlier entrance leave the singer enough room? The synthetic example follows the top line in [PIANO.md](PIANO.md). Open a rhythm Forge JSON chart to use its tempo, section lengths, energy and chord cycles. Sections without a mode start on piano. Work on a copy and save a new project JSON before closing.
 
 ## Ensemble · arrange the keyboards
 
-Open **Keys Forge.command** and select **Ensemble**. The two workspaces have separate projects. **Copy sketch** replaces the arrangement with a copy of the current sketch, retains the shelf, freezes the sounding notes, and adds a muted Rhodes per section. Undo reverses this. **Save arrangement** writes a separate `ensemble-1` JSON file. Save both workspaces before closing. Load each file in its own tab.
+Open **Keys Forge.command** and select **Ensemble**. The two workspaces have separate projects. **Copy sketch** replaces the arrangement with a copy of the current sketch, retains the shelf, freezes the sounding notes, and adds a muted Rhodes per section. Undo reverses this. **Save arrangement** writes a separate `ensemble-1` JSON file. Export both workspaces for a portable backup. Load each file in its own tab.
 
 ### Try the included example
 

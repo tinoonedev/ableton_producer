@@ -12,6 +12,19 @@ Before drafting, the producer and every player read and apply [Studio lessons](S
 4. The producer resolves conflicts. Check the combined score for shared attacks, deliberate offsets, competing releases, physical playability and room for the line. Return conflicts to the responsible player. Compare the independent draft with the agreed take at matched level. Ask what changed for the listener. If hearing the result suggests a correction, rehearse again.
 5. Keep discoveries with the passage. Record the singer's explicit selections or rejections separately. Only carry a preference across songs at Tino's request. Guest players can follow this protocol in later rounds.
 
+## Shared Forge takes
+
+The producer and all four players use the same song ID. Run `node studio/forge/library.mjs <song-id>` to find the shared folders. Omit the ID to list all proposals. Each revision includes the editable `project.json`, the exact `part.mid` and a parsed `notes.json` with tracks, tempo, meter and tick positions. Refer to the song ID, revision and editor in a reply. Compare the full tempo and meter maps, origin, pitch mapping, rests and releases before combining parts. The default clock in a MIDI file may differ from the working clock.
+
+Use [Band library](DEVELOPMENT.md#shared-band-library) in any launched editor. For generated CLI parts, the host can also share the matched JSON and MIDI from a verified revision. For example, from the repository root with the guitar revision folder in `$pack` run
+
+```sh
+node studio/forge/library.mjs rehearsal-01 guitar "Verse answer" "$pack/project.json" "$pack/answer.mid" answer
+node studio/forge/library.mjs rehearsal-01
+```
+
+Use editor `drums` for Arranger, `studio` for Drumforge Studio, `bass`, `guitar`, `keys` for Sketch or `ensemble` for Keys Ensemble. The last argument names the selected take when applicable. A share creates a proposal. Preserve the sources, singer decisions and rehearsal locks separately. Share an answer as a new revision and tell the other players which passage it addresses. Autosaves stay independent of this exchange.
+
 ## Short rehearsal and Live handoff
 
 Use this sequence for requested band rehearsals. For a full song, use a short passage to settle a disputed gesture and carry the result back to the full arrangement. Keep the full-song exports and exchange described below.
