@@ -1,0 +1,10 @@
+{
+  "name": "drumforge-midi-arranger",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "test": "cd studio && sh verify.sh && cd .. && node --test tests/*.test.js",
+    "build": "cd studio && node build.cjs",
+    "test:browser": "npm run build && cd studio && node tests/arranger-browser.cjs && node tests/browser.cjs && node tests/phone-browser.cjs && node tests/production-browser.cjs"
+  }
+}

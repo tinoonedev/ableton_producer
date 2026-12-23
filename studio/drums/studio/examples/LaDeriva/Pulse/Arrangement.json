@@ -1,0 +1,183 @@
+{
+  "stats": {
+    "title": "Pulse",
+    "bars": 64,
+    "hits": 865,
+    "warnings": 0
+  },
+  "options": {
+    "kick": "hiphop",
+    "snare": "grunge",
+    "cymbals": "psychedelic",
+    "source": "generate",
+    "memory": "evolve",
+    "fills": "auto"
+  },
+  "plan": [
+    {
+      "part": 1,
+      "type": "Intro",
+      "bars": 4,
+      "method": "New phrase",
+      "ending": "breath",
+      "barEnergy": [
+        31,
+        35,
+        42,
+        47
+      ],
+      "hits": 39
+    },
+    {
+      "part": 2,
+      "type": "Verse",
+      "bars": 8,
+      "method": "New phrase",
+      "ending": "breath",
+      "barEnergy": [
+        41,
+        42,
+        45,
+        47,
+        43,
+        45,
+        49,
+        52
+      ],
+      "hits": 115
+    },
+    {
+      "part": 3,
+      "type": "Pre-chorus",
+      "bars": 4,
+      "method": "New phrase",
+      "ending": "pickup",
+      "barEnergy": [
+        64,
+        68,
+        75,
+        80
+      ],
+      "hits": 60
+    },
+    {
+      "part": 4,
+      "type": "Chorus",
+      "bars": 8,
+      "method": "New phrase",
+      "ending": "breath",
+      "barEnergy": [
+        82,
+        83,
+        86,
+        88,
+        84,
+        86,
+        90,
+        93
+      ],
+      "hits": 115
+    },
+    {
+      "part": 5,
+      "type": "Verse",
+      "bars": 8,
+      "method": "Verse variation",
+      "ending": "breath",
+      "barEnergy": [
+        45,
+        46,
+        49,
+        51,
+        47,
+        49,
+        53,
+        56
+      ],
+      "hits": 116
+    },
+    {
+      "part": 6,
+      "type": "Pre-chorus",
+      "bars": 4,
+      "method": "New phrase",
+      "ending": "pickup",
+      "barEnergy": [
+        68,
+        72,
+        79,
+        84
+      ],
+      "hits": 61
+    },
+    {
+      "part": 7,
+      "type": "Chorus",
+      "bars": 8,
+      "method": "Chorus lift",
+      "ending": "breath",
+      "barEnergy": [
+        86,
+        87,
+        90,
+        92,
+        88,
+        90,
+        94,
+        97
+      ],
+      "hits": 116
+    },
+    {
+      "part": 8,
+      "type": "Bridge",
+      "bars": 8,
+      "method": "New phrase",
+      "ending": "pickup",
+      "barEnergy": [
+        44,
+        45,
+        48,
+        50,
+        46,
+        48,
+        52,
+        55
+      ],
+      "hits": 81
+    },
+    {
+      "part": 9,
+      "type": "Final chorus",
+      "bars": 8,
+      "method": "Chorus lift",
+      "ending": "breath",
+      "barEnergy": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "hits": 116
+    },
+    {
+      "part": 10,
+      "type": "Outro",
+      "bars": 4,
+      "method": "New phrase",
+      "ending": "stop",
+      "barEnergy": [
+        41,
+        36,
+        33,
+        29
+      ],
+      "hits": 46
+    }
+  ],
+  "warnings": []
+}

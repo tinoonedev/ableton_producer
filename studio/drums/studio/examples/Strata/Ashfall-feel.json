@@ -1,0 +1,108 @@
+{
+  "profile": {
+    "name": "Ashfall.mid",
+    "origin": "reference",
+    "source": {
+      "bpm": 100,
+      "grid": 16,
+      "track": 0,
+      "channel": 1,
+      "mapping": "open"
+    },
+    "lanes": {
+      "hats": {
+        "count": 59,
+        "velocity": [
+          55,
+          76,
+          86
+        ],
+        "timing": [
+          -3.12,
+          -1.25,
+          1.88
+        ],
+        "beat": [
+          78,
+          83,
+          88
+        ],
+        "beatTiming": [
+          -3.12,
+          -1.25,
+          -1.25
+        ],
+        "between": [
+          53,
+          57,
+          63
+        ],
+        "betweenTiming": [
+          1.25,
+          1.25,
+          1.88
+        ]
+      },
+      "kick": {
+        "count": 32,
+        "velocity": [
+          85,
+          96.5,
+          108.35
+        ],
+        "timing": [
+          1.88,
+          1.88,
+          1.88
+        ],
+        "beat": [
+          101.25,
+          105.5,
+          109
+        ],
+        "beatTiming": [
+          1.88,
+          1.88,
+          1.88
+        ],
+        "between": [
+          84.25,
+          88,
+          91
+        ],
+        "betweenTiming": [
+          1.88,
+          1.88,
+          1.88
+        ]
+      },
+      "snare": {
+        "count": 18,
+        "velocity": [
+          104,
+          107,
+          109
+        ],
+        "timing": [
+          10,
+          11.25,
+          11.88
+        ],
+        "beat": [
+          104,
+          107,
+          109
+        ],
+        "beatTiming": [
+          10,
+          11.25,
+          11.88
+        ]
+      }
+    }
+  },
+  "timing": 90,
+  "dynamics": 85,
+  "hats": false,
+  "ghosts": false
+}

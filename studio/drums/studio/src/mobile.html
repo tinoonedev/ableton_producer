@@ -1,0 +1,19 @@
+<div id="phoneHead" class="phone">
+<label>Section<select id="phoneSection" aria-label="Active section"></select></label>
+<label>BPM<input type="number" inputmode="numeric" id="phoneBpm" min="40" max="240"></label>
+<button id="phoneUndo" aria-label="Undo">↶</button><button id="phoneRedo" aria-label="Redo">↷</button>
+</div>
+<nav id="phoneDock" class="phone" aria-label="Drumforge">
+<div><button id="phonePlay" class="primary">▶ Section</button><button id="phoneSong">▶ Song</button><button id="phoneStop">■ Stop</button><button id="phoneExport">↓ MIDI</button></div>
+<div><button id="tabGrid">Grid</button><button id="tabSong">Arrange</button><button id="tabFeel">Drummer</button><button id="tabFiles">Library</button><button id="tabSetup">Setup</button></div>
+</nav>
+<dialog id="hitSheet" aria-labelledby="hitCaption">
+<form id="hitForm">
+<h2 id="hitCaption"></h2>
+<label>Velocity <output id="hitVelText"></output><input id="hitVel" type="range" min="1" max="127"></label>
+<label>Timing <output id="hitTimeText"></output><input id="hitTime" type="range" min="-100" max="100" step="0.1"></label>
+<p class="hint">Negative plays early. Positive plays late. Saving protects this hit during regeneration.</p>
+<div class="shelfrow"><button id="hitListen" type="button">Listen</button><button id="hitZero" type="button">On grid</button></div>
+<div class="shelfrow"><button id="hitCancel" type="button">Cancel</button><button class="primary" type="submit">Save hit</button></div>
+</form>
+</dialog>

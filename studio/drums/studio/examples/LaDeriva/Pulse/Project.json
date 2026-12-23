@@ -1,0 +1,6393 @@
+{
+  "version": 3,
+  "songId": "df16-la-deriva",
+  "sections": [
+    {
+      "id": "1",
+      "type": "Intro",
+      "bars": 4,
+      "energy": 35,
+      "fill": "auto",
+      "take": 0,
+      "events": [
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 0,
+          "offset": 1.49,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 0,
+          "offset": -0.97,
+          "velocity": 77
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 4,
+          "offset": 2.95,
+          "velocity": 75
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 8,
+          "offset": -1.8,
+          "velocity": 97
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 8,
+          "offset": -0.73,
+          "velocity": 77
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 12,
+          "offset": 1.05,
+          "velocity": 73
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 0,
+          "offset": 0.69,
+          "velocity": 101
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 0,
+          "offset": 1.9,
+          "velocity": 80
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 4,
+          "offset": 3.6,
+          "velocity": 75
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 8,
+          "offset": -0.02,
+          "velocity": 101
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 8,
+          "offset": 3.25,
+          "velocity": 79
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 12,
+          "offset": 1.48,
+          "velocity": 79
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 0,
+          "offset": 0.62,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 0,
+          "offset": 3.21,
+          "velocity": 81
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 2,
+          "offset": 0.79,
+          "velocity": 52
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 3,
+          "offset": -1.35,
+          "velocity": 88
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 4,
+          "offset": 5.38,
+          "velocity": 97
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 4,
+          "offset": 3.04,
+          "velocity": 83
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 6,
+          "offset": 0.4,
+          "velocity": 56
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 8,
+          "offset": -2.23,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 8,
+          "offset": 0.48,
+          "velocity": 78
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 10,
+          "offset": -0.92,
+          "velocity": 87
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 10,
+          "offset": -0.35,
+          "velocity": 55
+        },
+        {
+          "voice": "ghost",
+          "bar": 2,
+          "step": 11,
+          "offset": 4.47,
+          "velocity": 23
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 12,
+          "offset": 5.14,
+          "velocity": 96
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 12,
+          "offset": 3.08,
+          "velocity": 80
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 14,
+          "offset": 3.16,
+          "velocity": 54
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 0,
+          "offset": -1.23,
+          "velocity": 105
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 0,
+          "offset": 2.28,
+          "velocity": 83
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 2,
+          "offset": 1.42,
+          "velocity": 58
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 3,
+          "offset": -0.27,
+          "velocity": 86
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 4,
+          "offset": 5.91,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 4,
+          "offset": -0.01,
+          "velocity": 78
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 6,
+          "offset": 0.35,
+          "velocity": 54
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 7,
+          "offset": -1,
+          "velocity": 88
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 8,
+          "offset": -1.96,
+          "velocity": 103
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 8,
+          "offset": -0.25,
+          "velocity": 81
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 10,
+          "offset": -1.31,
+          "velocity": 88
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 10,
+          "offset": 3.63,
+          "velocity": 53
+        }
+      ],
+      "composition": {
+        "choice": "pulse",
+        "styles": {
+          "kick": "hiphop",
+          "snare": "grunge",
+          "cymbals": "psychedelic"
+        },
+        "memory": "evolve",
+        "source": "generate",
+        "density": "auto",
+        "barEnergy": [
+          31,
+          35,
+          42,
+          47
+        ],
+        "method": "New phrase",
+        "ending": "breath"
+      }
+    },
+    {
+      "id": "2",
+      "type": "Verse",
+      "bars": 8,
+      "energy": 45,
+      "fill": "auto",
+      "take": 0,
+      "events": [
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 0,
+          "offset": 1.06,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 0,
+          "offset": -0.5,
+          "velocity": 79
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 2,
+          "offset": 2.35,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 3,
+          "offset": -2.16,
+          "velocity": 83
+        },
+        {
+          "voice": "snare",
+          "bar": 0,
+          "step": 4,
+          "offset": 4.53,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 4,
+          "offset": 3.7,
+          "velocity": 80
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 6,
+          "offset": 1.49,
+          "velocity": 58
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 8,
+          "offset": -0.56,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 8,
+          "offset": 2.63,
+          "velocity": 81
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 10,
+          "offset": -1.65,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 10,
+          "offset": 1.96,
+          "velocity": 53
+        },
+        {
+          "voice": "snare",
+          "bar": 0,
+          "step": 12,
+          "offset": 6.26,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 12,
+          "offset": 1.24,
+          "velocity": 78
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 14,
+          "offset": 1.28,
+          "velocity": 57
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 0,
+          "offset": -2.26,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 0,
+          "offset": 0.2,
+          "velocity": 80
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 2,
+          "offset": 3.63,
+          "velocity": 52
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 3,
+          "offset": 2.18,
+          "velocity": 86
+        },
+        {
+          "voice": "snare",
+          "bar": 1,
+          "step": 4,
+          "offset": 6.17,
+          "velocity": 97
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 4,
+          "offset": -0.23,
+          "velocity": 78
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 6,
+          "offset": 1.75,
+          "velocity": 54
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 7,
+          "offset": 1.14,
+          "velocity": 82
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 8,
+          "offset": -1.89,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 8,
+          "offset": 1.59,
+          "velocity": 82
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 10,
+          "offset": 1.72,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 10,
+          "offset": 0.94,
+          "velocity": 57
+        },
+        {
+          "voice": "snare",
+          "bar": 1,
+          "step": 12,
+          "offset": 6.2,
+          "velocity": 101
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 12,
+          "offset": 1.8,
+          "velocity": 83
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 14,
+          "offset": 0.24,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 0,
+          "offset": 2.36,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 0,
+          "offset": 3.54,
+          "velocity": 79
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 2,
+          "offset": 0.67,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 3,
+          "offset": 2.32,
+          "velocity": 82
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 4,
+          "offset": 8.05,
+          "velocity": 95
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 4,
+          "offset": 3.68,
+          "velocity": 78
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 6,
+          "offset": 3.53,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 8,
+          "offset": -1.37,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 8,
+          "offset": 0.9,
+          "velocity": 83
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 10,
+          "offset": 0.96,
+          "velocity": 85
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 10,
+          "offset": 0.07,
+          "velocity": 58
+        },
+        {
+          "voice": "ghost",
+          "bar": 2,
+          "step": 11,
+          "offset": 6.94,
+          "velocity": 24
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 12,
+          "offset": 8.15,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 12,
+          "offset": 2.6,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 14,
+          "offset": -0.34,
+          "velocity": 57
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 0,
+          "offset": -0.46,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 0,
+          "offset": 0.91,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 2,
+          "offset": 0.51,
+          "velocity": 59
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 3,
+          "offset": 0.2,
+          "velocity": 84
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 4,
+          "offset": 6.79,
+          "velocity": 96
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 4,
+          "offset": 0.48,
+          "velocity": 81
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 6,
+          "offset": 0.87,
+          "velocity": 56
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 7,
+          "offset": 1.7,
+          "velocity": 85
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 8,
+          "offset": 1.43,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 8,
+          "offset": 1.24,
+          "velocity": 79
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 10,
+          "offset": 1.13,
+          "velocity": 85
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 10,
+          "offset": 2.33,
+          "velocity": 56
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 12,
+          "offset": 7.06,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 12,
+          "offset": -0.42,
+          "velocity": 80
+        },
+        {
+          "voice": "open",
+          "bar": 3,
+          "step": 14,
+          "offset": -0.92,
+          "velocity": 57
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 0,
+          "offset": -1.71,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 0,
+          "offset": 1.95,
+          "velocity": 78
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 2,
+          "offset": -0.27,
+          "velocity": 53
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 3,
+          "offset": -0.17,
+          "velocity": 84
+        },
+        {
+          "voice": "snare",
+          "bar": 4,
+          "step": 4,
+          "offset": 7.05,
+          "velocity": 96
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 4,
+          "offset": 1.91,
+          "velocity": 78
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 6,
+          "offset": 3.18,
+          "velocity": 57
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 8,
+          "offset": 1.62,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 8,
+          "offset": 1.84,
+          "velocity": 81
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 10,
+          "offset": -1.9,
+          "velocity": 86
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 10,
+          "offset": 0.94,
+          "velocity": 56
+        },
+        {
+          "voice": "snare",
+          "bar": 4,
+          "step": 12,
+          "offset": 4.49,
+          "velocity": 95
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 12,
+          "offset": 0.85,
+          "velocity": 78
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 14,
+          "offset": 2.57,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 0,
+          "offset": -2.16,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 0,
+          "offset": 2.25,
+          "velocity": 81
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 2,
+          "offset": -0.76,
+          "velocity": 54
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 3,
+          "offset": -0.97,
+          "velocity": 87
+        },
+        {
+          "voice": "snare",
+          "bar": 5,
+          "step": 4,
+          "offset": 5.1,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 4,
+          "offset": 2.9,
+          "velocity": 82
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 6,
+          "offset": 1.31,
+          "velocity": 57
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 7,
+          "offset": -1.19,
+          "velocity": 88
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 8,
+          "offset": -1.88,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 8,
+          "offset": -0.8,
+          "velocity": 78
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 10,
+          "offset": 1.67,
+          "velocity": 88
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 10,
+          "offset": 3.56,
+          "velocity": 59
+        },
+        {
+          "voice": "snare",
+          "bar": 5,
+          "step": 12,
+          "offset": 6.59,
+          "velocity": 98
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 12,
+          "offset": 1.09,
+          "velocity": 81
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 14,
+          "offset": 1.21,
+          "velocity": 56
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 0,
+          "offset": 1.55,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 0,
+          "offset": 0.57,
+          "velocity": 79
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 2,
+          "offset": 3.53,
+          "velocity": 54
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 3,
+          "offset": 2.21,
+          "velocity": 84
+        },
+        {
+          "voice": "snare",
+          "bar": 6,
+          "step": 4,
+          "offset": 6.33,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 4,
+          "offset": 3.29,
+          "velocity": 81
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 6,
+          "offset": 1.43,
+          "velocity": 57
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 8,
+          "offset": -0.13,
+          "velocity": 101
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 8,
+          "offset": 1.02,
+          "velocity": 84
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 10,
+          "offset": -0.3,
+          "velocity": 83
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 10,
+          "offset": 0.4,
+          "velocity": 59
+        },
+        {
+          "voice": "ghost",
+          "bar": 6,
+          "step": 11,
+          "offset": 5.75,
+          "velocity": 29
+        },
+        {
+          "voice": "snare",
+          "bar": 6,
+          "step": 12,
+          "offset": 6.03,
+          "velocity": 98
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 12,
+          "offset": -0.55,
+          "velocity": 83
+        },
+        {
+          "voice": "open",
+          "bar": 6,
+          "step": 14,
+          "offset": -0.79,
+          "velocity": 59
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 0,
+          "offset": 1.03,
+          "velocity": 106
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 0,
+          "offset": 2.38,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 2,
+          "offset": 2.45,
+          "velocity": 60
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 3,
+          "offset": -2.26,
+          "velocity": 88
+        },
+        {
+          "voice": "snare",
+          "bar": 7,
+          "step": 4,
+          "offset": 8.15,
+          "velocity": 98
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 4,
+          "offset": 0.55,
+          "velocity": 83
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 6,
+          "offset": 1.35,
+          "velocity": 59
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 7,
+          "offset": 1.74,
+          "velocity": 90
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 8,
+          "offset": 0.83,
+          "velocity": 107
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 8,
+          "offset": 2.3,
+          "velocity": 82
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 10,
+          "offset": 1.39,
+          "velocity": 85
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 10,
+          "offset": 3.64,
+          "velocity": 58
+        }
+      ],
+      "composition": {
+        "choice": "pulse",
+        "styles": {
+          "kick": "hiphop",
+          "snare": "grunge",
+          "cymbals": "psychedelic"
+        },
+        "memory": "evolve",
+        "source": "generate",
+        "density": "auto",
+        "barEnergy": [
+          41,
+          42,
+          45,
+          47,
+          43,
+          45,
+          49,
+          52
+        ],
+        "method": "New phrase",
+        "ending": "breath"
+      }
+    },
+    {
+      "id": "3",
+      "type": "Pre-chorus",
+      "bars": 4,
+      "energy": 68,
+      "fill": "auto",
+      "take": 0,
+      "events": [
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 0,
+          "offset": -1.77,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 0,
+          "offset": -0.93,
+          "velocity": 88
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 2,
+          "offset": 3.34,
+          "velocity": 62
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 3,
+          "offset": -1.1,
+          "velocity": 91
+        },
+        {
+          "voice": "snare",
+          "bar": 0,
+          "step": 4,
+          "offset": 7.46,
+          "velocity": 106
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 4,
+          "offset": -0.68,
+          "velocity": 87
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 6,
+          "offset": -0.45,
+          "velocity": 58
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 8,
+          "offset": -0.64,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 8,
+          "offset": 2.3,
+          "velocity": 84
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 10,
+          "offset": -1.34,
+          "velocity": 91
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 10,
+          "offset": 0.5,
+          "velocity": 60
+        },
+        {
+          "voice": "snare",
+          "bar": 0,
+          "step": 12,
+          "offset": 7.06,
+          "velocity": 107
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 12,
+          "offset": 0.77,
+          "velocity": 86
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 14,
+          "offset": -0.09,
+          "velocity": 63
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 0,
+          "offset": -0.69,
+          "velocity": 107
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 0,
+          "offset": -0.07,
+          "velocity": 86
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 2,
+          "offset": 1.08,
+          "velocity": 65
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 3,
+          "offset": 2.38,
+          "velocity": 94
+        },
+        {
+          "voice": "snare",
+          "bar": 1,
+          "step": 4,
+          "offset": 6.25,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 4,
+          "offset": 0.41,
+          "velocity": 87
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 6,
+          "offset": -0.49,
+          "velocity": 62
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 8,
+          "offset": -1.87,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 8,
+          "offset": -0.93,
+          "velocity": 89
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 9,
+          "offset": -1.27,
+          "velocity": 95
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 10,
+          "offset": -0.06,
+          "velocity": 93
+        },
+        {
+          "voice": "open",
+          "bar": 1,
+          "step": 10,
+          "offset": 3.58,
+          "velocity": 60
+        },
+        {
+          "voice": "snare",
+          "bar": 1,
+          "step": 12,
+          "offset": 7.03,
+          "velocity": 105
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 12,
+          "offset": -0.93,
+          "velocity": 88
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 14,
+          "offset": 3.73,
+          "velocity": 61
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 0,
+          "offset": 0.42,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 0,
+          "offset": 3.22,
+          "velocity": 87
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 2,
+          "offset": 2.11,
+          "velocity": 63
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 3,
+          "offset": 1.06,
+          "velocity": 91
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 4,
+          "offset": 7.94,
+          "velocity": 110
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 4,
+          "offset": -0.37,
+          "velocity": 92
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 6,
+          "offset": -0.15,
+          "velocity": 63
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 8,
+          "offset": 0.99,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 8,
+          "offset": 2.9,
+          "velocity": 92
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 10,
+          "offset": -0.25,
+          "velocity": 91
+        },
+        {
+          "voice": "open",
+          "bar": 2,
+          "step": 10,
+          "offset": -0.45,
+          "velocity": 67
+        },
+        {
+          "voice": "ghost",
+          "bar": 2,
+          "step": 11,
+          "offset": 5.75,
+          "velocity": 32
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 12,
+          "offset": 8.16,
+          "velocity": 105
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 12,
+          "offset": 2.14,
+          "velocity": 92
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 14,
+          "offset": 1.74,
+          "velocity": 64
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 0,
+          "offset": -2.15,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 0,
+          "offset": -0.19,
+          "velocity": 90
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 2,
+          "offset": 1.48,
+          "velocity": 63
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 3,
+          "offset": -1.33,
+          "velocity": 94
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 4,
+          "offset": 3.97,
+          "velocity": 110
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 4,
+          "offset": -0.17,
+          "velocity": 88
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 6,
+          "offset": -0.59,
+          "velocity": 68
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 8,
+          "offset": 0.22,
+          "velocity": 110
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 8,
+          "offset": -0.39,
+          "velocity": 91
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 9,
+          "offset": 0.83,
+          "velocity": 93
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 10,
+          "offset": 0.6,
+          "velocity": 94
+        },
+        {
+          "voice": "open",
+          "bar": 3,
+          "step": 10,
+          "offset": 0.22,
+          "velocity": 66
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 12,
+          "offset": 7.92,
+          "velocity": 106
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 12,
+          "offset": 2.76,
+          "velocity": 92
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 14,
+          "offset": 4.14,
+          "velocity": 82
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 15,
+          "offset": 6.64,
+          "velocity": 104
+        }
+      ],
+      "composition": {
+        "choice": "pulse",
+        "styles": {
+          "kick": "hiphop",
+          "snare": "grunge",
+          "cymbals": "psychedelic"
+        },
+        "memory": "evolve",
+        "source": "generate",
+        "density": "auto",
+        "barEnergy": [
+          64,
+          68,
+          75,
+          80
+        ],
+        "method": "New phrase",
+        "ending": "pickup"
+      }
+    },
+    {
+      "id": "4",
+      "type": "Chorus",
+      "bars": 8,
+      "energy": 86,
+      "fill": "auto",
+      "take": 0,
+      "events": [
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 0,
+          "offset": -0.67,
+          "velocity": 112
+        },
+        {
+          "voice": "crash",
+          "bar": 0,
+          "step": 0,
+          "offset": 0.14,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 2,
+          "offset": 3.38,
+          "velocity": 63
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 3,
+          "offset": -2.31,
+          "velocity": 97
+        },
+        {
+          "voice": "rim",
+          "bar": 0,
+          "step": 4,
+          "offset": 5.04,
+          "velocity": 107
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 4,
+          "offset": 1.37,
+          "velocity": 93
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 6,
+          "offset": -0.98,
+          "velocity": 64
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 8,
+          "offset": 1.46,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 8,
+          "offset": -0.2,
+          "velocity": 91
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 10,
+          "offset": -1.39,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 10,
+          "offset": 0.37,
+          "velocity": 63
+        },
+        {
+          "voice": "rim",
+          "bar": 0,
+          "step": 12,
+          "offset": 4.04,
+          "velocity": 109
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 12,
+          "offset": 3.32,
+          "velocity": 88
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 14,
+          "offset": -0.35,
+          "velocity": 66
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 0,
+          "offset": 0.15,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 0,
+          "offset": -0.44,
+          "velocity": 91
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 2,
+          "offset": -0.52,
+          "velocity": 68
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 3,
+          "offset": -0.82,
+          "velocity": 99
+        },
+        {
+          "voice": "rim",
+          "bar": 1,
+          "step": 4,
+          "offset": 5.81,
+          "velocity": 107
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 4,
+          "offset": 3.05,
+          "velocity": 95
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 6,
+          "offset": 1.79,
+          "velocity": 95
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 6,
+          "offset": -0.44,
+          "velocity": 64
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 8,
+          "offset": 1.78,
+          "velocity": 116
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 8,
+          "offset": 3.15,
+          "velocity": 95
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 10,
+          "offset": 2.06,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 10,
+          "offset": 0.79,
+          "velocity": 67
+        },
+        {
+          "voice": "rim",
+          "bar": 1,
+          "step": 12,
+          "offset": 8.05,
+          "velocity": 110
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 12,
+          "offset": 3.67,
+          "velocity": 91
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 14,
+          "offset": -0.15,
+          "velocity": 65
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 0,
+          "offset": 1.52,
+          "velocity": 117
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 0,
+          "offset": 1.35,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 2,
+          "offset": 0.51,
+          "velocity": 70
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 3,
+          "offset": -2.03,
+          "velocity": 96
+        },
+        {
+          "voice": "rim",
+          "bar": 2,
+          "step": 4,
+          "offset": 4.89,
+          "velocity": 112
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 4,
+          "offset": 2.43,
+          "velocity": 90
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 6,
+          "offset": 1.41,
+          "velocity": 67
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 8,
+          "offset": 1.02,
+          "velocity": 115
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 8,
+          "offset": -0.15,
+          "velocity": 94
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 10,
+          "offset": 2.32,
+          "velocity": 97
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 10,
+          "offset": 0.63,
+          "velocity": 66
+        },
+        {
+          "voice": "ghost",
+          "bar": 2,
+          "step": 11,
+          "offset": 4.21,
+          "velocity": 38
+        },
+        {
+          "voice": "rim",
+          "bar": 2,
+          "step": 12,
+          "offset": 6.99,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 12,
+          "offset": 3.69,
+          "velocity": 91
+        },
+        {
+          "voice": "open",
+          "bar": 2,
+          "step": 14,
+          "offset": 0.61,
+          "velocity": 68
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 0,
+          "offset": -1.84,
+          "velocity": 116
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 0,
+          "offset": 3.4,
+          "velocity": 93
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 2,
+          "offset": 2.58,
+          "velocity": 66
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 3,
+          "offset": 0.54,
+          "velocity": 95
+        },
+        {
+          "voice": "rim",
+          "bar": 3,
+          "step": 4,
+          "offset": 4.08,
+          "velocity": 113
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 4,
+          "offset": 1.94,
+          "velocity": 94
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 6,
+          "offset": 2.07,
+          "velocity": 95
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 6,
+          "offset": 2.39,
+          "velocity": 65
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 8,
+          "offset": -1.87,
+          "velocity": 117
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 8,
+          "offset": 0.75,
+          "velocity": 92
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 10,
+          "offset": -1.87,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 10,
+          "offset": 2.12,
+          "velocity": 67
+        },
+        {
+          "voice": "rim",
+          "bar": 3,
+          "step": 12,
+          "offset": 5.06,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 12,
+          "offset": 1.04,
+          "velocity": 95
+        },
+        {
+          "voice": "open",
+          "bar": 3,
+          "step": 14,
+          "offset": 1.39,
+          "velocity": 68
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 0,
+          "offset": -1.86,
+          "velocity": 113
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 0,
+          "offset": -0.02,
+          "velocity": 95
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 2,
+          "offset": -0.78,
+          "velocity": 66
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 3,
+          "offset": -0.37,
+          "velocity": 94
+        },
+        {
+          "voice": "rim",
+          "bar": 4,
+          "step": 4,
+          "offset": 4.64,
+          "velocity": 110
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 4,
+          "offset": 2.41,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 6,
+          "offset": -0.52,
+          "velocity": 67
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 8,
+          "offset": 1.78,
+          "velocity": 117
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 8,
+          "offset": 1.78,
+          "velocity": 94
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 10,
+          "offset": 2.34,
+          "velocity": 96
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 10,
+          "offset": 0.31,
+          "velocity": 69
+        },
+        {
+          "voice": "rim",
+          "bar": 4,
+          "step": 12,
+          "offset": 6.88,
+          "velocity": 108
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 12,
+          "offset": 2.95,
+          "velocity": 92
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 14,
+          "offset": 1.67,
+          "velocity": 69
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 0,
+          "offset": 0.81,
+          "velocity": 113
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 0,
+          "offset": 0.8,
+          "velocity": 90
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 2,
+          "offset": 3.73,
+          "velocity": 65
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 3,
+          "offset": 1.15,
+          "velocity": 99
+        },
+        {
+          "voice": "rim",
+          "bar": 5,
+          "step": 4,
+          "offset": 4.35,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 4,
+          "offset": 0.63,
+          "velocity": 90
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 6,
+          "offset": 2.26,
+          "velocity": 95
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 6,
+          "offset": 0.45,
+          "velocity": 68
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 8,
+          "offset": -2.24,
+          "velocity": 112
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 8,
+          "offset": -0.73,
+          "velocity": 92
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 10,
+          "offset": 1.59,
+          "velocity": 97
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 10,
+          "offset": -0.3,
+          "velocity": 69
+        },
+        {
+          "voice": "rim",
+          "bar": 5,
+          "step": 12,
+          "offset": 4.59,
+          "velocity": 112
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 12,
+          "offset": -0.49,
+          "velocity": 89
+        },
+        {
+          "voice": "open",
+          "bar": 5,
+          "step": 14,
+          "offset": 0.06,
+          "velocity": 68
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 0,
+          "offset": -0.22,
+          "velocity": 116
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 0,
+          "offset": 1.28,
+          "velocity": 100
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 2,
+          "offset": 0.17,
+          "velocity": 73
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 3,
+          "offset": -1.55,
+          "velocity": 99
+        },
+        {
+          "voice": "rim",
+          "bar": 6,
+          "step": 4,
+          "offset": 8.24,
+          "velocity": 115
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 4,
+          "offset": 2.83,
+          "velocity": 97
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 6,
+          "offset": -0.72,
+          "velocity": 77
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 8,
+          "offset": 2.3,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 8,
+          "offset": 3.67,
+          "velocity": 96
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 10,
+          "offset": 0.67,
+          "velocity": 96
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 10,
+          "offset": -0.26,
+          "velocity": 76
+        },
+        {
+          "voice": "ghost",
+          "bar": 6,
+          "step": 11,
+          "offset": 7.8,
+          "velocity": 41
+        },
+        {
+          "voice": "rim",
+          "bar": 6,
+          "step": 12,
+          "offset": 3.89,
+          "velocity": 112
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 12,
+          "offset": 0.53,
+          "velocity": 100
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 14,
+          "offset": 2.7,
+          "velocity": 72
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 0,
+          "offset": -0.31,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 0,
+          "offset": 0.45,
+          "velocity": 100
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 2,
+          "offset": -0.65,
+          "velocity": 76
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 3,
+          "offset": 2.33,
+          "velocity": 102
+        },
+        {
+          "voice": "rim",
+          "bar": 7,
+          "step": 4,
+          "offset": 5.22,
+          "velocity": 115
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 4,
+          "offset": 0.79,
+          "velocity": 101
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 6,
+          "offset": 1.19,
+          "velocity": 102
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 6,
+          "offset": 3.29,
+          "velocity": 77
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 8,
+          "offset": 1.1,
+          "velocity": 114
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 8,
+          "offset": 1.68,
+          "velocity": 100
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 10,
+          "offset": 0.87,
+          "velocity": 103
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 10,
+          "offset": 1.39,
+          "velocity": 72
+        }
+      ],
+      "composition": {
+        "choice": "pulse",
+        "styles": {
+          "kick": "hiphop",
+          "snare": "grunge",
+          "cymbals": "psychedelic"
+        },
+        "memory": "evolve",
+        "source": "generate",
+        "density": "auto",
+        "barEnergy": [
+          82,
+          83,
+          86,
+          88,
+          84,
+          86,
+          90,
+          93
+        ],
+        "method": "New phrase",
+        "ending": "breath"
+      }
+    },
+    {
+      "id": "5",
+      "type": "Verse",
+      "bars": 8,
+      "energy": 45,
+      "fill": "auto",
+      "take": 0,
+      "events": [
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 0,
+          "offset": 1.06,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 0,
+          "offset": 2.57,
+          "velocity": 77
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 2,
+          "offset": 1.71,
+          "velocity": 53
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 3,
+          "offset": -2.16,
+          "velocity": 83
+        },
+        {
+          "voice": "snare",
+          "bar": 0,
+          "step": 4,
+          "offset": 4.14,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 4,
+          "offset": 1.57,
+          "velocity": 80
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 6,
+          "offset": 2.75,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 8,
+          "offset": -0.56,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 8,
+          "offset": 3,
+          "velocity": 78
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 10,
+          "offset": -1.65,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 10,
+          "offset": -0.17,
+          "velocity": 58
+        },
+        {
+          "voice": "snare",
+          "bar": 0,
+          "step": 12,
+          "offset": 8.1,
+          "velocity": 95
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 12,
+          "offset": 0.05,
+          "velocity": 81
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 14,
+          "offset": 1.88,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 0,
+          "offset": -2.26,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 0,
+          "offset": 3.19,
+          "velocity": 82
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 2,
+          "offset": 3.04,
+          "velocity": 53
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 3,
+          "offset": 2.18,
+          "velocity": 86
+        },
+        {
+          "voice": "snare",
+          "bar": 1,
+          "step": 4,
+          "offset": 5.97,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 4,
+          "offset": 1.2,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 6,
+          "offset": 1.34,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 7,
+          "offset": 1.14,
+          "velocity": 82
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 8,
+          "offset": -1.89,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 8,
+          "offset": 2.76,
+          "velocity": 79
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 10,
+          "offset": 1.72,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 10,
+          "offset": 1.07,
+          "velocity": 59
+        },
+        {
+          "voice": "ghost",
+          "bar": 1,
+          "step": 11,
+          "offset": 4.76,
+          "velocity": 24
+        },
+        {
+          "voice": "snare",
+          "bar": 1,
+          "step": 12,
+          "offset": 4.02,
+          "velocity": 98
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 12,
+          "offset": 1.97,
+          "velocity": 78
+        },
+        {
+          "voice": "open",
+          "bar": 1,
+          "step": 14,
+          "offset": 0.77,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 0,
+          "offset": 2.36,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 0,
+          "offset": 1.75,
+          "velocity": 83
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 2,
+          "offset": 2.66,
+          "velocity": 58
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 3,
+          "offset": 2.32,
+          "velocity": 82
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 4,
+          "offset": 8.13,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 4,
+          "offset": 3.11,
+          "velocity": 85
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 6,
+          "offset": 2.56,
+          "velocity": 59
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 8,
+          "offset": -1.37,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 8,
+          "offset": -0.87,
+          "velocity": 79
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 10,
+          "offset": 0.96,
+          "velocity": 85
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 10,
+          "offset": 3.43,
+          "velocity": 57
+        },
+        {
+          "voice": "ghost",
+          "bar": 2,
+          "step": 11,
+          "offset": 7.36,
+          "velocity": 29
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 12,
+          "offset": 7.91,
+          "velocity": 103
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 12,
+          "offset": 0.57,
+          "velocity": 85
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 14,
+          "offset": 3.01,
+          "velocity": 58
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 0,
+          "offset": -0.46,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 0,
+          "offset": -0.58,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 2,
+          "offset": -0.11,
+          "velocity": 60
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 3,
+          "offset": 0.2,
+          "velocity": 84
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 4,
+          "offset": 8.19,
+          "velocity": 101
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 4,
+          "offset": -0.33,
+          "velocity": 82
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 6,
+          "offset": 0.92,
+          "velocity": 54
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 7,
+          "offset": 1.7,
+          "velocity": 85
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 8,
+          "offset": 1.43,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 8,
+          "offset": 0.4,
+          "velocity": 83
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 10,
+          "offset": 1.13,
+          "velocity": 85
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 10,
+          "offset": 3.49,
+          "velocity": 56
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 12,
+          "offset": 6.26,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 12,
+          "offset": -0.64,
+          "velocity": 85
+        },
+        {
+          "voice": "open",
+          "bar": 3,
+          "step": 14,
+          "offset": 1.35,
+          "velocity": 54
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 0,
+          "offset": -1.71,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 0,
+          "offset": 1.22,
+          "velocity": 81
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 2,
+          "offset": 3.22,
+          "velocity": 58
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 3,
+          "offset": -0.17,
+          "velocity": 84
+        },
+        {
+          "voice": "snare",
+          "bar": 4,
+          "step": 4,
+          "offset": 6.13,
+          "velocity": 97
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 4,
+          "offset": 1.26,
+          "velocity": 80
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 6,
+          "offset": 0.06,
+          "velocity": 57
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 8,
+          "offset": 1.62,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 8,
+          "offset": -0.71,
+          "velocity": 83
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 10,
+          "offset": -1.9,
+          "velocity": 86
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 10,
+          "offset": 3.06,
+          "velocity": 55
+        },
+        {
+          "voice": "snare",
+          "bar": 4,
+          "step": 12,
+          "offset": 6.92,
+          "velocity": 98
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 12,
+          "offset": 3.62,
+          "velocity": 79
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 14,
+          "offset": 0.79,
+          "velocity": 58
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 0,
+          "offset": -2.16,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 0,
+          "offset": 3.08,
+          "velocity": 81
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 2,
+          "offset": 1.26,
+          "velocity": 57
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 3,
+          "offset": -0.97,
+          "velocity": 87
+        },
+        {
+          "voice": "snare",
+          "bar": 5,
+          "step": 4,
+          "offset": 7.04,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 4,
+          "offset": 2.53,
+          "velocity": 82
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 6,
+          "offset": 0.57,
+          "velocity": 54
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 7,
+          "offset": -1.19,
+          "velocity": 88
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 8,
+          "offset": -1.88,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 8,
+          "offset": -0.6,
+          "velocity": 79
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 10,
+          "offset": 1.67,
+          "velocity": 88
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 10,
+          "offset": 2.16,
+          "velocity": 59
+        },
+        {
+          "voice": "snare",
+          "bar": 5,
+          "step": 12,
+          "offset": 8.21,
+          "velocity": 101
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 12,
+          "offset": -0.07,
+          "velocity": 80
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 14,
+          "offset": 3.24,
+          "velocity": 56
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 0,
+          "offset": 1.55,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 0,
+          "offset": 1.12,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 2,
+          "offset": 1.14,
+          "velocity": 58
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 3,
+          "offset": 2.21,
+          "velocity": 84
+        },
+        {
+          "voice": "snare",
+          "bar": 6,
+          "step": 4,
+          "offset": 5.55,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 4,
+          "offset": 2.49,
+          "velocity": 81
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 6,
+          "offset": 0.4,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 8,
+          "offset": -0.13,
+          "velocity": 101
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 8,
+          "offset": 1.54,
+          "velocity": 81
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 10,
+          "offset": -0.3,
+          "velocity": 83
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 10,
+          "offset": 3.59,
+          "velocity": 57
+        },
+        {
+          "voice": "ghost",
+          "bar": 6,
+          "step": 11,
+          "offset": 5.83,
+          "velocity": 28
+        },
+        {
+          "voice": "snare",
+          "bar": 6,
+          "step": 12,
+          "offset": 4.93,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 12,
+          "offset": -0.76,
+          "velocity": 81
+        },
+        {
+          "voice": "open",
+          "bar": 6,
+          "step": 14,
+          "offset": 2.57,
+          "velocity": 59
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 0,
+          "offset": 1.03,
+          "velocity": 106
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 0,
+          "offset": 0.76,
+          "velocity": 80
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 2,
+          "offset": 3.07,
+          "velocity": 56
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 3,
+          "offset": -2.26,
+          "velocity": 88
+        },
+        {
+          "voice": "snare",
+          "bar": 7,
+          "step": 4,
+          "offset": 3.95,
+          "velocity": 101
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 4,
+          "offset": 2.44,
+          "velocity": 81
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 6,
+          "offset": -0.54,
+          "velocity": 57
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 7,
+          "offset": 1.74,
+          "velocity": 90
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 8,
+          "offset": 0.83,
+          "velocity": 107
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 8,
+          "offset": 0.82,
+          "velocity": 87
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 10,
+          "offset": 1.39,
+          "velocity": 85
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 10,
+          "offset": -0.08,
+          "velocity": 59
+        }
+      ],
+      "composition": {
+        "choice": "pulse",
+        "styles": {
+          "kick": "hiphop",
+          "snare": "grunge",
+          "cymbals": "psychedelic"
+        },
+        "memory": "evolve",
+        "source": "generate",
+        "density": "auto",
+        "barEnergy": [
+          45,
+          46,
+          49,
+          51,
+          47,
+          49,
+          53,
+          56
+        ],
+        "method": "Verse variation",
+        "ending": "breath"
+      }
+    },
+    {
+      "id": "6",
+      "type": "Pre-chorus",
+      "bars": 4,
+      "energy": 68,
+      "fill": "auto",
+      "take": 0,
+      "events": [
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 0,
+          "offset": 2.35,
+          "velocity": 112
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 0,
+          "offset": 0.22,
+          "velocity": 86
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 2,
+          "offset": -0.6,
+          "velocity": 62
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 3,
+          "offset": -1.3,
+          "velocity": 95
+        },
+        {
+          "voice": "snare",
+          "bar": 0,
+          "step": 4,
+          "offset": 5.04,
+          "velocity": 105
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 4,
+          "offset": 0.78,
+          "velocity": 85
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 6,
+          "offset": 1.7,
+          "velocity": 64
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 8,
+          "offset": 0.72,
+          "velocity": 106
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 8,
+          "offset": -0.86,
+          "velocity": 89
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 10,
+          "offset": 1.92,
+          "velocity": 95
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 10,
+          "offset": 0.02,
+          "velocity": 60
+        },
+        {
+          "voice": "snare",
+          "bar": 0,
+          "step": 12,
+          "offset": 6.46,
+          "velocity": 108
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 12,
+          "offset": 2.2,
+          "velocity": 90
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 14,
+          "offset": -0.39,
+          "velocity": 63
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 0,
+          "offset": -1.71,
+          "velocity": 107
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 0,
+          "offset": 3.67,
+          "velocity": 87
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 2,
+          "offset": 0.98,
+          "velocity": 64
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 3,
+          "offset": 1.88,
+          "velocity": 92
+        },
+        {
+          "voice": "snare",
+          "bar": 1,
+          "step": 4,
+          "offset": 7.87,
+          "velocity": 109
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 4,
+          "offset": 0.34,
+          "velocity": 86
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 6,
+          "offset": 3.28,
+          "velocity": 62
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 8,
+          "offset": -2.07,
+          "velocity": 110
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 8,
+          "offset": 3.2,
+          "velocity": 92
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 9,
+          "offset": 0.24,
+          "velocity": 95
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 10,
+          "offset": 0.55,
+          "velocity": 97
+        },
+        {
+          "voice": "open",
+          "bar": 1,
+          "step": 10,
+          "offset": -0.03,
+          "velocity": 63
+        },
+        {
+          "voice": "ghost",
+          "bar": 1,
+          "step": 11,
+          "offset": 6.78,
+          "velocity": 36
+        },
+        {
+          "voice": "snare",
+          "bar": 1,
+          "step": 12,
+          "offset": 7.92,
+          "velocity": 105
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 12,
+          "offset": -0.78,
+          "velocity": 87
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 14,
+          "offset": 2.49,
+          "velocity": 66
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 0,
+          "offset": -1.28,
+          "velocity": 113
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 0,
+          "offset": 3.24,
+          "velocity": 90
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 2,
+          "offset": 3.51,
+          "velocity": 65
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 3,
+          "offset": 1.6,
+          "velocity": 95
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 4,
+          "offset": 4.41,
+          "velocity": 106
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 4,
+          "offset": 0.82,
+          "velocity": 93
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 6,
+          "offset": 3.67,
+          "velocity": 66
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 8,
+          "offset": 1.91,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 8,
+          "offset": -0.32,
+          "velocity": 87
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 10,
+          "offset": -0.61,
+          "velocity": 93
+        },
+        {
+          "voice": "open",
+          "bar": 2,
+          "step": 10,
+          "offset": -0.95,
+          "velocity": 67
+        },
+        {
+          "voice": "ghost",
+          "bar": 2,
+          "step": 11,
+          "offset": 6.46,
+          "velocity": 34
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 12,
+          "offset": 5.94,
+          "velocity": 108
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 12,
+          "offset": 1.54,
+          "velocity": 89
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 14,
+          "offset": -0.47,
+          "velocity": 68
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 0,
+          "offset": 1.98,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 0,
+          "offset": -0.94,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 2,
+          "offset": 3,
+          "velocity": 64
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 3,
+          "offset": -1.54,
+          "velocity": 97
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 4,
+          "offset": 3.78,
+          "velocity": 108
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 4,
+          "offset": 0.15,
+          "velocity": 90
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 6,
+          "offset": 3.01,
+          "velocity": 64
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 8,
+          "offset": 2.3,
+          "velocity": 116
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 8,
+          "offset": 2.66,
+          "velocity": 94
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 9,
+          "offset": 0.9,
+          "velocity": 95
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 10,
+          "offset": 2.23,
+          "velocity": 98
+        },
+        {
+          "voice": "open",
+          "bar": 3,
+          "step": 10,
+          "offset": 1.31,
+          "velocity": 67
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 12,
+          "offset": 5.67,
+          "velocity": 110
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 12,
+          "offset": 3.4,
+          "velocity": 91
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 14,
+          "offset": 3.89,
+          "velocity": 87
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 15,
+          "offset": 4.65,
+          "velocity": 102
+        }
+      ],
+      "composition": {
+        "choice": "pulse",
+        "styles": {
+          "kick": "hiphop",
+          "snare": "grunge",
+          "cymbals": "psychedelic"
+        },
+        "memory": "evolve",
+        "source": "generate",
+        "density": "auto",
+        "barEnergy": [
+          68,
+          72,
+          79,
+          84
+        ],
+        "method": "New phrase",
+        "ending": "pickup"
+      }
+    },
+    {
+      "id": "7",
+      "type": "Chorus",
+      "bars": 8,
+      "energy": 86,
+      "fill": "auto",
+      "take": 0,
+      "events": [
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 0,
+          "offset": -0.67,
+          "velocity": 112
+        },
+        {
+          "voice": "crash",
+          "bar": 0,
+          "step": 0,
+          "offset": 3.66,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 2,
+          "offset": 3.53,
+          "velocity": 67
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 3,
+          "offset": -2.31,
+          "velocity": 97
+        },
+        {
+          "voice": "rim",
+          "bar": 0,
+          "step": 4,
+          "offset": 7.2,
+          "velocity": 108
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 4,
+          "offset": -0.65,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 6,
+          "offset": 3.67,
+          "velocity": 68
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 8,
+          "offset": 1.46,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 8,
+          "offset": -0.16,
+          "velocity": 93
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 10,
+          "offset": -1.39,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 10,
+          "offset": 3.55,
+          "velocity": 68
+        },
+        {
+          "voice": "rim",
+          "bar": 0,
+          "step": 12,
+          "offset": 5.97,
+          "velocity": 112
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 12,
+          "offset": -0.28,
+          "velocity": 96
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 14,
+          "offset": 1.73,
+          "velocity": 68
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 0,
+          "offset": 0.15,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 0,
+          "offset": 0.84,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 2,
+          "offset": 1.01,
+          "velocity": 70
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 3,
+          "offset": -0.82,
+          "velocity": 99
+        },
+        {
+          "voice": "rim",
+          "bar": 1,
+          "step": 4,
+          "offset": 5.64,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 4,
+          "offset": -0.97,
+          "velocity": 91
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 6,
+          "offset": 1.79,
+          "velocity": 95
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 6,
+          "offset": 3.23,
+          "velocity": 66
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 8,
+          "offset": 1.78,
+          "velocity": 116
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 8,
+          "offset": 2.83,
+          "velocity": 94
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 10,
+          "offset": 2.06,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 10,
+          "offset": -0.72,
+          "velocity": 66
+        },
+        {
+          "voice": "ghost",
+          "bar": 1,
+          "step": 11,
+          "offset": 5.1,
+          "velocity": 39
+        },
+        {
+          "voice": "rim",
+          "bar": 1,
+          "step": 12,
+          "offset": 7.42,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 12,
+          "offset": -0.61,
+          "velocity": 95
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 14,
+          "offset": 2,
+          "velocity": 67
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 0,
+          "offset": 1.52,
+          "velocity": 117
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 0,
+          "offset": 0.99,
+          "velocity": 91
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 2,
+          "offset": 2.09,
+          "velocity": 69
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 3,
+          "offset": -2.03,
+          "velocity": 96
+        },
+        {
+          "voice": "rim",
+          "bar": 2,
+          "step": 4,
+          "offset": 3.85,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 4,
+          "offset": 2.67,
+          "velocity": 91
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 6,
+          "offset": 2.28,
+          "velocity": 72
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 8,
+          "offset": 1.02,
+          "velocity": 115
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 8,
+          "offset": 1.6,
+          "velocity": 90
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 10,
+          "offset": 2.32,
+          "velocity": 97
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 10,
+          "offset": 3.15,
+          "velocity": 68
+        },
+        {
+          "voice": "ghost",
+          "bar": 2,
+          "step": 11,
+          "offset": 4.11,
+          "velocity": 37
+        },
+        {
+          "voice": "rim",
+          "bar": 2,
+          "step": 12,
+          "offset": 6.6,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 12,
+          "offset": 3.01,
+          "velocity": 93
+        },
+        {
+          "voice": "open",
+          "bar": 2,
+          "step": 14,
+          "offset": 1.46,
+          "velocity": 71
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 0,
+          "offset": -1.84,
+          "velocity": 116
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 0,
+          "offset": -0.98,
+          "velocity": 97
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 2,
+          "offset": 3.52,
+          "velocity": 68
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 3,
+          "offset": 0.54,
+          "velocity": 95
+        },
+        {
+          "voice": "rim",
+          "bar": 3,
+          "step": 4,
+          "offset": 5.5,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 4,
+          "offset": 0.76,
+          "velocity": 93
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 6,
+          "offset": 2.07,
+          "velocity": 95
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 6,
+          "offset": -0.47,
+          "velocity": 67
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 8,
+          "offset": -1.87,
+          "velocity": 117
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 8,
+          "offset": 0.42,
+          "velocity": 95
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 10,
+          "offset": -1.87,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 10,
+          "offset": 1.47,
+          "velocity": 68
+        },
+        {
+          "voice": "rim",
+          "bar": 3,
+          "step": 12,
+          "offset": 4.32,
+          "velocity": 109
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 12,
+          "offset": 0.08,
+          "velocity": 96
+        },
+        {
+          "voice": "open",
+          "bar": 3,
+          "step": 14,
+          "offset": 0.06,
+          "velocity": 72
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 0,
+          "offset": -1.86,
+          "velocity": 113
+        },
+        {
+          "voice": "crash",
+          "bar": 4,
+          "step": 0,
+          "offset": 0.99,
+          "velocity": 118
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 2,
+          "offset": 3.47,
+          "velocity": 72
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 3,
+          "offset": -0.37,
+          "velocity": 94
+        },
+        {
+          "voice": "rim",
+          "bar": 4,
+          "step": 4,
+          "offset": 4.13,
+          "velocity": 109
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 4,
+          "offset": 3.35,
+          "velocity": 95
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 6,
+          "offset": -1.01,
+          "velocity": 71
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 8,
+          "offset": 1.78,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 8,
+          "offset": -0.8,
+          "velocity": 97
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 10,
+          "offset": 2.34,
+          "velocity": 96
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 10,
+          "offset": -0.04,
+          "velocity": 70
+        },
+        {
+          "voice": "rim",
+          "bar": 4,
+          "step": 12,
+          "offset": 5.47,
+          "velocity": 108
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 12,
+          "offset": 2.69,
+          "velocity": 95
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 14,
+          "offset": 1.6,
+          "velocity": 71
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 0,
+          "offset": 0.81,
+          "velocity": 113
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 0,
+          "offset": 2.83,
+          "velocity": 99
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 2,
+          "offset": -0.03,
+          "velocity": 75
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 3,
+          "offset": 1.15,
+          "velocity": 99
+        },
+        {
+          "voice": "rim",
+          "bar": 5,
+          "step": 4,
+          "offset": 5.23,
+          "velocity": 112
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 4,
+          "offset": 2.26,
+          "velocity": 98
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 6,
+          "offset": 2.26,
+          "velocity": 95
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 6,
+          "offset": 3.52,
+          "velocity": 74
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 8,
+          "offset": -2.24,
+          "velocity": 112
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 8,
+          "offset": 3.02,
+          "velocity": 96
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 10,
+          "offset": 1.59,
+          "velocity": 97
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 10,
+          "offset": 2.7,
+          "velocity": 76
+        },
+        {
+          "voice": "rim",
+          "bar": 5,
+          "step": 12,
+          "offset": 5.23,
+          "velocity": 110
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 12,
+          "offset": 3.25,
+          "velocity": 101
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 14,
+          "offset": 3.44,
+          "velocity": 73
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 0,
+          "offset": -0.22,
+          "velocity": 116
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 0,
+          "offset": 0.28,
+          "velocity": 102
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 2,
+          "offset": 1.49,
+          "velocity": 78
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 3,
+          "offset": -1.55,
+          "velocity": 99
+        },
+        {
+          "voice": "rim",
+          "bar": 6,
+          "step": 4,
+          "offset": 3.82,
+          "velocity": 113
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 4,
+          "offset": -0.64,
+          "velocity": 99
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 6,
+          "offset": 0.97,
+          "velocity": 78
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 8,
+          "offset": 2.3,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 8,
+          "offset": -0.07,
+          "velocity": 97
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 10,
+          "offset": 0.67,
+          "velocity": 96
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 10,
+          "offset": -0.82,
+          "velocity": 72
+        },
+        {
+          "voice": "ghost",
+          "bar": 6,
+          "step": 11,
+          "offset": 4.18,
+          "velocity": 42
+        },
+        {
+          "voice": "rim",
+          "bar": 6,
+          "step": 12,
+          "offset": 5.9,
+          "velocity": 115
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 12,
+          "offset": 0.69,
+          "velocity": 102
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 14,
+          "offset": -0.72,
+          "velocity": 72
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 0,
+          "offset": -0.31,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 0,
+          "offset": 1.92,
+          "velocity": 103
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 2,
+          "offset": -0.79,
+          "velocity": 77
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 3,
+          "offset": 2.33,
+          "velocity": 102
+        },
+        {
+          "voice": "rim",
+          "bar": 7,
+          "step": 4,
+          "offset": 7.66,
+          "velocity": 112
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 4,
+          "offset": -0.63,
+          "velocity": 102
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 6,
+          "offset": 1.19,
+          "velocity": 102
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 6,
+          "offset": 2.94,
+          "velocity": 77
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 8,
+          "offset": 1.1,
+          "velocity": 114
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 8,
+          "offset": -0.77,
+          "velocity": 100
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 10,
+          "offset": 0.87,
+          "velocity": 103
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 10,
+          "offset": 0.87,
+          "velocity": 76
+        }
+      ],
+      "composition": {
+        "choice": "pulse",
+        "styles": {
+          "kick": "hiphop",
+          "snare": "grunge",
+          "cymbals": "psychedelic"
+        },
+        "memory": "evolve",
+        "source": "generate",
+        "density": "auto",
+        "barEnergy": [
+          86,
+          87,
+          90,
+          92,
+          88,
+          90,
+          94,
+          97
+        ],
+        "method": "Chorus lift",
+        "ending": "breath"
+      }
+    },
+    {
+      "id": "8",
+      "type": "Bridge",
+      "bars": 8,
+      "energy": 48,
+      "fill": "auto",
+      "take": 0,
+      "events": [
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 0,
+          "offset": 2.01,
+          "velocity": 103
+        },
+        {
+          "voice": "low",
+          "bar": 0,
+          "step": 0,
+          "offset": 0.17,
+          "velocity": 85
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 4,
+          "offset": 1.47,
+          "velocity": 81
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 8,
+          "offset": -2.35,
+          "velocity": 99
+        },
+        {
+          "voice": "snare",
+          "bar": 0,
+          "step": 8,
+          "offset": 7.78,
+          "velocity": 98
+        },
+        {
+          "voice": "low",
+          "bar": 0,
+          "step": 8,
+          "offset": -0.37,
+          "velocity": 89
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 12,
+          "offset": 1.13,
+          "velocity": 79
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 0,
+          "offset": -0.07,
+          "velocity": 104
+        },
+        {
+          "voice": "low",
+          "bar": 1,
+          "step": 0,
+          "offset": 3.07,
+          "velocity": 87
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 4,
+          "offset": 2.06,
+          "velocity": 83
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 8,
+          "offset": -0.14,
+          "velocity": 106
+        },
+        {
+          "voice": "snare",
+          "bar": 1,
+          "step": 8,
+          "offset": 5.68,
+          "velocity": 100
+        },
+        {
+          "voice": "low",
+          "bar": 1,
+          "step": 8,
+          "offset": -0.63,
+          "velocity": 90
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 12,
+          "offset": 1.16,
+          "velocity": 80
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 0,
+          "offset": 0.73,
+          "velocity": 105
+        },
+        {
+          "voice": "low",
+          "bar": 2,
+          "step": 0,
+          "offset": 1.04,
+          "velocity": 90
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 4,
+          "offset": 1.87,
+          "velocity": 83
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 8,
+          "offset": 0.9,
+          "velocity": 102
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 8,
+          "offset": 6.99,
+          "velocity": 98
+        },
+        {
+          "voice": "low",
+          "bar": 2,
+          "step": 8,
+          "offset": 2.49,
+          "velocity": 89
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 12,
+          "offset": 0.7,
+          "velocity": 83
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 0,
+          "offset": -1.56,
+          "velocity": 107
+        },
+        {
+          "voice": "low",
+          "bar": 3,
+          "step": 0,
+          "offset": 1.53,
+          "velocity": 88
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 4,
+          "offset": -0.48,
+          "velocity": 81
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 8,
+          "offset": 0.96,
+          "velocity": 105
+        },
+        {
+          "voice": "snare",
+          "bar": 3,
+          "step": 8,
+          "offset": 7.14,
+          "velocity": 100
+        },
+        {
+          "voice": "low",
+          "bar": 3,
+          "step": 8,
+          "offset": -0.18,
+          "velocity": 88
+        },
+        {
+          "voice": "hat",
+          "bar": 3,
+          "step": 12,
+          "offset": 0.12,
+          "velocity": 82
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 0,
+          "offset": -0.62,
+          "velocity": 105
+        },
+        {
+          "voice": "low",
+          "bar": 4,
+          "step": 0,
+          "offset": -0.87,
+          "velocity": 86
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 4,
+          "offset": 0.55,
+          "velocity": 80
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 8,
+          "offset": 0.28,
+          "velocity": 104
+        },
+        {
+          "voice": "snare",
+          "bar": 4,
+          "step": 8,
+          "offset": 6.69,
+          "velocity": 102
+        },
+        {
+          "voice": "low",
+          "bar": 4,
+          "step": 8,
+          "offset": 0.41,
+          "velocity": 85
+        },
+        {
+          "voice": "hat",
+          "bar": 4,
+          "step": 12,
+          "offset": 1.13,
+          "velocity": 78
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 0,
+          "offset": -1.49,
+          "velocity": 106
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 0,
+          "offset": 0.26,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 2,
+          "offset": 3.35,
+          "velocity": 56
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 3,
+          "offset": -2.25,
+          "velocity": 88
+        },
+        {
+          "voice": "snare",
+          "bar": 5,
+          "step": 4,
+          "offset": 4.52,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 4,
+          "offset": 0.11,
+          "velocity": 81
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 6,
+          "offset": 2.5,
+          "velocity": 57
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 8,
+          "offset": -1.36,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 8,
+          "offset": 1.75,
+          "velocity": 84
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 10,
+          "offset": 1.95,
+          "velocity": 87
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 10,
+          "offset": 0.56,
+          "velocity": 55
+        },
+        {
+          "voice": "snare",
+          "bar": 5,
+          "step": 12,
+          "offset": 6.43,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 12,
+          "offset": 3.61,
+          "velocity": 81
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 14,
+          "offset": 0.61,
+          "velocity": 88
+        },
+        {
+          "voice": "hat",
+          "bar": 5,
+          "step": 14,
+          "offset": 3.04,
+          "velocity": 59
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 0,
+          "offset": -1.09,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 0,
+          "offset": 3.45,
+          "velocity": 81
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 2,
+          "offset": 0.36,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 3,
+          "offset": -1.8,
+          "velocity": 86
+        },
+        {
+          "voice": "snare",
+          "bar": 6,
+          "step": 4,
+          "offset": 8.19,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 4,
+          "offset": -0.34,
+          "velocity": 79
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 6,
+          "offset": -0.87,
+          "velocity": 57
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 8,
+          "offset": -0.71,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 8,
+          "offset": 1.1,
+          "velocity": 86
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 10,
+          "offset": -0.28,
+          "velocity": 88
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 10,
+          "offset": 3.68,
+          "velocity": 59
+        },
+        {
+          "voice": "ghost",
+          "bar": 6,
+          "step": 11,
+          "offset": 8.47,
+          "velocity": 25
+        },
+        {
+          "voice": "snare",
+          "bar": 6,
+          "step": 12,
+          "offset": 4.53,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 6,
+          "step": 12,
+          "offset": 2.66,
+          "velocity": 84
+        },
+        {
+          "voice": "open",
+          "bar": 6,
+          "step": 14,
+          "offset": -0.69,
+          "velocity": 56
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 0,
+          "offset": -0.04,
+          "velocity": 103
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 0,
+          "offset": -0.91,
+          "velocity": 85
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 2,
+          "offset": -0.34,
+          "velocity": 56
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 3,
+          "offset": -0.85,
+          "velocity": 89
+        },
+        {
+          "voice": "snare",
+          "bar": 7,
+          "step": 4,
+          "offset": 3.81,
+          "velocity": 104
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 4,
+          "offset": -0.21,
+          "velocity": 87
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 6,
+          "offset": 3.38,
+          "velocity": 60
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 8,
+          "offset": 0.63,
+          "velocity": 102
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 8,
+          "offset": 2.31,
+          "velocity": 85
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 10,
+          "offset": 0.06,
+          "velocity": 90
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 10,
+          "offset": -0.57,
+          "velocity": 59
+        },
+        {
+          "voice": "snare",
+          "bar": 7,
+          "step": 12,
+          "offset": 5.55,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 7,
+          "step": 12,
+          "offset": 0.09,
+          "velocity": 82
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 14,
+          "offset": -1.02,
+          "velocity": 86
+        },
+        {
+          "voice": "snare",
+          "bar": 7,
+          "step": 14,
+          "offset": 8.47,
+          "velocity": 76
+        },
+        {
+          "voice": "snare",
+          "bar": 7,
+          "step": 15,
+          "offset": 3.81,
+          "velocity": 93
+        }
+      ],
+      "composition": {
+        "choice": "pulse",
+        "styles": {
+          "kick": "hiphop",
+          "snare": "grunge",
+          "cymbals": "psychedelic"
+        },
+        "memory": "evolve",
+        "source": "generate",
+        "density": "auto",
+        "barEnergy": [
+          44,
+          45,
+          48,
+          50,
+          46,
+          48,
+          52,
+          55
+        ],
+        "method": "New phrase",
+        "ending": "pickup"
+      }
+    },
+    {
+      "id": "9",
+      "type": "Final chorus",
+      "bars": 8,
+      "energy": 98,
+      "fill": "auto",
+      "take": 0,
+      "events": [
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 0,
+          "offset": -0.67,
+          "velocity": 112
+        },
+        {
+          "voice": "crash",
+          "bar": 0,
+          "step": 0,
+          "offset": 3.46,
+          "velocity": 122
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 2,
+          "offset": 3.08,
+          "velocity": 72
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 3,
+          "offset": -2.31,
+          "velocity": 97
+        },
+        {
+          "voice": "rim",
+          "bar": 0,
+          "step": 4,
+          "offset": 5.67,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 4,
+          "offset": 3.54,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 6,
+          "offset": 2.55,
+          "velocity": 71
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 8,
+          "offset": 1.46,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 8,
+          "offset": -0.23,
+          "velocity": 98
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 10,
+          "offset": -1.39,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 10,
+          "offset": 0.25,
+          "velocity": 73
+        },
+        {
+          "voice": "rim",
+          "bar": 0,
+          "step": 12,
+          "offset": 6.97,
+          "velocity": 114
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 12,
+          "offset": 0.04,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 14,
+          "offset": 2.86,
+          "velocity": 71
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 0,
+          "offset": 0.15,
+          "velocity": 111
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 0,
+          "offset": 0.25,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 2,
+          "offset": -0.01,
+          "velocity": 73
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 3,
+          "offset": -0.82,
+          "velocity": 99
+        },
+        {
+          "voice": "rim",
+          "bar": 1,
+          "step": 4,
+          "offset": 6.43,
+          "velocity": 118
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 4,
+          "offset": 0.64,
+          "velocity": 99
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 6,
+          "offset": 1.79,
+          "velocity": 95
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 6,
+          "offset": 1.47,
+          "velocity": 69
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 8,
+          "offset": 1.78,
+          "velocity": 116
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 8,
+          "offset": -0.27,
+          "velocity": 98
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 10,
+          "offset": 2.06,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 10,
+          "offset": 1.14,
+          "velocity": 69
+        },
+        {
+          "voice": "ghost",
+          "bar": 1,
+          "step": 11,
+          "offset": 6.47,
+          "velocity": 44
+        },
+        {
+          "voice": "rim",
+          "bar": 1,
+          "step": 12,
+          "offset": 5.89,
+          "velocity": 118
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 12,
+          "offset": 1.77,
+          "velocity": 96
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 14,
+          "offset": 0.95,
+          "velocity": 75
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 0,
+          "offset": 1.52,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 2,
+          "step": 0,
+          "offset": 3.03,
+          "velocity": 102
+        },
+        {
+          "voice": "ride",
+          "bar": 2,
+          "step": 2,
+          "offset": 2.15,
+          "velocity": 78
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 3,
+          "offset": -2.03,
+          "velocity": 96
+        },
+        {
+          "voice": "rim",
+          "bar": 2,
+          "step": 4,
+          "offset": 6.48,
+          "velocity": 115
+        },
+        {
+          "voice": "ride",
+          "bar": 2,
+          "step": 4,
+          "offset": 1.71,
+          "velocity": 105
+        },
+        {
+          "voice": "ride",
+          "bar": 2,
+          "step": 6,
+          "offset": 2.34,
+          "velocity": 80
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 8,
+          "offset": 1.02,
+          "velocity": 115
+        },
+        {
+          "voice": "ride",
+          "bar": 2,
+          "step": 8,
+          "offset": 1.91,
+          "velocity": 101
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 10,
+          "offset": 2.32,
+          "velocity": 97
+        },
+        {
+          "voice": "ride",
+          "bar": 2,
+          "step": 10,
+          "offset": 3.44,
+          "velocity": 79
+        },
+        {
+          "voice": "ghost",
+          "bar": 2,
+          "step": 11,
+          "offset": 4.95,
+          "velocity": 42
+        },
+        {
+          "voice": "rim",
+          "bar": 2,
+          "step": 12,
+          "offset": 8.25,
+          "velocity": 112
+        },
+        {
+          "voice": "ride",
+          "bar": 2,
+          "step": 12,
+          "offset": 2.64,
+          "velocity": 101
+        },
+        {
+          "voice": "ride",
+          "bar": 2,
+          "step": 14,
+          "offset": 0.32,
+          "velocity": 79
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 0,
+          "offset": -1.84,
+          "velocity": 116
+        },
+        {
+          "voice": "ride",
+          "bar": 3,
+          "step": 0,
+          "offset": 2.22,
+          "velocity": 103
+        },
+        {
+          "voice": "ride",
+          "bar": 3,
+          "step": 2,
+          "offset": 1.14,
+          "velocity": 74
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 3,
+          "offset": 0.54,
+          "velocity": 95
+        },
+        {
+          "voice": "rim",
+          "bar": 3,
+          "step": 4,
+          "offset": 7.8,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 3,
+          "step": 4,
+          "offset": 3.34,
+          "velocity": 100
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 6,
+          "offset": 2.07,
+          "velocity": 95
+        },
+        {
+          "voice": "ride",
+          "bar": 3,
+          "step": 6,
+          "offset": 3.51,
+          "velocity": 79
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 8,
+          "offset": -1.87,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 3,
+          "step": 8,
+          "offset": 1.51,
+          "velocity": 101
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 10,
+          "offset": -1.87,
+          "velocity": 99
+        },
+        {
+          "voice": "ride",
+          "bar": 3,
+          "step": 10,
+          "offset": 3.67,
+          "velocity": 77
+        },
+        {
+          "voice": "rim",
+          "bar": 3,
+          "step": 12,
+          "offset": 5.27,
+          "velocity": 116
+        },
+        {
+          "voice": "ride",
+          "bar": 3,
+          "step": 12,
+          "offset": 0.12,
+          "velocity": 100
+        },
+        {
+          "voice": "ride",
+          "bar": 3,
+          "step": 14,
+          "offset": 2.36,
+          "velocity": 78
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 0,
+          "offset": -1.86,
+          "velocity": 113
+        },
+        {
+          "voice": "crash",
+          "bar": 4,
+          "step": 0,
+          "offset": 2.7,
+          "velocity": 122
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 2,
+          "offset": 1.3,
+          "velocity": 74
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 3,
+          "offset": -0.37,
+          "velocity": 94
+        },
+        {
+          "voice": "rim",
+          "bar": 4,
+          "step": 4,
+          "offset": 7.67,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 4,
+          "offset": 0.44,
+          "velocity": 104
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 6,
+          "offset": -0.18,
+          "velocity": 76
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 8,
+          "offset": 1.78,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 8,
+          "offset": 1.72,
+          "velocity": 101
+        },
+        {
+          "voice": "kick",
+          "bar": 4,
+          "step": 10,
+          "offset": 2.34,
+          "velocity": 96
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 10,
+          "offset": -0.18,
+          "velocity": 79
+        },
+        {
+          "voice": "rim",
+          "bar": 4,
+          "step": 12,
+          "offset": 5.51,
+          "velocity": 111
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 12,
+          "offset": 0.31,
+          "velocity": 99
+        },
+        {
+          "voice": "ride",
+          "bar": 4,
+          "step": 14,
+          "offset": 1.22,
+          "velocity": 80
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 0,
+          "offset": 0.81,
+          "velocity": 113
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 0,
+          "offset": 2.83,
+          "velocity": 102
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 2,
+          "offset": 0.66,
+          "velocity": 78
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 3,
+          "offset": 1.15,
+          "velocity": 99
+        },
+        {
+          "voice": "rim",
+          "bar": 5,
+          "step": 4,
+          "offset": 6.58,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 4,
+          "offset": 0.46,
+          "velocity": 101
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 6,
+          "offset": 2.26,
+          "velocity": 95
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 6,
+          "offset": 0.41,
+          "velocity": 79
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 8,
+          "offset": -2.24,
+          "velocity": 112
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 8,
+          "offset": 0.08,
+          "velocity": 99
+        },
+        {
+          "voice": "kick",
+          "bar": 5,
+          "step": 10,
+          "offset": 1.59,
+          "velocity": 97
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 10,
+          "offset": 0.98,
+          "velocity": 79
+        },
+        {
+          "voice": "rim",
+          "bar": 5,
+          "step": 12,
+          "offset": 5.35,
+          "velocity": 114
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 12,
+          "offset": 2.59,
+          "velocity": 100
+        },
+        {
+          "voice": "ride",
+          "bar": 5,
+          "step": 14,
+          "offset": 2.65,
+          "velocity": 74
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 0,
+          "offset": -0.22,
+          "velocity": 116
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 0,
+          "offset": 1.5,
+          "velocity": 101
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 2,
+          "offset": 1.97,
+          "velocity": 78
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 3,
+          "offset": -1.55,
+          "velocity": 99
+        },
+        {
+          "voice": "rim",
+          "bar": 6,
+          "step": 4,
+          "offset": 7.16,
+          "velocity": 113
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 4,
+          "offset": 0.1,
+          "velocity": 103
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 6,
+          "offset": 3.23,
+          "velocity": 79
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 8,
+          "offset": 2.3,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 8,
+          "offset": -0.73,
+          "velocity": 103
+        },
+        {
+          "voice": "kick",
+          "bar": 6,
+          "step": 10,
+          "offset": 0.67,
+          "velocity": 96
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 10,
+          "offset": 2.74,
+          "velocity": 77
+        },
+        {
+          "voice": "ghost",
+          "bar": 6,
+          "step": 11,
+          "offset": 4.89,
+          "velocity": 38
+        },
+        {
+          "voice": "rim",
+          "bar": 6,
+          "step": 12,
+          "offset": 7.08,
+          "velocity": 111
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 12,
+          "offset": -0.51,
+          "velocity": 103
+        },
+        {
+          "voice": "ride",
+          "bar": 6,
+          "step": 14,
+          "offset": 0.91,
+          "velocity": 74
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 0,
+          "offset": -0.31,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 0,
+          "offset": 1.53,
+          "velocity": 101
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 2,
+          "offset": 1.25,
+          "velocity": 78
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 3,
+          "offset": 2.33,
+          "velocity": 102
+        },
+        {
+          "voice": "rim",
+          "bar": 7,
+          "step": 4,
+          "offset": 6.64,
+          "velocity": 117
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 4,
+          "offset": -0.83,
+          "velocity": 105
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 6,
+          "offset": 1.19,
+          "velocity": 102
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 6,
+          "offset": 0.17,
+          "velocity": 78
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 8,
+          "offset": 1.1,
+          "velocity": 114
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 8,
+          "offset": 0.28,
+          "velocity": 102
+        },
+        {
+          "voice": "kick",
+          "bar": 7,
+          "step": 10,
+          "offset": 0.87,
+          "velocity": 103
+        },
+        {
+          "voice": "ride",
+          "bar": 7,
+          "step": 10,
+          "offset": 0.59,
+          "velocity": 75
+        }
+      ],
+      "composition": {
+        "choice": "pulse",
+        "styles": {
+          "kick": "hiphop",
+          "snare": "grunge",
+          "cymbals": "psychedelic"
+        },
+        "memory": "evolve",
+        "source": "generate",
+        "density": "auto",
+        "barEnergy": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "method": "Chorus lift",
+        "ending": "breath"
+      }
+    },
+    {
+      "id": "10",
+      "type": "Outro",
+      "bars": 4,
+      "energy": 45,
+      "fill": "none",
+      "take": 0,
+      "events": [
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 0,
+          "offset": 2.25,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 0,
+          "offset": -0.87,
+          "velocity": 78
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 2,
+          "offset": -0.01,
+          "velocity": 54
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 3,
+          "offset": -0.7,
+          "velocity": 85
+        },
+        {
+          "voice": "snare",
+          "bar": 0,
+          "step": 4,
+          "offset": 4.01,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 4,
+          "offset": -0.21,
+          "velocity": 80
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 6,
+          "offset": 2.52,
+          "velocity": 51
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 8,
+          "offset": -0.44,
+          "velocity": 101
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 8,
+          "offset": 0.95,
+          "velocity": 83
+        },
+        {
+          "voice": "kick",
+          "bar": 0,
+          "step": 10,
+          "offset": -1.05,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 10,
+          "offset": 2.52,
+          "velocity": 53
+        },
+        {
+          "voice": "snare",
+          "bar": 0,
+          "step": 12,
+          "offset": 5.81,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 12,
+          "offset": 1.43,
+          "velocity": 76
+        },
+        {
+          "voice": "hat",
+          "bar": 0,
+          "step": 14,
+          "offset": 0.45,
+          "velocity": 51
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 0,
+          "offset": 0.17,
+          "velocity": 99
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 0,
+          "offset": 0.01,
+          "velocity": 77
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 2,
+          "offset": 1.37,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 3,
+          "offset": -0.27,
+          "velocity": 81
+        },
+        {
+          "voice": "snare",
+          "bar": 1,
+          "step": 4,
+          "offset": 7.97,
+          "velocity": 96
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 4,
+          "offset": 2.96,
+          "velocity": 80
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 6,
+          "offset": 0.32,
+          "velocity": 52
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 8,
+          "offset": -1.33,
+          "velocity": 97
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 8,
+          "offset": -0.85,
+          "velocity": 81
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 10,
+          "offset": -1.93,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 10,
+          "offset": 2.24,
+          "velocity": 52
+        },
+        {
+          "voice": "snare",
+          "bar": 1,
+          "step": 12,
+          "offset": 3.84,
+          "velocity": 94
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 12,
+          "offset": 1.39,
+          "velocity": 80
+        },
+        {
+          "voice": "kick",
+          "bar": 1,
+          "step": 14,
+          "offset": 2.07,
+          "velocity": 80
+        },
+        {
+          "voice": "hat",
+          "bar": 1,
+          "step": 14,
+          "offset": 3.65,
+          "velocity": 51
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 0,
+          "offset": 1.36,
+          "velocity": 97
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 0,
+          "offset": 3.07,
+          "velocity": 80
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 2,
+          "offset": -0.67,
+          "velocity": 55
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 3,
+          "offset": 0.11,
+          "velocity": 83
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 4,
+          "offset": 5.82,
+          "velocity": 96
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 4,
+          "offset": 2.76,
+          "velocity": 77
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 6,
+          "offset": 2.45,
+          "velocity": 49
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 8,
+          "offset": 1.39,
+          "velocity": 100
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 8,
+          "offset": 2.57,
+          "velocity": 76
+        },
+        {
+          "voice": "kick",
+          "bar": 2,
+          "step": 10,
+          "offset": 0.19,
+          "velocity": 84
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 10,
+          "offset": 2.34,
+          "velocity": 49
+        },
+        {
+          "voice": "ghost",
+          "bar": 2,
+          "step": 11,
+          "offset": 4.77,
+          "velocity": 20
+        },
+        {
+          "voice": "snare",
+          "bar": 2,
+          "step": 12,
+          "offset": 7.34,
+          "velocity": 98
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 12,
+          "offset": 0.86,
+          "velocity": 78
+        },
+        {
+          "voice": "hat",
+          "bar": 2,
+          "step": 14,
+          "offset": 2.81,
+          "velocity": 52
+        },
+        {
+          "voice": "kick",
+          "bar": 3,
+          "step": 0,
+          "offset": 0.49,
+          "velocity": 108
+        },
+        {
+          "voice": "crash",
+          "bar": 3,
+          "step": 0,
+          "offset": 0.29,
+          "velocity": 103
+        }
+      ],
+      "composition": {
+        "choice": "pulse",
+        "styles": {
+          "kick": "hiphop",
+          "snare": "grunge",
+          "cymbals": "psychedelic"
+        },
+        "memory": "evolve",
+        "source": "generate",
+        "density": "auto",
+        "barEnergy": [
+          41,
+          36,
+          33,
+          29
+        ],
+        "method": "New phrase",
+        "ending": "stop"
+      }
+    }
+  ],
+  "cfg": {
+    "maps": {},
+    "genre": "grunge",
+    "bpm": 100,
+    "channel": 0,
+    "mapping": "open",
+    "seed": 1604,
+    "human": 68,
+    "swing": 0,
+    "variation": 35,
+    "fill": 55
+  },
+  "counter": 11,
+  "meta": {
+    "songTitle": "La Deriva",
+    "kitName": "70s Open Kit (candidate)",
+    "notes": "Pulse · Hip-hop kick, grunge snare, psychedelic cymbals"
+  }
+}

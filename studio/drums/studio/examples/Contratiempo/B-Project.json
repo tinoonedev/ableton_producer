@@ -1,0 +1,999 @@
+{
+  "version": 3,
+  "songId": "contratiempo-B",
+  "counter": 2,
+  "cfg": {
+    "maps": {},
+    "genre": "grunge",
+    "bpm": 100,
+    "channel": 0,
+    "mapping": "open",
+    "seed": 1804,
+    "human": 68,
+    "swing": 0,
+    "variation": 35,
+    "fill": 38
+  },
+  "sections": [
+    {
+      "id": "1",
+      "type": "Verse",
+      "bars": 8,
+      "energy": 45,
+      "fill": "none",
+      "take": 0,
+      "events": [
+        {
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 109,
+          "bar": 0,
+          "offset": 0
+        },
+        {
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 89,
+          "bar": 0,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 57,
+          "bar": 0,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 104,
+          "bar": 0,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 89,
+          "bar": 0,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 89,
+          "bar": 0,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 57,
+          "bar": 0,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 109,
+          "bar": 0,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 89,
+          "bar": 0,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 57,
+          "bar": 0,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 89,
+          "bar": 0,
+          "offset": 2
+        },
+        {
+          "bar": 0,
+          "tick": 2640,
+          "offset": 5.21,
+          "velocity": 35,
+          "voice": "ghost",
+          "art": "softL"
+        },
+        {
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 104,
+          "bar": 0,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 89,
+          "bar": 0,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 3360,
+          "velocity": 57,
+          "bar": 0,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 109,
+          "bar": 1,
+          "offset": 0
+        },
+        {
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 90,
+          "bar": 1,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 58,
+          "bar": 1,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 105,
+          "bar": 1,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 90,
+          "bar": 1,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "bar": 1,
+          "tick": 1200,
+          "offset": 5.85,
+          "velocity": 36,
+          "voice": "ghost",
+          "art": "softL"
+        },
+        {
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 89,
+          "bar": 1,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 58,
+          "bar": 1,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 109,
+          "bar": 1,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 90,
+          "bar": 1,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 58,
+          "bar": 1,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 89,
+          "bar": 1,
+          "offset": 2
+        },
+        {
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 105,
+          "bar": 1,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 90,
+          "bar": 1,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "open",
+          "tick": 3360,
+          "velocity": 58,
+          "bar": 1,
+          "offset": 2,
+          "art": "half"
+        },
+        {
+          "bar": 1,
+          "tick": 3600,
+          "voice": "pedal",
+          "velocity": 62,
+          "offset": 0
+        },
+        {
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 109,
+          "bar": 2,
+          "offset": 0
+        },
+        {
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 91,
+          "bar": 2,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 59,
+          "bar": 2,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 106,
+          "bar": 2,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 91,
+          "bar": 2,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 89,
+          "bar": 2,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 59,
+          "bar": 2,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 109,
+          "bar": 2,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 91,
+          "bar": 2,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 59,
+          "bar": 2,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 89,
+          "bar": 2,
+          "offset": 2
+        },
+        {
+          "bar": 2,
+          "tick": 2640,
+          "offset": 7.15,
+          "velocity": 38,
+          "voice": "ghost",
+          "art": "softL"
+        },
+        {
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 106,
+          "bar": 2,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 91,
+          "bar": 2,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 3360,
+          "velocity": 59,
+          "bar": 2,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 109,
+          "bar": 3,
+          "offset": 0
+        },
+        {
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 92,
+          "bar": 3,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 60,
+          "bar": 3,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 104,
+          "bar": 3,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 92,
+          "bar": 3,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "bar": 3,
+          "tick": 1200,
+          "offset": 6.07,
+          "velocity": 36,
+          "voice": "ghost",
+          "art": "softL"
+        },
+        {
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 89,
+          "bar": 3,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 60,
+          "bar": 3,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 109,
+          "bar": 3,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 92,
+          "bar": 3,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 60,
+          "bar": 3,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 89,
+          "bar": 3,
+          "offset": 2
+        },
+        {
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 104,
+          "bar": 3,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 92,
+          "bar": 3,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "open",
+          "tick": 3360,
+          "velocity": 60,
+          "bar": 3,
+          "offset": 2,
+          "art": "half"
+        },
+        {
+          "bar": 3,
+          "tick": 3600,
+          "voice": "pedal",
+          "velocity": 62,
+          "offset": 0
+        },
+        {
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 109,
+          "bar": 4,
+          "offset": 0
+        },
+        {
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 89,
+          "bar": 4,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 57,
+          "bar": 4,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 105,
+          "bar": 4,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 89,
+          "bar": 4,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 89,
+          "bar": 4,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 57,
+          "bar": 4,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 109,
+          "bar": 4,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 89,
+          "bar": 4,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 57,
+          "bar": 4,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 89,
+          "bar": 4,
+          "offset": 2
+        },
+        {
+          "bar": 4,
+          "tick": 2640,
+          "offset": 6.25,
+          "velocity": 34,
+          "voice": "ghost",
+          "art": "softL"
+        },
+        {
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 105,
+          "bar": 4,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 89,
+          "bar": 4,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 3360,
+          "velocity": 57,
+          "bar": 4,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 109,
+          "bar": 5,
+          "offset": 0
+        },
+        {
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 90,
+          "bar": 5,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 58,
+          "bar": 5,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 106,
+          "bar": 5,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 90,
+          "bar": 5,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "bar": 5,
+          "tick": 1200,
+          "offset": 5.86,
+          "velocity": 34,
+          "voice": "ghost",
+          "art": "softL"
+        },
+        {
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 89,
+          "bar": 5,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 58,
+          "bar": 5,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 109,
+          "bar": 5,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 90,
+          "bar": 5,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 58,
+          "bar": 5,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 89,
+          "bar": 5,
+          "offset": 2
+        },
+        {
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 106,
+          "bar": 5,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 90,
+          "bar": 5,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "open",
+          "tick": 3360,
+          "velocity": 58,
+          "bar": 5,
+          "offset": 2,
+          "art": "half"
+        },
+        {
+          "bar": 5,
+          "tick": 3600,
+          "voice": "pedal",
+          "velocity": 62,
+          "offset": 0
+        },
+        {
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 109,
+          "bar": 6,
+          "offset": 0
+        },
+        {
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 91,
+          "bar": 6,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 59,
+          "bar": 6,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 104,
+          "bar": 6,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 91,
+          "bar": 6,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 89,
+          "bar": 6,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 59,
+          "bar": 6,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 109,
+          "bar": 6,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 91,
+          "bar": 6,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 59,
+          "bar": 6,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 89,
+          "bar": 6,
+          "offset": 2
+        },
+        {
+          "bar": 6,
+          "tick": 2640,
+          "offset": 7.96,
+          "velocity": 36,
+          "voice": "ghost",
+          "art": "softL"
+        },
+        {
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 104,
+          "bar": 6,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 91,
+          "bar": 6,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 3360,
+          "velocity": 59,
+          "bar": 6,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 109,
+          "bar": 7,
+          "offset": 0
+        },
+        {
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 92,
+          "bar": 7,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 60,
+          "bar": 7,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 105,
+          "bar": 7,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 92,
+          "bar": 7,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "bar": 7,
+          "tick": 1200,
+          "offset": 7.55,
+          "velocity": 37,
+          "voice": "ghost",
+          "art": "softL"
+        },
+        {
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 89,
+          "bar": 7,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 60,
+          "bar": 7,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 109,
+          "bar": 7,
+          "offset": 2
+        },
+        {
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 92,
+          "bar": 7,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 60,
+          "bar": 7,
+          "offset": 2,
+          "art": "tightTip"
+        },
+        {
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 89,
+          "bar": 7,
+          "offset": 2
+        },
+        {
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 105,
+          "bar": 7,
+          "offset": 10
+        },
+        {
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 92,
+          "bar": 7,
+          "offset": -2,
+          "art": "shank"
+        },
+        {
+          "bar": 7,
+          "tick": 3120,
+          "velocity": 63,
+          "offset": -0.68,
+          "voice": "snare",
+          "art": "centerR"
+        },
+        {
+          "bar": 7,
+          "tick": 3240,
+          "velocity": 45,
+          "offset": 1.36,
+          "voice": "snare",
+          "art": "centerR"
+        },
+        {
+          "bar": 7,
+          "tick": 3360,
+          "velocity": 75,
+          "offset": -0.68,
+          "voice": "snare",
+          "art": "centerL"
+        },
+        {
+          "bar": 7,
+          "tick": 3480,
+          "velocity": 56,
+          "offset": 1.36,
+          "voice": "snare",
+          "art": "centerL"
+        },
+        {
+          "bar": 7,
+          "tick": 3600,
+          "velocity": 110,
+          "offset": -0.68,
+          "voice": "snare",
+          "art": "centerR"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "songTitle": "Contratiempo B",
+    "kitName": "Abbey Road 70s Open · candidate",
+    "notes": "8-bar grunge verse"
+  }
+}

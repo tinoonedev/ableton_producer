@@ -1,0 +1,183 @@
+{
+  "stats": {
+    "title": "Surge",
+    "bars": 64,
+    "hits": 883,
+    "warnings": 0
+  },
+  "options": {
+    "kick": "hiphop",
+    "snare": "grunge",
+    "cymbals": "psychedelic",
+    "source": "generate",
+    "memory": "evolve",
+    "fills": "auto"
+  },
+  "plan": [
+    {
+      "part": 1,
+      "type": "Intro",
+      "bars": 4,
+      "method": "New phrase",
+      "ending": "floor",
+      "barEnergy": [
+        31,
+        39,
+        48,
+        57
+      ],
+      "hits": 41
+    },
+    {
+      "part": 2,
+      "type": "Verse",
+      "bars": 8,
+      "method": "New phrase",
+      "ending": "floor",
+      "barEnergy": [
+        41,
+        42,
+        45,
+        47,
+        43,
+        45,
+        49,
+        52
+      ],
+      "hits": 117
+    },
+    {
+      "part": 3,
+      "type": "Pre-chorus",
+      "bars": 4,
+      "method": "New phrase",
+      "ending": "rolling",
+      "barEnergy": [
+        64,
+        72,
+        81,
+        90
+      ],
+      "hits": 62
+    },
+    {
+      "part": 4,
+      "type": "Chorus",
+      "bars": 8,
+      "method": "New phrase",
+      "ending": "floor",
+      "barEnergy": [
+        87,
+        88,
+        91,
+        93,
+        89,
+        91,
+        95,
+        98
+      ],
+      "hits": 117
+    },
+    {
+      "part": 5,
+      "type": "Verse",
+      "bars": 8,
+      "method": "Verse variation",
+      "ending": "floor",
+      "barEnergy": [
+        45,
+        46,
+        49,
+        51,
+        47,
+        49,
+        53,
+        56
+      ],
+      "hits": 118
+    },
+    {
+      "part": 6,
+      "type": "Pre-chorus",
+      "bars": 4,
+      "method": "New phrase",
+      "ending": "rolling",
+      "barEnergy": [
+        68,
+        76,
+        85,
+        94
+      ],
+      "hits": 63
+    },
+    {
+      "part": 7,
+      "type": "Chorus",
+      "bars": 8,
+      "method": "Chorus lift",
+      "ending": "floor",
+      "barEnergy": [
+        91,
+        92,
+        95,
+        97,
+        93,
+        95,
+        99,
+        100
+      ],
+      "hits": 118
+    },
+    {
+      "part": 8,
+      "type": "Bridge",
+      "bars": 8,
+      "method": "New phrase",
+      "ending": "rolling",
+      "barEnergy": [
+        44,
+        45,
+        48,
+        50,
+        46,
+        48,
+        52,
+        55
+      ],
+      "hits": 83
+    },
+    {
+      "part": 9,
+      "type": "Final chorus",
+      "bars": 8,
+      "method": "Chorus lift",
+      "ending": "floor",
+      "barEnergy": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "hits": 118
+    },
+    {
+      "part": 10,
+      "type": "Outro",
+      "bars": 4,
+      "method": "New phrase",
+      "ending": "stop",
+      "barEnergy": [
+        41,
+        36,
+        33,
+        29
+      ],
+      "hits": 46
+    }
+  ],
+  "warnings": []
+}

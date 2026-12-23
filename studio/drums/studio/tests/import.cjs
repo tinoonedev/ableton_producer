@@ -1,0 +1,42 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('Drumforge-2.0.0.html','utf8');
+const env=vm.createContext({TextEncoder,TextDecoder});
+vm.runInContext(html.split('<script>')[1].split('</script>')[0],env);
+const E=env.Engine;
+const end=[0,255,47,0];
+const make=(tracks,ppq=480)=>{
+ const track=d=>[77,84,114,107,0,0,d.length>>8,d.length&255,...d];
+ return Uint8Array.from([77,84,104,100,0,0,0,6,0,tracks.length>1?1:0,0,tracks.length,ppq>>8,ppq&255,...tracks.flatMap(track)]);
+};
+// 480 PPQ, 120 BPM then 100. First and second kicks are exactly 10 ticks late.
+// Running status, zero velocity releases and one CC4.
+const conductor=[0,255,88,4,4,2,24,8,0,255,81,3,7,161,32,131,96,255,81,3,9,39,192,...end];
+const drums=[0,255,3,5,68,114,117,109,115,0,185,4,92,10,153,36,110,30,36,0,131,66,36,90,30,137,36,0,0,153,99,66,...end];
+const file=E.parseSMF(make([conductor,drums]));
+assert.equal(file.names[1],'Drums');assert.equal(file.notes[1].t,490);
+assert.equal(file.notes[0].duration,30);assert.equal(file.controllers[0].value,92);
+const report=E.analyse(file,{ch:10,track:1});
+assert.equal(report.tempos.length,2);assert.equal(report.stats[0].mean,100);
+assert.equal(report.rows[0].offsetMs,10.417);assert.equal(report.rows[1].offsetMs,12.5);
+assert.throws(()=>E.importPart(report,'Verse',1),/unknown/);
+const fixed=E.analyse(file,{overrides:{99:'skip'}});
+const part=E.importPart(fixed,'Verse',1);
+assert.equal(part.events.length,2);assert.equal(part.events[1].tick,980);
+assert.equal(part.events[1].lengthTicks,60);assert(part.frozen);
+assert.throws(()=>E.parseSMF(make([[0,255,88,4,3,2,24,8,...end]])),/meter/);
+assert.throws(()=>E.parseSMF(make([drums],0x8301)),/SMPTE/);
+assert.throws(()=>E.parseSMF(make([drums]).slice(0,-2)),/Incomplete/);
+assert.throws(()=>E.parseSMF(make([[0,36,75,...end]])),/status/);
+assert.throws(()=>E.parseSMF(make([[128,128,128,128,...end]])),/variable/);
+assert.throws(()=>E.parseSMF(make([end])),/No MIDI/);
+const straight=E.parseSMF(make([[0,153,38,77,120,38,0,...end]]));
+assert(E.analyse(straight).quantized);assert(!straight.explicitMeter);
+console.log('PASS format 1, PPQ conversion, tempo map, offsets, running status, CC, filtering, unknown notes, invalid inputs');
+const ash=E.parseSMF(fs.readFileSync('examples/Ashfall.mid'));
+const r=E.analyse(ash,{track:0,ch:1,grid:16,mapping:'open',name:'Ashfall.mid'});
+const section=E.importPart(r,'Verse',1);
+const rendered=E.parseSMF(E.midi([section],{bpm:100,mapping:'open',channel:0}));
+assert.equal(r.bars,8);assert.equal(r.bpm,100);assert.equal(r.rows.length,ash.notes.length);
+assert.deepEqual(rendered.notes,ash.notes);
+fs.writeFileSync('examples/Ashfall-analysis.json',JSON.stringify(r,null,2));
+console.log('PASS Ashfall exact round trip including velocities and lengths for '+ash.notes.length+' notes');

@@ -1,0 +1,1451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111313">
+  <script>
+    if (location.hash !== "#arranger" && matchMedia("(max-width: 759px)").matches) {
+      location.replace("studio/Drumforge-2.0.0.html");
+    }
+  </script>
+  <title>Drumforge 2.0.0 — MIDI Arranger</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111313;
+      --panel: #191c1c;
+      --panel-2: #202424;
+      --panel-3: #272c2b;
+      --line: #303635;
+      --muted: #929b96;
+      --text: #edf0ea;
+      --lime: #d3ee76;
+      --lime-2: #b6d84e;
+      --orange: #e6a56c;
+      --radius: 12px;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 760px; min-height: 100vh; background: radial-gradient(ellipse at 68% 0%, #232925 0%, transparent 36%), var(--bg); }
+    button, input, select { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    .app { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+    .rail { display: flex; flex-direction: column; border-right: 1px solid var(--line); padding: 23px 15px 16px; background: rgba(18,20,20,.82); }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 7px; margin-bottom: 35px; }
+    .brand-mark { width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center; background: var(--lime); color: #141810; font-size: 15px; font-weight: 900; box-shadow: 0 0 24px #d3ee7630; }
+    .brand-name { font-weight: 760; font-size: 15px; letter-spacing: -.4px; }
+    .brand-sub { font-size: 9px; color: var(--muted); letter-spacing: 1.4px; text-transform: uppercase; margin-top: 2px; }
+    .nav-label, .eyebrow { color: #77817b; font-size: 9px; letter-spacing: 1.6px; font-weight: 750; text-transform: uppercase; }
+    .nav-label { padding: 0 9px; margin: 0 0 9px; }
+    .nav-item { width: 100%; padding: 11px 10px; text-align: left; border: 0; border-radius: 8px; background: transparent; color: #abb2ad; font-size: 12px; display: flex; align-items: center; gap: 10px; }
+    .nav-item.active { background: #282d29; color: var(--lime); }
+    .nav-glyph { width: 16px; color: inherit; text-align: center; font-size: 14px; }
+    .rail-rule { height: 1px; background: var(--line); margin: 23px 7px 21px; }
+    .session-card { margin-top: auto; padding: 12px; background: #1d2220; border: 1px solid #303832; border-radius: 10px; }
+    .session-kicker { color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; font-size: 9px; }
+    .session-name { font-size: 12px; font-weight: 650; margin-top: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .session-meta { color: var(--muted); font-size: 10px; margin-top: 5px; }
+    .session-dot { display: inline-block; width: 6px; height: 6px; border-radius: 9px; background: var(--lime); margin-right: 5px; }
+    .rail-footer { color: #717a75; font-size: 9px; line-height: 1.6; padding: 16px 8px 0; }
+    .main { min-width: 0; }
+    .topbar { height: 71px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+    .crumb { color: #7e8782; text-transform: uppercase; font-size: 9px; letter-spacing: 1.4px; }
+    .crumb strong { color: #dce1db; font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .top-status { color: #99a19c; font-size: 10px; margin-right: 10px; }
+    .button { border: 1px solid var(--line); border-radius: 7px; background: #222726; padding: 9px 13px; font-size: 11px; font-weight: 640; transition: .15s ease; }
+    .button:hover { border-color: #5a655d; background: #2a302d; }
+    .button.primary { background: var(--lime); color: #1a2012; border-color: var(--lime); }
+    .button.primary:hover { background: #e0f899; }
+    .button.ghost { background: transparent; }
+    .button.small { padding: 6px 9px; font-size: 10px; }
+    .button.icon { padding: 6px 8px; min-width: 29px; }
+    .content { max-width: 1520px; margin: 0 auto; padding: 29px 30px 40px; }
+    .page-head { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 23px; }
+    h1 { font-size: 24px; letter-spacing: -.8px; line-height: 1.12; margin: 8px 0 5px; }
+    .subhead { color: var(--muted); font-size: 11px; }
+    .project-title { width: 260px; color: var(--text); border: 0; border-bottom: 1px solid transparent; background: transparent; font-size: 11px; text-align: right; padding: 7px 2px; outline: none; }
+    .project-title:focus { border-color: var(--lime); }
+    .top-grid { display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: 14px; align-items: stretch; margin-bottom: 14px; }
+    .panel { background: linear-gradient(145deg, #1d2120, #191c1c); border: 1px solid var(--line); border-radius: var(--radius); }
+    .controls-panel { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px 12px; padding: 17px 19px; align-items: start; }
+    .controls-panel > .control { min-width: 0; }
+    .control label { display: block; color: #929b96; font-size: 9px; letter-spacing: 1.1px; text-transform: uppercase; margin: 0 0 8px; font-weight: 700; }
+    .control-hint { color: #78827b; font-size: 8px; line-height: 1.35; margin-top: 5px; min-height: 20px; }
+    .fill-palette-control { margin-top: 11px; }
+    .fill-palette-control label { margin-bottom: 5px; }
+    .fill-palette-control .control-hint { min-height: 0; }
+    .select-wrap { position: relative; }
+    select, .text-input { width: 100%; color: var(--text); background: #272d2b; border: 1px solid #39413d; border-radius: 6px; padding: 9px 10px; font-size: 11px; outline: none; }
+    select:focus, .text-input:focus { border-color: var(--lime); }
+    .select-wrap select { appearance: none; padding-right: 27px; }
+    .select-wrap:after { content: "⌄"; position: absolute; right: 10px; top: 6px; color: #95a096; pointer-events: none; font-size: 15px; }
+    .control-value { display: flex; align-items: center; gap: 7px; color: #e5e9e3; font-size: 12px; font-weight: 670; }
+    .control-value small { color: #7e8782; font-size: 9px; font-weight: 500; }
+    input[type=range] { width: 100%; height: 3px; margin: 12px 0 5px; accent-color: var(--lime); cursor: pointer; }
+    .range-row { display: flex; justify-content: space-between; color: #747e78; font: 9px var(--mono); }
+    .signature-card { display: flex; flex-direction: column; justify-content: center; padding: 16px 18px; }
+    .signature-main { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; }
+    .signature { font: 700 20px var(--mono); letter-spacing: -1px; }
+    .signature-badge { border: 1px solid #39413d; border-radius: 5px; padding: 5px 7px; color: #a3aca6; font: 9px var(--mono); }
+    .meter-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .meter-controls label { display: block; color: #929b96; font-size: 8px; letter-spacing: .8px; text-transform: uppercase; margin-bottom: 5px; font-weight: 700; }
+    .meter-controls select { padding: 7px 22px 7px 8px; font-size: 10px; }
+    .guide-strip { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 16px; padding: 10px 11px; border: 1px solid #303735; border-radius: 8px; background: #171b1a; }
+    .guide-status { flex: 1 1 150px; min-width: 130px; color: #a4ada6; font-size: 9px; line-height: 1.5; }
+    .guide-field { flex: 0 1 150px; min-width: 115px; }
+    .guide-field label { display: block; color: #929b96; font-size: 8px; letter-spacing: .8px; text-transform: uppercase; margin-bottom: 5px; font-weight: 700; }
+    .guide-field select { padding: 7px 23px 7px 8px; font-size: 10px; }
+    .guide-strength { flex: 0 1 110px; min-width: 95px; }
+    .guide-strength .control-value { font-size: 10px; }
+    .guide-strip .button { white-space: nowrap; }
+    .signature-note { color: #818a84; font-size: 9px; margin-top: 9px; }
+    .persona-panel { padding: 16px 19px; margin-bottom: 14px; }
+    .persona-layout { display: grid; grid-template-columns: minmax(145px,1fr) minmax(150px,1.1fr) minmax(160px,1fr) minmax(140px,.9fr) auto; gap: 12px; align-items: end; margin-top: 14px; }
+    .persona-field label { display: block; color: #929b96; font-size: 8px; letter-spacing: .9px; text-transform: uppercase; margin-bottom: 6px; font-weight: 700; }
+    .persona-actions { display: flex; gap: 7px; }
+    .persona-status { color: #8c978e; font-size: 9px; margin-top: 10px; }
+    .persona-status strong { color: var(--lime); font-weight: 650; }
+    .library-panel { padding: 18px 19px; margin-bottom: 14px; }
+    .library-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 15px; }
+    .library-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .library-tab { border: 1px solid transparent; border-radius: 6px; background: transparent; color: #9da69f; padding: 7px 9px; font-size: 9px; }
+    .library-tab:hover { background: #272d2a; color: var(--text); }
+    .library-tab[aria-pressed="true"] { color: var(--lime); background: #333b2b; border-color: #596548; }
+    .library-search { flex: 0 1 270px; }
+    .library-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(205px,1fr)); gap: 9px; margin-top: 12px; }
+    .library-card { display: flex; min-width: 0; flex-direction: column; padding: 12px; border: 1px solid #303735; border-radius: 8px; background: #1a1f1d; }
+    .library-card:hover { border-color: #596548; }
+    .library-card-kind { color: var(--lime); font-size: 8px; font-weight: 750; letter-spacing: 1px; text-transform: uppercase; }
+    .library-card-title { margin-top: 6px; color: #e2e8e1; font-size: 11px; font-weight: 700; }
+    .library-card-meta { color: #929b96; font-size: 9px; margin-top: 4px; }
+    .library-card-description { color: #859087; font-size: 9px; line-height: 1.45; margin: 8px 0 10px; min-height: 26px; }
+    .library-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; margin-bottom: 10px; }
+    .library-tag { padding: 3px 6px; border: 1px solid #303735; border-radius: 4px; color: #88938a; font-size: 8px; }
+    .library-card .button { align-self: flex-start; }
+    .library-card-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+    .library-more-row { display: flex; justify-content: center; margin-top: 10px; }
+    .library-more-row[hidden] { display: none; }
+    .library-empty { grid-column: 1 / -1; padding: 22px; border: 1px dashed #38413b; border-radius: 8px; color: #87918a; text-align: center; font-size: 10px; }
+    .library-save { margin-top: 14px; border-top: 1px solid #303735; padding-top: 12px; }
+    .library-save summary { width: fit-content; color: #c4cdc4; font-size: 10px; cursor: pointer; }
+    .library-save-grid { display: grid; grid-template-columns: 1.2fr 1fr .8fr 1fr auto; gap: 8px; align-items: end; margin-top: 12px; }
+    .library-save-field label { display: block; color: #929b96; font-size: 8px; letter-spacing: .8px; text-transform: uppercase; margin-bottom: 5px; }
+    .library-save-field input { padding: 8px; font-size: 10px; }
+    .library-save-note { color: #77827a; font-size: 8px; line-height: 1.4; margin-top: 8px; }
+    .library-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; color: #77827a; font-size: 9px; }
+    .library-footer-actions { display: flex; gap: 6px; }
+    .persona-preset-row { display: flex; align-items: end; gap: 12px; margin-top: 13px; padding-top: 12px; border-top: 1px solid #303735; }
+    .persona-preset-field { flex: 0 1 300px; }
+    .persona-preset-field label { display: block; color: #929b96; font-size: 8px; letter-spacing: .9px; text-transform: uppercase; margin-bottom: 6px; font-weight: 700; }
+    .persona-preset-note { flex: 1; color: #8c978e; font-size: 9px; line-height: 1.5; padding-bottom: 7px; }
+    .persona-preset-row .button { white-space: nowrap; }
+    .arrangement { padding: 18px 19px 16px; margin-bottom: 14px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .panel-title { font-size: 12px; font-weight: 690; }
+    .panel-caption { color: var(--muted); font-size: 10px; margin-top: 4px; }
+    .panel-tools { display: flex; gap: 7px; }
+    .timeline-wrap { margin-top: 20px; overflow-x: auto; padding-bottom: 3px; scrollbar-color: #454e49 transparent; }
+    .timeline { min-width: 840px; }
+    .ruler { display: flex; justify-content: space-between; padding: 0 3px 8px; color: #737d77; font: 9px var(--mono); border-bottom: 1px solid #333a36; }
+    .blocks { display: flex; gap: 5px; min-width: 840px; margin-top: 8px; height: 104px; }
+    .block { position: relative; flex: var(--bars) 1 0; min-width: 76px; padding: 10px 9px 8px; border: 1px solid #424c44; border-radius: 7px; background: linear-gradient(155deg, #343d33, #272e29); overflow: hidden; cursor: pointer; transition: border-color .15s, transform .15s; }
+    .block:hover { transform: translateY(-2px); border-color: #8d9f63; }
+    .block.selected { border-color: var(--lime); box-shadow: 0 0 0 1px #d3ee7630, inset 0 0 22px #d3ee7608; }
+    .block:nth-child(4n+2) { background: linear-gradient(155deg, #424034, #2d2c25); border-color: #514d3a; }
+    .block:nth-child(4n+3) { background: linear-gradient(155deg, #47372e, #302a26); border-color: #59473a; }
+    .block:nth-child(4n+4) { background: linear-gradient(155deg, #3c3742, #2c2930); border-color: #4b4450; }
+    .block.selected:nth-child(n) { border-color: var(--lime); }
+    .block-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; color: #b8c0b9; font: 9px var(--mono); }
+    .block-index { color: #7f8a82; }
+    .block-play { flex: 0 0 21px; width: 21px; height: 21px; display: grid; place-items: center; padding: 0; border: 1px solid #59634e; border-radius: 5px; background: #20261f; color: var(--lime); font-size: 9px; line-height: 1; cursor: pointer; }
+    .block-play:hover, .block-play[aria-pressed="true"] { border-color: var(--lime); background: #39462b; }
+    .block-name { font-size: 10px; font-weight: 700; margin-top: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .block-meta { font: 9px var(--mono); color: #a0aaa1; margin-top: 5px; }
+    .energy-track { position: absolute; left: 9px; right: 9px; bottom: 9px; height: 3px; background: #141817; border-radius: 3px; overflow: hidden; }
+    .energy-fill { height: 100%; border-radius: inherit; background: var(--lime); }
+    .timeline-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 13px; color: #89928c; font-size: 10px; }
+    .duration { font-family: var(--mono); color: #bdc5be; }
+    .work-grid { display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: 14px; }
+    .editor { padding: 18px 19px; min-height: 255px; }
+    .step-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .step-caption { font-size: 10px; color: var(--muted); margin-top: 4px; }
+    .step-tools { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 11px; margin-top: 15px; }
+    .phrase-preview-actions { display: flex; align-items: center; gap: 10px; }
+    .loop-toggle { display: inline-flex; align-items: center; gap: 6px; color: #a4ada6; font-size: 9px; white-space: nowrap; cursor: pointer; }
+    .loop-toggle input { accent-color: var(--lime); margin: 0; }
+    .phrase-picker { width: 112px; }
+    .phrase-picker label, .velocity-title { display: block; color: #929b96; font-size: 8px; letter-spacing: .8px; text-transform: uppercase; margin-bottom: 5px; font-weight: 700; }
+    .phrase-picker select { padding: 7px 23px 7px 8px; font-size: 10px; }
+    .velocity-editor { display: flex; align-items: end; flex-wrap: wrap; gap: 8px; }
+    .velocity-presets { display: flex; gap: 4px; }
+    .velocity-presets .button { padding: 6px 8px; font-size: 9px; }
+    .velocity-presets .button[aria-pressed="true"] { border-color: var(--lime); color: var(--lime); background: #333b2b; }
+    .velocity-range { width: 112px; }
+    .velocity-range .control-value { justify-content: space-between; font: 9px var(--mono); }
+    .velocity-range input[type=range] { margin: 8px 0 5px; }
+    .step-grid { margin-top: 16px; display: grid; grid-template-columns: 71px repeat(64, minmax(14px, 1fr)); gap: 5px 3px; align-items: center; overflow-x: auto; }
+    .step-numbers { display: contents; }
+    .step-num { text-align: center; color: #768078; font: 8px var(--mono); padding-bottom: 3px; }
+    .step-num.beat { color: var(--lime); }
+    .step-num.bar-start { border-left: 2px solid #58634f; }
+    .lane-name { color: #9da69f; font-size: 9px; white-space: nowrap; }
+    .lane-name .midi-note { color: #626d65; font: 8px var(--mono); margin-left: 3px; }
+    .cell { height: 21px; border-radius: 4px; background: #252a29; border: 1px solid #303735; position: relative; cursor: pointer; touch-action: manipulation; transition: background .12s, border-color .12s, transform .12s; }
+    .cell:hover { border-color: var(--lime); transform: translateY(-1px); }
+    .cell:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+    .cell.beat-start { background: #2c322e; }
+    .cell.group-start { border-left: 2px solid var(--orange); }
+    .step-num.group-start { color: var(--orange); }
+    .cell.bar-start { border-left: 2px solid #58634f; }
+    .cell.on { border-color: #839348; background: #52632e; box-shadow: inset 0 -3px 0 #34451d; opacity: calc(.42 + var(--velocity, 88) * .0045); }
+    .cell.on.accent { background: #d3ee76; border-color: #d3ee76; box-shadow: inset 0 -3px 0 #9cb347; }
+    .cell.on.ghost { background: #667044; }
+    .cell.selected { outline: 2px solid #f3f5ec; outline-offset: 1px; z-index: 1; }
+    .step-grid.painting .cell, .step-grid.erasing .cell { cursor: crosshair; }
+    .step-hint { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 13px 0 0 76px; color: #707a74; font-size: 9px; }
+    .legend-dot { display: inline-block; width: 7px; height: 7px; border-radius: 2px; background: var(--lime); margin-right: 5px; }
+    .legend-dot.ghost { background: #667044; }
+    .inspector { padding: 18px; }
+    .inspector-empty { display: grid; min-height: 219px; place-content: center; text-align: center; color: #87918a; font-size: 10px; line-height: 1.7; }
+    .inspector-empty .empty-icon { font-size: 23px; margin-bottom: 10px; color: var(--lime); }
+    .inspector-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 19px; }
+    .inspector-title { font-size: 12px; font-weight: 700; }
+    .inspector-index { font: 9px var(--mono); color: #7a857e; margin-top: 4px; }
+    .field { margin: 13px 0; }
+    .field-head { display: flex; justify-content: space-between; gap: 8px; color: #939c96; font-size: 9px; margin-bottom: 7px; }
+    .field-head output { color: #d9e1d4; font: 10px var(--mono); }
+    .field input[type=number] { width: 100%; }
+    .toggle-line { display: flex; align-items: center; justify-content: space-between; color: #b9c1ba; font-size: 10px; margin-top: 16px; }
+    .toggle-line input { accent-color: var(--lime); }
+    .inspector-rule { height: 1px; background: var(--line); margin: 17px 0; }
+    .inspector-foot { display: flex; gap: 6px; }
+    .inspector-foot .button { flex: 1; text-align: center; }
+    .statusbar { display: flex; justify-content: space-between; margin-top: 13px; padding: 0 3px; color: #707b74; font-size: 9px; }
+    .status-left { display: flex; gap: 12px; align-items: center; }
+    .status-item { display: inline-flex; gap: 5px; align-items: center; }
+    .status-ok { color: var(--lime); font-size: 9px; }
+    .toast { position: fixed; right: 24px; bottom: 22px; background: #303b31; border: 1px solid #59684c; border-radius: 8px; padding: 11px 14px; color: #e7f2d4; font-size: 11px; box-shadow: 0 8px 28px #0007; opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s; z-index: 20; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .menu { position: relative; }
+    .menu-pop { display: none; position: absolute; right: 0; top: 38px; width: 190px; z-index: 10; padding: 5px; border: 1px solid #414a45; border-radius: 9px; background: #222725; box-shadow: 0 12px 35px #0009; }
+    .menu.open .menu-pop { display: block; }
+    .menu-pop button { width: 100%; padding: 9px; border: 0; border-radius: 5px; background: none; text-align: left; font-size: 10px; color: #dce2dc; }
+    .menu-pop button:hover { background: #343c37; }
+    .file-input { display: none; }
+    @media (max-width: 1050px) {
+      .app { grid-template-columns: 180px minmax(0,1fr); }
+      .content { padding: 23px 18px 32px; }
+      .topbar { padding: 0 18px; }
+      .top-grid, .work-grid { grid-template-columns: minmax(0,1fr) 215px; }
+      .controls-panel { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px 11px; padding: 15px; }
+      .persona-layout { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .persona-preset-row { align-items: stretch; flex-wrap: wrap; }
+      .persona-preset-field { flex: 1 1 240px; }
+      .library-save-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .library-search { flex: 1 1 180px; }
+      .step-grid { grid-template-columns: 62px repeat(16, minmax(15px,1fr)); gap: 4px 3px; }
+      .lane-name .midi-note { display: none; }
+    }
+    @media (max-width: 820px) {
+      .app { grid-template-columns: 58px minmax(0,1fr); }
+      .rail { padding: 18px 8px 12px; align-items: center; }
+      .brand { padding: 0; margin-bottom: 28px; }
+      .brand-text, .nav-label, .nav-text, .rail-rule, .session-card, .rail-footer { display: none; }
+      .nav-item { justify-content: center; padding: 12px 5px; }
+      .nav-glyph { font-size: 16px; }
+      .top-grid, .work-grid { grid-template-columns: 1fr; }
+      .signature-card { min-height: 90px; }
+      .inspector { min-height: 0; }
+      .controls-panel { grid-template-columns: repeat(2, 1fr); }
+      .persona-layout { grid-template-columns: 1fr; }
+      .persona-preset-row { flex-direction: column; align-items: stretch; }
+      .library-toolbar { align-items: stretch; flex-direction: column; }
+      .library-search { flex-basis: auto; width: 100%; }
+      .library-save-grid { grid-template-columns: 1fr; }
+      .library-footer { align-items: flex-start; flex-direction: column; }
+      .page-head { align-items: flex-start; flex-direction: column; }
+      .project-title { text-align: left; }
+      .top-status { display: none; }
+      .step-grid { grid-template-columns: 70px repeat(16, minmax(17px,1fr)); overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand">
+        <div class="brand-mark">D</div>
+        <div class="brand-text"><div class="brand-name">Drumforge</div><div class="brand-sub">MIDI Arranger</div></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <button class="nav-item active" type="button"><span class="nav-glyph">▦</span><span class="nav-text">Arranger</span></button>
+      <button class="nav-item" type="button" id="newProject"><span class="nav-glyph">＋</span><span class="nav-text">New project</span></button>
+      <div class="rail-rule"></div>
+      <div class="nav-label">Session</div>
+      <button class="nav-item" type="button" id="loadProjectNav"><span class="nav-glyph">↥</span><span class="nav-text">Open project</span></button>
+      <button class="nav-item" type="button" id="saveProjectNav"><span class="nav-glyph">↧</span><span class="nav-text">Save project</span></button>
+      <div class="session-card">
+        <div class="session-kicker">Current session</div>
+        <div class="session-name" id="railTitle">Midnight Run</div>
+        <div class="session-meta"><span class="session-dot"></span><span id="railBars">64 bars</span> · 4/4</div>
+      </div>
+      <div class="rail-footer">DRUMFORGE STUDIO<br>V2.0.0 · LOCAL SESSION</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <a class="crumb" href="studio/Drumforge-2.0.0.html" title="Save your 4/4 project JSON and open it in Studio to work on a copy"><strong>Studio 2.0.0 ↗</strong> · Mobile &amp; Live Room</a>
+        <div class="top-actions">
+          <div class="top-status" id="saveStatus">All changes saved locally</div>
+          <button class="button ghost" type="button" id="playButton">▶&nbsp; Preview</button>
+          <div class="menu" id="exportMenu">
+            <button class="button primary" type="button" id="exportButton">Export MIDI&nbsp; <span aria-hidden="true">⌄</span></button>
+      <div class="menu-pop">
+              <button type="button" id="importGuide">Import guide MIDI…</button>
+              <button type="button" data-export="song">Download full song MIDI</button>
+              <button type="button" data-export="section">Download selected section</button>
+              <button type="button" data-export="zip">Download MIDI pack (.zip)</button>
+              <button type="button" data-export="json">Save project (.json) · 4/4 opens in Studio</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="content">
+        <section class="page-head">
+          <div>
+            <div class="eyebrow">Composition workspace</div>
+            <h1>Build the whole song.</h1>
+            <div class="subhead">Shape the arrangement, then assign a virtuoso persona to each section.</div>
+          </div>
+          <input id="projectTitle" class="project-title" aria-label="Project name" value="Midnight Run">
+        </section>
+        <section class="top-grid">
+          <div class="panel controls-panel">
+            <div class="control">
+              <label for="formPreset">Song form</label>
+              <div class="select-wrap"><select id="formPreset"></select></div>
+              <div class="control-hint">Structure only; select a groove style separately.</div>
+            </div>
+            <div class="control">
+              <label for="genre">Project groove style</label>
+              <div class="select-wrap"><select id="genre"></select></div>
+            </div>
+            <div class="control">
+              <label for="drummer">Project drummer</label>
+              <div class="select-wrap"><select id="drummer"></select></div>
+            </div>
+            <div class="control">
+              <label for="drumMap">Drum map</label>
+              <div class="select-wrap"><select id="drumMap"></select></div>
+              <div class="control-hint" id="drumMapHint"></div>
+            </div>
+            <div class="control">
+              <label for="tempo">Tempo</label>
+              <div class="control-value"><input id="tempo" type="number" class="text-input" min="40" max="240" value="110" style="width:72px;padding:7px 8px"><small>BPM</small></div>
+            </div>
+            <div class="control">
+              <label for="swing">Swing</label>
+              <div class="control-value"><span id="swingValue">0%</span><small>shuffle</small></div>
+              <input id="swing" type="range" min="0" max="60" value="0">
+              <div class="range-row"><span>STRAIGHT</span><span>SWUNG</span></div>
+            </div>
+            <div class="control">
+              <label for="humanize">Humanize</label>
+              <div class="control-value"><span id="humanizeValue">28%</span><small>variation</small></div>
+              <input id="humanize" type="range" min="0" max="100" value="28">
+              <div class="range-row"><span>TIGHT</span><span>LOOSE</span></div>
+            </div>
+            <div class="control fill-control">
+              <label for="fillIntensity">Fill intensity</label>
+              <div class="control-value"><span id="fillIntensityValue">55%</span><small>turnarounds</small></div>
+              <input id="fillIntensity" type="range" min="0" max="100" value="55">
+              <div class="range-row"><span>SPARSE</span><span>BUSY</span></div>
+              <div class="fill-palette-control">
+                <label for="fillPattern">Fill palette</label>
+                <div class="select-wrap"><select id="fillPattern"></select></div>
+                <div class="control-hint">Choose a tom or snare turnaround.</div>
+              </div>
+            </div>
+          </div>
+          <div class="panel signature-card">
+            <div class="eyebrow">Project default meter</div>
+            <div class="signature-main"><div class="signature" id="meterDisplay">4 / 4</div><div class="signature-badge" id="groupingDisplay">4</div></div>
+            <div class="meter-controls">
+              <div><label for="meter">Time signature</label><div class="select-wrap"><select id="meter"></select></div></div>
+              <div><label for="beatGrouping">Beat grouping</label><div class="select-wrap"><select id="beatGrouping"></select></div></div>
+            </div>
+            <div class="signature-note">960 PPQ · General MIDI channel 10</div>
+          </div>
+        </section>
+        <section class="panel library-panel" aria-labelledby="libraryHeading">
+          <div class="panel-head">
+            <div><div class="panel-title" id="libraryHeading">Preset library</div><div class="panel-caption">Browse song forms, groove styles, and drummer personas; save your own song and artist references.</div></div>
+          </div>
+          <div class="library-toolbar">
+            <div class="library-tabs" role="group" aria-label="Filter preset library">
+              <button class="library-tab" type="button" data-library-filter="all" aria-pressed="true">All</button>
+              <button class="library-tab" type="button" data-library-filter="forms" aria-pressed="false">Song forms</button>
+              <button class="library-tab" type="button" data-library-filter="styles" aria-pressed="false">Styles</button>
+              <button class="library-tab" type="button" data-library-filter="personas" aria-pressed="false">Drummers</button>
+              <button class="library-tab" type="button" data-library-filter="fills" aria-pressed="false">Fills</button>
+              <button class="library-tab" type="button" data-library-filter="artists" aria-pressed="false">Artists</button>
+              <button class="library-tab" type="button" data-library-filter="mine" aria-pressed="false">My library</button>
+            </div>
+            <input id="librarySearch" class="text-input library-search" type="search" placeholder="Search names, artists, styles, tags…" aria-label="Search preset library">
+          </div>
+          <div class="library-grid" id="libraryGrid" aria-live="polite"></div>
+          <div class="library-more-row" id="libraryMoreRow" hidden><button class="button small" id="toggleLibraryMore" type="button">Show all presets</button></div>
+          <details class="library-save">
+            <summary>Save the current arrangement as a song or artist reference</summary>
+            <div class="library-save-grid">
+              <div class="library-save-field"><label for="libraryTitle">Reference title</label><input id="libraryTitle" class="text-input" maxlength="70" placeholder="Song or arrangement name"></div>
+              <div class="library-save-field"><label for="libraryArtist">Artist / project</label><input id="libraryArtist" class="text-input" maxlength="60" placeholder="Optional"></div>
+              <div class="library-save-field"><label for="libraryEra">Era</label><input id="libraryEra" class="text-input" maxlength="32" placeholder="Optional"></div>
+              <div class="library-save-field"><label for="libraryTags">Tags</label><input id="libraryTags" class="text-input" maxlength="120" placeholder="e.g. live, shuffle, sparse"></div>
+              <button class="button primary small" id="saveLibraryPreset" type="button">Save preset</button>
+            </div>
+            <div class="library-save-note">Saved presets stay on this device. They include the arrangement and manual step edits, and can be exported for backup or sharing.</div>
+          </details>
+          <div class="library-footer">
+            <span id="libraryCount">Library ready</span>
+            <div class="library-footer-actions"><button class="button small" id="exportLibrary" type="button">Export my library</button><button class="button small" id="importLibrary" type="button">Import library</button></div>
+          </div>
+        </section>
+        <section class="panel persona-panel" aria-labelledby="personaHeading">
+          <div class="panel-head">
+            <div><div class="panel-title" id="personaHeading">Drummer personas</div><div class="panel-caption">Build a roster of virtuoso players and give each one a distinct musical style and feel.</div></div>
+          </div>
+          <div class="persona-layout">
+            <div class="persona-field"><label for="personaEdit">Persona to edit</label><div class="select-wrap"><select id="personaEdit"></select></div></div>
+            <div class="persona-field"><label for="personaName">Name</label><input id="personaName" class="text-input" type="text" maxlength="36" value="Session Virtuoso"></div>
+            <div class="persona-field"><label for="personaStyle">Musical style</label><div class="select-wrap"><select id="personaStyle"></select></div></div>
+            <div class="persona-field"><label for="personaFeel">Playing feel</label><div class="select-wrap"><select id="personaFeel"></select></div></div>
+            <div class="persona-actions"><button class="button small" id="addPersona" type="button">＋ Add persona</button><button class="button small" id="deletePersona" type="button">Delete</button></div>
+          </div>
+          <div class="persona-preset-row">
+            <div class="persona-preset-field"><label for="personaPreset">Ready-made virtuoso</label><div class="select-wrap"><select id="personaPreset"></select></div></div>
+            <button class="button small" id="usePersonaPreset" type="button">Add &amp; use preset</button>
+            <div class="persona-preset-note" id="personaPresetDescription"></div>
+          </div>
+          <div class="persona-status" id="personaStatus"><strong>Virtuoso</strong> performance features are enabled for every persona.</div>
+        </section>
+        <section class="panel arrangement">
+          <div class="panel-head">
+            <div><div class="panel-title">Song arrangement</div><div class="panel-caption" id="arrangementCaption">10 sections · 64 bars · 2:20 at 110 BPM</div></div>
+            <div class="panel-tools">
+              <button class="button small ghost" type="button" id="regenerate">✦&nbsp; Generate</button>
+              <button class="button small" type="button" id="addSection">＋&nbsp; Add section</button>
+            </div>
+          </div>
+          <div class="guide-strip">
+            <div class="guide-status" id="guideStatus">No MIDI guide loaded</div>
+            <div class="guide-field"><label for="guideTrack">Guide track</label><div class="select-wrap"><select id="guideTrack" disabled><option value="">None</option></select></div></div>
+            <div class="guide-field"><label for="guideMode">Drum response</label><div class="select-wrap"><select id="guideMode" disabled><option value="off">Independent</option><option value="follow">Follow accents</option><option value="answer">Answer the riff</option></select></div></div>
+            <div class="guide-field guide-strength"><label for="guideStrength">Influence</label><div class="control-value"><span id="guideStrengthValue">65%</span></div><input id="guideStrength" type="range" min="0" max="100" value="65" disabled></div>
+            <button class="button small" type="button" id="clearGuide" disabled>Remove guide</button>
+          </div>
+          <div class="timeline-wrap"><div class="timeline"><div class="ruler" id="ruler"></div><div class="blocks" id="blocks"></div></div></div>
+          <div class="timeline-foot"><div><span class="duration" id="durationLabel">64 bars</span> <span>· click a section to edit; use ▶ to preview it</span></div><div id="playPosition">Ready to play</div></div>
+        </section>
+        <section class="work-grid">
+          <div class="panel editor">
+            <div class="step-heading">
+              <div><div class="panel-title">64th-note bar editor</div><div class="step-caption" id="stepCaption">64th-note grid · edit one bar at a time</div></div>
+              <div class="panel-tools"><button class="button small ghost" type="button" id="reroll">↻&nbsp; Reroll groove</button></div>
+            </div>
+            <div class="step-tools">
+              <div class="phrase-preview-actions"><button class="button small" type="button" id="previewPhrase">Preview phrase</button><label class="loop-toggle" for="loopPhrase" title="Repeat the selected four-bar phrase until stopped"><input id="loopPhrase" type="checkbox"> Loop phrase</label></div>
+              <div class="phrase-picker"><label for="gridBar">Bar</label><div class="select-wrap"><select id="gridBar" aria-label="Choose bar to edit"></select></div></div>
+              <div class="velocity-editor">
+                <div><span class="velocity-title">Velocity</span><div class="velocity-presets" role="group" aria-label="Velocity presets">
+                  <button class="button small" type="button" data-velocity-preset="38" aria-pressed="false">Ghost</button>
+                  <button class="button small" type="button" data-velocity-preset="88" aria-pressed="true">Normal</button>
+                  <button class="button small" type="button" data-velocity-preset="118" aria-pressed="false">Accent</button>
+                </div></div>
+                <label class="velocity-range"><span class="velocity-title">Custom 1–127</span><div class="control-value"><span>Velocity</span><output id="stepVelocityValue">88</output></div><input id="stepVelocity" type="range" min="1" max="127" value="88" aria-label="Selected hit velocity"></label>
+                <button class="button small" type="button" id="removeStep" disabled>Remove hit</button>
+              </div>
+            </div>
+            <div class="step-grid" id="stepGrid"></div>
+            <div class="step-hint"><span><i class="legend-dot ghost"></i>Ghost · velocity 38</span><span><i class="legend-dot"></i>Accent · velocity 118</span><span>64th-note subdivisions · click to add/select; drag to paint or erase</span></div>
+          </div>
+          <aside class="panel inspector" id="inspector"></aside>
+        </section>
+        <div class="statusbar">
+      <div class="status-left"><span class="status-item"><span class="status-ok">●</span> MIDI ready</span><span class="status-item" id="styleCount">29 groove styles</span><span class="status-item">Drum map: <span id="drumMapStatus">General MIDI</span></span></div>
+          <div>Files stay on this device</div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <input class="file-input" id="projectFile" type="file" accept=".json,application/json">
+  <input class="file-input" id="guideMidiFile" type="file" accept=".mid,.midi,audio/midi">
+  <input class="file-input" id="libraryFile" type="file" accept=".json,application/json">
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="drumforge-core.js"></script>
+  <script src="drumforge-presets.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const core = window.DrumforgeCore;
+    const styles = core.styles, drummers = core.drummers, drumMaps = core.drumMaps, meterPresets = core.meterPresets, fillPresets = core.fillPresets;
+    const formPresets = (window.DrumforgePresets && window.DrumforgePresets.forms) || [];
+    const types = ["Intro","Verse","Pre-chorus","Chorus","Final chorus","Bridge","Breakdown","Solo","Fill","Outro","Build","Drop","Hook","A section","B section"];
+    const noteNames = [["Kick",36],["Snare",38],["Closed hat",42],["Open hat",46],["Low tom",45],["Mid tom",47],["High tom",50],["Crash",49],["Ride",51],["Cross-stick",37]];
+    const personaPresets = [
+      {key:"session",name:"Session Virtuoso",style:"grunge",feel:"studio",personality:"Polished and adaptable; keeps the backbeat clear and shapes lifts with controlled accents."},
+      {key:"architect",name:"The Architect",style:"progressive-rock",feel:"powerhouse",personality:"Technical and adventurous; uses evolving subdivisions, odd-meter phrasing, and bold peaks."},
+      {key:"pocket",name:"Pocket Virtuoso",style:"classic-rock",feel:"pocket",personality:"Deep in the pocket; favors steady time, confident backbeats, and space between phrases."},
+      {key:"ghost-poet",name:"Ghost Note Poet",style:"funk-rock",feel:"loose",personality:"Touch-driven and syncopated; colors the groove with soft snare notes and elastic accents."},
+      {key:"firebrand",name:"The Firebrand",style:"metal",feel:"powerhouse",personality:"Forceful and relentless; drives hard with assertive kicks and emphatic transitions."},
+      {key:"storyteller",name:"The Storyteller",style:"psychedelic-rock",feel:"loose",personality:"Expressive and spacious; varies the cymbal color and lets phrases breathe before they build."},
+      {key:"minimalist",name:"The Minimalist",style:"post-punk",feel:"pocket",personality:"Focused and economical; holds a firm pulse and makes each accent count."}
+    ];
+    const personaFromPreset = function (preset,id) { return {id:id,name:preset.name,style:preset.style,feel:preset.feel,virtuoso:true,presetKey:preset.key}; };
+    const makeDefaultPersonas = function () { return [
+      personaFromPreset(personaPresets[0],"p-session"),
+      personaFromPreset(personaPresets[1],"p-architect"),
+      personaFromPreset(personaPresets[2],"p-pocket")
+    ]; };
+    const $ = function (id) { return document.getElementById(id); };
+    let editingPersonaId = "p-session", selectedPresetKey = "architect", selectedLibraryFilter = "all", libraryExpanded = false, userLibrary = [];
+    let project = {
+      version:4, title:"Midnight Run", genre:"grunge", formPresetId:"grunge-anthem", fillPattern:"auto", drummer:"studio", personaId:"p-session", personas:makeDefaultPersonas(), drumMap:"gm", meter:{numerator:4,denominator:4,grouping:[4]}, tempo:110, swing:0, humanize:28, fillIntensity:55, stepVelocity:88, guideMidi:null, guideTrack:null, guideMode:"off", guideStrength:65, seed:4817,
+      sections:((formPresets.find(function (preset) { return preset.id === "grunge-anthem"; }) || formPresets[0]).sections).map(function (row, i) { return {id:"s"+i, type:row.type, bars:row.bars, energy:row.energy, fill:i>0 && (i%2===0) || row.fill}; })
+    };
+    let selectedId = project.sections[0].id, gridBarIndex = 0, selectedStep = null, gridStroke = null;
+    let audioContext = null, playBus = null, isPlaying = false, playingSectionId = null, playingPhraseId = null, playingPreviewKey = null, playbackSession = null, playbackRequestId = 0, playTimer = null, toastTimer = null;
+    const esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); };
+    const formPresetById = function (id) { return formPresets.find(function (preset) { return preset.id === id; }) || null; };
+    const selectedPersona = function () { return project.personas.find(function (persona) { return persona.id === editingPersonaId; }) || project.personas[0]; };
+    const projectPersona = function () { return project.personas.find(function (persona) { return persona.id === project.personaId; }) || project.personas[0]; };
+    function renderPersonaPresetControls() {
+      const select=$("personaPreset");
+      select.innerHTML=personaPresets.map(function(preset){const style=core.getStyle(preset.style);return '<option value="'+esc(preset.key)+'">'+esc(preset.name)+' · '+esc(style.name)+'</option>';}).join("");
+      if(!personaPresets.some(function(preset){return preset.key===selectedPresetKey;}))selectedPresetKey=personaPresets[0].key;
+      select.value=selectedPresetKey;
+      const preset=personaPresets.find(function(item){return item.key===selectedPresetKey;});
+      $("personaPresetDescription").textContent=preset?preset.personality:"";
+      const exists=project.personas.some(function(persona){return persona.presetKey===selectedPresetKey;});
+      $("usePersonaPreset").textContent=exists?"Select in project":"Add & use preset";
+      $("usePersonaPreset").disabled=project.personas.length>=32&&!exists;
+    }
+    function renderPersonaControls(updateName) {
+      const active=selectedPersona(), defaultPersona=projectPersona();
+      $("drummer").innerHTML=project.personas.map(function(persona){return '<option value="'+esc(persona.id)+'">'+esc(persona.name||"Unnamed Virtuoso")+'</option>';}).join("");
+      $("drummer").value=defaultPersona?defaultPersona.id:"";
+      $("personaEdit").innerHTML=project.personas.map(function(persona){return '<option value="'+esc(persona.id)+'">'+esc(persona.name||"Unnamed Virtuoso")+'</option>';}).join("");
+      $("personaEdit").value=active?active.id:"";
+      $("personaStyle").innerHTML=styles.map(function(style){return '<option value="'+esc(style.key)+'">'+esc(style.name)+'</option>';}).join("");
+      $("personaFeel").innerHTML=drummers.map(function(feel){return '<option value="'+esc(feel.key)+'" title="'+esc(feel.description)+'">'+esc(feel.name)+'</option>';}).join("");
+      if(active){$("personaStyle").value=active.style;$("personaFeel").value=active.feel;if(updateName!==false)$("personaName").value=active.name;}
+      $("deletePersona").disabled=project.personas.length<=1;
+      $("addPersona").disabled=project.personas.length>=32;
+      const activePreset=active&&personaPresets.find(function(preset){return preset.key===active.presetKey&&preset.style===active.style&&preset.feel===active.feel;});
+      $("personaStatus").innerHTML='<strong>Virtuoso</strong> performance features are enabled for every persona.'+(activePreset?' '+esc(activePreset.personality):'')+(defaultPersona?' Project default: '+esc(defaultPersona.name)+'.':'');
+      renderPersonaPresetControls();
+    }
+    function personaSelectOptions(section) {
+      return '<option value="inherit"'+(!section.personaId?' selected':'')+'>Project default · '+esc((projectPersona()||{}).name||"Virtuoso")+'</option>'+project.personas.map(function(persona){return '<option value="'+esc(persona.id)+'"'+(section.personaId===persona.id?' selected':'')+'>'+esc(persona.name)+' · Virtuoso</option>';}).join("");
+    }
+    function renderLibrary() {
+      const forms=formPresets.map(function(preset){
+        const style=core.getStyle(preset.style);
+        return {id:preset.id,kind:"form",title:preset.name,description:preset.description,meta:"Suggested groove: "+style.name+" · "+preset.tempo+" BPM · "+preset.meter.numerator+"/"+preset.meter.denominator,tags:(preset.tags||[]).slice(0,4)};
+      });
+      const styleCards=styles.map(function(style){
+        return {id:style.key,kind:"style",title:style.name,description:style.description,meta:style.category+" groove",tags:(style.tags||[]).slice(0,4)};
+      });
+      const personaCards=personaPresets.map(function(preset){
+        const style=core.getStyle(preset.style),feel=core.getDrummer(preset.feel);
+        return {id:preset.key,kind:"persona",title:preset.name,description:preset.personality,meta:style.name+" · "+feel.name,tags:[style.category,feel.name.toLowerCase(),"virtuoso"]};
+      });
+      const fillCards=fillPresets.map(function(preset){
+        return {id:preset.key,kind:"fill",title:preset.name,description:preset.description,meta:preset.key==="auto"?"Varies with section and energy":"Tom and snare turnaround",tags:(preset.tags||[]).slice(0,4)};
+      });
+      const saved=userLibrary.map(function(preset){
+        const style=core.getStyle(preset.style);
+        return {id:preset.id,kind:"saved",title:preset.title,description:preset.description||"Saved arrangement reference with editable section energy and step edits.",meta:[preset.artist,preset.era,style.name,preset.tempo+" BPM"].filter(Boolean).join(" · "),artist:preset.artist,tags:(preset.tags||[]).slice(0,4)};
+      });
+      let items=forms.concat(styleCards,personaCards,fillCards,saved);
+      if(selectedLibraryFilter==="forms")items=forms;
+      else if(selectedLibraryFilter==="styles")items=styleCards;
+      else if(selectedLibraryFilter==="personas")items=personaCards;
+      else if(selectedLibraryFilter==="fills")items=fillCards;
+      else if(selectedLibraryFilter==="artists")items=saved.filter(function(item){return Boolean(item.artist);});
+      else if(selectedLibraryFilter==="mine")items=saved;
+      const query=$("librarySearch").value.trim().toLowerCase();
+      if(query)items=items.filter(function(item){return [item.title,item.meta,item.description,item.artist].concat(item.tags||[]).join(" ").toLowerCase().includes(query);});
+      const visibleItems=libraryExpanded?items:items.slice(0,12);
+      $("libraryGrid").innerHTML=items.length?visibleItems.map(function(item){
+        const buttonLabel=item.kind==="form"?"Use song form":(item.kind==="style"?"Use groove style":(item.kind==="persona"?"Use drummer":(item.kind==="fill"?"Use fill":"Load arrangement")));
+        const kindLabel=item.kind==="form"?"Song form":(item.kind==="style"?"Groove style":(item.kind==="persona"?"Drummer persona":(item.kind==="fill"?"Fill preset":(item.artist?"Song / artist reference":"My arrangement"))));
+        return '<article class="library-card"><div class="library-card-kind">'+esc(kindLabel)+'</div><div class="library-card-title">'+esc(item.title)+'</div><div class="library-card-meta">'+esc(item.meta||"")+'</div><div class="library-card-description">'+esc(item.description||"")+'</div><div class="library-tags">'+(item.tags||[]).map(function(tag){return '<span class="library-tag">'+esc(tag)+'</span>';}).join("")+'</div><div class="library-card-actions"><button class="button small ghost" type="button" data-library-preview="'+item.kind+'" data-library-id="'+esc(item.id)+'">Preview</button><button class="button small" type="button" data-library-action="'+item.kind+'" data-library-id="'+esc(item.id)+'">'+buttonLabel+'</button>'+(item.kind==="saved"?'<button class="button small ghost" type="button" data-library-delete="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from library">Remove</button>':'')+'</div></article>';
+      }).join(""):'<div class="library-empty">'+(selectedLibraryFilter==="artists"&&!query?"No artist references yet. Save an arrangement with an artist name to start this collection.":"No presets match this search.")+'</div>';
+      $("libraryCount").textContent=(libraryExpanded?items.length:Math.min(items.length,12))+" of "+items.length+" shown · "+formPresets.length+" song forms · "+styles.length+" groove styles · "+personaPresets.length+" drummers · "+fillPresets.length+" fills · "+userLibrary.length+" saved";
+      $("libraryMoreRow").hidden=items.length<=12;
+      $("toggleLibraryMore").textContent=libraryExpanded?"Show fewer":"Show all "+items.length+" presets";
+      document.querySelectorAll("[data-library-filter]").forEach(function(button){button.setAttribute("aria-pressed",String(button.dataset.libraryFilter===selectedLibraryFilter));});
+      syncPlaybackUi();
+    }
+    function applyProjectStyle(styleKey) {
+      if(!styles.some(function(style){return style.key===styleKey;}))return false;
+      project.genre=styleKey;
+      const persona=projectPersona();
+      if(persona){persona.style=styleKey;delete persona.presetKey;}
+      markPlaybackDirty("style");
+      return true;
+    }
+    function useLibraryItem(kind,id) {
+      if(kind==="form"){
+        const preset=formPresetById(id);if(!preset)return;
+        project.formPresetId=preset.id;$("formPreset").value=preset.id;generateArrangement();
+        showToast(preset.name+" form applied; groove style stays "+core.getStyle(project.genre).name+".");
+      }else if(kind==="style"){
+        if(!applyProjectStyle(id))return;
+        renderAllControls();persistProject();showToast(core.getStyle(id).name+" groove style applied to the project drummer.");
+      }else if(kind==="persona"){
+        selectedPresetKey=id;useSelectedPersonaPreset();
+      }else if(kind==="fill"){
+        if(!fillPresets.some(function(preset){return preset.key===id;}))return;
+        project.fillPattern=id;markPlaybackDirty("fillPattern");renderAllControls();persistProject();showToast(core.getFillPreset(id).name+" fill palette applied.");
+      }else if(kind==="saved"){
+        const preset=userLibrary.find(function(item){return item.id===id;});if(!preset)return;
+        applyProjectStyle(preset.style);
+        project.fillPattern=preset.fillPattern;markPlaybackDirty("fillPattern");
+        project.formPresetId=formPresetById(preset.formPresetId)?preset.formPresetId:(formPresets.find(function(form){return form.style===preset.style;})||formPresets[0]).id;
+        project.tempo=preset.tempo;
+        project.meter={numerator:preset.meter.numerator,denominator:preset.meter.denominator,grouping:preset.meter.grouping.slice()};
+        project.sections=preset.sections.map(function(section,index){return {id:makeId(),type:section.type,bars:section.bars,energy:section.energy,fill:section.fill,seed:null,meter:section.meter?{numerator:section.meter.numerator,denominator:section.meter.denominator,grouping:section.meter.grouping.slice()}:null,personaId:null,steps:Object.assign({},section.steps||{})};});
+        project.seed=Math.floor(Math.random()*2147483000);selectedId=project.sections[0].id;gridBarIndex=0;selectedStep=null;
+        renderAllControls();persistProject();showToast("Loaded "+preset.title+" from your library.");
+      }
+    }
+    function buildLibraryPreview(kind,id,overrides) {
+      overrides=overrides||{};
+      const preview=Object.assign({},project,{personas:[],personaId:null,sections:[]});
+      const sampleSection=function() {
+        const source=overrides.steps?selectedSection():null;
+        return source?Object.assign({},source,{id:"preview-live",bars:Math.min(4,source.bars),steps:Object.assign({},source.steps||{})}):{id:"preview-sample",type:"Verse",bars:4,energy:68,fill:false,seed:4817,steps:{}};
+      };
+      let label="preset",previewAllSections=false;
+      if(kind==="form"){
+        const preset=formPresetById(overrides.form?project.formPresetId:id);if(!preset)return null;label=preset.name;
+        preview.genre=overrides.style?project.genre:preset.style;preview.tempo=overrides.tempo?project.tempo:preset.tempo;
+        const meter=overrides.meter?project.meter:preset.meter;
+        preview.meter=Object.assign({},meter,{grouping:meter.grouping.slice()});preview.drummer=overrides.drummer?project.drummer:"studio";
+        preview.sections=preset.sections.map(function(section,index){return {id:"preview-"+index,type:section.type,bars:section.bars,energy:section.energy,fill:section.fill,meter:section.meter||null,personaId:null,steps:{}};});
+      }else if(kind==="style"){
+        const style=core.getStyle(overrides.style?project.genre:id);if(!styles.some(function(item){return item.key===id;}))return null;label=style.name;
+        preview.genre=style.key;preview.drummer=overrides.drummer?project.drummer:"studio";preview.sections=[sampleSection()];
+      }else if(kind==="persona"){
+        const preset=personaPresets.find(function(item){return item.key===id;});if(!preset)return null;label=preset.name;
+        preview.genre=overrides.style?project.genre:preset.style;preview.drummer=overrides.drummer?project.drummer:preset.feel;preview.sections=[sampleSection()];
+      }else if(kind==="fill"){
+        const fillKey=overrides.fillPattern?project.fillPattern:id,preset=core.getFillPreset(fillKey);if(!fillPresets.some(function(item){return item.key===id;}))return null;label=preset.name;
+        preview.genre=project.genre;preview.drummer=overrides.drummer?project.drummer:"studio";
+        preview.fillPattern=fillKey;preview.fillIntensity=overrides.fillIntensity?project.fillIntensity:100;
+        const fillSection=function(index){return {id:"preview-fill-"+index,type:"Fill",bars:1,energy:92,fill:true,seed:4817,personaId:null,steps:{}};};
+        preview.sections=fillKey==="auto"?[fillSection(0),fillSection(1),fillSection(2)]:[fillSection(0)];
+        previewAllSections=fillKey==="auto";
+      }else if(kind==="saved"){
+        const preset=userLibrary.find(function(item){return item.id===id;});if(!preset)return null;label=preset.title;
+        preview.genre=overrides.style?project.genre:preset.style;preview.tempo=overrides.tempo?project.tempo:preset.tempo;
+        const meter=overrides.meter?project.meter:preset.meter;
+        preview.meter=Object.assign({},meter,{grouping:meter.grouping.slice()});preview.drummer=overrides.drummer?project.drummer:"studio";
+        preview.fillPattern=overrides.fillPattern?project.fillPattern:preset.fillPattern;
+        preview.sections=preset.sections.map(function(section,index){return {id:"preview-"+index,type:section.type,bars:section.bars,energy:section.energy,fill:section.fill,meter:section.meter,personaId:null,steps:Object.assign({},section.steps||{})};});
+      }else return null;
+      preview.sections.forEach(function(section){section.bars=Math.max(1,Math.min(4,section.bars));});
+      const section=preview.sections.find(function(item){return /verse|chorus|drop|hook|a section/i.test(item.type);})||preview.sections[0];
+      if(!section)return null;
+      const events=previewAllSections?core.buildEvents(preview):core.buildEvents(preview,section);
+      const duration=previewAllSections?events.endTick*60/(preview.tempo*960):section.bars*core.getSectionMeter(preview,section).quarterNotes*60/preview.tempo;
+      return {events:events,duration:duration,tempo:preview.tempo,label:label};
+    }
+    function previewLibraryItem(kind,id) {
+      const key=kind+":"+id,initial=buildLibraryPreview(kind,id,{});if(!initial)return;
+      schedulePreview(function(overrides){return buildLibraryPreview(kind,id,overrides);},"Preview · "+initial.label,null,null,true,key);
+    }
+    function removeLibraryPreset(id) {
+      const preset=userLibrary.find(function(item){return item.id===id;});if(!preset)return;
+      if(!window.confirm("Remove \""+preset.title+"\" from your personal library?"))return;
+      const next=userLibrary.filter(function(item){return item.id!==id;});
+      if(!persistUserLibrary(next)){showToast("Could not update the library. Browser storage may be full.");return;}
+      userLibrary=next;renderLibrary();showToast("Removed "+preset.title+" from your library.");
+    }
+    function saveCurrentToLibrary() {
+      const title=$("libraryTitle").value.trim();
+      if(!title){$("libraryTitle").focus();showToast("Add a title for this library preset.");return;}
+      const entry=normalizeLibraryPreset({
+        id:"library-"+makeId(),title:title,artist:$("libraryArtist").value,era:$("libraryEra").value,
+        tags:$("libraryTags").value.split(",").map(function(tag){return tag.trim();}).filter(Boolean),
+        description:"Saved from "+(project.title||"this project")+".",style:project.genre,formPresetId:project.formPresetId,fillPattern:project.fillPattern,tempo:project.tempo,meter:project.meter,
+        sections:project.sections.map(function(section){return {type:section.type,bars:section.bars,energy:section.energy,fill:section.fill,meter:section.meter,steps:section.steps};})
+      });
+      if(!entry)return;
+      const next=[entry].concat(userLibrary).slice(0,200);
+      if(!persistUserLibrary(next)){showToast("Could not save the library. Browser storage may be full.");return;}
+      userLibrary=next;renderLibrary();$("libraryTitle").value="";$("libraryArtist").value="";$("libraryEra").value="";$("libraryTags").value="";$("saveLibraryPreset").closest("details").open=false;
+      showToast("Saved "+entry.title+" to your library.");
+    }
+    function exportUserLibrary() {
+      const payload={schemaVersion:1,presets:userLibrary};
+      downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),"drumforge-library.json");
+      showToast("Exported "+userLibrary.length+" library presets.");
+    }
+    function importUserLibrary(file) {
+      const reader=new FileReader();
+      reader.onload=function(){
+        try{
+          const parsed=JSON.parse(reader.result),source=Array.isArray(parsed)?parsed:(parsed&&Array.isArray(parsed.presets)?parsed.presets:null);
+          if(!source)throw new Error("This file does not contain a preset library.");
+          const additions=source.map(normalizeLibraryPreset).filter(Boolean),merged=userLibrary.slice();
+          additions.forEach(function(entry){if(!merged.some(function(existing){return existing.id===entry.id||(existing.title.toLowerCase()===entry.title.toLowerCase()&&existing.artist.toLowerCase()===entry.artist.toLowerCase());}))merged.push(entry);});
+          const next=merged.slice(0,200);
+          if(!persistUserLibrary(next))throw new Error("Browser storage may be full.");
+          const retainedCount=Math.max(0,next.length-userLibrary.length);userLibrary=next;renderLibrary();showToast("Imported "+retainedCount+" library presets.");
+        }catch(error){showToast(error.message||"Unable to import that library.");}
+      };
+      reader.readAsText(file);
+    }
+    const currentMeter = function () { return core.getMeter(project); };
+    const selectedSection = function () { return project.sections.find(function (s) { return s.id === selectedId; }) || project.sections[0]; };
+    const totalBars = function () { return project.sections.reduce(function (sum, s) { return sum + s.bars; }, 0); };
+    const totalQuarterNotes = function () { return project.sections.reduce(function (sum,s) { return sum+s.bars*core.getSectionMeter(project,s).quarterNotes; },0); };
+    const formatDuration = function () {
+      const secs = Math.round(totalQuarterNotes() * 60 / project.tempo);
+      return Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2,"0");
+    };
+    const showToast = function (message) {
+      const el = $("toast"); el.textContent = message; el.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+    };
+    const updateTitle = function () {
+      project.title = $("projectTitle").value.trim() || "Untitled Session";
+      $("railTitle").textContent = project.title;
+      persistProject();
+    };
+    const persistProject = function () {
+      try {
+        localStorage.setItem("drumforgeProjectV1", JSON.stringify(project));
+        $("saveStatus").textContent = "Saved in this browser";
+      } catch (e) {
+        $("saveStatus").textContent = "Session active";
+      }
+    };
+    const makeId = function () { return "s" + Math.random().toString(36).slice(2,9); };
+    function normalizeLibraryPreset(raw) {
+      if (!raw || typeof raw !== "object" || !Array.isArray(raw.sections) || !raw.sections.length) return null;
+      const style=styles.some(function(item){return item.key===raw.style;})?raw.style:"grunge";
+      const title=String(raw.title||"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,70);
+      if(!title)return null;
+      const sections=raw.sections.slice(0,40).map(function(source){
+        source=source&&typeof source==="object"?source:{};
+        const bars=Math.max(1,Math.min(32,Number(source.bars)||4));
+        const meter=source.meter?core.getMeter(source.meter):null;
+        const steps={};
+        if(source.steps&&typeof source.steps==="object"&&!Array.isArray(source.steps))Object.keys(source.steps).forEach(function(key){
+          const match=key.match(/^(\d{1,2}):(\d{1,3}):(\d{1,3})$/),velocity=source.steps[key];
+          if(match&&Number(match[1])<bars&&noteNames.some(function(row){return row[1]===Number(match[2]);})&&Number.isInteger(velocity)&&velocity>=0&&velocity<=127)steps[key]=velocity;
+        });
+        return {type:types.includes(source.type)?source.type:"Verse",bars:bars,energy:Math.max(0,Math.min(100,Number(source.energy)||0)),fill:Boolean(source.fill),meter:meter?{numerator:meter.numerator,denominator:meter.denominator,grouping:meter.grouping.slice()}:null,steps:steps};
+      });
+      return {
+        id:typeof raw.id==="string"&&/^[A-Za-z0-9_-]{1,60}$/.test(raw.id)?raw.id:"library-"+makeId(),
+        title:title,
+        artist:String(raw.artist||"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,60),
+        era:String(raw.era||"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,32),
+        description:String(raw.description||"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,180),
+        tags:(Array.isArray(raw.tags)?raw.tags:String(raw.tags||"").split(",")).map(function(tag){return String(tag).replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,24);}).filter(Boolean).slice(0,8),
+        style:style,
+        formPresetId:formPresetById(raw.formPresetId)?raw.formPresetId:(formPresets.find(function(preset){return preset.style===style;})||formPresets[0]).id,
+        fillPattern:fillPresets.some(function(preset){return preset.key===raw.fillPattern;})?raw.fillPattern:"auto",
+        tempo:Math.max(40,Math.min(240,Number(raw.tempo)||110)),
+        meter:(function(){const meter=core.getMeter(raw.meter);return {numerator:meter.numerator,denominator:meter.denominator,grouping:meter.grouping.slice()};})(),
+        sections:sections
+      };
+    }
+    function readUserLibrary() {
+      try {
+        const stored=localStorage.getItem("drumforgeLibraryV1");
+        const parsed=stored?JSON.parse(stored):[];
+        const source=Array.isArray(parsed)?parsed:(parsed&&Array.isArray(parsed.presets)?parsed.presets:[]);
+        return source.slice(0,200).map(normalizeLibraryPreset).filter(Boolean);
+      } catch (error) { return []; }
+    }
+    function persistUserLibrary(entries) {
+      try { localStorage.setItem("drumforgeLibraryV1",JSON.stringify(entries)); return true; }
+      catch (error) { return false; }
+    }
+    function renderMeterControls() {
+      const meter=currentMeter(), preset=core.getMeterPreset(meter.key);
+      project.meter={numerator:meter.numerator,denominator:meter.denominator,grouping:meter.grouping.slice()};
+      $("meter").value=meter.key;
+      $("meterDisplay").textContent=meter.numerator+" / "+meter.denominator;
+      $("groupingDisplay").textContent=meter.grouping.join("+");
+      $("beatGrouping").innerHTML=preset.groupings.map(function(group){const value=group.join("+");return '<option value="'+value+'">'+value+'</option>';}).join("");
+      const groupingValue=meter.grouping.join("+");
+      if(!preset.groupings.some(function(group){return group.join("+")===groupingValue;}))$("beatGrouping").innerHTML+='<option value="'+groupingValue+'">'+groupingValue+'</option>';
+      $("beatGrouping").value=groupingValue;
+    }
+    function pruneStepsForMeter() {
+      project.sections.forEach(function(section){
+        if(!section.steps)return;
+        const meter=core.getSectionMeter(project,section);
+        Object.keys(section.steps).forEach(function(key){const parts=key.split(":"),step=Number(parts.length===3?parts[2]:parts[1]),stepCount=parts.length===3?meter.stepsPerBar64:meter.stepsPerBar;if(!Number.isInteger(step)||step>=stepCount)delete section.steps[key];});
+      });
+    }
+    function renderGuideControls() {
+      const guide=project.guideMidi, tracks=guide&&Array.isArray(guide.tracks)?guide.tracks.filter(function(track){return track.noteCount>0;}):[];
+      const trackSelect=$("guideTrack"), modeSelect=$("guideMode"), strength=$("guideStrength"), remove=$("clearGuide");
+      trackSelect.innerHTML=tracks.map(function(track){return '<option value="'+track.index+'">'+esc(track.name)+' · '+track.noteCount+' notes</option>';}).join("");
+      const selected=tracks.find(function(track){return String(track.index)===String(project.guideTrack);})||tracks[0];
+      if(selected)project.guideTrack=selected.index;
+      trackSelect.disabled=!selected; modeSelect.disabled=!selected; strength.disabled=!selected; remove.disabled=!guide;
+      trackSelect.value=selected?String(selected.index):"";
+      modeSelect.value=selected?(project.guideMode||"follow"):"off";
+      strength.value=project.guideStrength==null?65:project.guideStrength;
+      $("guideStrengthValue").textContent=(project.guideStrength==null?65:project.guideStrength)+"%";
+      $("guideStatus").textContent=guide?String(guide.fileName||"Guide MIDI")+" · "+tracks.length+" note tracks · "+(Array.isArray(guide.markers)?guide.markers.length:0)+" markers":"No MIDI guide loaded";
+    }
+    function renderRuler() {
+      const total = totalBars(); let html = "";
+      for (let b=1; b<=total; b+=4) html += "<span>" + String(b).padStart(2,"0") + "</span>";
+      $("ruler").innerHTML = html;
+    }
+    function renderBlocks() {
+      markPlaybackDirty();
+      const total = totalBars();
+      $("blocks").innerHTML = project.sections.map(function (s,i) {
+        const start = project.sections.slice(0,i).reduce(function (n,x) { return n+x.bars; },0)+1;
+        const selected = s.id === selectedId;
+        return '<article class="block'+(selected?' selected':'')+'" style="--bars:'+s.bars+'" data-section="'+esc(s.id)+'" tabindex="0" role="group" aria-label="'+esc(s.type)+', '+s.bars+' bars, energy '+s.energy+' percent">'+
+          '<div class="block-top"><span class="block-index">'+String(start).padStart(2,"0")+'–'+String(start+s.bars-1).padStart(2,"0")+'</span><button class="block-play" type="button" data-play-section="'+esc(s.id)+'" aria-label="Preview '+esc(s.type)+'" aria-pressed="false" title="Preview this section">▶</button></div>'+
+          '<div class="block-name">'+esc(s.type)+'</div><div class="block-meta">'+s.bars+' bars · '+s.energy+'%'+(s.fill?' · fill':'')+'</div>'+
+          '<div class="energy-track"><div class="energy-fill" style="width:'+s.energy+'%"></div></div></article>';
+      }).join("");
+      const meterKeys=Array.from(new Set(project.sections.map(function(s){return core.getSectionMeter(project,s).key;})));
+      const meterLabel=meterKeys.length>1?"mixed meter":(meterKeys[0]||currentMeter().key);
+      $("arrangementCaption").textContent = project.sections.length+" sections · "+total+" bars · "+meterLabel+" · "+formatDuration()+" at "+project.tempo+" BPM";
+      $("durationLabel").textContent = total+" bars";
+      $("railBars").textContent = total+" bars";
+      persistProject();
+      renderRuler();
+      syncPlaybackUi();
+    }
+    function syncPlaybackUi() {
+      const top=$("playButton");
+      if(top)top.innerHTML=isPlaying?"■&nbsp; Stop preview":"▶&nbsp; Preview";
+      const currentSection=selectedSection(),currentPhraseId=currentSection?currentSection.id+":"+(Math.floor(gridBarIndex/4)*4):"";
+      const phraseButton=$("previewPhrase"),phraseActive=isPlaying&&playingPhraseId===currentPhraseId;
+      if(phraseButton){phraseButton.textContent=phraseActive?"Stop phrase":"Preview phrase";phraseButton.title=phraseActive&&$("loopPhrase").checked?"Stop the looping phrase preview":"Preview the selected four-bar phrase";phraseButton.setAttribute("aria-pressed",String(phraseActive));}
+      const loopToggle=$("loopPhrase");if(loopToggle)loopToggle.disabled=phraseActive;
+      document.querySelectorAll("[data-library-preview]").forEach(function(button){
+        const active=isPlaying&&Boolean(playingPreviewKey)&&playingPreviewKey===button.dataset.libraryPreview+":"+button.dataset.libraryId;
+        button.textContent=active?"Stop preview":"Preview";button.setAttribute("aria-pressed",String(active));
+      });
+      const blocks=$("blocks");
+      if(!blocks)return;
+      blocks.querySelectorAll("[data-play-section]").forEach(function(button) {
+        const active=isPlaying&&button.dataset.playSection===playingSectionId;
+        const section=project.sections.find(function(s){return s.id===button.dataset.playSection;});
+        button.textContent=active?"■":"▶";
+        button.setAttribute("aria-pressed",String(active));
+        button.setAttribute("aria-label",(active?"Stop preview of ":"Preview ")+(section?section.type:"section"));
+        button.title=active?"Stop this section preview":"Preview this section";
+      });
+    }
+    function renderSteps() {
+      markPlaybackDirty("steps");
+      const section = selectedSection(); if (!section) return;
+      const meter=core.getSectionMeter(project,section), stepCount=meter.stepsPerBar64;
+      gridBarIndex=Math.max(0,Math.min(section.bars-1,gridBarIndex));
+      const firstBar=gridBarIndex, visibleBars=1;
+      const barSelect=$("gridBar");
+      barSelect.innerHTML=Array.from({length:section.bars},function(_,index){return '<option value="'+index+'">Bar '+(index+1)+'</option>';}).join("");
+      barSelect.value=String(gridBarIndex);
+      if(selectedStep&&selectedStep.sectionId!==section.id)selectedStep=null;
+      if(selectedStep&&(selectedStep.bar<firstBar||selectedStep.bar>=firstBar+visibleBars))selectedStep=null;
+      const bars=core.generateSectionBars(project,section,firstBar,visibleBars).map(function(barEntry){
+        const bar=barEntry.bar,events=barEntry.events;
+        const cells={};
+        events.forEach(function(event){const gridStep=Math.round(event.step*4),key=event.note+":"+gridStep;if(!cells[key]||event.velocity>cells[key].velocity)cells[key]=event;});
+        return {bar:bar,cells:cells};
+      });
+      if(selectedStep&&!bars.some(function(bar){return bar.bar===selectedStep.bar&&bar.cells[selectedStep.note+":"+selectedStep.step];}))selectedStep=null;
+      const stepsPerUnit=meter.stepsPerUnit*4,groupStarts=meter.groupStarts.map(function(step){return step*4;});
+      $("stepGrid").style.gridTemplateColumns="71px repeat("+stepCount+", minmax(14px, 1fr))";
+      let html = '<div class="step-num" aria-hidden="true"></div>';
+      bars.forEach(function(bar){for(let step=0;step<stepCount;step++)html+='<div class="step-num'+(step%stepsPerUnit===0?' beat':'')+(groupStarts.indexOf(step)>=0?' group-start':'')+(step===0?' bar-start':'')+'">'+String(step+1).padStart(2,"0")+'</div>';});
+      noteNames.forEach(function(row) {
+        html += '<div class="lane-name">'+row[0]+' <span class="midi-note">'+row[1]+'</span></div>';
+        bars.forEach(function(bar){for(let step=0;step<stepCount;step++){
+          const event=bar.cells[row[1]+":"+step]||null, velocity=event?Math.round(event.velocity):0;
+          const selected=selectedStep&&selectedStep.sectionId===section.id&&selectedStep.bar===bar.bar&&selectedStep.note===row[1]&&selectedStep.step===step;
+          const accent=event&&velocity>=110, ghost=event&&(velocity<56||event.kind==="ghost");
+          html += '<div class="cell'+(step%stepsPerUnit===0?' beat-start':'')+(groupStarts.indexOf(step)>=0?' group-start':'')+(step===0?' bar-start':'')+(event?' on':'')+(accent?' accent':'')+(ghost?' ghost':'')+(selected?' selected':'')+'"'+(event?' style="--velocity:'+velocity+'"':'')+' data-note="'+row[1]+'" data-bar="'+bar.bar+'" data-step="'+step+'" data-hit="'+Boolean(event)+'" data-velocity="'+velocity+'" role="button" tabindex="0" aria-pressed="'+Boolean(event)+'" aria-label="'+row[0]+', bar '+(bar.bar+1)+', 64th step '+(step+1)+(event?', velocity '+velocity:' empty')+'"></div>';
+        }});
+      });
+      $("stepGrid").innerHTML = html;
+      $("stepGrid").querySelectorAll("[data-note][data-bar][data-step]").forEach(function(cell) {
+        cell.addEventListener("keydown",function(e){
+          if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleStepCell(cell);}
+          else if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();removeSelectedStep();}
+        });
+      });
+      $("stepCaption").textContent = section.type+" · "+meter.key+" grouped "+meter.grouping.join("+")+" · bar "+(firstBar+1)+" · "+stepCount+" 64th steps";
+      updateStepVelocityControls();
+      syncPlaybackUi();
+      persistProject();
+    }
+    function toggleStepCell(cell) {
+      const section=selectedSection();
+      if(!section)return;
+      const bar=Number(cell.dataset.bar),note=Number(cell.dataset.note),step=Number(cell.dataset.step),key=bar+":"+note+":"+step;
+      section.steps=section.steps||{};
+      const same=selectedStep&&selectedStep.sectionId===section.id&&selectedStep.bar===bar&&selectedStep.note===note&&selectedStep.step===step;
+      if(cell.dataset.hit==="true"){
+        if(same){section.steps[key]=0;selectedStep=null;}
+        else{selectedStep={sectionId:section.id,bar:bar,note:note,step:step};project.stepVelocity=Number(cell.dataset.velocity)||88;}
+      }else{
+        section.steps[key]=Math.max(1,Math.min(127,Number(project.stepVelocity)||88));
+        selectedStep={sectionId:section.id,bar:bar,note:note,step:step};
+      }
+      renderSteps();
+    }
+    function gridCellAt(point) {
+      const target=document.elementFromPoint(point.clientX,point.clientY);
+      const cell=target&&target.closest?target.closest("#stepGrid [data-note][data-bar][data-step]"):null;
+      return cell&&$("stepGrid").contains(cell)?cell:null;
+    }
+    function applyGridStrokeCell(cell) {
+      if(!gridStroke||!cell)return;
+      const section=selectedSection();
+      if(!section||section.id!==gridStroke.sectionId)return;
+      const bar=Number(cell.dataset.bar),note=Number(cell.dataset.note),step=Number(cell.dataset.step),key=bar+":"+note+":"+step;
+      if(bar!==gridStroke.bar)return;
+      if(gridStroke.visited.has(key))return;
+      gridStroke.visited.add(key);
+      section.steps=section.steps||{};
+      if(gridStroke.mode==="paint"){
+        if(cell.dataset.hit!=="true"){
+          const velocity=Math.max(1,Math.min(127,Number(project.stepVelocity)||88));
+          section.steps[key]=velocity;
+          selectedStep={sectionId:section.id,bar:bar,note:note,step:step};
+          cell.dataset.hit="true";cell.dataset.velocity=String(velocity);cell.setAttribute("aria-pressed","true");
+          cell.style.setProperty("--velocity",String(velocity));cell.classList.add("on");cell.classList.toggle("ghost",velocity<56);cell.classList.toggle("accent",velocity>=110);
+        }
+      }else if(cell.dataset.hit==="true"){
+        section.steps[key]=0;cell.dataset.hit="false";cell.dataset.velocity="0";cell.setAttribute("aria-pressed","false");
+        cell.style.removeProperty("--velocity");cell.classList.remove("on","ghost","accent","selected");
+        if(selectedStep&&selectedStep.sectionId===section.id&&selectedStep.bar===bar&&selectedStep.note===note&&selectedStep.step===step)selectedStep=null;
+      }
+    }
+    function beginGridStroke(event) {
+      if(event.button!==0||event.isPrimary===false)return;
+      const target=event.target,cell=target&&target.closest?target.closest("[data-note][data-bar][data-step]"):null;
+      if(!cell||!$("stepGrid").contains(cell))return;
+      event.preventDefault();
+      gridStroke={pointerId:event.pointerId,sectionId:selectedSection().id,bar:Number(cell.dataset.bar),startCell:cell,startX:event.clientX,startY:event.clientY,
+        lastX:event.clientX,lastY:event.clientY,mode:cell.dataset.hit==="true"?"erase":"paint",started:false,visited:new Set()};
+      try{$("stepGrid").setPointerCapture(event.pointerId);}catch(error){}
+    }
+    function continueGridStroke(event) {
+      if(!gridStroke||event.pointerId!==gridStroke.pointerId)return;
+      if(!gridStroke.started&&Math.hypot(event.clientX-gridStroke.startX,event.clientY-gridStroke.startY)<3)return;
+      if(!gridStroke.started){gridStroke.started=true;$("stepGrid").classList.add(gridStroke.mode==="paint"?"painting":"erasing");applyGridStrokeCell(gridStroke.startCell);}
+      const startX=gridStroke.lastX,startY=gridStroke.lastY,deltaX=event.clientX-startX,deltaY=event.clientY-startY;
+      const sampleCount=Math.max(1,Math.min(240,Math.ceil(Math.hypot(deltaX,deltaY)/5)));
+      for(let sample=1;sample<=sampleCount;sample++)applyGridStrokeCell(gridCellAt({clientX:startX+deltaX*sample/sampleCount,clientY:startY+deltaY*sample/sampleCount}));
+      gridStroke.lastX=event.clientX;gridStroke.lastY=event.clientY;
+    }
+    function finishGridStroke(event,cancelled) {
+      if(!gridStroke||event.pointerId!==gridStroke.pointerId)return;
+      const stroke=gridStroke;
+      if(!stroke.started&&Math.hypot(event.clientX-stroke.startX,event.clientY-stroke.startY)>=3)continueGridStroke(event);
+      if(gridStroke&&stroke.started){if(!cancelled){continueGridStroke(event);applyGridStrokeCell(gridCellAt(event));}gridStroke=null;$("stepGrid").classList.remove("painting","erasing");renderSteps();}
+      else{gridStroke=null;if(!cancelled)toggleStepCell(stroke.startCell);}
+      try{if($("stepGrid").hasPointerCapture(event.pointerId))$("stepGrid").releasePointerCapture(event.pointerId);}catch(error){}
+    }
+    function updateStepVelocityControls() {
+      const value=Math.max(1,Math.min(127,Number(project.stepVelocity)||88));
+      $("stepVelocity").value=value;$("stepVelocityValue").textContent=String(value);
+      document.querySelectorAll("[data-velocity-preset]").forEach(function(button){button.setAttribute("aria-pressed",String(Number(button.dataset.velocityPreset)===value));});
+      $("removeStep").disabled=!selectedStep;
+    }
+    function setStepVelocity(value) {
+      const velocity=Math.max(1,Math.min(127,Number(value)||88));
+      project.stepVelocity=velocity;
+      const section=selectedSection();
+      if(selectedStep&&section&&selectedStep.sectionId===section.id){
+        section.steps=section.steps||{};
+        section.steps[selectedStep.bar+":"+selectedStep.note+":"+selectedStep.step]=velocity;
+      }
+      renderSteps();
+    }
+    function removeSelectedStep() {
+      const section=selectedSection();
+      if(!selectedStep||!section||selectedStep.sectionId!==section.id)return;
+      section.steps=section.steps||{};
+      section.steps[selectedStep.bar+":"+selectedStep.note+":"+selectedStep.step]=0;
+      selectedStep=null;
+      renderSteps();
+    }
+    function renderInspector() {
+      const section=selectedSection(), target=$("inspector");
+      if (!section) { target.innerHTML='<div class="inspector-empty"><div class="empty-icon">＋</div>Add a section to start shaping the song.</div>'; return; }
+      const opt=types.map(function(t){return '<option value="'+esc(t)+'"'+(section.type===t?' selected':'')+'>'+esc(t)+'</option>';}).join("");
+      const personaOpt=personaSelectOptions(section);
+      const activeMeter=core.getSectionMeter(project,section), meterValue=section.meter?activeMeter.key:"inherit";
+      const meterOpt='<option value="inherit"'+(meterValue==="inherit"?' selected':'')+'>Project default · '+currentMeter().key+'</option>'+meterPresets.map(function(m){return '<option value="'+m.key+'"'+(meterValue===m.key?' selected':'')+'>'+m.key+'</option>';}).join("");
+      const groupingValue=activeMeter.grouping.join("+");
+      let groupingOpt=core.getMeterPreset(activeMeter.key).groupings.map(function(group){const value=group.join("+");return '<option value="'+value+'"'+(groupingValue===value?' selected':'')+'>'+value+'</option>';}).join("");
+      if(!core.getMeterPreset(activeMeter.key).groupings.some(function(group){return group.join("+")===groupingValue;}))groupingOpt+='<option value="'+groupingValue+'" selected>'+groupingValue+'</option>';
+      target.innerHTML='<div class="inspector-head"><div><div class="eyebrow">Section inspector</div><div class="inspector-title" style="margin-top:7px">'+esc(section.type)+'</div><div class="inspector-index">SECTION '+String(project.sections.indexOf(section)+1).padStart(2,"0")+'</div></div><button class="button icon small" type="button" id="deleteSection" aria-label="Delete section">×</button></div>'+
+        '<div class="field"><div class="field-head"><label for="sectionType">Section type</label></div><div class="select-wrap"><select id="sectionType">'+opt+'</select></div></div>'+
+        '<div class="field"><div class="field-head"><label for="sectionPersona">Drummer persona</label></div><div class="select-wrap"><select id="sectionPersona">'+personaOpt+'</select></div></div>'+
+        '<div class="field"><div class="field-head"><label for="sectionMeter">Section meter</label></div><div class="select-wrap"><select id="sectionMeter">'+meterOpt+'</select></div></div>'+
+        '<div class="field"><div class="field-head"><label for="sectionGrouping">Beat grouping</label></div><div class="select-wrap"><select id="sectionGrouping">'+groupingOpt+'</select></div></div>'+
+        '<div class="field"><div class="field-head"><label for="sectionBars">Length</label><output>'+section.bars+' bars</output></div><input id="sectionBars" class="text-input" type="number" min="1" max="32" value="'+section.bars+'"></div>'+
+        '<div class="field"><div class="field-head"><label for="sectionEnergy">Energy</label><output>'+section.energy+'%</output></div><input id="sectionEnergy" type="range" min="0" max="100" value="'+section.energy+'"></div>'+
+        '<div class="toggle-line"><label for="sectionFill">Transition fill at end</label><input id="sectionFill" type="checkbox"'+(section.fill?' checked':'')+'></div>'+
+        '<div class="inspector-rule"></div><div class="inspector-foot"><button class="button small" type="button" data-move="up">↑&nbsp; Move</button><button class="button small" type="button" data-move="down">↓&nbsp; Move</button></div>';
+      $("sectionType").addEventListener("change",function(){section.type=this.value;render();});
+      $("sectionPersona").addEventListener("change",function(){section.personaId=this.value==="inherit"?null:this.value;renderBlocks();renderSteps();renderInspector();persistProject();const persona=core.getPersona(project,section);showToast((persona?persona.name:"Project drummer")+" assigned to "+section.type+".");});
+      $("sectionMeter").addEventListener("change",function(){if(this.value==="inherit")delete section.meter;else{const preset=core.getMeterPreset(this.value);section.meter={numerator:preset.numerator,denominator:preset.denominator,grouping:preset.groupings[0].slice()};}selectedStep=null;pruneStepsForMeter();render();});
+      $("sectionGrouping").addEventListener("change",function(){const meter=core.getSectionMeter(project,section);section.meter={numerator:meter.numerator,denominator:meter.denominator,grouping:this.value.split("+").map(Number)};selectedStep=null;pruneStepsForMeter();render();});
+      $("sectionBars").addEventListener("change",function(){section.bars=Math.max(1,Math.min(32,parseInt(this.value,10)||1));render();});
+      $("sectionEnergy").addEventListener("input",function(){section.energy=Number(this.value);this.previousElementSibling.querySelector("output").textContent=section.energy+"%";renderBlocks();renderSteps();});
+      $("sectionEnergy").addEventListener("change",function(){renderInspector();});
+      $("sectionFill").addEventListener("change",function(){section.fill=this.checked;renderBlocks();renderSteps();});
+      $("deleteSection").addEventListener("click",function(){if(project.sections.length===1){showToast("Keep at least one section in your arrangement.");return;}const i=project.sections.indexOf(section);project.sections.splice(i,1);selectedId=project.sections[Math.max(0,i-1)].id;gridBarIndex=0;selectedStep=null;render();showToast("Section removed.");});
+      target.querySelectorAll("[data-move]").forEach(function(btn){btn.addEventListener("click",function(){const i=project.sections.indexOf(section), j=btn.dataset.move==="up"?i-1:i+1;if(j<0||j>=project.sections.length)return;const swap=project.sections[i];project.sections[i]=project.sections[j];project.sections[j]=swap;render();});});
+    }
+    function render() { renderBlocks(); renderSteps(); renderInspector(); }
+    function generateArrangement() {
+      markPlaybackDirty("form");
+      const preset=formPresetById(project.formPresetId)||formPresets[0];
+      if(!preset)return;
+      project.formPresetId=preset.id;
+      project.seed=Math.floor(Math.random()*2147483000);
+      project.sections=preset.sections.map(function(row,i){return {id:makeId(),type:row.type,bars:row.bars,energy:row.energy,fill:Boolean(row.fill)||(i>0&&(i%2===0||/chorus|outro|drop/i.test(row.type))),personaId:null};});
+      selectedId=project.sections[0].id;gridBarIndex=0;selectedStep=null; render();persistProject(); showToast(preset.name+" arrangement generated with "+core.getStyle(project.genre).name+" grooves.");
+    }
+    function moveSelection(id) { selectedId=id;gridBarIndex=0;selectedStep=null;render(); }
+    function renderAllControls() {
+      if(!formPresetById(project.formPresetId))project.formPresetId=(formPresets.find(function(preset){return preset.style===project.genre;})||formPresets[0]).id;
+      $("formPreset").value=project.formPresetId;
+      $("genre").value=project.genre; $("fillPattern").value=project.fillPattern||"auto"; renderPersonaControls(); $("drumMap").value=project.drumMap||"gm";
+      $("drumMapHint").textContent=core.getDrumMap(project.drumMap).description;
+      $("drumMapStatus").textContent=core.getDrumMap(project.drumMap).name;
+      $("tempo").value=project.tempo; $("swing").value=project.swing; $("humanize").value=project.humanize; $("fillIntensity").value=project.fillIntensity==null?55:project.fillIntensity;
+      $("swingValue").textContent=project.swing+"%"; $("humanizeValue").textContent=project.humanize+"%"; $("fillIntensityValue").textContent=(project.fillIntensity==null?55:project.fillIntensity)+"%";
+      renderMeterControls();
+      renderGuideControls();
+      $("projectTitle").value=project.title; updateTitle(); render();renderLibrary();
+    }
+    function eventsForSong(onlySection) { return core.buildEvents(project,onlySection); }
+    function midiBytes(onlySection) {
+      return core.encodeMidi(eventsForSong(onlySection),project.tempo);
+    }
+    function safeName(s){return String(s||"session").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"session";}
+    function downloadBlob(blob,filename){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);}
+    function exportMidi(section) {
+      const bytes=midiBytes(section); const name=safeName(project.title);
+      const label=section?"-"+safeName(section.type):"";
+      downloadBlob(new Blob([bytes],{type:"audio/midi"}),name+label+".mid");
+      showToast(section?"Section MIDI downloaded.":"Full song MIDI downloaded.");
+    }
+    const crcTable=(function(){const table=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);table[n]=c>>>0;}return table;})();
+    function crc32(bytes){let c=0xffffffff;for(let i=0;i<bytes.length;i++)c=crcTable[(c^bytes[i])&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+    function u16(n){return [n&255,(n>>>8)&255];} function u32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];}
+    function zipStore(files) {
+      let local=[],central=[],offset=0;
+      files.forEach(function(file){
+        const name=new TextEncoder().encode(file.name), data=file.data instanceof Uint8Array?file.data:new TextEncoder().encode(file.data), crc=crc32(data);
+        const head=[0x50,0x4b,3,4].concat(u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),Array.from(name));
+        local=local.concat(head,Array.from(data));
+        const chead=[0x50,0x4b,1,2].concat(u16(20),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset),Array.from(name));
+        central=central.concat(chead); offset=local.length;
+      });
+      const end=[0x50,0x4b,5,6].concat(u16(0),u16(0),u16(files.length),u16(files.length),u32(central.length),u32(local.length),u16(0));
+      return new Uint8Array(local.concat(central,end));
+    }
+    function exportZip(){
+      const files=[{name:safeName(project.title)+".mid",data:midiBytes()}];
+      project.sections.forEach(function(s,i){files.push({name:"sections/"+String(i+1).padStart(2,"0")+"-"+safeName(s.type)+".mid",data:midiBytes(s)});});
+      files.push({name:"project.json",data:JSON.stringify(project,null,2)});
+      downloadBlob(new Blob([zipStore(files)],{type:"application/zip"}),safeName(project.title)+"-midi-pack.zip");
+      showToast("MIDI pack downloaded with "+project.sections.length+" section files.");
+    }
+    function saveProject(){downloadBlob(new Blob([JSON.stringify(project,null,2)],{type:"application/json"}),safeName(project.title)+".json");showToast("Editable project saved.");}
+    function useSelectedPersonaPreset() {
+      const preset=personaPresets.find(function(item){return item.key===selectedPresetKey;});
+      if(!preset)return;
+      let persona=project.personas.find(function(item){return item.presetKey===preset.key;});
+      if(!persona){
+        if(project.personas.length>=32){showToast("This project already has 32 drummer personas.");return;}
+        let id=makeId();while(project.personas.some(function(item){return item.id===id;}))id=makeId();
+        persona=personaFromPreset(preset,id);project.personas.push(persona);
+      }
+      editingPersonaId=persona.id;project.personaId=persona.id;project.drummer=persona.feel;project.genre=persona.style;
+      markPlaybackDirty("style");markPlaybackDirty("drummer");
+      renderAllControls();persistProject();
+      showToast(persona.name+" is now the project drummer.");
+    }
+    function normalizePersonas(raw, fallbackStyle, fallbackFeel) {
+      const seen=new Set(), source=Array.isArray(raw)?raw.slice(0,32):[];
+      const personas=source.map(function(persona,index){
+        persona=persona&&typeof persona==="object"?persona:{};
+        let id=typeof persona.id==="string"&&/^[A-Za-z0-9_-]{1,48}$/.test(persona.id)?persona.id:makeId();
+        while(seen.has(id))id=makeId();
+        seen.add(id);
+        const name=String(persona.name||("Virtuoso "+(index+1))).replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,36)||("Virtuoso "+(index+1));
+        const style=styles.some(function(item){return item.key===persona.style;})?persona.style:fallbackStyle;
+        const feel=drummers.some(function(item){return item.key===persona.feel;})?persona.feel:fallbackFeel;
+        const preset=personaPresets.find(function(item){return item.key===persona.presetKey;})||personaPresets.find(function(item){return item.name===name&&item.style===style&&item.feel===feel;});
+        return {id:id,name:name,style:style,feel:feel,virtuoso:true,presetKey:preset?preset.key:null};
+      });
+      return personas.length?personas:[{id:"p-project",name:"Project Virtuoso",style:fallbackStyle,feel:fallbackFeel,virtuoso:true}];
+    }
+    function loadProjectObject(obj, silent) {
+      if(obj && obj.cfg && Array.isArray(obj.sections))throw new Error("Open this project in Studio to preserve its performance data.");
+      if(!obj||!Array.isArray(obj.sections)||!obj.sections.length)throw new Error("This file does not contain a valid arrangement.");
+      const loadedMeter=core.getMeter(obj.meter);
+      const loadedGenre=styles.some(function(style){return style.key===obj.genre;})?obj.genre:"grunge";
+      const loadedFeel=drummers.some(function(feel){return feel.key===obj.drummer;})?obj.drummer:"studio";
+      const loadedForm=formPresetById(obj.formPresetId)||formPresets.find(function(preset){return preset.style===loadedGenre;})||formPresets[0];
+      const personas=normalizePersonas(obj.personas,loadedGenre,loadedFeel);
+      const personaIds=new Set(personas.map(function(persona){return persona.id;}));
+      const defaultPersonaId=personaIds.has(obj.personaId)?obj.personaId:personas[0].id;
+      const validSections=obj.sections.map(function(s){
+        const bars=Math.max(1,Math.min(32,Number(s.bars)||4));
+        const normalizedMeter=s.meter?core.getMeter(s.meter):null,stepCount=(normalizedMeter||loadedMeter).stepsPerBar,steps={};
+        if(s.steps&&typeof s.steps==="object"&&!Array.isArray(s.steps))Object.keys(s.steps).forEach(function(key){
+          const legacy=key.match(/^(\d{1,3}):(0|[1-9]|1\d|2[0-3])$/);
+          const phrase=key.match(/^(\d{1,2}):(\d{1,3}):(0|[1-9]|1\d|2[0-3])$/);
+          if(legacy){const note=Number(legacy[1]),step=Number(legacy[2]);if(step<stepCount&&noteNames.some(function(row){return row[1]===note;})&&typeof s.steps[key]==="boolean")steps[key]=s.steps[key];}
+          else if(phrase){const bar=Number(phrase[1]),note=Number(phrase[2]),storedStep=Number(phrase[3]),step=Number(obj.version)>=2?storedStep:storedStep*4,velocity=s.steps[key];if(bar<bars&&step<stepCount*4&&noteNames.some(function(row){return row[1]===note;})&&Number.isInteger(velocity)&&velocity>=0&&velocity<=127)steps[bar+":"+note+":"+step]=velocity;}
+        });
+        return {id:makeId(),type:types.includes(s.type)?s.type:"Verse",bars:bars,energy:Math.max(0,Math.min(100,Number(s.energy)||0)),fill:Boolean(s.fill),seed:Number(s.seed)||null,meter:normalizedMeter?{numerator:normalizedMeter.numerator,denominator:normalizedMeter.denominator,grouping:normalizedMeter.grouping}:null,personaId:personaIds.has(s.personaId)?s.personaId:null,steps:steps};
+      });
+      const guide=obj.guideMidi&&Array.isArray(obj.guideMidi.tracks)?obj.guideMidi:null;
+      const guideTrack=guide&&guide.tracks.some(function(track){return Number(track.index)===Number(obj.guideTrack);})?Number(obj.guideTrack):(guide&&guide.tracks.find(function(track){return track.noteCount>0;})||{}).index;
+      project={version:4,title:String(obj.title||"Imported Session").slice(0,80),genre:loadedGenre,formPresetId:loadedForm.id,fillPattern:fillPresets.some(function(preset){return preset.key===obj.fillPattern;})?obj.fillPattern:"auto",drummer:loadedFeel,personaId:defaultPersonaId,personas:personas,drumMap:drumMaps.some(function(m){return m.key===obj.drumMap;})?obj.drumMap:"gm",meter:{numerator:loadedMeter.numerator,denominator:loadedMeter.denominator,grouping:loadedMeter.grouping},tempo:Math.max(40,Math.min(240,Number(obj.tempo)||110)),swing:Math.max(0,Math.min(60,Number(obj.swing)||0)),humanize:Math.max(0,Math.min(100,Number(obj.humanize)||0)),fillIntensity:Math.max(0,Math.min(100,obj.fillIntensity==null?55:Number(obj.fillIntensity)||0)),stepVelocity:Math.max(1,Math.min(127,Number(obj.stepVelocity)||88)),guideMidi:guide,guideTrack:guideTrack==null?null:guideTrack,guideMode:["off","follow","answer"].includes(obj.guideMode)?obj.guideMode:"off",guideStrength:Math.max(0,Math.min(100,obj.guideStrength==null?65:Number(obj.guideStrength)||0)),seed:Number(obj.seed)||4817,sections:validSections};
+      const defaultPersona=project.personas.find(function(persona){return persona.id===project.personaId;});
+      project.drummer=defaultPersona?defaultPersona.feel:loadedFeel;
+      project.genre=defaultPersona?defaultPersona.style:loadedGenre;
+      editingPersonaId=project.personaId;
+      selectedId=project.sections[0].id;gridBarIndex=0;selectedStep=null;renderAllControls();if(!silent)showToast("Project opened.");
+    }
+    function importedSectionType(label) {
+      const value=String(label||"").toLowerCase();
+      if(/final.*chorus|last.*chorus/.test(value))return "Final chorus";
+      if(/pre.?chorus/.test(value))return "Pre-chorus";
+      if(/intro/.test(value))return "Intro";
+      if(/chorus|refrain/.test(value))return "Chorus";
+      if(/bridge/.test(value))return "Bridge";
+      if(/breakdown|break/.test(value))return "Breakdown";
+      if(/solo/.test(value))return "Solo";
+      if(/build/.test(value))return "Build";
+      if(/drop/.test(value))return "Drop";
+      if(/hook/.test(value))return "Hook";
+      if(/^a\b/.test(value))return "A section";
+      if(/^b\b/.test(value))return "B section";
+      if(/outro|end/.test(value))return "Outro";
+      if(/fill/.test(value))return "Fill";
+      if(/verse/.test(value))return "Verse";
+      return "Verse";
+    }
+    function sectionsFromGuide(guide) {
+      const meters=guide.meters&&guide.meters.length?guide.meters:[{tick:0,numerator:4,denominator:4}];
+      const markers=guide.markers||[];
+      const endTick=Math.max(guide.endTick||0,...guide.tracks.map(function(track){return track.endTick||0;}));
+      const boundaries=[0,endTick].concat(markers.map(function(event){return event.tick;}),meters.map(function(event){return event.tick;}))
+        .filter(function(tick){return Number.isFinite(tick)&&tick>=0&&tick<=endTick;})
+        .sort(function(a,b){return a-b;})
+        .filter(function(tick,index,array){return index===0||tick!==array[index-1];});
+      if(boundaries.length===1)boundaries.push(endTick||core.getBarTicks(project.meter));
+      const meterAt=function(tick){let current=meters[0];meters.forEach(function(event){if(event.tick<=tick)current=event;});return core.getMeter({numerator:current.numerator,denominator:current.denominator});};
+      const markerAt=function(tick){let current="Verse";markers.forEach(function(event){if(event.tick<=tick)current=event.text;});return importedSectionType(current);};
+      const output=[];
+      for(let boundary=0;boundary<boundaries.length-1;boundary++){
+        const start=boundaries[boundary],end=boundaries[boundary+1];
+        if(end<=start)continue;
+        const meter=meterAt(start),barCount=Math.max(1,Math.round((end-start)/meter.ticksPerBar));
+        let remaining=barCount;
+        while(remaining>0){
+          const bars=Math.min(32,remaining),type=markerAt(start);
+          const energy=/chorus/i.test(type)?82:(/intro|outro/i.test(type)?38:(/bridge|breakdown/i.test(type)?52:58));
+          output.push({id:makeId(),type:type,bars:bars,energy:energy,fill:false,meter:{numerator:meter.numerator,denominator:meter.denominator,grouping:meter.grouping.slice()}});
+          remaining-=bars;
+        }
+      }
+      return output.length?output:[{id:makeId(),type:"Verse",bars:4,energy:58,fill:false,meter:{numerator:4,denominator:4,grouping:[4]}}];
+    }
+    function importGuideFile(file) {
+      const reader=new FileReader();
+      reader.onload=function(){
+        try{
+          const guide=core.parseMidiFile(reader.result);guide.fileName=file.name;
+          const firstTempo=guide.tempos[0]&&guide.tempos[0].bpm||120;
+          const firstMeter=core.getMeter({numerator:guide.meters[0].numerator,denominator:guide.meters[0].denominator});
+          const unsupported=guide.meters.some(function(m){return core.getMeterPreset(m.numerator+"/"+m.denominator).key!==m.numerator+"/"+m.denominator;});
+          project.guideMidi=guide;
+          project.guideTrack=(guide.tracks.find(function(track){return track.noteCount>0;})||{}).index;
+          project.guideMode=project.guideTrack==null?"off":"follow";
+          project.guideStrength=65;
+          project.tempo=Math.max(40,Math.min(240,Math.round(firstTempo)));
+          project.meter={numerator:firstMeter.numerator,denominator:firstMeter.denominator,grouping:firstMeter.grouping.slice()};
+          project.sections=sectionsFromGuide(guide);
+          selectedId=project.sections[0].id;gridBarIndex=0;selectedStep=null;
+          renderAllControls();
+          showToast(unsupported?"Guide imported; unsupported meters were mapped to 4/4.":"Guide MIDI imported with tempo, meter, tracks, and markers.");
+        }catch(error){showToast(error.message||"Unable to read that MIDI file.");}
+      };
+      reader.readAsArrayBuffer(file);
+    }
+    function clearGuide() {
+      project.guideMidi=null;project.guideTrack=null;project.guideMode="off";
+      renderGuideControls();persistProject();showToast("Guide removed; imported arrangement and meters remain.");
+    }
+    function addSection(){
+      const section={id:makeId(),type:"Verse",bars:4,energy:50,fill:false,meter:null,personaId:null};
+      const index=project.sections.indexOf(selectedSection());project.sections.splice(index+1,0,section);selectedId=section.id;gridBarIndex=0;selectedStep=null;render();showToast("Section added.");
+    }
+    function audioFor(note,velocity,time) {
+      const ctx=audioContext, output=ctx.createGain(), amp=Math.max(.02,velocity/127)*.24;
+      let tail=.14;
+      if(note===36)tail=.23;
+      else if(note===37||note===42)tail=.05;
+      else if(note===45)tail=.30;
+      else if(note===47)tail=.24;
+      else if(note===50)tail=.19;
+      else if(note===46)tail=.22;
+      else if(note===49)tail=.68;
+      else if(note===51)tail=.38;
+      output.connect(playBus||ctx.destination);
+      output.gain.setValueAtTime(.0001,time);output.gain.exponentialRampToValueAtTime(amp,time+.004);output.gain.exponentialRampToValueAtTime(.0001,time+tail);
+      const addNoise=function(duration,cutoff,level) {
+        const length=Math.max(1,Math.floor(ctx.sampleRate*duration)),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+        for(let i=0;i<length;i++)data[i]=Math.random()*2-1;
+        const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),layer=ctx.createGain();
+        source.buffer=buffer;filter.type="highpass";filter.frequency.value=cutoff;layer.gain.value=level;
+        source.connect(filter);filter.connect(layer);layer.connect(output);source.start(time);source.stop(time+duration);
+      };
+      const addTone=function(startHz,endHz,duration,level,type) {
+        const osc=ctx.createOscillator(),layer=ctx.createGain();osc.type=type||"sine";osc.frequency.setValueAtTime(startHz,time);
+        if(endHz&&endHz!==startHz)osc.frequency.exponentialRampToValueAtTime(endHz,time+duration);
+        layer.gain.value=level;osc.connect(layer);layer.connect(output);osc.start(time);osc.stop(time+duration);
+      };
+      if(note===36){
+        addTone(145,47,.13,1,"sine");
+      }else if(note===38){
+        addNoise(.15,1100,1);addTone(185,148,.085,.38,"sine");
+      }else if(note===37){
+        addNoise(.045,2600,.72);addTone(1500,900,.035,.16,"sine");
+      }else if(note===45||note===47||note===50){
+        const tom=note===45?{base:96,start:154,cutoff:520}:note===47?{base:142,start:214,cutoff:760}:{base:204,start:302,cutoff:1050};
+        addNoise(tail,tom.cutoff,.24);addTone(tom.start,tom.base,tail,.92,"sine");addTone(tom.start*2.08,tom.base*1.72,tail*.62,.16,"sine");
+      }else if(note===42){
+        addNoise(.045,6800,.86);
+      }else if(note===46){
+        addNoise(.21,4300,.82);
+      }else if(note===49){
+        addNoise(.66,5200,.88);addNoise(.42,7600,.22);
+      }else if(note===51){
+        addNoise(.34,3900,.46);addTone(413,407,.34,.23,"sine");addTone(677,663,.30,.15,"sine");addTone(1083,1061,.25,.10,"sine");
+      }else{
+        addNoise(tail,1200,.9);
+      }
+      return output;
+    }
+    function markPlaybackDirty(field) {
+      if(!playbackSession)return;
+      playbackSession.dirty=true;
+      if(field)playbackSession.liveOverrides[field]=true;
+    }
+    function playbackTickAt(session,time) {
+      return Math.max(0,session.anchorTick+(time-session.anchorTime)*session.tempo*960/60);
+    }
+    function playbackSnapshot(session,overrides) {
+      const snapshot=session.build(overrides||{});
+      if(!snapshot||!snapshot.events)return null;
+      const tempo=Math.max(1,Number(snapshot.tempo)||project.tempo||110);
+      const cycleTicks=Math.max(1,Number(snapshot.events.endTick)||Number(snapshot.duration)*tempo/60*960||1);
+      const events=snapshot.events.filter(function(event){return event.type==="on";}).slice().sort(function(a,b){return a.tick-b.tick;});
+      return {events:events,tempo:tempo,cycleTicks:cycleTicks,duration:cycleTicks*60/(tempo*960),label:snapshot.label};
+    }
+    function cancelFuturePlaybackVoices(session,now) {
+      session.scheduled.forEach(function(voice,key){
+        if(voice.time>now+.025){
+          voice.gain.gain.cancelScheduledValues(now);
+          voice.gain.gain.setValueAtTime(0,now);
+          session.scheduled.delete(key);
+        }else if(voice.time<now-.5)session.scheduled.delete(key);
+      });
+    }
+    function schedulePlaybackAhead() {
+      const session=playbackSession;if(!session||!isPlaying)return;
+      const now=audioContext.currentTime;
+      if(session.dirty){
+        const tick=playbackTickAt(session,now),updated=playbackSnapshot(session,session.liveOverrides);
+        if(!updated){stopPlayback();return;}
+        cancelFuturePlaybackVoices(session,now);
+        session.anchorTick=tick;session.anchorTime=now;session.events=updated.events;session.tempo=updated.tempo;session.cycleTicks=updated.cycleTicks;session.duration=updated.duration;if(updated.label)session.label="Preview · "+updated.label;session.dirty=false;
+      }
+      const tickNow=playbackTickAt(session,now);
+      if(!session.loop&&tickNow>=session.cycleTicks+session.tempo*4){stopPlayback();return;}
+      const horizon=now+.16,horizonTicks=tickNow+(horizon-now)*session.tempo*960/60;
+      const firstCycle=session.loop?Math.floor(tickNow/session.cycleTicks):0;
+      const lastCycle=session.loop?Math.floor(horizonTicks/session.cycleTicks):0;
+      for(let cycle=firstCycle;cycle<=lastCycle;cycle++){
+        const localTick=cycle===firstCycle?tickNow-cycle*session.cycleTicks:0;
+        let low=0,high=session.events.length;
+        while(low<high){const mid=(low+high)>>>1;if(session.events[mid].tick<localTick-.01)low=mid+1;else high=mid;}
+        for(let index=low;index<session.events.length;index++){
+          const event=session.events[index],absoluteTick=cycle*session.cycleTicks+event.tick;
+          if(absoluteTick>horizonTicks)break;
+          if(absoluteTick<tickNow-.01)continue;
+          const eventTime=session.anchorTime+(absoluteTick-session.anchorTick)*60/(session.tempo*960);
+          if(eventTime<now-.015)continue;
+          const key=cycle+":"+index+":"+event.tick+":"+event.note;
+          if(session.scheduled.has(key))continue;
+          const gain=audioFor(event.note,event.velocity,Math.max(eventTime,now+.004));
+          session.scheduled.set(key,{gain:gain,time:eventTime});
+        }
+      }
+      session.scheduled.forEach(function(voice,key){if(voice.time<now-.5)session.scheduled.delete(key);});
+      if(Date.now()-session.lastUiUpdate>200){
+        const cycle=Math.floor(tickNow/session.cycleTicks),position=session.loop?tickNow%session.cycleTicks:Math.min(tickNow,session.cycleTicks),seconds=position*60/(session.tempo*960);
+        $("playPosition").textContent=session.label+(session.loop?" · Loop "+(cycle+1)+" · "+seconds.toFixed(1)+" / "+session.duration.toFixed(1)+" sec":" · "+Math.min(session.duration,tickNow*60/(session.tempo*960)).toFixed(1)+" / "+session.duration.toFixed(1)+" sec");
+        session.lastUiUpdate=Date.now();
+      }
+    }
+    async function schedulePreview(build,label,sectionId,phraseId,loop,previewKey){
+      if(isPlaying){
+        if(previewKey&&playingPreviewKey===previewKey){stopPlayback();return;}
+        if(phraseId&&playingPhraseId===phraseId){stopPlayback();return;}
+        if(sectionId&&!phraseId&&playingSectionId===sectionId){stopPlayback();return;}
+        stopPlayback();
+      }
+      const request=++playbackRequestId,Ctx=window.AudioContext||window.webkitAudioContext;
+      if(!Ctx){showToast("Audio preview is not supported in this browser.");return;}
+      audioContext=audioContext||new Ctx();await audioContext.resume();if(request!==playbackRequestId)return;
+      playBus=audioContext.createGain();playBus.gain.value=1;playBus.connect(audioContext.destination);
+      const session={build:build,liveOverrides:{},dirty:false,events:[],tempo:project.tempo,cycleTicks:1,duration:0,anchorTime:audioContext.currentTime+.12,anchorTick:0,loop:Boolean(loop),label:label,scheduled:new Map(),lastUiUpdate:0};
+      const initial=playbackSnapshot(session,{});if(!initial){playBus.disconnect();playBus=null;return;}
+      session.events=initial.events;session.tempo=initial.tempo;session.cycleTicks=initial.cycleTicks;session.duration=initial.duration;
+      playbackSession=session;playingSectionId=sectionId||null;playingPhraseId=phraseId||null;playingPreviewKey=previewKey||null;isPlaying=true;
+      $("playPosition").textContent=label+(session.loop?" · Loop 1":"");syncPlaybackUi();
+      schedulePlaybackAhead();playTimer=setInterval(schedulePlaybackAhead,25);
+    }
+    async function startPlayback(sectionId){
+      const section=sectionId?project.sections.find(function(s){return s.id===sectionId;}):null;if(sectionId&&!section)return;
+      schedulePreview(function(){
+        const current=sectionId?project.sections.find(function(s){return s.id===sectionId;}):null;if(sectionId&&!current)return null;
+        const events=eventsForSong(current||undefined),duration=(current?current.bars*core.getSectionMeter(project,current).quarterNotes:totalQuarterNotes())*60/project.tempo;
+        return {events:events,duration:duration,tempo:project.tempo};
+      },section?"Playing "+section.type:"Playing full arrangement",section?section.id:null,null,false,null);
+    }
+    function startPhrasePlayback(){
+      const section=selectedSection();if(!section)return;
+      const sectionId=section.id,firstBar=Math.floor(gridBarIndex/4)*4,phraseId=sectionId+":"+firstBar,bars=Math.min(4,section.bars-firstBar),label="Playing bars "+(firstBar+1)+"–"+(firstBar+bars)+" · "+section.type;
+      schedulePreview(function(){
+        const current=project.sections.find(function(item){return item.id===sectionId;});if(!current)return null;
+        const phraseBars=Math.min(4,current.bars-firstBar);if(phraseBars<=0)return null;
+        const events=core.buildPhraseEvents(project,current,firstBar,phraseBars),duration=phraseBars*core.getSectionMeter(project,current).quarterNotes*60/project.tempo;
+        return {events:events,duration:duration,tempo:project.tempo};
+      },label,null,phraseId,$("loopPhrase").checked,null);
+    }
+    function togglePlayback(){if(isPlaying){stopPlayback();return;}startPlayback();}
+    function stopPlayback(){
+      playbackRequestId++;if(!isPlaying&&!playbackSession)return;
+      isPlaying=false;playingSectionId=null;playingPhraseId=null;playingPreviewKey=null;clearInterval(playTimer);
+      if(playBus){const now=audioContext.currentTime;playBus.gain.cancelScheduledValues(now);playBus.gain.setValueAtTime(0,now);playBus.disconnect();}
+      playbackSession=null;playBus=null;$("playPosition").textContent="Preview stopped";syncPlaybackUi();
+    }
+    function init(){
+      $("formPreset").innerHTML=formPresets.map(function(preset){return '<option value="'+esc(preset.id)+'">'+esc(preset.name)+'</option>';}).join("");
+      $("genre").innerHTML=styles.map(function(style){return '<option value="'+esc(style.key)+'">'+esc(style.name)+'</option>';}).join("");
+      $("fillPattern").innerHTML=fillPresets.map(function(preset){return '<option value="'+esc(preset.key)+'">'+esc(preset.name)+'</option>';}).join("");
+      $("styleCount").textContent=styles.length+" groove styles";
+      $("drumMap").innerHTML=drumMaps.map(function(m){return '<option value="'+m.key+'" title="'+esc(m.description)+'">'+esc(m.name)+'</option>';}).join("");
+      $("meter").innerHTML=core.meterPresets.map(function(m){return '<option value="'+m.key+'">'+m.key+'</option>';}).join("");
+      userLibrary=readUserLibrary();
+      try {
+        const stored=localStorage.getItem("drumforgeProjectV1");
+        if(stored)loadProjectObject(JSON.parse(stored),true);
+      } catch (e) {}
+      renderAllControls();
+      document.querySelectorAll("[data-library-filter]").forEach(function(button){button.addEventListener("click",function(){selectedLibraryFilter=button.dataset.libraryFilter;libraryExpanded=false;renderLibrary();});});
+      $("librarySearch").addEventListener("input",function(){libraryExpanded=false;renderLibrary();});
+      $("toggleLibraryMore").addEventListener("click",function(){libraryExpanded=!libraryExpanded;renderLibrary();});
+      $("libraryGrid").addEventListener("click",function(event){const remove=event.target.closest("[data-library-delete]");if(remove){removeLibraryPreset(remove.dataset.libraryDelete);return;}const preview=event.target.closest("[data-library-preview]");if(preview){previewLibraryItem(preview.dataset.libraryPreview,preview.dataset.libraryId);return;}const button=event.target.closest("[data-library-action]");if(button)useLibraryItem(button.dataset.libraryAction,button.dataset.libraryId);});
+      $("saveLibraryPreset").addEventListener("click",saveCurrentToLibrary);
+      $("exportLibrary").addEventListener("click",exportUserLibrary);
+      $("importLibrary").addEventListener("click",function(){$("libraryFile").click();});
+      $("libraryFile").addEventListener("change",function(){const file=this.files&&this.files[0];if(file)importUserLibrary(file);this.value="";});
+      $("stepGrid").addEventListener("pointerdown",beginGridStroke);
+      $("stepGrid").addEventListener("pointermove",continueGridStroke);
+      $("stepGrid").addEventListener("pointerup",function(event){finishGridStroke(event,false);});
+      $("stepGrid").addEventListener("pointercancel",function(event){finishGridStroke(event,true);});
+      $("stepGrid").addEventListener("lostpointercapture",function(event){finishGridStroke(event,true);});
+      $("stepGrid").addEventListener("click",function(event){if(event.detail!==0)return;const cell=event.target.closest("[data-note][data-bar][data-step]");if(cell)toggleStepCell(cell);});
+      $("formPreset").addEventListener("change",function(){project.formPresetId=this.value;markPlaybackDirty("form");generateArrangement();});
+      $("genre").addEventListener("change",function(){applyProjectStyle(this.value);markPlaybackDirty("style");renderAllControls();persistProject();showToast(core.getStyle(project.genre).name+" groove style applied to the project drummer.");});
+      $("fillPattern").addEventListener("change",function(){project.fillPattern=this.value;markPlaybackDirty("fillPattern");renderSteps();persistProject();showToast(core.getFillPreset(project.fillPattern).name+" fill palette applied.");});
+      $("drummer").addEventListener("change",function(){project.personaId=this.value;const persona=projectPersona();project.drummer=persona.feel;project.genre=persona.style;markPlaybackDirty("style");markPlaybackDirty("drummer");renderAllControls();persistProject();showToast(persona.name+" is now the project drummer with "+core.getStyle(persona.style).name+" grooves.");});
+      $("personaEdit").addEventListener("change",function(){editingPersonaId=this.value;renderPersonaControls();renderInspector();persistProject();});
+      $("personaPreset").addEventListener("change",function(){selectedPresetKey=this.value;renderPersonaPresetControls();});
+      $("usePersonaPreset").addEventListener("click",useSelectedPersonaPreset);
+      $("personaName").addEventListener("input",function(){const persona=selectedPersona();if(!persona)return;persona.name=this.value.replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,36)||"New Virtuoso";renderPersonaControls(false);renderBlocks();renderInspector();persistProject();});
+      $("personaStyle").addEventListener("change",function(){const persona=selectedPersona();if(!persona)return;persona.style=this.value;delete persona.presetKey;if(persona.id===project.personaId)project.genre=persona.style;markPlaybackDirty("style");renderAllControls();persistProject();showToast(persona.name+" now plays "+core.getStyle(persona.style).name+".");});
+      $("personaFeel").addEventListener("change",function(){const persona=selectedPersona();if(!persona)return;persona.feel=this.value;delete persona.presetKey;if(persona.id===project.personaId)project.drummer=persona.feel;markPlaybackDirty("drummer");renderPersonaControls();renderSteps();renderInspector();persistProject();showToast(persona.name+" feel updated.");});
+      $("addPersona").addEventListener("click",function(){if(project.personas.length>=32){showToast("A project can have up to 32 drummer personas.");return;}let id="p"+Math.random().toString(36).slice(2,10);while(project.personas.some(function(persona){return persona.id===id;}))id="p"+Math.random().toString(36).slice(2,10);const source=selectedPersona()||{};const persona={id:id,name:"New Virtuoso",style:styles.some(function(style){return style.key===source.style;})?source.style:"progressive-rock",feel:drummers.some(function(feel){return feel.key===source.feel;})?source.feel:"powerhouse",virtuoso:true};project.personas.push(persona);editingPersonaId=id;renderPersonaControls();renderInspector();persistProject();showToast("Virtuoso persona added.");$("personaName").focus();$("personaName").select();});
+      $("deletePersona").addEventListener("click",function(){if(project.personas.length<=1){showToast("Keep at least one drummer persona in the project.");return;}const removed=selectedPersona();if(!removed)return;project.personas=project.personas.filter(function(persona){return persona.id!==removed.id;});project.sections.forEach(function(section){if(section.personaId===removed.id)section.personaId=null;});if(project.personaId===removed.id)project.personaId=project.personas[0].id;editingPersonaId=project.personaId;project.drummer=projectPersona().feel;project.genre=projectPersona().style;renderAllControls();persistProject();showToast(removed.name+" removed from this project.");});
+      $("drumMap").addEventListener("change",function(){project.drumMap=this.value;markPlaybackDirty("drumMap");$("drumMapHint").textContent=core.getDrumMap(project.drumMap).description;$("drumMapStatus").textContent=core.getDrumMap(project.drumMap).name;persistProject();showToast(core.getDrumMap(project.drumMap).name+" map selected.");});
+      $("meter").addEventListener("change",function(){const preset=core.getMeterPreset(this.value);project.meter={numerator:preset.numerator,denominator:preset.denominator,grouping:preset.groupings[0].slice()};markPlaybackDirty("meter");selectedStep=null;pruneStepsForMeter();renderMeterControls();render();showToast("Meter set to "+preset.key+".");});
+      $("beatGrouping").addEventListener("change",function(){project.meter.grouping=this.value.split("+").map(Number);markPlaybackDirty("meter");renderMeterControls();render();showToast("Beat grouping set to "+project.meter.grouping.join("+")+".");});
+      $("gridBar").addEventListener("change",function(){gridBarIndex=Number(this.value)||0;selectedStep=null;renderSteps();});
+      document.querySelectorAll("[data-velocity-preset]").forEach(function(button){button.addEventListener("click",function(){setStepVelocity(Number(button.dataset.velocityPreset));});});
+      $("stepVelocity").addEventListener("input",function(){setStepVelocity(Number(this.value));});
+      $("removeStep").addEventListener("click",removeSelectedStep);
+      $("importGuide").addEventListener("click",function(){$("exportMenu").classList.remove("open");$("guideMidiFile").click();});
+      $("guideMidiFile").addEventListener("change",function(){const file=this.files&&this.files[0];if(file)importGuideFile(file);this.value="";});
+      $("guideTrack").addEventListener("change",function(){project.guideTrack=Number(this.value);renderGuideControls();renderSteps();});
+      $("guideMode").addEventListener("change",function(){project.guideMode=this.value;renderSteps();});
+      $("guideStrength").addEventListener("input",function(){project.guideStrength=Number(this.value);$("guideStrengthValue").textContent=project.guideStrength+"%";renderSteps();});
+      $("clearGuide").addEventListener("click",clearGuide);
+      $("tempo").addEventListener("change",function(){project.tempo=Math.max(40,Math.min(240,parseInt(this.value,10)||110));this.value=project.tempo;markPlaybackDirty("tempo");renderBlocks();});
+      $("swing").addEventListener("input",function(){project.swing=Number(this.value);$("swingValue").textContent=project.swing+"%";markPlaybackDirty("swing");renderSteps();});
+      $("humanize").addEventListener("input",function(){project.humanize=Number(this.value);$("humanizeValue").textContent=project.humanize+"%";markPlaybackDirty("humanize");renderSteps();});
+      $("fillIntensity").addEventListener("input",function(){project.fillIntensity=Number(this.value);$("fillIntensityValue").textContent=project.fillIntensity+"%";markPlaybackDirty("fillIntensity");renderSteps();});
+      $("projectTitle").addEventListener("input",updateTitle);
+      $("blocks").addEventListener("click",function(e){const play=e.target.closest("[data-play-section]");if(play){e.stopPropagation();const id=play.dataset.playSection;moveSelection(id);startPlayback(id);return;}const block=e.target.closest("[data-section]");if(block)moveSelection(block.dataset.section);});
+      $("blocks").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-section]")){e.preventDefault();moveSelection(e.target.dataset.section);}});
+      $("regenerate").addEventListener("click",generateArrangement);$("addSection").addEventListener("click",addSection);$("reroll").addEventListener("click",function(){const section=selectedSection();if(section){section.seed=Math.floor(Math.random()*2147483000);renderSteps();showToast("Selected section groove regenerated.");}});
+      $("previewPhrase").addEventListener("click",startPhrasePlayback);
+      $("playButton").addEventListener("click",togglePlayback);
+      $("exportButton").addEventListener("click",function(e){e.stopPropagation();$("exportMenu").classList.toggle("open");});
+      document.addEventListener("click",function(e){if(!e.target.closest("#exportMenu"))$("exportMenu").classList.remove("open");});
+      $("exportMenu").querySelectorAll("[data-export]").forEach(function(btn){btn.addEventListener("click",function(){
+        const kind=btn.dataset.export;if(kind==="song")exportMidi();else if(kind==="section"){const s=selectedSection();if(s)exportMidi(s);}else if(kind==="zip")exportZip();else saveProject();
+        $("exportMenu").classList.remove("open");
+      });});
+      $("newProject").addEventListener("click",function(){project.title="Untitled Session";project.genre="grunge";project.formPresetId="grunge-anthem";project.fillPattern="auto";project.personas=makeDefaultPersonas();project.personaId=project.personas[0].id;project.drummer="studio";editingPersonaId=project.personaId;selectedPresetKey="architect";project.drumMap="gm";project.meter={numerator:4,denominator:4,grouping:[4]};project.tempo=110;project.swing=0;project.humanize=28;project.fillIntensity=55;project.stepVelocity=88;project.guideMidi=null;project.guideTrack=null;project.guideMode="off";project.guideStrength=65;generateArrangement();renderAllControls();});
+      $("saveProjectNav").addEventListener("click",saveProject);
+      $("loadProjectNav").addEventListener("click",function(){$("projectFile").click();});
+      $("projectFile").addEventListener("change",function(){const file=this.files&&this.files[0];if(!file)return;const reader=new FileReader();reader.onload=function(){try{loadProjectObject(JSON.parse(reader.result));}catch(e){showToast(e.message||"Unable to open that project.");}};reader.readAsText(file);this.value="";});
+    }
+    init();
+  })();
+  </script>
+</body>
+</html>

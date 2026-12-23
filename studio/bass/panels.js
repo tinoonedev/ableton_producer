@@ -1,0 +1,795 @@
+"use strict";
+let pending = null;
+function modal(title, body) {
+  $("modal").classList.remove("compOpen");
+  $("modal").innerHTML =
+    '<div class="sectionHead"><h2>' +
+    esc(title) +
+    "</h2>" +
+    btn("close", "close", "", "Close") +
+    '</div><div class="stack">' +
+    body +
+    '</div><div id="err" role="alert" class="error"></div>';
+  if (!$("modal").open) $("modal").showModal();
+}
+const textField = (id, value) => `<input id="${id}" maxlength="80" value="${esc(value)}">`;
+const primary = (a, text) => btn(a, "", text, "", "primary");
+const check = (id, label, state) =>
+  `<label class="row"><input type="checkbox" id="${id}" ${state ? "checked" : ""}>${esc(label)}</label>`;
+function panel(which, arg) {
+  const s = current(),
+    t = take(),
+    pl = project.players[s.player];
+  switch (which) {
+    case "projectMenu":
+      modal(
+        "Project",
+        field("Song title", textField("title", project.title)) +
+          primary("rename", "Rename") +
+          btn("open", "folder", "Open project JSON") +
+          btn("save", "save", "Download editable project") +
+          btn("blank", "plus", "New blank project") +
+          btn("demo", "wave", "Load Midnight Run demo") +
+          "<p>New projects replace the autosave. Undo restores the previous session.</p>",
+      );
+      break;
+    case "forms":
+      modal(
+        "Start from a song form",
+        "<p>Creates an arrangement with matching chord and player suggestions. Undo returns to your song.</p>" +
+          forms
+            .map(
+              ([title, c, b, m, sections], i) =>
+                `<button data-a="form:${i}" class="railitem">${wave(i)}<span><b>${title}</b><small>${roster[i].style} · ${b} BPM · ${m}</small><small>${sections}</small></span></button>`,
+            )
+            .join(""),
+      );
+      break;
+    case "edit":
+    case "chords":
+    case "add": {
+      const add = which === "add",
+        other = project.sections.filter((a) => a !== s);
+      modal(
+        add ? "Insert after " + s.name : "Edit " + s.name,
+        field("Section name", textField("name", add ? "Verse" : s.name)) +
+          '<div class="three">' +
+          field("Bars", num("bars", s.bars, 1, 64)) +
+          field("Meter", select("meter", meters, s.meter)) +
+          field("Grouping", textField("group", s.group)) +
+          "</div>" +
+          field("Chords · | separates bars", `<textarea id="chords" rows="3">${esc(s.chords)}</textarea>`) +
+          "<p>Repeat a shorter progression across the section. Use Am G for equal spans, Am G@4 for a change on beat 4, and - for a rest.</p>" +
+          field(
+            "Develop a motif from",
+            `<select id="link"><option value="">Independent</option>${other.map((x) => `<option value="${esc(x.id)}" ${!add && s.link === x.id ? "selected" : ""}>${project.sections.indexOf(x) + 1} · ${esc(x.name)}</option>`).join("")}</select>`,
+          ) +
+          (add
+            ? primary("insert", "Add and generate")
+            : primary("applySec", "Apply and generate a take") +
+              btn("metadata", "", "Keep notes and update chart") +
+              '<div class="row wrap">' +
+              btn("moveLeft", "left", "Move") +
+              btn("moveRight", "right", "Move") +
+              btn("duplicate", "plus", "Duplicate") +
+              btn("split", "", "Split at bar " + (range[0] + 1)) +
+              btn("remove", "trash", "Remove", "", "danger") +
+              "</div><p>Moving sections keeps full-song guides on their timeline. Duplicating copies takes. Shortening or changing meter keeps the original in Undo.</p>"),
+      );
+      break;
+    }
+    case "mixer":
+      modal(
+        "Preview mix",
+        Object.keys(mix)
+          .map((k) =>
+            check(
+              "mix" + k,
+              {
+                bass: "Bass",
+                drums: project.guides.drums ? "Imported drums" : "Studio drums",
+                chords: "Chord backing",
+                click: "Metronome",
+                count: "Four-beat count-in",
+                expression: "Bass expression",
+                guitar: "Guitar guide",
+                vocal: "Vocal melody guide",
+              }[k],
+              mix[k],
+            ),
+          )
+          .join("") +
+          "<p>Synthesised monitor. MIDI exports contain only the bass performance.</p>" +
+          primary("mixApply", "Apply mix"),
+      );
+      break;
+    case "reset":
+      break;
+    case "range":
+      modal(
+        "Writing range",
+        "<p>Maschine input keys, with your Prime Bass offset. The current Prime Bass export ceiling is MIDI " +
+          (project.rig.highKey ?? 71) +
+          '.</p><div class="two">' +
+          field(
+            "Lowest",
+            select(
+              "lo",
+              names.concat(names).map((_, i) => keyName(48 + i)),
+              keyName(s.low + project.rig.offset),
+            ),
+          ) +
+          field(
+            "Highest",
+            select(
+              "hi",
+              Array.from({ length: 36 }, (_, i) => keyName(48 + i)),
+              keyName(s.high + project.rig.offset),
+            ),
+          ) +
+          "</div>" +
+          primary("setRange", "Apply range"),
+      );
+      break;
+    case "playerEdit":
+      modal(
+        "Edit player",
+        field("Name", textField("name", pl.name)) +
+          field("Character", textField("bio", pl.bio)) +
+          '<div class="two">' +
+          field("Activity %", num("activity", Math.round(pl.density * 100), 25, 180)) +
+          field("Movement %", num("movement", Math.round(pl.move * 100), 0, 100)) +
+          "</div>" +
+          field("Signature techniques · comma separated", textField("gestures", pl.gestures.join(", "))) +
+          "<p>" +
+          techniques.slice(1).join(" · ") +
+          "</p>" +
+          primary("applyPlayer", "Update player") +
+          btn("clonePlayer", "plus", "Save as another player") +
+          btn("songPlayer", "", "Use this player for all sections"),
+      );
+      break;
+    case "direct": {
+      const label =
+        range[0] === range[1] ? "Bar " + (range[0] + 1) : "Bars " + (range[0] + 1) + "–" + (range[1] + 1);
+      const group = (keys) =>
+        '<div class="two directions">' +
+        keys
+          .map((key) => {
+            const [name, description] = creativeDirections[key];
+            return (
+              '<button data-a="directEdit:' +
+              key +
+              '"><b>' +
+              name +
+              "</b><small>" +
+              description +
+              "</small></button>"
+            );
+          })
+          .join("") +
+        "</div>";
+      modal(
+        "Direct take",
+        '<div class="spread"><b>' +
+          esc(s.name + " · " + t.name) +
+          "</b>" +
+          select("directionRange", [label, "Whole section"], 0) +
+          "</div>" +
+          "<p>Each choice adds a take. Locked notes and bars stay as played.</p>" +
+          '<div class="eyebrow">Feel & space</div>' +
+          group(["groove", "kick", "behind", "space"]) +
+          '<div class="eyebrow">Phrasing</div>' +
+          group(["connect", "surprise", "answer", "build"]) +
+          (project.guides.vocal
+            ? group(["vocals"])
+            : btn("guides", "upload", "Load a vocal guide to shape the bass under vocals")) +
+          '<div class="eyebrow">End of the range</div>' +
+          group(["turn", "endings"]),
+      );
+      break;
+    }
+    case "variation":
+      modal(
+        "Develop this take",
+        "<p>Each edit creates a new take and keeps your locks.</p>" +
+          '<div class="two develop">' +
+          btn("hook", "wave", "Keep hook") +
+          btn("drummer", "mixer", "Follow drummer") +
+          btn("landing", "right", "Choose ending") +
+          btn("learn", "star", "Learn feel") +
+          "</div><h3>Shape the line</h3>" +
+          '<div class="two">' +
+          btn("vary:space", "", "Leave more space") +
+          btn("vary:heavy", "", "Make it heavier") +
+          btn("vary:build", "", "Build into chorus") +
+          (project.guides.vocal
+            ? btn("vary:vocals", "", "Simplify under vocals")
+            : btn("guides", "upload", "Load vocal guide")) +
+          '</div><h3>Rewrite</h3><div class="two">' +
+          [
+            ["similar", "More like this"],
+            ["rhythm", "Keep rhythm, rewrite pitches"],
+            ["notes", "Keep pitches, change rhythm"],
+            ["performance", "New performance"],
+            ["clean", "Remove expressions"],
+            ["ending", "Rewrite last two bars"],
+            ["selected", "Rewrite bars " + (range[0] + 1) + "–" + (range[1] + 1)],
+          ]
+            .map(([a, label]) => btn("vary:" + a, "spark", label))
+            .join("") +
+          "</div>" +
+          field(
+            "Performance preset",
+            select("feel", ["Studio", "Live", "Vintage", "Aggressive", "Atmospheric"], "Studio"),
+          ) +
+          primary("feelApply", "Perform with preset"),
+      );
+      break;
+    case "hook":
+      modal(
+        "Keep hook",
+        '<div class="box"><b>' +
+          esc(s.name) +
+          " · Bars " +
+          (range[0] + 1) +
+          "–" +
+          (range[1] + 1) +
+          "</b><p>Select bars on the ruler to change the source. Keep their rhythm, accents and rests over another chord chart.</p></div>" +
+          field(
+            "Write a new take in",
+            select(
+              "hookSection",
+              project.sections.map((x, i) => i + 1 + " · " + x.name + " · " + x.meter),
+              index,
+            ),
+          ) +
+          field("Development", select("hookMode", hookModes, "Repeat")) +
+          "<p>Answer changes the end of alternate repeats. Octave lifts stay within the playing range. Different meters scale the rhythm to fit.</p>" +
+          primary("useHook", "Apply hook") +
+          (s.hook ? btn("clearHook", "", "Release this section’s hook") : ""),
+      );
+      break;
+    case "drummer":
+      modal(
+        "Follow drummer",
+        "<p>Keep the written notes. Follow the kick and hi-hat timing, then set the bass releases and accents.</p>" +
+          '<div class="box"><b>' +
+          esc(project.guides.drums?.name || "Studio drums") +
+          "</b><p>Shared kicks stay together. The Pocket slider moves the whole performance.</p></div>" +
+          field("Feel", select("drumTouch", touches, s.touch || "Auto")) +
+          "<p>Tight leaves a gap before the snare. Behind delays the replies. Let ring sustains through the backbeat. Auto follows the section.</p>" +
+          (s.feelMap ? "<p>This replaces the learned feel for future takes in this section.</p>" : "") +
+          primary("follow", "Perform with drummer"),
+      );
+      break;
+    case "landing": {
+      const next = project.sections[index + 1];
+      modal(
+        "Choose ending",
+        '<div class="box"><b>' +
+          esc(s.name) +
+          " → " +
+          esc(next?.name || "End of song") +
+          "</b><p>" +
+          (next
+            ? "Hear the last two bars into the first bar of the next section."
+            : "Hear the last two bars of the song.") +
+          "</p></div>" +
+          field(
+            "Replace the end of this take",
+            select("endingType", landings.slice(1), next && !harmony(next)[0].rest ? "Lead in" : "Ring out"),
+          ) +
+          "<p>Lead in and Walk up aim for the next bass entry. Leave space clears the last beat. Stop together plays a short accent. Ring out holds the final bass note.</p>" +
+          primary("applyLanding", "Create ending") +
+          btn("audition", "play", "Listen to transition"),
+      );
+      break;
+    }
+    case "learn": {
+      const entry = arg == null ? null : personal[+arg];
+      modal(
+        "Learn feel",
+        '<div class="box"><b>' +
+          esc(entry?.name || s.name + " · Bars " + (range[0] + 1) + "–" + (range[1] + 1)) +
+          "</b><p>Learn a repeating feel from these notes. Apply it to the current take and future takes in " +
+          esc(s.name) +
+          ".</p></div>" +
+          check("timing", "Timing between kick hits", true) +
+          check("accents", "Velocity accents", true) +
+          check("lengths", "Note lengths", true) +
+          primary(entry ? "learnApply:" + arg : "learnApply", "Apply to new take") +
+          (s.feelMap ? btn("clearFeel", "", "Release learned feel") : ""),
+      );
+      break;
+    }
+    case "takeMenu":
+      modal(
+        "Take options",
+        field("Name", textField("name", t.name)) +
+          primary("nameTake", "Rename take") +
+          btn("cloneTake", "plus", "Duplicate take") +
+          btn("storeTake", "star", "Save to personal library") +
+          btn("takeMidi", "download", "Download MIDI") +
+          field(
+            "Borrow bars " + (range[0] + 1) + "–" + (range[1] + 1) + " from",
+            select(
+              "comp",
+              s.takes.map((a, i) => i + 1 + " · " + a.name),
+              0,
+            ),
+          ) +
+          btn("compTake", "", "Combine into new take") +
+          btn("dropTake", "trash", "Delete take", "", "danger"),
+      );
+      break;
+    case "library":
+      modal(
+        "Personal library",
+        btn("storeTake", "plus", "Save current take") +
+          btn("exportLib", "download", "Download library JSON") +
+          btn("importLib", "upload", "Import library JSON") +
+          personal
+            .map(
+              (t, i) =>
+                `<div class="spread"><b>${esc(t.name)}</b>${btn("forget:" + i, "trash", "", "Remove from library")}</div>`,
+            )
+            .join(""),
+      );
+      break;
+    case "recall":
+      modal(
+        "Use " + personal[arg].name,
+        btn("learn:" + arg, "star", "Learn feel from this take") +
+          btn("adapt:" + arg, "wave", "Adapt rhythm to current chords") +
+          btn("original:" + arg, "plus", "Insert original section with this take"),
+      );
+      break;
+    case "riff":
+      modal(
+        "Riff Lab",
+        '<p>Build eight riff ideas over one root. The new section follows the current one.</p><div class="two">' +
+          field("Root", select("root", names, "D")) +
+          field(
+            "Scale",
+            select(
+              "scale",
+              ["Dorian", "Minor pentatonic", "Natural minor", "Mixolydian", "Blues", "Major"],
+              "Dorian",
+            ),
+          ) +
+          field("Bars", num("bars", 4, 1, 16)) +
+          field("Meter", select("meter", meters, s.meter)) +
+          field("Grouping", textField("group", s.group)) +
+          field(
+            "Player",
+            select(
+              "rplayer",
+              project.players.map((x) => x.name),
+              s.player,
+            ),
+          ) +
+          "</div>" +
+          primary("createRiff", "Create riff section"),
+      );
+      break;
+    case "guides":
+      modal(
+        "MIDI guides",
+        "<p>Choose a Standard MIDI file. Drumforge exports can supply the section markers and meter changes.</p>" +
+          ["drums", "harmony", "guitar", "vocal"]
+            .map(
+              (kind, i) =>
+                `<div class="box spread"><div class="grow"><b>${["Drums", "Chords", "Guitar", "Vocal melody"][i]}</b><p style="overflow-wrap:anywhere">${esc(project.guides[kind]?.name || ["Built-in studio groove", "Editable chord chart", "Optional unison guide", "Simplify under vocals and answer in gaps"][i])}</p></div>${project.guides[kind] ? btn("clearGuide:" + kind, "trash", "", "Remove") : ""}${btn("import:" + kind, "upload", "Load")}</div>`,
+            )
+            .join("") +
+          (Object.keys(project.guides).length ? btn("detect", "wave", "Analyze this section") : "") +
+          "<p>Drum guides affect new takes. For a guitar guide choose Guitar unison as the bass role.</p>",
+      );
+      break;
+    case "export":
+      modal(
+        "Export MIDI",
+        field("Performance profile", select("profile", profiles, project.rig.profile)) +
+          field(
+            "Check MIDI before export",
+            select("checkScope", ["Full song", "Selected take", "All takes"], "Full song"),
+          ) +
+          '<div class="box" id="exportReview" aria-live="polite"></div>' +
+          primary("songMidi", "Download full song MIDI") +
+          btn("takeMidi", "download", "Selected section · active take") +
+          btn("zip", "download", "Song + sections + editable project (.zip)") +
+          btn("allZip", "download", "All takes (.zip)") +
+          btn("starsZip", "star", "Favourites (.zip)") +
+          btn("save", "save", "Save editable project (.json)") +
+          btn("rig", "mixer", "Prime Bass setup & calibration") +
+          "<p>Drag files onto the Prime Bass Melody Sound in Maschine. Use an empty Pattern for a single import.</p>",
+      );
+      exportReview();
+      break;
+    case "gesture": {
+      const n = selectedNote();
+      if (!n) return;
+      modal(
+        "Prime Bass articulation",
+        "<p>" +
+          esc(s.name) +
+          " · Tick " +
+          n.t +
+          " · Sounding MIDI " +
+          n.p +
+          "</p>" +
+          field("Articulation", select("articulation", techniques, n.fx)) +
+          '<div id="gestureHint" class="box"></div>' +
+          field("Attack offset · ticks", num("attackShift", n.shift || 0, -180, 210)) +
+          '<div id="slideControls"><div class="two">' +
+          field("Slide start · %", num("slideAt", n.slideAt ?? 68, 10, 90)) +
+          field("Slide velocity", num("slideSpeed", n.slideSpeed ?? n.v, 1, 127)) +
+          "</div></div>" +
+          primary("saveGesture", "Apply and lock expression"),
+      );
+      gestureHint();
+      break;
+    }
+    case "rig":
+      rigPanel();
+      break;
+    case "all":
+      modal(
+        "Generate a full arrangement",
+        "<p>Choose new takes for all sections using their current settings. Existing takes stay in the project.</p>" +
+          primary("generateAll", "Generate and select") +
+          btn("close", "", "Cancel"),
+      );
+      break;
+  }
+}
+function gestureHint() {
+  const fx = val("articulation"),
+    n = selectedNote(),
+    r = project.rig;
+  const key = n.p + r.offset;
+  const hints = {
+    Open: "36 · Open attack",
+    Muted: "37 · Palm mute",
+    Harmonic: "38 · Input one octave lower when available",
+    Slap: "39 · Tap and release before the attack",
+    Pop: "39 · Hold through the attack",
+    Dead: "46 · Hold for a percussive attack",
+    "Slide in": "47 · Needs a preceding pitched note",
+    "Slide up": "44 · Trigger during the note",
+    "Slide down": "45 · Trigger during the note",
+    Legato: "Overlap a nearby open note and soften this attack for a hammer-on or pull-off",
+    Vibrato: "CC1 and CC112 · Delayed vibrato",
+    Bend: "Pitch wheel · Return to centre",
+    "High fret": "CC114 · Higher fret position",
+  };
+  const input = fx === "Harmonic" && key >= 60 ? key - 12 : key;
+  $("gestureHint").textContent =
+    "Prime Bass input " +
+    input +
+    " (" +
+    keyName(input) +
+    ") · " +
+    hints[fx] +
+    (r.disabled.includes(fx) ? " · Disabled in setup" : "") +
+    (input < 48 || input > (r.highKey ?? 71) ? " · Outside calibrated range" : "");
+  $("slideControls").hidden = !["Slide up", "Slide down"].includes(fx);
+}
+function rigPanel(r = project.rig) {
+  const rigs = savedRigs();
+  modal(
+    "Prime Bass setup",
+    btn("measuredRig", "mixer", "Load measured setup · +24 · Basic") +
+      (rigs.length
+        ? '<div class="row">' +
+          select(
+            "savedRig",
+            rigs.map((x) => x.name),
+            0,
+          ) +
+          btn("loadRig", "folder", "Load setup") +
+          "</div>"
+        : "") +
+      field("Setup name", textField("rigName", r.name || "")) +
+      field("Export profile", select("profile", profiles, r.profile)) +
+      '<p>Use Prime Bass Melody, Melody mode, Mono, Octave Down off. C3 = MIDI 60. Measured +24 on the tested Melody presets. Basic avoids a pitch bend import issue.</p><div class="two">' +
+      field("Input offset · semitones", num("offset", r.offset, 0, 24)) +
+      field("Switch lead · ticks", num("lead", r.lead, 1, 120)) +
+      field("Legato overlap · ticks", num("overlap", r.overlap, 1, 120)) +
+      field("Velocity reduction", num("drop", r.drop, 5, 80)) +
+      "</div>" +
+      "<p>Changing the offset preserves input keys and shifts sounding pitches in this project.</p>" +
+      field("Highest verified input key · MIDI 71–83", num("highKey", r.highKey ?? 71, 71, 83)) +
+      '<details><summary>Expressive automation</summary><div class="two spaced">' +
+      field("Vibrato depth · CC1", num("vibratoDepth", r.vibratoDepth ?? 70, 1, 127)) +
+      field("Vibrato speed · CC112", num("vibratoSpeed", r.vibratoSpeed ?? 64, 0, 127)) +
+      field("Bend amount · above centre", num("bendDepth", r.bendDepth ?? 3100, 1, 8191)) +
+      "</div><p>Check the bend range in the instrument before using bends.</p></details>" +
+      field("Profile status", select("status", ["Unverified", "Working", "Adjusted"], r.status)) +
+      '<details><summary>Enabled techniques</summary><div class="two spaced">' +
+      techniques
+        .slice(1)
+        .map((x, i) => check("tech" + i, x, !r.disabled.includes(x)))
+        .join("") +
+      "</div></details>" +
+      '<div class="two">' +
+      btn("storeRig", "star", "Store locally") +
+      primary("saveRig", "Apply to project") +
+      "</div>" +
+      "<hr><h3>Calibration · 100 BPM</h3><p>Uses Expressive mode and the values above. Inspect events in ticks and MIDI bytes, then audition the files in Maschine.</p>" +
+      select(
+        "cal",
+        calibration(r).map((x) => x.name),
+        0,
+      ) +
+      '<div class="row">' +
+      btn("inspect", "", "Inspect") +
+      btn("example", "download", "MIDI") +
+      btn("calZip", "download", "All 11 (.zip)") +
+      "</div>" +
+      btn("auditionMidi", "download", "Audition all 11 · one 26-bar MIDI file") +
+      '<pre id="events" hidden></pre><a href="PRIME_BASS.md" target="_blank" class="green">Open mapping guide</a>',
+  );
+}
+function importPanel() {
+  const { midi: m, kind } = pending;
+  const tracks = [];
+  for (const a of m.tracks) {
+    const channels = [...new Set(a.notes.map((x) => x.channel))];
+    for (const ch of channels)
+      tracks.push({
+        track: a.index,
+        ch,
+        label:
+          (a.name || "Track " + (a.index + 1)) +
+          " · Ch " +
+          (ch + 1) +
+          " · " +
+          a.notes.filter((n) => n.channel === ch).length +
+          " notes",
+      });
+  }
+  if (!tracks.length) throw Error("No playable tracks in this file.");
+  pending.tracks = tracks;
+  modal(
+    "Import " + kind,
+    field(
+      "Track and channel",
+      select(
+        "track",
+        tracks.map((a) => a.label),
+        Math.max(
+          0,
+          tracks.findIndex((x) => kind === "drums" && x.ch === 9),
+        ),
+      ),
+    ) +
+      "<p>" +
+      m.markers.length +
+      " markers · " +
+      (m.hasTempo ? m.tempos[0].bpm.toFixed(1) + " BPM" : "No tempo") +
+      " · " +
+      m.meters[0].numerator +
+      "/" +
+      m.meters[0].denominator +
+      "</p>" +
+      field(
+        "Guide placement",
+        select(
+          "placement",
+          ["Full song", "Repeat from start", "Once from selected section"],
+          m.markers.length ? "Full song" : "Repeat from start",
+        ),
+      ) +
+      field("Additional offset · ticks", num("delay", 0, -96000, 96000)) +
+      (kind === "drums"
+        ? '<div class="three">' +
+          field("Kick", num("kick", 36, 0, 127)) +
+          field("Snare", num("snare", 38, 0, 127)) +
+          field("Hi-hat", num("hat", 42, 0, 127)) +
+          "</div>"
+        : "") +
+      check("adoptTempo", "Use the imported tempo map", m.hasTempo && kind === "drums") +
+      check("adopt", "Replace the arrangement from the start of this MIDI", false) +
+      (!m.markers.length ? check("infer", "Suggest section breaks from pattern changes", true) : "") +
+      '<p id="timeline" class="box" hidden></p>' +
+      "<p>Replacing the arrangement uses the current chord chart as a starting point. Markers and meter changes take priority. Undo restores the original arrangement.</p>" +
+      primary("loadGuide", "Use guide"),
+  );
+  previewSections();
+}
+
+function intelligencePanel() {
+  const s = current(),
+    g = project.guides;
+  let body =
+    "<p>" +
+    esc(s.name) +
+    " · " +
+    s.bars +
+    " bars · " +
+    s.meter +
+    " · Based on guide placement in this section</p>";
+  const source = ["harmony", "guitar", "vocal"].find((k) => g[k] && guideSlice(project, s, k, true).length);
+  if (source) {
+    const keys = estimateKey(guideSlice(project, s, source, true), lengthOf(s));
+    body += '<div class="box"><div class="eyebrow">Possible key · ' + source + "</div>";
+    if (keys) {
+      const [best, other] = keys;
+      body +=
+        "<h3>" +
+        best.name +
+        "</h3><p>" +
+        best.scale.join("  ·  ") +
+        "</p><p>Also possible · " +
+        other.name +
+        "</p>";
+    } else body += "<p>Too few distinct pitches to suggest a key.</p>";
+    body += "</div>";
+  }
+  if (g.harmony) {
+    const { bars, chart } = harmonicReport(project, s);
+    body += '<div class="eyebrow">Chord confidence</div>';
+    if (bars.every((row) => row.every((e) => e.label === "-")))
+      body += "<p>No harmony notes here. Check the guide placement.</p>";
+    else {
+      body +=
+        '<div class="analysisRows">' +
+        bars
+          .map(
+            (events, i) =>
+              "<div><small>Bar " +
+              (i + 1) +
+              "</small>" +
+              events
+                .map(
+                  (e) =>
+                    "<span><b>" +
+                    e.label +
+                    "</b> · beat " +
+                    e.beat +
+                    ' <small class="' +
+                    (e.confidence === "High" ? "green" : "") +
+                    '">' +
+                    e.confidence +
+                    "</small></span>",
+                )
+                .join("") +
+              "</div>",
+          )
+          .join("") +
+        "</div>" +
+        "<p>Low confidence can mean a single note or an incomplete chord. Check these bars before applying.</p>" +
+        field(
+          "Edit the suggested chart · @ marks the beat",
+          '<textarea id="suggestion" rows="3">' + esc(chart) + "</textarea>",
+        ) +
+        '<div class="two">' +
+        btn("applyHarmony:keep", "", "Apply and keep notes") +
+        primary("applyHarmony:generate", "Apply and generate") +
+        "</div>";
+    }
+  }
+  if (g.drums) {
+    const { fills, pattern, shift, swing, kicks } = grooveReport(project, s);
+    body += '<div class="box"><div class="eyebrow">Drum groove</div>';
+    if (pattern) {
+      const unit = 3840 / Number(s.meter.split("/")[1]);
+      body +=
+        "<p>" +
+        kicks +
+        " kicks · Median offset " +
+        shift +
+        " ticks · " +
+        (swing ? "Swung hats +" + swing + " ticks" : "No clear hat swing") +
+        "</p>" +
+        "<p>Most common kick pattern · beats " +
+        pattern.steps.map((t) => 1 + t / unit).join(", ") +
+        " (" +
+        pattern.count +
+        " of " +
+        s.bars +
+        " bars)</p>";
+    } else body += "<p>No kicks here. Check the kick mapping and placement.</p>";
+    body += fills.length
+      ? '<p>Possible fills · Select a bar to inspect it</p><div class="row wrap">' +
+        fills.map((b) => btn("fillBars:" + (b - 1), "", "Bar " + b)).join("") +
+        "</div>"
+      : "<p>No busy fill endings detected.</p>";
+    body += "</div>";
+  }
+  if (g.guitar) {
+    const riffs = repeatedRiffs(project, s);
+    body += '<div class="eyebrow">Repeated guitar figures</div>';
+    if (g.guitar.loop) body += "<p>Includes repeats from the looped guide.</p>";
+    body += riffs.length
+      ? riffs
+          .map(
+            (r, i) =>
+              '<div class="box spread"><div><b>' +
+              r.width +
+              "-bar riff · " +
+              r.line.length +
+              " attacks</b><p>Starts in bars " +
+              r.starts.map((b) => b + 1).join(", ") +
+              "</p></div>" +
+              btn("riffGuide:" + i, "spark", "Make bass take") +
+              "</div>",
+          )
+          .join("")
+      : "<p>No repeated one or two bar figure here.</p>";
+  }
+  if (!source && !g.drums && !g.guitar && !g.harmony)
+    body += "<p>No notes here. Check the guide placement.</p>";
+  modal("MIDI analysis", body + btn("guides", "left", "MIDI guides"));
+}
+
+let compChoices = [];
+function compPanel() {
+  const s = current(),
+    bar = barTicks(s);
+  modal(
+    "Comp takes",
+    "<p>Pick one source per bar. Preview before saving a new take. Locks from the active take stay in place.</p>" +
+      '<div id="compGrid" style="--bars:' +
+      s.bars +
+      '"><b>Source</b>' +
+      compChoices.map((_, i) => "<b>" + (i + 1) + (s.locks.includes(i) ? " 🔒" : "") + "</b>").join("") +
+      s.takes
+        .map(
+          (t, i) =>
+            '<span title="' +
+            esc(t.name) +
+            '">' +
+            (i + 1) +
+            " · " +
+            esc(t.name) +
+            "</span>" +
+            compChoices
+              .map((_, b) => {
+                const notes = t.notes.filter((n) => Math.floor(n.t / bar) === b);
+                return (
+                  '<button data-a="pickBar:' +
+                  i +
+                  ":" +
+                  b +
+                  '" ' +
+                  (s.locks.includes(b) ? "disabled" : "") +
+                  ' aria-label="' +
+                  esc(t.name) +
+                  " bar " +
+                  (b + 1) +
+                  '"><svg viewBox="0 0 64 32">' +
+                  notes
+                    .map(
+                      (n) =>
+                        '<rect x="' +
+                        ((n.t % bar) / bar) * 64 +
+                        '" y="' +
+                        (28 - ((n.p - s.low) * 24) / (s.high - s.low)) +
+                        '" width="' +
+                        Math.max(2, (64 * n.d) / bar) +
+                        '" height="3" fill="currentColor"/>',
+                    )
+                    .join("") +
+                  "</svg></button>"
+                );
+              })
+              .join(""),
+        )
+        .join("") +
+      '</div><div class="two">' +
+      btn("listenComp", "play", "Preview comp") +
+      primary("commitComp", "Save as new take") +
+      "</div>",
+  );
+  $("modal").classList.add("compOpen");
+  paintComp();
+}
+function paintComp() {
+  for (const el of $("compGrid").querySelectorAll("button")) {
+    const [, i, b] = el.dataset.a.split(":");
+    el.setAttribute("aria-pressed", compChoices[b] === +i);
+  }
+}

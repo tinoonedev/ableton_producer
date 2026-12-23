@@ -1,0 +1,54 @@
+// Run from the project root after installing Playwright and its Chromium binary.
+const {chromium}=require('playwright');
+const {pathToFileURL}=require('node:url');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch();
+ try{
+  const page=await browser.newPage(),errors=[];
+  page.on("dialog", async d=>d.accept());
+  page.on('pageerror',err=>errors.push(err.message));
+  await page.goto(pathToFileURL('Drumforge-2.0.0.html').href);
+  const first=page.locator('[aria-label^="Kick step 1 "]');
+  await first.click();
+  const after=await first.getAttribute('aria-pressed');
+  await page.click('#undo');
+  assert.notEqual(await first.getAttribute('aria-pressed'),after);
+  await page.click('#redo');
+  await page.selectOption('#mapping','abbey');
+  await page.selectOption('#channel','0');
+  await page.click('#randomize');
+  await page.fill('#songTitle','Test groove');
+  await page.click('#archive');
+  await page.reload();
+  assert.equal(await first.getAttribute('aria-pressed'),after);
+  assert.equal(await page.locator('#versions option').count(),1);
+  assert.match(await page.locator('#versions').textContent(),/Test groove/);
+  const [file]=await Promise.all([page.waitForEvent('download'),page.click('#backup')]);
+  assert.equal(await file.failure(),null);
+  await page.setInputFiles("#vRestore","examples/La-Deriva-Patterns.json");
+  await page.click("#vCommit");
+  await page.locator("#vTotal").filter({hasText:"45"}).waitFor();
+  await page.reload();
+  await page.locator("#vTotal").filter({hasText:"45"}).waitFor();
+  await page.click("#songPreset");
+  await page.click("#composeNow");
+  assert.equal(await page.locator("#songTabs button").count(),3);
+  await page.click("#songTabs button:nth-child(2)");
+  await page.click("#songCommit");
+  await page.click("#undo");
+  await page.click("#checkSong");
+  assert.match(await page.locator("#playerState").textContent(),/strokes assigned/);
+  await page.selectOption("#mapping","open");
+  await page.setInputFiles("#midiFile","examples/Ashfall.mid");
+  await page.locator("#labSummary").filter({hasText:"120 hits"}).waitFor();
+  await page.click("#useFeel");
+  await page.click("#commitB");
+  assert.match(await page.locator("#feelStatus").textContent(),/B applied/);
+  await page.click("#undo");
+  await page.click("#insertMidi");
+  assert.match(await page.locator("#labStatus").textContent(),/Inserted 120/);
+  assert.deepEqual(errors,[]);
+  console.log('Browser smoke passed');
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

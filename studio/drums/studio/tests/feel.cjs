@@ -1,0 +1,67 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('Drumforge-2.0.0.html','utf8');
+const env=vm.createContext({TextEncoder,TextDecoder});
+vm.runInContext(html.split('<script>')[1].split('</script>')[0],env);
+const E=env.Engine;
+const file=E.parseSMF(fs.readFileSync('examples/Ashfall.mid'));
+const report=E.analyse(file,{mapping:'open',track:0,ch:1,name:'Ashfall.mid'});
+const profile=E.learnFeel(report);
+const f={profile,timing:90,dynamics:85,hats:false,ghosts:false};
+assert(E.validFeel(f));
+assert.equal(profile.lanes.snare.timing[1],11.25);
+assert.equal(profile.lanes.hats.timing[1],-1.25);
+assert(profile.lanes.hats.beat[1]>profile.lanes.hats.between[1]);
+assert(!profile.lanes.ghost);
+assert.throws(()=>E.learnFeel({...report,rows:report.rows.slice(0,2)}));
+assert.equal(E.learnFeel({...report,rows:report.rows.map(h=>({...h,offsetMs:0}))}).lanes.kick.timing,null);
+assert(!E.validFeel({...f,dynamics:130}));
+assert(!E.validFeel({...f,profile:{name:'bad',lanes:{snare:{timing:[0,1,2],velocity:[130,127,1]}}}}));
+const cfg={maps:{},genre:'grunge',bpm:100,channel:0,mapping:'open',seed:1401,human:15,swing:0,variation:25,fill:35};
+const s=E.makeSection('Verse',8,1);
+s.fill='none';
+E.perform(s,cfg,0);
+const before=JSON.stringify(s);
+const shaped=E.shapeFeel(s,cfg,f);
+assert.equal(JSON.stringify(s),before);
+assert.deepEqual(shaped,E.shapeFeel(s,cfg,f));
+const rhythm=events=>JSON.stringify(events.map(h=>[h.bar,E.atTick(h),h.voice]));
+assert.equal(rhythm(shaped),rhythm(s.events));
+assert.deepEqual(E.shapeFeel(s,cfg,{...f,timing:0,dynamics:0}),s.events);
+assert(shaped.filter(n=>n.voice==='snare').every(n=>n.offset>7));
+assert.deepEqual(E.shapeFeel({...s,frozen:true},cfg,f),s.events);
+assert.deepEqual(E.shapeFeel({...s,locks:['snare','kick','hats']},cfg,{...f,hats:true,ghosts:true}),s.events);
+const a=E.midi([s],cfg),b=E.midi([{...s,events:shaped}],cfg);
+assert.notDeepEqual(a,b);
+const demo={version:3,songId:'drumforge-14-strata',cfg,sections:[s],counter:2,meta:{songTitle:'Strata',kitName:'70s Open · candidate',notes:'Original A. Load Ashfall-feel.json for B.'}};
+fs.mkdirSync('examples/Strata',{recursive:true});
+for(const [name,data] of Object.entries({'A-original.mid':a,'B-Ashfall-feel.mid':b,'Ashfall-feel.json':JSON.stringify(f,null,2),'Strata.json':JSON.stringify(demo,null,2)}))
+ fs.writeFileSync('examples/Strata/'+name,data);
+for(const [name,bytes] of Object.entries({A:a,B:b})){
+ const stats=E.analyse(E.parseSMF(bytes),{mapping:'open'}).stats;
+ console.log(name,stats.map(l=>l.voice+' '+l.medianMs+' ms ('+l.count+')').join(', '));
+}
+const plain={...s,events:s.events.filter(n=>n.voice!=='ghost'),edits:{}};
+const extra={...f,hats:true,ghosts:true};
+const changed=E.shapeFeel(plain,cfg,extra);
+assert(changed.some(n=>n.voice==='ghost'));
+assert(changed.some(n=>n.voice==='open'));
+E.edit(plain,'ghost',0,2640);
+E.edit(plain,'hat',1,3360);
+E.edit(plain,'snare',1,960);
+const protectedTake=E.shapeFeel(plain,cfg,extra);
+assert(!protectedTake.some(n=>n.voice==='ghost'&&n.bar===0));
+assert(!protectedTake.some(n=>n.voice==='open'&&n.bar===1));
+assert.deepEqual(protectedTake.find(n=>n.voice==='snare'&&n.bar===1),plain.events.find(n=>n.voice==='snare'&&n.bar===1));
+assert(!E.shapeFeel(plain,{...cfg,bpm:200},extra).some(n=>n.voice==='ghost'));
+const applied={...s,feel:f};E.perform(applied,cfg,0);assert.deepEqual(applied.events,shaped);
+let n=0;
+for(const genre of Object.keys(E.genres))for(const bpm of [40,82,100,165,240])for(const style of [...Object.values(E.stockFeels),profile]){
+ const c={...cfg,bpm,genre,swing:15};
+ const part=E.makeSection('Verse',4,17);
+ part.feel={...extra,profile:style};
+ E.perform(part,c,0);
+ assert(part.events.every(h=>h.velocity>=1&&h.velocity<=127&&Number.isFinite(h.offset)));
+ const bytes=E.midi([part],c);E.perform(part,c,0);
+ assert.deepEqual(E.midi([part],c),bytes);n++;
+}
+console.log('PASS reference, sparse data, quantisation, optional notes, edits, locks, zero intensity, repeatability and '+n+' profile cases');

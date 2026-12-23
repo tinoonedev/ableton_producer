@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Drumforge Studio 2.0.0</title><meta name="description" content="Generate professional drum MIDI arrangements with human groove and section-by-section dynamics."><style>:root{color-scheme:dark;--bg:#101216;--panel:#1a1d23;--border:#30343d;--muted:#a2aab9;--text:#f2f3f5;--orange:#fca34d;--deep:#262a32}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button,select,input[type=number]{border:1px solid var(--border);border-radius:7px;background:#242831;color:var(--text);padding:9px 12px}button{cursor:pointer;white-space:nowrap;font-weight:600}button:hover{filter:brightness(1.5)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}.primary{background:var(--orange);color:#17120e;border-color:var(--orange);font-weight:750}.quiet{background:#242831}.full{display:block;width:100%;margin-top:12px}header{height:74px;padding:0 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:#17191e;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{background:var(--orange);color:#221a12;width:42px;height:42px;display:grid;place-items:center;font-size:30px;font-weight:900;border-radius:10px}h1{font-size:21px;letter-spacing:2.4px;margin:0;line-height:1.15}.brand p{margin:3px 0 0;color:var(--muted);font-size:11px;letter-spacing:2px}.header-right{display:flex;gap:12px;align-items:center}.meter{font-size:18px;font-weight:700;background:#2d3038;padding:6px 12px;border-radius:7px;color:var(--orange)}main{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 74px)}aside{border-right:1px solid var(--border);padding:24px 20px;background:#15171c}h2{font-size:17px;margin:0 0 15px}aside h2{color:#e6e9ee;font-size:15px;margin-bottom:16px}label{display:block;font-size:14px;color:#c5cbd6;margin-top:16px;font-weight:600}label select,label input[type=number]{display:block;width:100%;margin-top:6px}label small{color:var(--muted);font-weight:400}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:12px;color:var(--muted);margin:9px 0 0;line-height:1.5}label output{float:right;color:var(--orange);font-variant-numeric:tabular-nums}input[type=range]{display:block;accent-color:var(--orange);width:100%;margin:12px 0 4px}hr{border:0;border-bottom:1px solid var(--border);margin:23px 0}.filelabel{border:1px solid var(--border);border-radius:7px;text-align:center;padding:9px;cursor:pointer;background:#242831;color:var(--text);margin-top:12px}.filelabel input{display:none}.workspace{padding:27px 30px;min-width:0;max-width:1600px;margin:0 auto;width:100%}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:16px}.topline h2{font-size:28px;letter-spacing:-.7px;margin:0}.eyebrow{font-size:11px;letter-spacing:1.7px;color:var(--orange);font-weight:750;margin:0 0 5px}.stats{display:flex;gap:20px;text-align:right}.stats strong{font-size:22px;display:block;font-variant-numeric:tabular-nums}.stats small{color:var(--muted);font-size:12px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px}.panelhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding:15px 18px;gap:12px}.panelhead h3{margin:0;font-size:17px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar button,.toolbar select,.editcontrols button{font-size:13px;padding:7px 10px}.timeline{display:flex;min-height:78px;margin:16px 18px 12px;gap:4px;overflow:auto;align-items:stretch}.segment{padding:11px 8px;min-width:58px;border:1px solid color-mix(in srgb,var(--c) 64%,#20232a);background:color-mix(in srgb,var(--c) 17%,#1a1d23);color:#f5f5f5;position:relative;text-align:left;border-radius:5px;overflow:hidden;font-size:12px;white-space:normal}.segment.selected{outline:2px solid var(--c);outline-offset:-2px;background:color-mix(in srgb,var(--c) 33%,#1a1d23)}.segment small{display:block;color:#ced1d9;font-size:11px;margin-top:4px}.sectionlist{padding:0 18px 14px;max-height:300px;overflow:auto}.sectionrow{display:grid;grid-template-columns:24px minmax(100px,1.5fr) 68px minmax(100px,1fr) 112px 86px;gap:7px;align-items:center;border-bottom:1px solid #2b3038;padding:7px 0}.sectionrow.selected{background:#282c34;border-radius:5px}.sectionrow .num{font-size:12px;color:var(--muted);text-align:center}.sectionrow select,.sectionrow input,.sectionrow button{font-size:12px;padding:5px 6px;min-width:0;width:100%}.sectionrow .energy{display:flex;align-items:center;gap:7px;font-size:12px}.sectionrow input[type=range]{margin:0;min-width:35px}.sectionrow .actions{display:flex;gap:3px}.sectionrow .actions button{padding:4px 5px}.sectionrow.header{font-size:11px;color:var(--muted);position:sticky;top:0;background:var(--panel);z-index:2}.edithead .sub{color:var(--muted);margin:4px 0 0;font-size:12px}.loop{margin:0;display:flex;align-items:center;gap:3px;font-size:12px}.loop input{accent-color:var(--orange)}.editcontrols{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:13px 18px;border-bottom:1px solid var(--border);font-size:13px}#barLabel{width:76px;text-align:center;font-variant-numeric:tabular-nums}.gridwrap{padding:16px 18px;overflow-x:auto}.stepgrid{min-width:730px;display:grid;grid-template-columns:116px repeat(16,minmax(28px,1fr));gap:5px;align-items:center}.stepnum{text-align:center;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.stepnum.beat{color:var(--orange);font-weight:700}.rowlabel{font-size:12px;color:#cfd6e2;white-space:nowrap}.cell{height:29px;padding:0;border:1px solid #343943;background:#242832;border-radius:4px;position:relative;min-width:0}.cell.beat{border-left:2px solid #626a7a}.cell.on{background:color-mix(in srgb,var(--voice) calc(25% + var(--vel)*.54%),#262a32);border-color:color-mix(in srgb,var(--voice) 75%,#30343d)}.cell.on:after{content:'';position:absolute;bottom:2px;left:2px;width:calc((100% - 4px)*var(--vel)/127);height:3px;background:#fff9;border-radius:2px}.cell.playing{outline:2px solid #fff;outline-offset:-2px}.legend{display:flex;justify-content:space-between;padding:0 18px 15px;font-size:12px;color:var(--muted);gap:10px}.bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;border:1px dashed #3d424c;border-radius:9px;padding:15px 18px}.bottom p{margin:3px 0 0;color:var(--muted);font-size:12px}#toast{position:fixed;bottom:24px;right:24px;background:#303743;border:1px solid #515a6a;border-radius:8px;padding:12px 18px;display:none;box-shadow:0 6px 20px #0008;z-index:99}#toast.show{display:block}@media(max-width:850px){header{padding:0 14px;height:auto;min-height:72px;flex-wrap:wrap;padding-block:12px}.header-right{gap:6px}.header-right button{font-size:12px;padding:8px}.meter{display:none}main{display:block}aside{border-right:0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}.workspace{padding:18px 12px}aside h2,aside hr{grid-column:1/-1;margin:4px 0}aside label,aside .full{margin:0}aside .hint{margin:0}aside .two{gap:5px}.topline h2{font-size:23px}.stats{gap:9px}.stats strong{font-size:17px}.panelhead{flex-wrap:wrap;padding:12px}.sectionlist{overflow:auto;padding:0 10px 12px}.sectionrow{min-width:620px}.legend,.bottom{flex-wrap:wrap}.timeline{margin:12px}.gridwrap{padding:12px}.editcontrols{padding:12px}}
+#shelf{padding:16px;margin-bottom:16px}#shelf input,#shelf select{border:1px solid var(--border);border-radius:7px;background:#242831;color:var(--text);padding:9px;width:100%;min-width:0}#shelf label{display:block;color:var(--muted);font-size:13px;margin:0}#shelf summary{cursor:pointer;font-weight:650;color:var(--orange)}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:10px;margin:12px 0}.shelfrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}#shelf .shelfrow select{flex:1 1 200px}#notice{color:var(--orange);overflow-wrap:anywhere}
+#tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#storage{font-size:12px;color:var(--muted)}
+button.rowlabel{background:none;text-align:left;border:none;padding:0;overflow:hidden;text-overflow:ellipsis}
+button.rowlabel[aria-pressed=true],#freeze[aria-pressed=true]{color:var(--orange)}
+#editcount{font-size:12px;color:var(--muted)}
+#calibration{padding:14px;margin-bottom:12px}summary{cursor:pointer}#calibration label{font-size:13px}.rhythm{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:12px 18px}.rhythm label{margin:0}.rhythm small{align-self:center;color:var(--muted)}.cell{font-size:11px;color:#fff;text-shadow:0 1px 3px #000}.stepgrid .rowlabel{position:sticky;left:0;background:var(--panel);z-index:2} .editor p.hint{padding:0 18px}#lab{padding:16px;margin-bottom:12px}#lab summary{font-weight:650;color:var(--orange)}#lab select{max-width:100%;width:100%}#lab table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:13px;font-variant-numeric:tabular-nums}#lab td,#lab th{padding:7px;text-align:right;border-bottom:1px solid var(--border)}#lab th{font-size:12px;color:var(--muted)}#labStatus{color:var(--orange);overflow-wrap:anywhere}#labStatus:empty{display:none}#lab input{max-width:100%}#lab .shelfrow{align-items:end}#lab .shelfrow label{margin:0}#labSummary{font-size:14px;overflow-wrap:anywhere}#feel{padding:16px;margin:16px 0}#feel summary{color:var(--orange);font-weight:650}#feel select,#feel input[type=range]{width:100%;margin-top:5px}#feel .fields label,#feel .shelfrow label{margin:0}#feel .shelfrow input[type=checkbox]{width:auto;margin-right:6px;accent-color:var(--orange)}#feelInfo,#feelContext,#feelStatus{overflow-wrap:anywhere;font-size:13px}#feelStatus{color:var(--orange)}#feelStatus:empty{display:none}#feel output{float:right}#feelInfo{line-height:1.75}#feel .shelfrow{gap:9px}#player{margin:16px 0;padding:16px}#player summary{font-weight:650;color:var(--orange)}#player .fields select,#player input[type=range]{width:100%;margin-top:5px}#player output{float:right}#player label{margin:0}#player .shelfrow input{width:auto;accent-color:var(--orange)}#player .shelfrow{gap:10px}#playerState{color:var(--orange);font-size:14px}#playerResults{max-height:230px;overflow:auto;line-height:1.75;font-size:13px;font-variant-numeric:tabular-nums}#whichPart{color:var(--muted);font-size:13px}#player h3{margin-top:15px}#composer{padding:16px;margin:16px 0}#composer summary{font-weight:650;color:var(--orange)}#composer select{display:block;width:100%;margin-top:5px}#composer label{font-size:13px;margin:0}#songMap{max-height:325px;overflow:auto;margin-top:12px}.phraseRow{display:grid;grid-template-columns:125px minmax(110px,1fr) 118px 78px;align-items:center;gap:12px;font-size:12px;border-bottom:1px solid var(--border);padding:6px;min-width:500px}.phraseRow button{font-size:12px;text-align:left;padding:5px 6px}.energyStrip{display:flex;gap:2px;height:29px;align-items:end}.energyStrip span{flex:1;min-width:1px;border-radius:2px;background:var(--orange)}#composeStatus{font-size:13px;color:var(--orange)}#songTabs [aria-pressed=true]{border-color:var(--orange);color:var(--orange)}#composer .hint{margin:10px 0}#vault{padding:16px;margin-bottom:14px}#vault summary{font-weight:650;color:var(--orange)}#vault .vBox{padding:10px 0;border-block:1px solid var(--border)}#vault .vBox summary{color:inherit;font-size:14px}.vFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:10px;margin:12px 0}#vault label{font-size:13px;margin:0}#vault select,#vault .vFields input{color:var(--text);background:#22262f;border:1px solid var(--border);border-radius:7px;width:100%;display:block;padding:8px;min-width:0;margin-top:4px}#vault .shelfrow input{width:auto;accent-color:var(--orange)}#vault .filelabel{display:inline-block}#vault option{padding:4px}#vault p{overflow-wrap:anywhere}#vSummary,#vReview,#vStatus{font-size:13px}#vStatus{color:var(--orange)}#vReview{max-height:180px;overflow:auto;line-height:1.75}#vMini{display:grid;grid-template-columns:55px repeat(16,1fr);gap:3px;align-items:center;font-size:12px}#vMini i{height:10px;background:#30343e;border-radius:2px}#vMini i:nth-child(17n+2){border-left:2px solid #959eac}#vStage{padding:10px;background:#20252d;border-radius:6px}#vault .shelfrow button{white-space:normal}</style></head>
+<body><header><div class="brand"><div class="logo">▥</div><div><h1>DRUMFORGE</h1><p>2.0.0 · MIDI ARRANGER</p></div></div><div class="header-right"><span class="meter">4/4</span><button id="reset" class="quiet">New arrangement</button><button id="export" class="primary">↓ Export song MIDI</button></div></header>
+<main><aside><h2>Session settings</h2><a href="../index.html#arranger" style="color:var(--orange);grid-column:1/-1">← Arranger · song forms &amp; mixed meters</a><label>Genre<select id="genre"></select></label><div class="two"><label>Tempo <small>BPM</small><input type="number" id="bpm" min="40" max="240" value="110"></label><label>Seed<input type="number" id="seed" value="42" min="0"></label></div><label>Drum mapping<select id="mapping"><option value="gm">General MIDI</option><option value="abbey">Abbey Road legacy</option><option value="open">70s Open Kit</option><option value="tight">70s Tight Kit</option></select></label><label>MIDI channel<select id="channel"><option value="9">10 · Drums</option><option value="0">1 · Kontakt</option></select></label><div class="hint" id="mappinghint">Standard General MIDI drum notes.</div><hr><h2>Performance</h2><p class="hint">Choose a style and performance settings, then apply to regenerate unlocked parts. Tempo and routing update immediately.</p><label>Human feel <output id="humanVal">55%</output><input type="range" id="human" min="0" max="100" value="55"></label><label>Groove variation <output id="varVal">45%</output><input type="range" id="variation" min="0" max="100" value="45"></label><label>Fill complexity <output id="fillVal">50%</output><input type="range" id="fill" min="0" max="100" value="50"></label><label>16th-note swing <output id="swingVal">0%</output><input type="range" id="swing" min="0" max="50" value="0"></label><button class="primary full" id="generate">⟳ Apply & regenerate</button><button class="quiet full" id="randomize">New take (random seed)</button><hr><h2>Project</h2><button class="quiet full" id="save">↓ Save project JSON</button><label class="filelabel">↑ Open project JSON (Studio or 4/4 Arranger)<input type="file" id="load" accept=".json,application/json"></label><p class="hint">MIDI is generated locally. Your drum instrument supplies the final sound.</p></aside>
+<section class="workspace"><div class="topline"><div><p class="eyebrow">COMPOSE / ARRANGE</p><h2>Song arrangement</h2></div><div class="stats"><div><strong id="bars">0</strong><small>bars</small></div><div><strong id="duration">0:00</strong><small>duration</small></div><div><strong id="hits">0</strong><small>hits</small></div></div></div>
+<nav class="studioNav" aria-label="Studio shortcuts">
+<a href="#tools">Arrange</a><a href="#rollEditor">Editor</a><a href="#calibration">Kit map</a><a href="#shelf">Songs</a><a href="#vault">Patterns</a><a href="#composer">Composer</a><a href="#liveRoom">Live Room</a><a href="#identityPanel">Drummer</a><a href="#player">Playability</a></nav>
+<div id="tools"><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><button id="probe">↓ Abbey Road test MIDI</button><button id="productionZip">↓ Ableton ZIP</button><span id="storage" role="status"></span></div><div class="arranger panel"><div class="panelhead"><h3>Timeline</h3><div class="toolbar"><button id="showSections" aria-expanded="false">Section settings</button><button id="duplicate">Duplicate</button></div><div class="toolbar"><select id="template" aria-label="Arrangement template"><option value="full">Full song</option><option value="short">Short demo</option><option value="jam">Jam / instrumental</option><option value="single">Single groove</option></select><button class="quiet" id="applyTemplate">Apply</button><button class="quiet" id="add">+ Section</button></div></div><div class="timeline" id="timeline"></div><div class="sectionlist" id="sections"></div></div>
+<div class="editor panel" id="rollEditor"><div class="panelhead edithead"><div><h3 id="editTitle">Pattern editor</h3><p class="sub" id="editSub"></p></div><div class="toolbar transport"><button id="play" class="primary">▶ Play</button><button id="stop" class="quiet">■</button><label class="loop"><input id="loop" type="checkbox" checked> Loop</label><button id="songPlay" class="quiet">Play song</button></div></div>
+<div class="editcontrols"><button id="previous" class="quiet" aria-label="Previous bar">‹</button><span id="barLabel">Bar 1</span><button id="next" class="quiet" aria-label="Next bar">›</button><button id="rollToggle" aria-pressed="false">Piano roll</button><button id="hitMode" aria-pressed="false">Edit hits</button></div><div class="editcontrols" id="palette"><select id="patternPick" aria-label="Grooves and fills"></select><button id="patternPlay">▶ Preview bar</button><button id="patternUse">Apply to bar</button></div>
+<div id="rollPanel" hidden>
+<div id="rollWindow"><div id="roll"></div></div>
+<div class="editcontrols" id="inspector">
+<strong id="noteLabel">Select a hit</strong>
+<label>Velocity <output id="velocityValue"></output><input id="velocityEdit" type="range" min="1" max="127"></label>
+<label>Timing <output id="timingValue"></output><input id="timingEdit" type="range" min="-100" max="100" step="0.1"></label>
+<button id="removeNote">Delete hit</button></div>
+<p class="hint">Click a lane to draw on the grid. Drag a hit up for velocity or right for later timing. The thin line marks its grid position.</p></div>
+<details id="gridOptions" open><summary>Grid, strokes &amp; section tools</summary><div class="editcontrols"><button id="regenSection" class="quiet">Regenerate section</button><button id="sectionExport" class="quiet">↓ Section MIDI</button></div>
+<div class="editcontrols"><button id="freeze">Lock section</button><button id="release">Release protections</button><span id="editcount"></span></div><p class="hint">Click a drum name to lock its part during regeneration. Snare strokes and hi-hat strokes lock by family. Manual edits and rests stay protected.</p><div class="rhythm">
+<label>Grid<select id="division"><option value="8">1/8</option><option value="12">1/8 triplet</option><option value="16" selected>1/16</option><option value="24">1/16 triplet</option><option value="32">1/32</option></select></label>
+<label>Stroke<select id="stroke"><option value="single">Toggle hit</option><option value="flam">Flam</option><option value="drag">Drag</option><option value="plain">Remove grace</option></select></label>
+<button id="hatTake">Apply grid to hats</button><button id="hatClear">Reset hat rule</button><small id="hatMode"></small>
+</div><p class="hint">Grid changes preserve hits. Dots mark extra positions. Click snare or tom cells to apply a flam or drag. At clip start the main hit shifts to make room. Hat changes affect this section only.</p></details><div class="phone" id="beatJump"><span>Jump to beat</span><button id="jump0">1</button><button id="jump1">2</button><button id="jump2">3</button><button id="jump3">4</button></div><p class="phone" id="phoneHint">Swipe across the grid. Tap pads to draw. Tap drum names to protect a part.</p><div class="gridwrap" id="gridScroll"><div id="grid" class="stepgrid"></div></div><div class="legend"><span>Click a cell to toggle • Right-click to change velocity</span><span id="playstate">Ready · synthesized preview</span></div></div>
+<details class="panel" id="lab" open><summary>Groove analyser · MIDI import</summary>
+<p class="hint">Study a MIDI performance locally, then insert a protected copy after the selected section.</p>
+<input id="midiFile" type="file" accept=".mid,.midi,audio/midi" aria-label="Select MIDI clip">
+<p id="labStatus" role="status"></p>
+<div id="labBody" hidden>
+<div class="fields">
+<label>Track<select id="trackPick"></select></label>
+<label>Channel<select id="channelPick"></select></label>
+<label>Source map<select id="mapPick"><option value="gm">General MIDI</option><option value="open">70s Open</option><option value="tight">70s Tight</option><option value="abbey">Abbey Road legacy</option></select></label>
+<label>Timing reference<select id="refPick"><option value="8">1/8</option><option value="12">1/8 triplet</option><option value="16" selected>1/16</option><option value="24">1/16 triplet</option><option value="32">1/32</option></select></label>
+</div>
+<p id="labSummary"></p>
+<div style="overflow:auto"><table><thead><tr><th>Note</th><th>Drum assignment</th><th>Hits</th><th>Velocity</th><th>Mean</th><th>Beat</th><th>Between</th><th>Near grid</th><th>Median ms</th></tr></thead><tbody id="labRows"></tbody></table></div>
+<p class="hint">Beat and Between show mean velocities near quarter beats and intervening subdivisions. Median timing uses hits within 35% of a grid step, capped at 30 ms. Negative means early. Check the sample count before drawing conclusions. Changing this reference never quantises the clip.</p>
+<div class="shelfrow"><label>Section<select id="partPick"></select></label>
+<button id="insertMidi" class="primary">Insert at song tempo</button><button id="useFeel">Use as drummer</button><button id="saveAnalysis">↓ Analysis JSON</button></div>
+<p class="hint">Insert keeps beat positions and velocities at the current song tempo. Leading silence is retained. The analysis JSON includes source ticks, tempo and CC events. Tempo changes and controllers do not transfer to the song.</p>
+</div></details>
+<details id="calibration" class="panel"><summary>Abbey Road · MIDI assignments</summary>
+<button id="factoryMap">Use NI factory assignments</button>
+<p class="hint">Open or Tight Kit · NI manual pp. 43–49. Uses full-open hat 80 and low tom 41. Audition the test MIDI in Kontakt before tracking.</p>
+<p id="mapStatus" class="hint"></p><div id="assignments" class="fields"></div><button id="saveMap">Apply note assignments</button>
+<p class="hint">Export the test MIDI after applying edits. Blank optional articulations use the base voice. Assigned articulations follow the base rows in the test. Each bar plays one drum row at four velocities on channel 1. Check both kits independently. The assignments are saved with this project.</p></details>
+<details class="panel" id="vault" open>
+<summary>Pattern library <span id="vTotal"></span></summary>
+<p id="vStorage" class="hint">Opening local collection…</p>
+<details class="vBox"><summary>Capture patterns or import MIDI</summary>
+<div class="vFields">
+<label>Collection<input id="vBatch" maxlength="70" placeholder="My grooves"></label>
+<label>Name for one pattern<input id="vName" maxlength="90" placeholder="Use song and section"></label>
+<label>Capture<select id="vCapture"></select></label>
+</div>
+<div class="shelfrow"><button id="vOne">Save selected part</button><button id="vSong">Collect current timeline</button><button id="vShelf">Collect saved song versions</button></div>
+<p class="hint">Kick, snare and hat motifs cover the selected section. Fill and transition capture its last bar. Collect copies all sections, leaving song versions untouched.</p>
+<div class="vFields">
+<label>MIDI source<select id="vMap"><option value="gm">General MIDI</option><option value="open">70s Open</option><option value="tight">70s Tight</option><option value="abbey">Abbey Road legacy</option></select></label>
+<label>Style<select id="vInputGenre"></select></label>
+<label>Section<select id="vInputType"></select></label>
+</div>
+<label class="filelabel">Choose MIDI files<input id="vFiles" type="file" accept=".mid,.midi,audio/midi" multiple></label>
+<p class="hint">Up to 100 files per batch. Choose drum-only clips. Review tempo and assignments before adding. Controller events are counted but not played back.</p>
+</details>
+<div id="vStage" hidden><div id="vReview"></div><div class="shelfrow"><button class="primary" id="vCommit">Add reviewed patterns</button><button id="vDiscard">Discard batch</button></div></div>
+<div class="vFields">
+<label>Find by song, kit, feel or tags<input id="vQuery" type="search" placeholder="Dark, tight, grunge…"></label>
+<label>Collection<select id="vGroup"></select></label>
+<label>Style<select id="vGenre"></select></label>
+<label>Section<select id="vType"></select></label>
+<label>Part<select id="vKind"></select></label>
+<label>Energy<select id="vEnergy"><option value="">All energies</option><option value="low">Low · 0–39</option><option value="mid">Medium · 40–69</option><option value="high">High · 70–100</option></select></label>
+<label>BPM from<input id="vMin" type="number" min="40" max="240" placeholder="40"></label>
+<label>BPM to<input id="vMax" type="number" min="40" max="240" placeholder="240"></label>
+<label>Minimum stars<select id="vStars"></select></label>
+</div>
+<div class="shelfrow"><label><input id="vFav" type="checkbox"> Favourites</label><label><input id="vApproved" type="checkbox"> Approved</label><button id="vReset">Clear filters</button><button id="vLike">Match selected section</button></div>
+<p id="vCount" class="hint"></p>
+<select id="vList" size="5" aria-label="Groove search results"></select>
+<div id="vDetail" hidden>
+<p id="vSummary"></p>
+<div id="vMini" aria-label="First bar rhythm"></div>
+<div class="shelfrow"><button id="vPlay">▶ Preview</button><button id="vStop">■ Stop</button><button id="vSimilar">Find similar</button><button id="vInsert">Insert copy</button><button id="vReplace">Replace matching part</button><button id="vMidi">↓ MIDI</button></div>
+<p class="hint">Preview and insert use the song tempo and kit. MIDI download uses the saved settings. Replacing repeats or trims a motif to fit the section and locks its lane. Fills and transitions replace the last bar except the kick and protected hits. Save the version before regenerating. Undo restores the previous section.</p>
+<div class="vFields">
+<label>Rating<select id="vRate"></select></label>
+<label>Feel<input id="vFeel" maxlength="60" placeholder="Laid-back"></label>
+<label>Tags<input id="vTags" maxlength="160" placeholder="Hypnotic, dark"></label>
+<label>Collection<input id="vMove" maxlength="70"></label>
+<label>Energy<input id="vLevel" type="number" min="0" max="100"></label>
+<label>Section<select id="vSection"></select></label></div>
+<div class="shelfrow"><label><input id="vStar" type="checkbox"> Favourite</label><label><input id="vAccept" type="checkbox"> Approved</label><button id="vUpdate">Save details</button></div>
+</div>
+<div class="shelfrow"><button id="vProfile">Use approved results as drummer</button><button id="vZip">↓ Matching MIDI ZIP</button><button id="vExport">↓ Pattern backup</button><label class="filelabel">Restore backup<input id="vRestore" type="file" accept=".json,application/json"></label></div>
+<p class="hint">The drummer uses only approved search results. The backup includes every pattern and rating. Song versions have their own ZIP below.</p>
+<p id="vStatus" role="status"></p></details>
+<details class="panel" id="shelf" open><summary>Song &amp; groove library</summary>
+<div class="fields"><label>Song or groove name<input id="songTitle" maxlength="70" placeholder="e.g. Mi Montaña"></label><label>Kit used<input id="kitName" maxlength="70" list="kits" placeholder="Choose or type a kit"><datalist id="kits"><option value="Abbey Road 70s Open Kit"><option value="Abbey Road 70s Tight Kit"></datalist></label><label>Preset, feel or tags<input id="notes" maxlength="240" placeholder="Dry verse, late snare"></label></div>
+<div class="shelfrow"><button id="archive" class="primary">Save new version</button><button id="bundle">↓ Song folder ZIP</button><button id="backup">↓ Library ZIP</button></div>
+<p class="hint">Versions stay in this browser. Download a ZIP for a permanent copy. Kit names document the sound. Set drum mapping separately.</p>
+<div id="notice" role="status"></div>
+<div class="shelfrow"><input id="findSong" type="search" style="flex:1 1 150px" placeholder="Search title, style, BPM, kit…" aria-label="Search library"><select id="versions" aria-label="Saved versions"></select><button id="recall">Open version</button></div>
+<div class="shelfrow"><select id="patterns" aria-label="Saved patterns"></select><button id="insert">Insert after selection</button><button id="clip">↓ Pattern MIDI</button></div></details>
+<details class="panel" id="composer" open>
+<summary>Song composer · three takes</summary>
+<p class="hint">Keep your timeline. Build a new performance for each unlocked section. Manual hits, rests and locked parts stay in place.</p>
+<div class="fields">
+<label>Kick style<select id="songKick"></select></label>
+<label>Snare style<select id="songSnare"></select></label>
+<label>Cymbal style<select id="songCymbals"></select></label>
+<label>Verse motif<select id="songOrigin"><option value="generate">Generate two bars</option><option value="verse">Keep my first verse</option></select></label>
+<label>Later verses<select id="songRecall"><option value="evolve">Evolve around the kick</option><option value="repeat">Repeat the first verse</option><option value="new">New phrase</option></select></label>
+<label>Transitions<select id="songTurns"><option value="auto">Follow next section</option><option value="sparse">Sparse</option><option value="none">No added fills</option></select></label>
+</div>
+<div class="shelfrow"><button id="composeNow" class="primary">Compose three takes</button><button id="songPreset">Astropolaris styles</button></div>
+<p class="hint">Pulse keeps the groove restrained. Swell builds through the phrase. Surge brings the ride in earlier and uses stronger transitions.</p>
+<div id="songOptions" hidden>
+<div class="shelfrow" id="songTabs"></div>
+<div id="songMap"></div>
+<div class="shelfrow"><button id="songOriginal">▶ Original</button><button id="songListen">▶ Take</button><button id="songPart">▶ Selected section</button><button id="songEnd">■ Stop</button><button id="songDownload">↓ Three takes ZIP</button><button id="songCommit" class="primary">Apply take</button></div>
+<p class="hint">Bars show planned energy, not measured loudness. Preview is synthetic. Apply changes the full song. Undo restores the previous arrangement.</p>
+</div>
+<p id="composeStatus" role="status"></p></details>
+<details class="panel" id="liveRoom" open><summary>Astropolaris · Live Room</summary>
+<p id="livePart"></p>
+<p class="hint">Keep the groove, lay the snare back and accent the hats. Each eight-bar phrase can add a ghost in bar 3, open hats in bars 4 and 7 and a pickup in bar 8. Manual positions and locked parts stay protected.</p>
+<div class="shelfrow"><button id="liveTry" class="primary">Review section</button><button id="liveA">▶ Original</button><button id="liveB" disabled>▶ Live Room</button><button id="liveStop">Stop</button></div>
+<p id="liveReport" class="hint" role="status"></p>
+<div class="shelfrow"><button id="liveApply" disabled>Apply take</button><button id="livePack" disabled>↓ A/B + mix notes</button><button id="roomCSV">↓ Room guide CSV</button></div>
+<p class="hint">For the Open Kit, audition the Glyn Johns setup first. Build the mix from overheads and room, then blend in close mics. The CSV gives manual room fader moves for Ableton. Browser previews use synthetic sounds.</p></details>
+<details class="panel" id="identityPanel" open>
+<summary>Song &amp; album drummer</summary>
+<p class="hint" id="idCurrent"></p>
+<details id="album"><summary>Album drummer</summary>
+<p class="hint">Choose songs to render with the drummer settings below. Each uses its latest saved version. Locked parts stay intact. Originals remain in your library.</p>
+<div class="shelfrow"><input type="text" id="albumName" maxlength="60" placeholder="Album name" aria-label="Album name"><button id="saveAlbum">Save album</button>
+<select id="albumList" aria-label="Saved albums"></select><button id="loadAlbum">Recall album</button></div>
+<div id="albumSongs"></div>
+<div class="shelfrow"><button id="albumReview">Review album</button><button id="albumZip" disabled>↓ Album ZIP</button></div>
+<pre id="albumReport" role="status"></pre></details>
+<div class="fields">
+<label>Starting point<select id="idPreset"><option value="" disabled>Custom drummer</option><option value="stone">Piedra · grunge</option><option value="tide">Marea · psychedelic</option><option value="wire">Cable · tight rock</option></select></label>
+<label>Name<input id="idName" maxlength="60"></label>
+<label>Feel strength %<input id="idAmount" type="number" min="0" max="100"></label>
+<label>Accent variation %<input id="idFreedom" type="number" min="0" max="100"></label>
+<label>Kick motif<select id="idMemory"><option value="0">Keep existing</option><option value="1">Every bar</option><option value="2">Every 2 bars</option><option value="4">Every 4 bars</option></select></label>
+<label>Signature fill<select id="idFill"><option value="floor">Snare to floor tom</option><option value="answer">Three-hit answer</option><option value="climb">Descending toms</option><option value="pickup">Two-hit pickup</option><option value="keep">Keep endings</option></select></label>
+<label>Take<input id="idVariant" type="number" min="1" max="999"></label>
+</div>
+<p class="hint" id="idSource"></p>
+<div class="actions"><button id="idLearn">Learn from approved results</button><button id="idRef">Use analyser clip</button><button id="idRestore">Recall song drummer</button><button id="idSave">Save drummer JSON</button></div>
+<label>Load drummer JSON<input type="file" id="idImport" accept=".json"></label>
+<p class="hint">A recurring kick replaces eligible bars with the first bar of the first matching verse or chorus. Fills replace hand strokes before lifts. Drops leave space after beat four. Choose Keep for both to focus on feel.</p>
+<div class="actions"><button id="idReview">Review song</button><button id="idA">▶ Original</button><button id="idB" disabled>▶ Drummer</button><button id="idStop">Stop</button><button id="idPack" disabled>Save song A/B ZIP</button><button id="idApply" disabled>Apply to song</button></div>
+<p class="hint" id="idReviewText" aria-live="polite" style="white-space:pre-line"></p>
+</details>
+<details class="panel" id="expressionPanel" open>
+<summary>Expression · hats, ghosts &amp; sticking</summary>
+<p id="expTarget" class="hint"></p>
+<div class="fields">
+<label>Hi-hat<select id="expHat"><option value="bark">Bark every 2 bars</option><option value="gradual">Open every 4 bars</option><option value="keep">Keep</option></select></label>
+<label>Ghosts<select id="expGhost"><option value="single">Single</option><option value="double">Pairs up to 120 BPM</option><option value="keep">Keep</option></select></label>
+<label>Snare ending<select id="expKind"><option value="none">Keep</option></select></label>
+<label>Ending bar<select id="expBar"><option value="last">Last bar</option><option value="this">Editor bar</option></select></label>
+<label>Lead hand<select id="expLead"><option value="R">Right</option><option value="L">Left</option></select></label>
+<label><input id="expRide" type="checkbox"> Ride bell &amp; edge</label>
+</div>
+<p class="hint">An ending replaces hand strokes in its span. Kicks and pedals stay. Load a MIDI clip in the analyser for timing and velocity comparisons. Browser sounds are approximate.</p>
+<div class="actions"><button id="expReview">Review take</button><button id="expA">▶ A · Original</button><button id="expB" disabled>▶ B · Proposed</button><button id="expStop">Stop</button><button id="expZip" disabled>Save A/B ZIP</button><button id="expApply" disabled>Apply B</button></div>
+<p class="hint" id="expResult" aria-live="polite" style="white-space:pre-line"></p>
+</details>
+<details class="panel" id="player" open>
+<summary>Drummer · playability and fills</summary>
+<p id="whichPart"></p>
+<div class="shelfrow"><button id="checkSong">Check full song</button><button id="limbExport">↓ Sticking report</button>
+<label>Lead hand<select id="lead"><option value="R">Right</option><option value="L">Left</option></select></label></div>
+<p class="hint">The check estimates hand travel, recovery, kick and pedal spacing. It includes flams, drags and section changes. Assigned hands are suggestions and do not remap Kontakt notes.</p>
+<h3>Preserve beats in this take</h3>
+<div class="fields">
+<label>Kick <output id="keepKVal">100%</output><input type="range" id="keepK" min="0" max="100" value="100"></label>
+<label>Snare family <output id="keepSVal">100%</output><input type="range" id="keepS" min="0" max="100" value="100"></label>
+<label>Hi-hat family <output id="keepHVal">65%</output><input type="range" id="keepH" min="0" max="100" value="65"></label>
+<label>Toms and cymbals <output id="keepTVal">50%</output><input type="range" id="keepT" min="0" max="100" value="50"></label>
+</div>
+<p class="hint">100% keeps every beat and rest. Lower values are the chance of keeping each beat unchanged. Set a family to 0% for a full rewrite. Locks and manual edits always take priority. These settings apply only to the take below.</p>
+<div class="fields">
+<label>Ending<select id="finish"><option value="keep">Leave as played</option><option value="one">Last beat</option><option value="two">Last two beats</option></select></label>
+<label>Snare<select id="snareMode"><option value="keep">Keep strokes</option><option value="auto">Rimshots on strong backbeats</option><option value="center">Centre</option><option value="rim">Rimshot</option></select></label>
+<label>Variation<select id="variant"><option value="1">Take 1</option><option value="2">Take 2</option><option value="3">Take 3</option></select></label>
+</div>
+<div class="shelfrow"><label><input id="rerollParts" type="checkbox"> Regenerate free beats</label><label><input type="checkbox" id="closeHats"> Close long hats with pedal</label><label><input type="checkbox" id="repairParts"> Remove conflicting ornaments</label></div>
+<div class="shelfrow"><button id="planTake" class="primary">Review take</button><button id="oldPlay">▶ Current</button><button id="newPlay">▶ Proposed</button><button id="playerStop">■ Stop</button><button id="playerSave">↓ Both takes</button><button id="playerApply">Apply reviewed take</button></div>
+<p id="playerState" role="status">Check the song or review a take. The current arrangement stays intact until you apply.</p>
+<div id="playerResults"></div>
+</details>
+<details class="panel" id="feel" open>
+<summary>Performance · A/B</summary>
+<p id="feelContext" class="hint"></p>
+<div class="fields">
+<label>Drummer<select id="feelSource"><option value="grunge">Laid-back grunge</option><option value="tight">Tight alternative</option><option value="psych">Psychedelic drift</option><option value="reference">Current MIDI analysis</option><option value="loaded">Loaded profile</option><option value="saved">Section profile</option></select></label>
+<label>Timing <output id="timePct">70%</output><input id="pocketAmount" type="range" min="0" max="100" value="70"></label>
+<label>Velocity <output id="accentPct">65%</output><input id="accentAmount" type="range" min="0" max="100" value="65"></label>
+</div>
+<div class="shelfrow"><label><input id="ghostOption" type="checkbox"> Add ghost pickups</label><label><input type="checkbox" id="openOption"> Open hats at phrase ends</label></div>
+<p id="feelInfo"></p>
+<div class="shelfrow"><button id="listenA">▶ A · Current</button><button id="listenB">▶ B · Preview</button><button id="endAB">■ Stop</button><button id="pair">↓ Both MIDI takes</button><button id="commitB" class="primary">Apply B to section</button><button id="clearFeel">Clear rule</button></div>
+<div class="shelfrow"><button id="saveFeel">↓ Profile JSON</button><label class="filelabel">↑ Load profile<input id="readFeel" type="file" accept=".json,application/json"></label></div>
+<p class="hint">A is the current section. B shapes unlocked hits. Apply saves B and its rule for regeneration. Undo restores A. Clear rule keeps the notes. For a fresh comparison after applying, undo first. Preview uses synthetic sounds.</p>
+<p id="feelStatus" role="status"></p>
+</details>
+<div class="bottom"><div><strong>Export ready for your DAW</strong><p>Standard MIDI file · 960 PPQ · 4/4 · tempo and section markers</p></div><button id="exportAll" class="quiet">↓ Download section MIDI files (ZIP)</button></div></section></main>
+<div id="toast" role="status"></div>

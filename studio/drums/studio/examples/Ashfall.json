@@ -1,0 +1,866 @@
+{
+  "version": 3,
+  "songId": "astropolaris-ashfall-01",
+  "cfg": {
+    "maps": {},
+    "genre": "grunge",
+    "bpm": 100,
+    "seed": 2201,
+    "mapping": "open",
+    "channel": 0,
+    "human": 68,
+    "variation": 35,
+    "fill": 35,
+    "swing": 0
+  },
+  "sections": [
+    {
+      "id": "1",
+      "type": "Verse",
+      "bars": 8,
+      "energy": 45,
+      "fill": "auto",
+      "take": 0,
+      "events": [
+        {
+          "bar": 0,
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 108,
+          "offset": 2
+        },
+        {
+          "bar": 0,
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 83,
+          "offset": -3
+        },
+        {
+          "bar": 0,
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 54,
+          "offset": 1
+        },
+        {
+          "bar": 0,
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 104,
+          "offset": 10
+        },
+        {
+          "bar": 0,
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 76,
+          "offset": -1
+        },
+        {
+          "bar": 0,
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 84,
+          "offset": 2
+        },
+        {
+          "bar": 0,
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 51,
+          "offset": 2
+        },
+        {
+          "bar": 0,
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 101,
+          "offset": 2
+        },
+        {
+          "bar": 0,
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 86,
+          "offset": -3
+        },
+        {
+          "bar": 0,
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 57,
+          "offset": 1
+        },
+        {
+          "bar": 0,
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 90,
+          "offset": 2
+        },
+        {
+          "bar": 0,
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 107,
+          "offset": 10
+        },
+        {
+          "bar": 0,
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 79,
+          "offset": -1
+        },
+        {
+          "bar": 0,
+          "voice": "hat",
+          "tick": 3360,
+          "velocity": 63,
+          "offset": 2
+        },
+        {
+          "bar": 1,
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 109,
+          "offset": 2
+        },
+        {
+          "bar": 1,
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 84,
+          "offset": -3
+        },
+        {
+          "bar": 1,
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 55,
+          "offset": 1
+        },
+        {
+          "bar": 1,
+          "voice": "ghost",
+          "tick": 720,
+          "velocity": 30,
+          "offset": 6
+        },
+        {
+          "bar": 1,
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 104,
+          "offset": 11
+        },
+        {
+          "bar": 1,
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 77,
+          "offset": -1
+        },
+        {
+          "bar": 1,
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 85,
+          "offset": 2
+        },
+        {
+          "bar": 1,
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 52,
+          "offset": 2
+        },
+        {
+          "bar": 1,
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 102,
+          "offset": 2
+        },
+        {
+          "bar": 1,
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 87,
+          "offset": -3
+        },
+        {
+          "bar": 1,
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 58,
+          "offset": 1
+        },
+        {
+          "bar": 1,
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 91,
+          "offset": 2
+        },
+        {
+          "bar": 1,
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 107,
+          "offset": 11
+        },
+        {
+          "bar": 1,
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 80,
+          "offset": -1
+        },
+        {
+          "bar": 1,
+          "voice": "hat",
+          "tick": 3360,
+          "velocity": 64,
+          "offset": 2
+        },
+        {
+          "bar": 2,
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 110,
+          "offset": 2
+        },
+        {
+          "bar": 2,
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 85,
+          "offset": -3
+        },
+        {
+          "bar": 2,
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 56,
+          "offset": 1
+        },
+        {
+          "bar": 2,
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 104,
+          "offset": 12
+        },
+        {
+          "bar": 2,
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 78,
+          "offset": -1
+        },
+        {
+          "bar": 2,
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 86,
+          "offset": 2
+        },
+        {
+          "bar": 2,
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 53,
+          "offset": 2
+        },
+        {
+          "bar": 2,
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 103,
+          "offset": 2
+        },
+        {
+          "bar": 2,
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 88,
+          "offset": -3
+        },
+        {
+          "bar": 2,
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 59,
+          "offset": 1
+        },
+        {
+          "bar": 2,
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 92,
+          "offset": 2
+        },
+        {
+          "bar": 2,
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 107,
+          "offset": 12
+        },
+        {
+          "bar": 2,
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 81,
+          "offset": -1
+        },
+        {
+          "bar": 2,
+          "voice": "hat",
+          "tick": 3360,
+          "velocity": 65,
+          "offset": 2
+        },
+        {
+          "bar": 3,
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 108,
+          "offset": 2
+        },
+        {
+          "bar": 3,
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 83,
+          "offset": -3
+        },
+        {
+          "bar": 3,
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 54,
+          "offset": 1
+        },
+        {
+          "bar": 3,
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 104,
+          "offset": 10
+        },
+        {
+          "bar": 3,
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 76,
+          "offset": -1
+        },
+        {
+          "bar": 3,
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 84,
+          "offset": 2
+        },
+        {
+          "bar": 3,
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 51,
+          "offset": 2
+        },
+        {
+          "bar": 3,
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 101,
+          "offset": 2
+        },
+        {
+          "bar": 3,
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 86,
+          "offset": -3
+        },
+        {
+          "bar": 3,
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 57,
+          "offset": 1
+        },
+        {
+          "bar": 3,
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 90,
+          "offset": 2
+        },
+        {
+          "bar": 3,
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 107,
+          "offset": 10,
+          "stroke": "flam"
+        },
+        {
+          "bar": 3,
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 79,
+          "offset": -1
+        },
+        {
+          "bar": 3,
+          "voice": "open",
+          "tick": 3360,
+          "velocity": 63,
+          "offset": 2
+        },
+        {
+          "bar": 4,
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 109,
+          "offset": 2
+        },
+        {
+          "bar": 4,
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 84,
+          "offset": -3
+        },
+        {
+          "bar": 4,
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 55,
+          "offset": 1
+        },
+        {
+          "bar": 4,
+          "voice": "ghost",
+          "tick": 720,
+          "velocity": 33,
+          "offset": 6
+        },
+        {
+          "bar": 4,
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 104,
+          "offset": 11
+        },
+        {
+          "bar": 4,
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 77,
+          "offset": -1
+        },
+        {
+          "bar": 4,
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 85,
+          "offset": 2
+        },
+        {
+          "bar": 4,
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 52,
+          "offset": 2
+        },
+        {
+          "bar": 4,
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 102,
+          "offset": 2
+        },
+        {
+          "bar": 4,
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 87,
+          "offset": -3
+        },
+        {
+          "bar": 4,
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 58,
+          "offset": 1
+        },
+        {
+          "bar": 4,
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 91,
+          "offset": 2
+        },
+        {
+          "bar": 4,
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 107,
+          "offset": 11
+        },
+        {
+          "bar": 4,
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 80,
+          "offset": -1
+        },
+        {
+          "bar": 4,
+          "voice": "hat",
+          "tick": 3360,
+          "velocity": 64,
+          "offset": 2
+        },
+        {
+          "bar": 5,
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 110,
+          "offset": 2
+        },
+        {
+          "bar": 5,
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 85,
+          "offset": -3
+        },
+        {
+          "bar": 5,
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 56,
+          "offset": 1
+        },
+        {
+          "bar": 5,
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 104,
+          "offset": 12
+        },
+        {
+          "bar": 5,
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 78,
+          "offset": -1
+        },
+        {
+          "bar": 5,
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 86,
+          "offset": 2
+        },
+        {
+          "bar": 5,
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 53,
+          "offset": 2
+        },
+        {
+          "bar": 5,
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 103,
+          "offset": 2
+        },
+        {
+          "bar": 5,
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 88,
+          "offset": -3
+        },
+        {
+          "bar": 5,
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 59,
+          "offset": 1
+        },
+        {
+          "bar": 5,
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 92,
+          "offset": 2
+        },
+        {
+          "bar": 5,
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 107,
+          "offset": 12
+        },
+        {
+          "bar": 5,
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 81,
+          "offset": -1
+        },
+        {
+          "bar": 5,
+          "voice": "open",
+          "tick": 3360,
+          "velocity": 65,
+          "offset": 2
+        },
+        {
+          "bar": 6,
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 108,
+          "offset": 2
+        },
+        {
+          "bar": 6,
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 88,
+          "offset": -3
+        },
+        {
+          "bar": 6,
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 59,
+          "offset": 1
+        },
+        {
+          "bar": 6,
+          "voice": "ghost",
+          "tick": 720,
+          "velocity": 35,
+          "offset": 6
+        },
+        {
+          "bar": 6,
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 109,
+          "offset": 10
+        },
+        {
+          "bar": 6,
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 81,
+          "offset": -1
+        },
+        {
+          "bar": 6,
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 84,
+          "offset": 2
+        },
+        {
+          "bar": 6,
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 56,
+          "offset": 2
+        },
+        {
+          "bar": 6,
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 101,
+          "offset": 2
+        },
+        {
+          "bar": 6,
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 91,
+          "offset": -3
+        },
+        {
+          "bar": 6,
+          "voice": "hat",
+          "tick": 2240,
+          "velocity": 47,
+          "offset": 1
+        },
+        {
+          "bar": 6,
+          "voice": "hat",
+          "tick": 2560,
+          "velocity": 59,
+          "offset": 2
+        },
+        {
+          "bar": 6,
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 90,
+          "offset": 2
+        },
+        {
+          "bar": 6,
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 112,
+          "offset": 10
+        },
+        {
+          "bar": 6,
+          "voice": "hat",
+          "tick": 2880,
+          "velocity": 84,
+          "offset": -1
+        },
+        {
+          "bar": 6,
+          "voice": "hat",
+          "tick": 3360,
+          "velocity": 68,
+          "offset": 2
+        },
+        {
+          "bar": 7,
+          "voice": "kick",
+          "tick": 0,
+          "velocity": 109,
+          "offset": 2
+        },
+        {
+          "bar": 7,
+          "voice": "hat",
+          "tick": 0,
+          "velocity": 89,
+          "offset": -3
+        },
+        {
+          "bar": 7,
+          "voice": "hat",
+          "tick": 480,
+          "velocity": 60,
+          "offset": 1
+        },
+        {
+          "bar": 7,
+          "voice": "snare",
+          "tick": 960,
+          "velocity": 109,
+          "offset": 11
+        },
+        {
+          "bar": 7,
+          "voice": "hat",
+          "tick": 960,
+          "velocity": 82,
+          "offset": -1
+        },
+        {
+          "bar": 7,
+          "voice": "kick",
+          "tick": 1440,
+          "velocity": 85,
+          "offset": 2
+        },
+        {
+          "bar": 7,
+          "voice": "hat",
+          "tick": 1440,
+          "velocity": 57,
+          "offset": 2
+        },
+        {
+          "bar": 7,
+          "voice": "kick",
+          "tick": 1920,
+          "velocity": 102,
+          "offset": 2
+        },
+        {
+          "bar": 7,
+          "voice": "hat",
+          "tick": 1920,
+          "velocity": 92,
+          "offset": -3
+        },
+        {
+          "bar": 7,
+          "voice": "hat",
+          "tick": 2400,
+          "velocity": 63,
+          "offset": 1
+        },
+        {
+          "bar": 7,
+          "voice": "kick",
+          "tick": 2640,
+          "velocity": 91,
+          "offset": 2
+        },
+        {
+          "bar": 7,
+          "voice": "snare",
+          "tick": 2880,
+          "velocity": 112,
+          "offset": 11,
+          "stroke": "drag"
+        },
+        {
+          "bar": 7,
+          "voice": "high",
+          "tick": 3200,
+          "velocity": 92,
+          "offset": 0
+        },
+        {
+          "bar": 7,
+          "voice": "mid",
+          "tick": 3520,
+          "velocity": 99,
+          "offset": 1
+        },
+        {
+          "bar": 7,
+          "voice": "low",
+          "tick": 3720,
+          "velocity": 109,
+          "offset": 0
+        }
+      ],
+      "locks": [
+        "kick",
+        "snare",
+        "hats",
+        "high",
+        "mid",
+        "low",
+        "crash",
+        "ride"
+      ],
+      "frozen": true
+    }
+  ],
+  "counter": 2,
+  "meta": {
+    "songTitle": "Ashfall",
+    "kitName": "Abbey Road 70s Open Kit (candidate)",
+    "notes": "Eight-bar grunge study. Unlock and release protections to regenerate. Channel 1."
+  }
+}

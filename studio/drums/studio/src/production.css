@@ -1,0 +1,37 @@
+@media(min-width:951px){
+  .arranger .panelhead,.edithead{flex-wrap:wrap}
+  .workspace .timeline{margin:12px;min-height:68px}
+  .timeline .segment{min-width:76px;cursor:grab}
+  .timeline .segment.over{outline:2px dashed #fff;outline-offset:-3px}
+  #sections:not(.expanded){display:none}
+  .workspace #tools{flex-wrap:wrap}
+  .workspace #tools button,.workspace .toolbar button,.workspace .editcontrols button{font-size:13px}
+}
+@media(max-width:950px){
+  #showSections{display:none}
+  #palette select{flex:1 1 100%}
+  #inspector label{width:100%}
+}
+#rollToggle[aria-pressed=true],#productionZip{color:var(--orange);border-color:#976336}
+#rollWindow{overflow:auto;padding-bottom:6px;background:#111318}
+#roll{min-width:780px;--stride:6.25%}
+.rollRow{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid #272d36}
+.rollRow>span{position:sticky;left:0;z-index:2;background:#1c2027;font-size:12px;padding:5px 10px;color:#d6dce5}
+.rollTrack{position:relative;cursor:crosshair;background:linear-gradient(90deg,#59616d 1px,transparent 1px) 0 0/25% 100%,linear-gradient(90deg,#2b3039 1px,transparent 1px) 0 0/var(--stride) 100%}
+.rollTrack b{position:absolute;font:600 11px monospace;top:7px;padding-left:6px;color:var(--muted)}
+.rollTrack i{position:absolute;height:100%;width:1px;background:#fff8}
+.rollHit{position:absolute;top:4px;height:21px;min-width:7px;padding:0;border:0;border-radius:3px;touch-action:none;cursor:move;background:var(--tone);box-shadow:inset 0 -3px #0003}
+.rollHit[aria-pressed=true]{outline:2px solid white;outline-offset:1px;z-index:1}
+#inspector{flex-wrap:wrap;background:#1e232b}
+#inspector label{flex:1 1 165px;font-size:12px}
+#inspector output{color:var(--orange);font-variant-numeric:tabular-nums}
+#inspector input{width:100%;display:block}
+#album{padding:12px 0}
+#albumSongs label{display:flex;gap:8px;align-items:center;padding:4px}
+#albumReport{white-space:pre-wrap;font:13px/1.6 system-ui}
+.studioNav{display:flex;flex-wrap:wrap;gap:5px 18px;margin-bottom:16px;font-size:13px}
+.studioNav a{color:#b9c3d1;text-decoration:none}
+.studioNav a:hover{color:var(--orange)}
+#albumName{color:var(--text);background:var(--deep);border:1px solid var(--border);border-radius:7px;padding:8px}
+.rollTrack::after{content:"";position:absolute;top:0;bottom:0;left:var(--cursor,-2px);width:1px;pointer-events:none;background:#ffaf61;z-index:1}
+#gridScroll[hidden],#hitMode[hidden]{display:none!important}
