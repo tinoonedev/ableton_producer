@@ -48,10 +48,12 @@ Arrangement recording creates take lanes on armed tracks. Show them from a track
 
 ### Plan the song form
 
+Use the [Hybrid song manager](HYBRID.md). For a supplied liked take, recover the form before reconstruction. For a new idea, plan the Suno draft first and defer production until Tino has selected a take.
+
 For a new song, do this before the first Suno or Bridge generation, stem request, MIDI arrangement or recording. Save a short map in the song notes and use it for the generation brief and Live locators.
 
 1. Name the story’s turning point. Choose a form that works in the requested style and point to a relevant reference. Explain what its pacing achieves, then write an original sequence for this song.
-2. Map each section’s bars, approximate start time, energy, lead part and transition. Estimate the running time at the proposed tempo and meter. Check when the hook arrives and how much space remains after the turning point.
+2. Map each section’s bars, approximate start time, energy, lead part and transition. Use one fixed tempo rounded up to a multiple of 5 BPM unless Tino specifies otherwise. Estimate the running time at that tempo and meter. Check when the hook arrives and how much space remains after the turning point.
 3. Include a pre-chorus and a bridge in most songs. Give the pre-chorus a job on the way to the hook, such as shortening the vocal phrases while the bass climbs. Let the bridge change perspective, harmony or pulse so the return means something different.
 4. Design an opening gesture and an ending. Try a solo or instrumental exchange with a clear arc. Choose where the band pulls back, how a repeated section changes and what makes the peak feel earned. Leave space to try a distinctive sound, noise, silence or unexpected turn tied to the story.
 5. Listen to a rough pass end to end before detailed production. Compare the actual form with the map. If it feels rushed, give an idea time to develop. If it drags, cut a repeat or change who leads. Update the map when the performance suggests a better form.

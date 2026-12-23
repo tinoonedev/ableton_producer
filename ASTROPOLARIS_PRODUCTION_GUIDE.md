@@ -1,10 +1,11 @@
 # AstroPolaris producer guide • From the first draft to an editable mix
 
-**Start here on the next song.** Use the process below to get to a playable first pass quickly. Choose the instrumentation, form and sound from the story. The detailed settings belong to *Dos veces si sos vos*. The [case record](#case-record) explains what Tino kept, what we tried and what still needs a decision.
+**Start with [Hybrid](HYBRID.md) and the private song manager.** If Tino already liked a take, use it directly after checking the likes. Skip generation and recover the form from the recording. Measure the recording first. Set one fixed production tempo by rounding up to a multiple of 5 BPM unless Tino specifies otherwise. Keep the original WAV unwarped and use the matched guide for playback with the band. After mapping, verify the harmony in Scaler 3, rehearse the transcription with all four musicians, then test one Bridge alternative via Skydive before committing to the arrangement. Use the process below to get to a playable first pass quickly. Choose the instrumentation, form and sound from the story. The detailed settings belong to *Dos veces si sos vos*. The [case record](#case-record) explains what Tino kept, what we tried and what still needs a decision.
 
 | Start point | Open |
 |---|---|
-| Fresh session | [AstroPolaris - Band and Amps.als](</Users/tino/Music/Ableton/User Library/Templates/AstroPolaris - Band and Amps.als>) in Live’s Templates library |
+| Hybrid default | [Band and Rhythm templates](HYBRID.md#template-recall) |
+| Original template | [AstroPolaris - Band and Amps.als](</Users/tino/Music/Ableton/User Library/Templates/AstroPolaris - Band and Amps.als>) in Live’s Templates library |
 | Producer handoff | [Copyable song sheet](#song-sheet) |
 | Current song | [Project log](</Users/tino/Documents/Skydive/Dos veces si sos vos Project/README.md>) and [33 Roce](</Users/tino/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 33 Roce.als>) |
 | Studio references | [Production playbook](</Users/tino/Desktop/ableton_producer/ABLETON_PRODUCTION_PLAYBOOK.md>) · [Bridge pilot](</Users/tino/Desktop/ableton_producer/SUNO_BRIDGE.md>) · [Band rehearsal](</Users/tino/Desktop/ableton_producer/BAND.md>) · [Listening method](</Users/tino/Desktop/ableton_producer/engineer/ear-training.md>) |
@@ -20,8 +21,8 @@
 | 3 • Selection | Read the likes for this song. Use Tino’s single thumbs-up. | Selected URL and ID checked again before extraction |
 | 4 • Archive | Download the full reference, all WAV parts and their MIDI. Keep raw files untouched and inventory gaps. | A verified source folder and a source-only Set |
 | 5 • Clock | Align the recording and transcription. Verify the first, middle and last attacks. Mark every section and transition. | Tempo, meter, key, offset, locators and playable source A |
-| 6 • Bridge | Use Skydive to prepare cleared guides. Generate one meaningful Suno Bridge alternative and compare it in Live through the next entrance. | Original returns, costs and a recorded A/B decision or pending choice |
-| 7 • Band | Establish kit and bass together. Add guitars, piano and other voices by musical role. | A complete editable performance with guides and no doubled sources |
+| 6 • Band | Establish kit and bass together. Add guitars, piano and other voices by musical role. | A complete editable performance with guides and no doubled sources |
+| 7 • Bridge | Use Skydive to prepare cleared guides. Generate one meaningful Suno Bridge alternative and compare it in Live through the next entrance. | Original returns, costs and a recorded A/B decision or pending choice |
 | 8 • Arrangement | Resolve form, key, transitions, lead phrasing and instrumental responses. Keep approved performances locked. | One tidy working Set and separate alternatives |
 | 9 • Mix | Fit the voice first. Check individual drums, room, bass, guitar rigs, depth, returns, groups and Main. Listen all the way through, then in mono. | Matched excerpts, full stereo listening copy and a short fix list |
 | 10 • Finish | Confirm final lead and mix choices. Master the full arrangement in Live when requested. Verify the actual files and reopen the editable mix. | Versioned mix, verified master, requested stems and decision log |
@@ -42,7 +43,7 @@ Use these checks at the band pass and again before handoff, including projects s
 - Read the current log first. Treat “go with X” as the chosen starting point. Record “try X” as an experiment. A later “go” authorizes the proposed work without automatically approving every previous variation.
 - Resolve reversible technical details yourself. Group subjective decisions around the take, rhythm feel, arrangement and final balance. Offer one recommendation, one useful alternative and one listening cue. Avoid asking the singer to choose plug-in parameters without hearing the passage.
 - Keep the best prior version. When one specific line is approved, compare the new Set against it for pitch, start, duration, velocity and clip boundaries. State exactly which of these changed.
-- When a rehearsal is requested, use the band protocol. Give León, Simón and Dante a common clock, chord map, locked passages, vocal stresses and the same listening question. Resolve who leads each answer. The host runs Live unless explicitly handed off.
+- For each Hybrid reconstruction use the band protocol. Give León, Simón, Dante and keys a common clock, chord map, locked passages, vocal stresses and the same listening question. Resolve who leads each answer. The host runs Live unless explicitly handed off.
 
 ## 1. Write the brief before generating
 
@@ -100,14 +101,15 @@ The full Suno draft and the Bridge performance test are separate steps. Record t
 
 ## 4. Start a band session from the installed template
 
-In Live’s User Library → Templates open **AstroPolaris - Band and Amps**. It should open as **Untitled**. Immediately Save As a new revision inside the new song project. For an existing source Set, either bring the required template tracks across as a group or bring the verified guides into a fresh template revision. Recheck group routing, return letters and the clock. Do not overwrite an approved source Set.
+In Live’s User Library → Templates open **AstroPolaris Hybrid 01 Band v2** by default or **AstroPolaris Hybrid 02 Rhythm v2** for a lighter session. The older Band and Amps Set below is the source. Hybrid renames the guide lanes to Suno · Reference and Voz · Guía and mutes both. It should open as **Untitled**. Immediately Save As a new revision inside the new song project. For an existing source Set, either bring the required template tracks across as a group or bring the verified guides into a fresh template revision. Recheck group routing, return letters and the clock. Do not overwrite an approved source Set.
 
-**What is ready.** Two audio guide lanes, five pitched accompaniment lanes, an eight-part MIDI drum group, Prime Bass, A-Reverb, B-Delay and Main. The session starts at 120 quarter BPM in 4/4 with scale mode off. Set the new song’s meter, tempo map, key and markers before importing performances. These placeholder values make no musical recommendation.
+**What is ready.** Two audio guide lanes, eight pitched accompaniment lanes in Band v2, an eight-part MIDI drum group, Prime Bass, A-Reverb, B-Delay and Main. The session starts at 120 quarter BPM in 4/4 with scale mode off. Set the new song’s meter, tempo map, key and markers before importing performances. These placeholder values make no musical recommendation.
 
 | Template lane | Starting level | Job and routing |
 |---|---:|---|
 | Voz · Guía / Coros · Guía | −6 / −10 dB | Empty audio inputs for aligned guides. Both go to Main. Keep guide audio separate from Tino’s dry microphone take. |
-| Mint · Rhythm / Storm · Power | −4 / −8 dB | Kontakt Melody instruments into independent parallel Guitar Rig racks. Mint has Saturator after the rack. |
+| Strummed Acoustic / SA2 six / SA2 twelve | −8.87 each | Try one pattern player at a time. See the [v2 auditions](engineer/hybrid-calibration.md). |
+| Mint · Arpeggios / Storm · Power | −4 / −8 dB | Kontakt Melody instruments into independent parallel Guitar Rig racks. Mint has Saturator after the rack. |
 | Piano · Uno / Strings · Long / Wavetable · Pad | −8 / −3 / −20 dB | Piano Uno Dark, long string rack and Wavetable. Give each an entrance and an exit or remove it. |
 | Batería · 70s Tight | 0 dB | Eight editable Kontakt lanes → group Glue → Main. Group expanded for direct access. |
 | Prime Bass · Melody | 0 dB | Neutral Velocity → Kontakt → parallel rack → Saturator → EQ Eight → Main. |
@@ -196,7 +198,7 @@ Use the track’s Kontakt output into an Audio Effect Rack with two chains. **Di
 | Part | Amp and cabinet used in the later Sets | Direct / Rig base gain | Listen for |
 |---|---|---|---|
 | Electric Mint | Twang Reverb + Matched Cabinet Pro 13 | −1.45 / −16.5 dB | Clean chord definition under vowels. Retain pick detail without a brittle click. |
-| Electric Storm Deluxe | Citrus + Control Room 2 | −1.4 / −24 dB | The fifth sustains through “vos” while the singer stays centered. |
+| Electric Storm Deluxe | Citrus + Control Room, Setup 2 | −1.4 / −24 dB | The fifth sustains through “vos” while the singer stays centered. |
 | Prime Bass Melody | Bass Rage + Matched Cabinet Pro 25 | −0.35 / −26 dB | Fundamental survives the blend and the upper answer stays round. |
 
 1. Solo Directo, then the Rig chain, then both. In Components, inspect amplifier input and output, drive, tone, presence and depth, cabinet model, mic position, blend and room. Check gate and compressor releases before blaming MIDI. Use separate instances for independent parts.

@@ -1,5 +1,7 @@
 # Producer's notebook
 
+**New song or resuming a production?** Start with [Hybrid](HYBRID.md). Run `scripts/song <song-id>` to recall the liked Suno reference, verified clock, four musicians’ proposals, MIDI and next action.
+
 **The band tells stories. Every song is free to find its own sound, form and musical landscape.**
 
 **[Instrument editors](DEVELOPMENT.md#instrument-editors)** · [Drums](studio/drums/) · [Bass](studio/bass/) · [Guitar](studio/guitar/) · [Keys](studio/keys/)
@@ -16,7 +18,7 @@ Imagine a narrator who can’t bring himself to say goodbye. In one song, the ba
 
 **Open Dos cafés in Live** · [Empty studio Set](Studio%2001%20Project/Plantilla%2001.als). For a new song, choose **Plantilla 01** in Live’s Templates library. For this song, start the rehearsal at bar one and sing after the second count.
 
-You sing lead and make the final musical decisions. The producer works with you in Codex on original melodies, phrasing, harmony, parts, sounds and mixes. We can write drums, bass and guitar in Drumforge, Bassforge and [Guitar Forge](GUITAR.md#guitar-forge), play [Maschine instruments inside Live](ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live) or build a song from sounds we record ourselves. The first song can be recalled and checked with [the local studio tools](BUILD_PLAN.md#1-make-one-song-recallable).
+You sing lead and make the final musical decisions. The producer works with you in Codex on original melodies, phrasing, harmony, parts, sounds and mixes. We can write drums, bass, guitar and keys in Drumforge, Bassforge, [Guitar Forge](GUITAR.md#guitar-forge) and [Keys Forge](KEYS.md), play [Maschine instruments inside Live](ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live) or build a song from sounds we record ourselves. The first song can be recalled and checked with [the local studio tools](BUILD_PLAN.md#1-make-one-song-recallable).
 
 Explore the instrument vocabulary and free writing exercises for [guitar](GUITAR.md), [bass](BASS.md) and [piano](PIANO.md). See the [sidechain map](ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map) and [mix exercises based on your recordings](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice).
 

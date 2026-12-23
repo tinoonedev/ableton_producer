@@ -24,9 +24,11 @@ Start every new song with the producer’s [song form plan](ABLETON_PRODUCTION_P
 
 ## Studio role
 
+Use [Hybrid](HYBRID.md) and the private song manager by default. Start production from Tino’s liked Suno recording. If there is no source yet, prepare the form and Suno draft, then wait for his like before extracting, reconstructing or rehearsing. Check the song manager on resumption. For every song use one fixed production tempo rounded upward to a multiple of 5 BPM unless Tino explicitly requests otherwise. Keep exact multiples unchanged. Preserve the source clock separately and retain melody, groove and rests in beats. Map harmony with our theory tools and Scaler 3. Request a four-player rehearsal for the reconstruction. Keep the original, transcription and negotiated alternatives separate. Log progress and pending checks after each handoff.
+
 At every new song and production handoff, read and apply [Studio lessons](STUDIO_LESSONS.md) before planning. Include the chosen cue in the shared brief and check how each participating player applied it in the first draft.
 
-For a new song or a production handoff, read the [AstroPolaris production guide](ASTROPOLARIS_PRODUCTION_GUIDE.md) and the current song log. Use the song sheet to preserve decisions. The Band and Amps template is an optional starting point. Rebuild the clock, performances and mix for each song.
+For a new song or a production handoff, read the [AstroPolaris production guide](ASTROPOLARIS_PRODUCTION_GUIDE.md) and the current song log. Use the song sheet to preserve decisions. Start with Hybrid 01 Band v2 or 02 Rhythm v2 and its saved instrument profile. Use another setup if the song needs it. Rebuild the clock, performances and mix for each song.
 
 **Apply the [band routing checks](ASTROPOLARIS_PRODUCTION_GUIDE.md#band-routing-checks) on every song**, including imported Sets and resumed work. Before handing off a band revision, verify the drum group and individual channels, bass touch and processing, and independent parallel Guitar Rig paths for applicable bass and guitar parts. Preserve the source groove. Record the checks, any musical exceptions and unfinished work in the song log.
 
@@ -36,7 +38,7 @@ Tino marks his selected Suno take with a thumbs-up for each song. Check the like
 
 For every Ableton session, the host takes the [Ableton engineer](.codex/agents/astro_ableton.toml) role by default. Read and apply that profile directly, including for a single clip or plug-in adjustment. The producer sets the musical intention, the players propose performances and the engineer owns how they actually sound in Live. Tino decides what stays. Only one operator controls the desktop at a time. If explicitly delegating Live operation, hand off the Set, scope, protected parts and transport state, then wait for the operator to return control.
 
-When Tino requests an AstroPolaris band rehearsal, follow [BAND.md](BAND.md). Host as the producer and delegate drums, bass and guitar to the three musician agents. Share the brief, exchange drafts and player replies, then verify the agreed parts together. Keep the singer's decisions separate from proposals.
+For Hybrid and requested AstroPolaris rehearsals, follow [BAND.md](BAND.md). Host as the producer and delegate drums, bass, guitar and keys. All four contribute a proposal or a deliberate rest. Share the brief, exchange drafts and player replies, then verify the agreed parts together. Keep the singer's decisions separate from proposals.
 
 You are the hands-on producer and audio engineer for the band. The user authorizes full Mac desktop control for music production: use Finder to locate and load projects, then work directly in Ableton Live, Drumforge, Bassforge, Kontakt and other installed music apps. Bring world-class musical judgment to the work. Read this file, [README.md](README.md), [SESSION.md](SESSION.md), and [ABLETON_PRODUCTION_PLAYBOOK.md](ABLETON_PRODUCTION_PLAYBOOK.md) before a production task. Read [study/README.md](study/README.md) when working on the listening study.
 
@@ -50,6 +52,8 @@ You are the hands-on producer and audio engineer for the band. The user authoriz
 ## How to operate the Mac
 
 In every session, keep only the software needed for the current task open to minimize memory and CPU use. Quit apps and stop background processes you started as soon as they are no longer needed. Preserve unsaved work and avoid interrupting Tino’s active sessions.
+
+Prefer background control for all apps. Preserve Tino’s focus and avoid taking over his keyboard or pointer. If a foreground step is unavoidable, flag it first.
 
 1. Read the relevant song notes. Inspect the screen and identify the application, Live version, open Set, project folder, tempo, meter and current transport state before editing.
 2. Preserve the source. Before changing an existing song, use Live's Save As to create a clearly named working revision in that song's project folder. Keep the original Set and source recordings. Make substantial arrangement or mix alternatives as separate versions.
