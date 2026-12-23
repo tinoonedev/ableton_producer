@@ -1,0 +1,546 @@
+{
+  "version": "v2",
+  "baseDigest": "facdb2eca3c9e80d6e04c0d4dc0810ec051fbd45bf9043b0efa0da86489c1630",
+  "variants": {
+    "band": {
+      "file": "AstroPolaris Hybrid 01 Band v2.als",
+      "omit": []
+    },
+    "rhythm": {
+      "file": "AstroPolaris Hybrid 02 Rhythm v2.als",
+      "omit": [
+        "Mint · Arpeggios",
+        "Storm · Power",
+        "Piano · Uno",
+        "Strings · Long",
+        "Wavetable · Pad",
+        "Strummed Acoustic",
+        "Strummed Acoustic 2 - 6-String",
+        "Strummed Acoustic 2 - 12-String"
+      ]
+    }
+  },
+  "kit": "Abbey Road 70s Tight Kit Full",
+  "drums": {
+    "Kick": [
+      36
+    ],
+    "Snare": [
+      37,
+      38,
+      40
+    ],
+    "Hi-Hat": [
+      42,
+      44,
+      46,
+      66,
+      68,
+      70,
+      76,
+      77,
+      78,
+      79,
+      80
+    ],
+    "Tom 1": [
+      47
+    ],
+    "Tom 2": [
+      45
+    ],
+    "Floor Tom": [
+      43
+    ],
+    "Ride": [
+      51
+    ],
+    "Crash": [
+      49
+    ]
+  },
+  "drumMics": {
+    "source": "Abbey Road 70s Tight Full inside each active Kontakt lane. One MIDI hit per piece. Keep combined drums muted.",
+    "overheads": "Start with close mics. Blend OH Mix for a single stereo kit image. Check hat openings and crash decay against the voice.",
+    "room": "Bring up Room Mix on snare and toms first. Check kick against bass. Compare with snare reverb and A-Reverb bypassed separately.",
+    "mono": "Level-match close, close + OH, then close + OH + room. Check mono attack and the next lyric. Reopen and replay."
+  },
+  "drumBus": "Batería · 70s Tight → Glue → Main. Check soft strokes, hat choke and rare fills after warm-up and recall.",
+  "bass": {
+    "instrument": "Prime Bass Melody",
+    "open": 36,
+    "muted": 37,
+    "dead": 46,
+    "test": "Test octave and adjacent sounding notes. Release dead strokes before the target. Restore open after mute. Leave source velocities intact.",
+    "harmonic": 38,
+    "slap": 39
+  },
+  "rigs": {
+    "Mint · Arpeggios": {
+      "amp": "Twang Reverb",
+      "cab": "Matched Cabinet Pro 13",
+      "directDb": -1.45,
+      "rigDb": -16.5,
+      "saturationWet": 16
+    },
+    "Storm · Power": {
+      "amp": "Citrus",
+      "cab": "Control Room (Setup 2)",
+      "directDb": -1.4,
+      "rigDb": -24
+    },
+    "Prime Bass · Melody": {
+      "amp": "Bass Rage",
+      "cab": "Matched Cabinet Pro 25",
+      "directDb": -0.35,
+      "rigDb": -26,
+      "saturationWet": 22
+    }
+  },
+  "keys": "Check piano hand releases, pedal resets, register and texture tails. Choose additional Komplete patches by phrase.",
+  "expression": "Check guitar stroke order, mute, sounding octave, slide and last sustain. Listen through the next vocal.",
+  "balance": "Compare direct, Rig and blend separately. Rebuild kick overlap EQ, sidechains, vocal rides, room and sends by ear. Check mono and Main.",
+  "recall": "Let Kontakt finish loading. Run the line check twice. Confirm actual audio, cabinet, expression and rare hits after reopening.",
+  "devices": {
+    "Suno · Reference": {
+      "chain": [],
+      "eqEightA": [],
+      "pan": 0.0,
+      "db": -6.0,
+      "output": "AudioOut/Main"
+    },
+    "Voz · Guía": {
+      "chain": [],
+      "eqEightA": [],
+      "pan": 0.0,
+      "db": -10.0,
+      "output": "AudioOut/Main"
+    },
+    "Mint · Arpeggios": {
+      "chain": [
+        "AuPluginDevice",
+        "AudioEffectGroupDevice",
+        "Saturator"
+      ],
+      "eqEightA": [],
+      "pan": -0.47,
+      "db": -4.0,
+      "output": "AudioOut/Main"
+    },
+    "Storm · Power": {
+      "chain": [
+        "AuPluginDevice",
+        "AudioEffectGroupDevice"
+      ],
+      "eqEightA": [],
+      "pan": 0.49,
+      "db": -8.0,
+      "output": "AudioOut/Main"
+    },
+    "Piano · Uno": {
+      "chain": [
+        "AuPluginDevice"
+      ],
+      "eqEightA": [],
+      "pan": -0.16,
+      "db": -8.0,
+      "output": "AudioOut/Main"
+    },
+    "Strings · Long": {
+      "chain": [
+        "InstrumentGroupDevice"
+      ],
+      "eqEightA": [],
+      "pan": 0.33,
+      "db": -3.0,
+      "output": "AudioOut/Main"
+    },
+    "Wavetable · Pad": {
+      "chain": [
+        "InstrumentVector"
+      ],
+      "eqEightA": [],
+      "pan": 0.0,
+      "db": -20.0,
+      "output": "AudioOut/Main"
+    },
+    "Batería · 70s Tight": {
+      "chain": [
+        "GlueCompressor"
+      ],
+      "eqEightA": [],
+      "pan": 0.0,
+      "db": 0.0,
+      "output": "AudioOut/Main"
+    },
+    "Kick": {
+      "chain": [
+        "AuPluginDevice",
+        "Eq8"
+      ],
+      "eqEightA": [
+        {
+          "Mode": 3.0,
+          "Freq": 102.0,
+          "Gain": -1.45,
+          "Q": 1.1
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 260.0,
+          "Gain": -1.55,
+          "Q": 1.3
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 2450.0,
+          "Gain": 1.4,
+          "Q": 0.9
+        }
+      ],
+      "pan": 0.0,
+      "db": 1.05,
+      "output": "AudioOut/GroupTrack"
+    },
+    "Snare": {
+      "chain": [
+        "AuPluginDevice",
+        "Eq8",
+        "Reverb"
+      ],
+      "eqEightA": [
+        {
+          "Mode": 1.0,
+          "Freq": 78.0,
+          "Gain": 0.0,
+          "Q": 0.71
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 192.0,
+          "Gain": 1.35,
+          "Q": 0.94
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 740.0,
+          "Gain": -1.25,
+          "Q": 1.4
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 3150.0,
+          "Gain": 1.45,
+          "Q": 0.83
+        }
+      ],
+      "pan": 0.0,
+      "db": 2.2,
+      "output": "AudioOut/GroupTrack"
+    },
+    "Hi-Hat": {
+      "chain": [
+        "AuPluginDevice",
+        "Eq8"
+      ],
+      "eqEightA": [
+        {
+          "Mode": 1.0,
+          "Freq": 230.0,
+          "Gain": 0.0,
+          "Q": 0.71
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 6700.0,
+          "Gain": -0.85,
+          "Q": 1.6
+        }
+      ],
+      "pan": 0.0,
+      "db": -1.25,
+      "output": "AudioOut/GroupTrack"
+    },
+    "Tom 1": {
+      "chain": [
+        "AuPluginDevice",
+        "Eq8"
+      ],
+      "eqEightA": [
+        {
+          "Mode": 1.0,
+          "Freq": 65.0,
+          "Gain": 0.0,
+          "Q": 0.71
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 480.0,
+          "Gain": -1.15,
+          "Q": 1.2
+        }
+      ],
+      "pan": 0.0,
+      "db": 1.4,
+      "output": "AudioOut/GroupTrack"
+    },
+    "Tom 2": {
+      "chain": [
+        "AuPluginDevice",
+        "Eq8"
+      ],
+      "eqEightA": [
+        {
+          "Mode": 1.0,
+          "Freq": 58.0,
+          "Gain": 0.0,
+          "Q": 0.71
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 405.0,
+          "Gain": -1.15,
+          "Q": 1.2
+        }
+      ],
+      "pan": 0.0,
+      "db": 1.1,
+      "output": "AudioOut/GroupTrack"
+    },
+    "Floor Tom": {
+      "chain": [
+        "AuPluginDevice",
+        "Eq8"
+      ],
+      "eqEightA": [
+        {
+          "Mode": 1.0,
+          "Freq": 42.0,
+          "Gain": 0.0,
+          "Q": 0.71
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 315.0,
+          "Gain": -1.4,
+          "Q": 1.2
+        }
+      ],
+      "pan": 0.0,
+      "db": 0.65,
+      "output": "AudioOut/GroupTrack"
+    },
+    "Ride": {
+      "chain": [
+        "AuPluginDevice",
+        "Eq8"
+      ],
+      "eqEightA": [
+        {
+          "Mode": 1.0,
+          "Freq": 170.0,
+          "Gain": 0.0,
+          "Q": 0.71
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 3450.0,
+          "Gain": -0.75,
+          "Q": 1.7
+        }
+      ],
+      "pan": 0.0,
+      "db": -0.75,
+      "output": "AudioOut/GroupTrack"
+    },
+    "Crash": {
+      "chain": [
+        "AuPluginDevice",
+        "Eq8"
+      ],
+      "eqEightA": [
+        {
+          "Mode": 1.0,
+          "Freq": 155.0,
+          "Gain": 0.0,
+          "Q": 0.71
+        },
+        {
+          "Mode": 5.0,
+          "Freq": 8000.0,
+          "Gain": -0.85,
+          "Q": 0.71
+        }
+      ],
+      "pan": 0.0,
+      "db": -1.25,
+      "output": "AudioOut/GroupTrack"
+    },
+    "Prime Bass · Melody": {
+      "chain": [
+        "MidiVelocity",
+        "AuPluginDevice",
+        "AudioEffectGroupDevice",
+        "Saturator",
+        "Eq8"
+      ],
+      "eqEightA": [
+        {
+          "Mode": 1.0,
+          "Freq": 29.0,
+          "Gain": 0.0,
+          "Q": 0.71
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 101.0,
+          "Gain": 0.0,
+          "Q": 0.79
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 305.0,
+          "Gain": -1.25,
+          "Q": 1.1
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 890.0,
+          "Gain": 0.0,
+          "Q": 0.9
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 78.0,
+          "Gain": 0.0,
+          "Q": 1.26
+        },
+        {
+          "Mode": 2.0,
+          "Freq": 68.0,
+          "Gain": 0.65,
+          "Q": 0.71
+        },
+        {
+          "Mode": 3.0,
+          "Freq": 178.0,
+          "Gain": 0.55,
+          "Q": 1.05
+        },
+        {
+          "Mode": 5.0,
+          "Freq": 1480.0,
+          "Gain": 0.0,
+          "Q": 0.71
+        }
+      ],
+      "pan": 0.0,
+      "db": 0.0,
+      "output": "AudioOut/Main"
+    },
+    "A-Reverb": {
+      "chain": [
+        "Reverb"
+      ],
+      "eqEightA": [],
+      "pan": 0.0,
+      "db": 0.0,
+      "output": "AudioOut/Main"
+    },
+    "B-Delay": {
+      "chain": [
+        "Delay"
+      ],
+      "eqEightA": [],
+      "pan": 0.0,
+      "db": 0.0,
+      "output": "AudioOut/Main"
+    },
+    "Main": {
+      "chain": [
+        "GlueCompressor"
+      ],
+      "eqEightA": [],
+      "pan": 0.0,
+      "db": -6.0,
+      "output": "AudioOut/External/S0"
+    },
+    "Strummed Acoustic": {
+      "chain": [
+        "AuPluginDevice"
+      ],
+      "eqEightA": [],
+      "pan": 0,
+      "db": -8.87,
+      "output": "AudioOut/Main"
+    },
+    "Strummed Acoustic 2 - 6-String": {
+      "chain": [
+        "AuPluginDevice"
+      ],
+      "eqEightA": [],
+      "pan": 0,
+      "db": -8.87,
+      "output": "AudioOut/Main"
+    },
+    "Strummed Acoustic 2 - 12-String": {
+      "chain": [
+        "AuPluginDevice"
+      ],
+      "eqEightA": [],
+      "pan": 0,
+      "db": -8.87,
+      "output": "AudioOut/Main"
+    }
+  },
+  "acousticDigest": "a65048d67d63f7609f6925474e21c0351eb95522f3fa18e039743684627e0d52",
+  "annotations": {
+    "Batería · 70s Tight": "Abbey Road 70s Tight Full. Each piece feeds this bus once. Warm up Kontakt and check the quietest hit and last fill.",
+    "Kick": "36. Soft, medium and hard attacks verified at velocities 35, 75 and 115. Check low end against bass.",
+    "Snare": "38 main. Compare 37 and 40. Let ghosts sit below the vocal. Check room and snare reverb separately.",
+    "Hi-Hat": "66 tight, 42 closed tip, 68 shank. 76–80 progressively open. Pedals 44 and 70. 46 follows the pedal controller. Restore the opening after a choke.",
+    "Ride": "51. Check the quiet attack separately from the preceding tom decay.",
+    "Crash": "49. Wide response between velocities 75 and 115. Check the release against the next word.",
+    "Prime Bass · Melody": "Open 36, mute 37, harmonic 38, slap 39, dead 46. Reset 36 after switching. Input 52 sounded E1 (41 Hz). Check low register before mapping. Bass Rage / Matched Cabinet Pro 25.",
+    "Mint · Arpeggios": "Use for arpeggios, single-note replies and selective chords. 36 open, 37 muted, 38 harmonic, 39 repeated picking. Input 62 sounded D3. Reset bends to zero. Twang Reverb / Matched Cabinet Pro 13.",
+    "Storm · Power": "Power voicing. Shape dynamics with damping and duration. 37 sharply shortens the note. Return to 36. Citrus / Control Room setup 2.",
+    "Tom 1": "47. Keep the tail clear of the next bass attack. Check fills after reopening.",
+    "Tom 2": "45. Keep the tail clear of the next bass attack. Check fills after reopening.",
+    "Floor Tom": "43. Keep the tail clear of the next bass attack. Check fills after reopening.",
+    "Strummed Acoustic": "Passenger. Try 37 for a muted pulse and 38 for an open lift. Pattern slots 36–39. Lead the chord by 70 ms at 120 BPM. Hold the switch through the chord attack. Use a separate pattern clip.",
+    "Strummed Acoustic 2 - 6-String": "Handmade. Leave space around the voice. Compare 36 and 37. Pattern slots 36–39. Lead the chord by 70 ms at 120 BPM. Hold the switch through the chord attack. Use a separate pattern clip.",
+    "Strummed Acoustic 2 - 12-String": "Country. Bright wide accents. Check mono before doubling. Pattern slots 36–39. Lead the chord by 70 ms at 120 BPM. Hold the switch through the chord attack. Use a separate pattern clip."
+  },
+  "strummers": {
+    "Strummed Acoustic": {
+      "switches": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "leadMsAt120": 70,
+      "holdMsAt120": 140
+    },
+    "Strummed Acoustic 2 - 6-String": {
+      "switches": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "leadMsAt120": 70,
+      "holdMsAt120": 140
+    },
+    "Strummed Acoustic 2 - 12-String": {
+      "switches": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "leadMsAt120": 70,
+      "holdMsAt120": 140
+    }
+  }
+}
