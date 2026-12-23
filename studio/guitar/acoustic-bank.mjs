@@ -1,4 +1,4 @@
-// Installed factory snapshot index. See GUITAR.md for provenance and scales.
+// Installed factory snapshot index. See docs/instruments/GUITAR.md for provenance and scales.
 // Name, role, internal IDs from MIDI 36 upward, sound menu, wheel, side %, difference index.
 export const acousticBank = {
   sa1: {instrument:'Strummed Acoustic', count:102, triple:[78, 79, 80, 81, 82, 83], snapshots:[

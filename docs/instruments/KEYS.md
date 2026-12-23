@@ -1,6 +1,6 @@
 # Keys Forge
 
-Open **Keys Forge.command** on the Mac to rebuild and launch the offline editor. The launcher autosaves the sketch, catalogue, ensemble and shelf on this Mac. [Band library](DEVELOPMENT.md#shared-band-library) shares the visible workspace. Opening the generated HTML directly skips these features. Try the four-bar intro, then switch variation to B. Does the earlier entrance leave the singer enough room? The synthetic example follows the top line in [PIANO.md](PIANO.md). Open a rhythm Forge JSON chart to use its tempo, section lengths, energy and chord cycles. Sections without a mode start on piano. Work on a copy and save a new project JSON before closing.
+Open **Keys Forge.command** on the Mac to rebuild and launch the offline editor. The launcher autosaves the sketch, catalogue, ensemble and shelf on this Mac. [Band library](../../DEVELOPMENT.md#shared-band-library) shares the visible workspace. Opening the generated HTML directly skips these features. Try the four-bar intro, then switch variation to B. Does the earlier entrance leave the singer enough room? The synthetic example follows the top line in [PIANO.md](PIANO.md). Open a rhythm Forge JSON chart to use its tempo, section lengths, energy and chord cycles. Sections without a mode start on piano. Work on a copy and save a new project JSON before closing.
 
 ## Ensemble · arrange the keyboards
 
@@ -54,7 +54,7 @@ The browser previews a dry synth. Export song MIDI for one continuous track or s
 ## Scaler 3 performance exchange
 
 1. Choose a section and click **Chords MIDI**. This exports one full chord per bar with a low bass note, including slash bass, without the keyboard rhythm. In Scaler 3 Detect, open the file and verify chord labels, durations and inversions before adding to Main. Keep the same tempo.
-2. In Arrange, add a linked Motion. For the demo intro try a sparse piano performance against the held F5. For the rise, try a continuous arpeggio against one restarted on each chord. Listen for a phrase that gives the singer room. See the [Scaler notes](engineer/scaler-3.md) for capture, export and recall.
+2. In Arrange, add a linked Motion. For the demo intro try a sparse piano performance against the held F5. For the rise, try a continuous arpeggio against one restarted on each chord. Listen for a phrase that gives the singer room. See the [Scaler notes](../../engineer/scaler-3.md) for capture, export and recall.
 3. Export just the section loop and isolate one performance track. Keep the Main chord track separate. Save the Scaler preset and original MIDI. In Keys Forge choose **Import performance** for that section. Use **Active part** to compare with the original. Save project JSON to retain both. A new import replaces the section’s Scaler take. Undo restores it.
 4. The import keeps fixed sounding notes at project tempo. Changing the chord labels does not reharmonize the take. Revise linked Motions inside Scaler and re-export. Short files leave silence through the section end. To change section length, clear the take first. Avoid double triggering by routing the finished MIDI directly to the instrument.
 
@@ -62,7 +62,7 @@ Use format 0 or 1, one sounding track and channel, constant tempo, 4/4, MIDI pit
 
 ## Host and keys player
 
-The proposed [player profile](studio/keys/astro_keys.toml) can be read directly as a brief. It is not registered automatically. Pass the chart, current notes and protected phrases. Ask for complete replacement bars and compare the top voice with the vocal. A section in the request can look like this.
+The proposed [player profile](../../studio/keys/astro_keys.toml) can be read directly as a brief. It is not registered automatically. Pass the chart, current notes and protected phrases. Ask for complete replacement bars and compare the top voice with the vocal. A section in the request can look like this.
 
 ```json
 {"id":"verse","mode":"piano","bars":4,"energy":40,"chords":"Dm | Bbmaj7 | F | Am","edits":{"2":[[960,2780,74,58],[975,2880,77,68]],"4":[]}}
@@ -79,7 +79,7 @@ node studio.mjs keys keys-study
 
 For another revision copy the request and set its top-level parent to the latest hash. Keep the prior revision intact. The CLI checks the MIDI readback. The optional audio flag renders a dry 48 kHz mono guide from the same events for up to 64 bars. It writes an unapproved Bridge draft with zero credits. No upload occurs.
 
-Follow [Suno Bridge](SUNO_BRIDGE.md) and the song playbook for an authorized trial. Use a separate brief with the actual Set, key, confirmed rights and budget. Keep the original MIDI fixed. Compare pitch, note order, attacks, rests and releases of any selected return. Use the original MIDI through the checked Live instrument when exact reproduction matters. Tino chooses what stays.
+Follow [Suno Bridge](../tools/SUNO_BRIDGE.md) and the song playbook for an authorized trial. Use a separate brief with the actual Set, key, confirmed rights and budget. Keep the original MIDI fixed. Compare pitch, note order, attacks, rests and releases of any selected return. Use the original MIDI through the checked Live instrument when exact reproduction matters. Tino chooses what stays.
 
 ## Performance catalogue
 

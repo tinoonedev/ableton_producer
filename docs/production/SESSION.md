@@ -1,6 +1,6 @@
 # Producer session · Working brief for Codex
 
-Use this playbook for a trial session. The producer instructions in [AGENTS.md](AGENTS.md) and the [Live production playbook](ABLETON_PRODUCTION_PLAYBOOK.md) apply in every project chat. The producer can use the Mac interface to work directly in Ableton, Drumforge, Bassforge and installed instruments. Start a chat in this project with something like this.
+Use this playbook for a trial session. The producer instructions in [AGENTS.md](../../AGENTS.md) and the [Live production playbook](ABLETON_PRODUCTION_PLAYBOOK.md) apply in every project chat. The producer can use the Mac interface to work directly in Ableton, Drumforge, Bassforge and installed instruments. Start a chat in this project with something like this.
 
 > Read AGENTS.md, SESSION.md, the artist brief and the Live production playbook. Open the current Live Set on this Mac. Try the melody from study A with the band placement from B on the last phrase only. Keep the high note. Save a new revision, give me the smallest comparison I can sing, then tell me which version you'd keep and why.
 
@@ -16,7 +16,7 @@ For requested band sessions, use the [short rehearsal and Live handoff](BAND.md#
 
 ### Rhythm section defaults
 
-Tino starts AstroPolaris projects with Kontakt Abbey Road Drummer and Prime Bass. When a song uses drums and bass, audition the pair together early. Use Drumforge and Bassforge for performance ideas, retain their source MIDI and adapt a working copy to the [Kontakt mappings](engineer/ni-performance.md). Choose the kit, articulations and balance in context.
+Tino starts AstroPolaris projects with Kontakt Abbey Road Drummer and Prime Bass. When a song uses drums and bass, audition the pair together early. Use Drumforge and Bassforge for performance ideas, retain their source MIDI and adapt a working copy to the [Kontakt mappings](../../engineer/ni-performance.md). Choose the kit, articulations and balance in context.
 
 ### Required production workflow
 
@@ -42,7 +42,7 @@ In *Tres diablos* the same bass descent leads to clean guitar at 2:01 and a high
 
 Open Dos cafés · Ensayo 01 for the next vocal session. Both guides are proposals. Try A first. Can the lift on «vos» stay as intimate as the spoken line? Before tracking, confirm the singer’s input device and gain, save the next revision, and wait for the singer to be ready. Live showed **No Device** for input. No take was recorded.
 
-The [starter Set](Studio%2001%20Project/Plantilla%2001.als) is also in Live’s Templates library. It opens at 108 BPM in 7/8 with a bypassed vocal strip, mono lead and double, a stereo rehearsal track, drum rack, Tension bass and guitar, Electric keys and melody guides. Sala is an 880 ms room, Eco oscuro is a filtered delay. The original Studio 01 Set was the preliminary layout.
+The [starter Set](../../Studio%2001%20Project/Plantilla%2001.als) is also in Live’s Templates library. It opens at 108 BPM in 7/8 with a bypassed vocal strip, mono lead and double, a stereo rehearsal track, drum rack, Tension bass and guitar, Electric keys and melody guides. Sala is an 880 ms room, Eco oscuro is a filtered delay. The original Studio 01 Set was the preliminary layout.
 
 The rehearsal opens with **Ensayo** active and the six MIDI tracks muted. The WAVs in its Samples/Imported folder include both counts and each sing-along pass. For an editable audition, mute Ensayo first and activate the band and guides. The MIDI audition has no count clicks. In Live 12.4.5 the rehearsal intro and a separate native MIDI excerpt both played. All 18 MIDI clips matched the six source files after saving. Kontakt and Prime Bass calibration are still open.
 
@@ -74,7 +74,7 @@ Write a one-sentence intention and name the moment that needs to land. Recommend
 
 Use available tools honestly. Never invent listening impressions, meter readings, successful imports or a Kontakt test. If a render is unavailable, supply the usable notes or files and identify the remaining listening check. Preserve sources, approved parts and previous mixes.
 
-For a concrete Live task, carry out the reversible work in Live instead of stopping at instructions. Follow the project-copy, verification and export steps in [AGENTS.md](AGENTS.md) and [the production playbook](ABLETON_PRODUCTION_PLAYBOOK.md). If a needed choice depends on the singer's ear or performance, prepare a level-matched A/B and let the singer decide.
+For a concrete Live task, carry out the reversible work in Live instead of stopping at instructions. Follow the project-copy, verification and export steps in [AGENTS.md](../../AGENTS.md) and [the production playbook](ABLETON_PRODUCTION_PLAYBOOK.md). If a needed choice depends on the singer's ear or performance, prepare a level-matched A/B and let the singer decide.
 
 ## Close the session
 
@@ -88,11 +88,11 @@ Mark proposals and actual singer decisions separately. Keep useful playing gestu
 
 Producer Pal 2.6.1 is installed in the User Library and its remote script is running in Live 12.4.6. Control Surface slot 4 is Producer Pal with Input and Output set to `None`; existing controller slots were preserved. The MCP entry in `/Users/tino/.codex/config.toml` uses Node 22.23.3 and `--tools read-only`. The bridge's listed tools are limited to connect, library, selection, and read operations. After the Live restart, its read-only Set report matched Live: 108 BPM, 7/8 at the playhead, 8 scenes, 10 regular tracks and 2 returns. The active Codex chat has not reloaded the MCP entry, so use Settings → Plugins → MCPs in the ChatGPT desktop app's Codex mode to restart the MCP server, then confirm it from a new Codex chat.
 
-The scratch Set is `Producer Pal Lab Project/Dos cafes - Producer Pal Trial 01 Project/Dos cafes - Producer Pal Trial 01.als`. It contains a blank MIDI track with Producer Pal loaded. The source song Set and study Arrangement are untouched. No musical option was auditioned or approved, no take changed, and no bounce was made. Keep all Arrangement placement and meter-map edits for the alternating 7/8 and 9/8 study in Live's UI because Producer Pal cannot accurately follow those time-signature changes. See the [integration plan](PRODUCER_PAL_INTEGRATION_PLAN.md).
+The scratch Set is `Producer Pal Lab Project/Dos cafes - Producer Pal Trial 01 Project/Dos cafes - Producer Pal Trial 01.als`. It contains a blank MIDI track with Producer Pal loaded. The source song Set and study Arrangement are untouched. No musical option was auditioned or approved, no take changed, and no bounce was made. Keep all Arrangement placement and meter-map edits for the alternating 7/8 and 9/8 study in Live's UI because Producer Pal cannot accurately follow those time-signature changes. See the [integration plan](../plans/PRODUCER_PAL_INTEGRATION_PLAN.md).
 
 ## Fui yo · Ensayo 01 · 19 December 2026
 
-[Lyric and rehearsal cues](studio/theory/fui-yo.md) · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Ensayo 01.als`
+[Lyric and rehearsal cues](../../studio/theory/fui-yo.md) · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Ensayo 01.als`
 
 Live 12.4.16 reopened the new Set at 110 BPM in 4/4. The six locators mark bars 5, 13, 21, 29, 33 and 41. The four stereo WAVs in the project match the T09 renders in `~/.astrostudio/sessions/fui-yo/r02/` byte for byte. All start at 1.1.1 with Warp off. Switch on just one of tracks 2–5 at a time. Tracks 2 and 3 include the instrumental guide. Tracks 4 and 5 are their guide-free counterparts. Left stopped at bar one with track 2 enabled and Voz seca selected.
 
@@ -126,7 +126,7 @@ Played the edited bar in all eight passes after reopening. The shorter bass leav
 
 Live 12.4.16 · `~/Music/AstroStudio/Fui yo - Ensayo 01 Project/Fui yo - Piano 04.als`. Saved from Ritmo 03, whose checksum is unchanged. Reopened at 110 BPM in 4/4. Left stopped at bar one with Voz seca unarmed and the post-song comparisons muted. No recording, new bounce or artist approval.
 
-Track 4 uses the shorter Bass B WAV with the original drums on 6. The matching MIDI is in the project as `12 Bajo B.mid`. Both choices are provisional. Track 5 plays `13 Piano vertical.mid` through the installed Upright Piano by Spitfire Audio pack and Utility at 55% width, with the track fader at +1.1 dB. The [performance](studio/theory/upright.mjs) keeps the exposed bridge pitches, softens the inner voice and lifts fingers separately. Verified all 132 saved pitches, starts, lengths and velocities, looping off, rack recall and playback. The original bass remains muted on 3. For the demo piano mute 5 and activate 8. Keep 7 muted and leave the guide on 9 unchanged for comparison.
+Track 4 uses the shorter Bass B WAV with the original drums on 6. The matching MIDI is in the project as `12 Bajo B.mid`. Both choices are provisional. Track 5 plays `13 Piano vertical.mid` through the installed Upright Piano by Spitfire Audio pack and Utility at 55% width, with the track fader at +1.1 dB. The [performance](../../studio/theory/upright.mjs) keeps the exposed bridge pitches, softens the inner voice and lifts fingers separately. Verified all 132 saved pitches, starts, lengths and velocities, looping off, rack recall and playback. The original bass remains muted on 3. For the demo piano mute 5 and activate 8. Keep 7 muted and leave the guide on 9 unchanged for comparison.
 
 Listening to the intro and bars 32–34, the softer attack and room decay give the narrator a little time before the return. The low piano note rings longer than the demo. Check that against a sung consonant when available. Played the shorter bass into the coda at bars 40–41. On six-second onset-aligned 24 kHz system captures, demo and upright measured −28.51 and −28.73 LUFS at the opening, −20.87 and −20.91 LUFS at the bridge. Narrowing the upright reduced the opening stereo-to-mono RMS difference from 4.07 to 1.67 dB before the fader trim. These are passage checks only. Next in Live, compare the drum room sound under the last chorus in a separate revision, keeping piano and bass fixed.
 
@@ -192,41 +192,41 @@ Tino approved loop-based rock with evolving melodic colour as an optional approa
 
 ## Rock Band Multitrack · 19 December 2026
 
-[Template and input guide](engineer/rock-band.md). Built a separate overdub proposal from native Set and preset data. The Live browser index lists the template. Its User Library file matches the Studio 01 Project copy. Checked the saved hierarchy, inputs, arm states, sends and empty map offline. Tino asked to keep Engineer Lab open. No template recall or listening test, recording, bounce, default change or artist sound decision.
+[Template and input guide](../../engineer/rock-band.md). Built a separate overdub proposal from native Set and preset data. The Live browser index lists the template. Its User Library file matches the Studio 01 Project copy. Checked the saved hierarchy, inputs, arm states, sends and empty map offline. Tino asked to keep Engineer Lab open. No template recall or listening test, recording, bounce, default change or artist sound decision.
 
 Next in Live, open the template when the lab is free. Check return routing by muting Mix Bus, confirm headphone monitoring with the MK3, then compare one dry word with the short stereo slap.
 
 ## Alt-Rock Piano & Texture · 19 December 2026
 
-[Template guide and bar map](engineer/piano-texture.md). Live indexed the new User Library template beside Rock Band Multitrack. Matching private backup in `artist/studio/templates/` keeps the Kontakt AU state local. Verified the two Lab 04C state buffers, room impulse path, seven locator/clip pairs, three automation targets, send exclusions and arm states offline. Left Engineer Lab open. No template recall, audition, recording, bounce or artist sound approval.
+[Template guide and bar map](../../engineer/piano-texture.md). Live indexed the new User Library template beside Rock Band Multitrack. Matching private backup in `artist/studio/templates/` keeps the Kontakt AU state local. Verified the two Lab 04C state buffers, room impulse path, seven locator/clip pairs, three automation targets, send exclusions and arm states offline. Left Engineer Lab open. No template recall, audition, recording, bounce or artist sound approval.
 
 Next in Live, test both keys, check Mix Bus mute and print one short wet throw. Compare the lift at bar 13 with guitar width fixed. Does the piano still carry the change?
 
 ## Suite - Polyrhythmic Indie-Rock · 19 December 2026
 
-[Guide and 3:4 exercise](engineer/polyrhythmic-indie.md). Live indexed the Suite template alongside both previous templates. Matching local backup under `artist/studio/templates/`. Checked 12 upper and 16 lower attacks over four bars, the separate 12-note Scale Lab, local Max and sample paths, arm states and Instrumentals send D envelope offline. The 132 BPM F minor sketch is a proposal. Kept Engineer Lab open. No template playback, recording, bounce or artist approval.
+[Guide and 3:4 exercise](../../engineer/polyrhythmic-indie.md). Live indexed the Suite template alongside both previous templates. Matching local backup under `artist/studio/templates/`. Checked 12 upper and 16 lower attacks over four bars, the separate 12-note Scale Lab, local Max and sample paths, arm states and Instrumentals send D envelope offline. The 132 BPM F minor sketch is a proposal. Kept Engineer Lab open. No template playback, recording, bounce or artist approval.
 
 Next, open a song copy, loop Sketch 4 then add Sketch 3. Check LFO movement, the Melissa sample, Low Shadow and the return mute test. Does the upper guitar stay distinct in mono?
 
 ## Loop Garden · Maschine + Komplete · 19 December 2026
 
-[Scene and recording guide](engineer/loop-garden.md). Live indexed the new template. Private backup in `artist/studio/templates/`. Eight scenes, 20 MIDI clips and 166 notes. Verified the identical 03/04 performances with different Mint loop lengths. Auditioned scene 07 instrument states in an offline AU host and adjusted the kick, snare, hats, bass and Suitcase balance. All five source states and test events remained identical after the trim pass. Kontrol flagged a missing preset slot despite audible Suitcase playback.
+[Scene and recording guide](../../engineer/loop-garden.md). Live indexed the new template. Private backup in `artist/studio/templates/`. Eight scenes, 20 MIDI clips and 166 notes. Verified the identical 03/04 performances with different Mint loop lengths. Auditioned scene 07 instrument states in an offline AU host and adjusted the kick, snare, hats, bass and Suitcase balance. All five source states and test events remained identical after the trim pass. Kontrol flagged a missing preset slot despite audible Suitcase playback.
 
 Kept Engineer Lab open. No Live recall, recorded take, delivery bounce or artist approval. Next check the split outputs, Suitcase, returns and prints in a song copy. Sing the same line over six bars each of Square and Slip.
 
 ## Scaler 3 standalone · 19 December 2026
 
-Completed [all 38 tutorial cards](engineer/scaler-3.md#standalone-tutorial--19-december-2026). Returned to Browse with an empty Main Track and transport stopped. No song edits, audition, bounce or artist decision. Next writing test when requested, compare verse and chorus pairs in Sketch before moving a choice to Main for Live.
+Completed [all 38 tutorial cards](../../engineer/scaler-3.md#standalone-tutorial--19-december-2026). Returned to Browse with an empty Main Track and transport stopped. No song edits, audition, bounce or artist decision. Next writing test when requested, compare verse and chorus pairs in Sketch before moving a choice to Main for Live.
 
 ## AstroPolaris templates 05–12 · 19 December 2026
 
-[Eight templates, listening comparisons and recall checklist](engineer/templates-05-12.md). Live indexed all eight. The installed Sets match the private copies under `artist/studio/templates/`. Checked MIDI, routing and the 7/8–9/8 map offline. Auditioned short dry tests of all 36 NI instrument instances in an independent AU host. Some preset-slot and directory warnings. Spitfire sample paths checked only. Engineer Lab left open. No in-Live template recall, singer approval, recording or delivery bounce.
+[Eight templates, listening comparisons and recall checklist](../../engineer/templates-05-12.md). Live indexed all eight. The installed Sets match the private copies under `artist/studio/templates/`. Checked MIDI, routing and the 7/8–9/8 map offline. Auditioned short dry tests of all 36 NI instrument instances in an independent AU host. Some preset-slot and directory warnings. Spitfire sample paths checked only. Engineer Lab left open. No in-Live template recall, singer approval, recording or delivery bounce.
 
 Next open a copy of 05. Compare Interrupt and Wait under one spoken line, then check the print paths and reopen. Does the later guitar leave room for the final consonant?
 
 ## Post-punk and dark synth-pop 13–18 · 19 December 2026
 
-[Six templates and scene comparisons](engineer/templates-13-18.md). Live indexed all six. Installed files match the private copies in `artist/studio/templates/`. Checked MIDI and print routing offline. All 26 NI instrument instances produced audio in an independent AU host. Preset-slot and Maschine directory warnings remain. Engineer Lab left untouched. No in-Live playback or recall test, singer decision, recording or bounce.
+[Six templates and scene comparisons](../../engineer/templates-13-18.md). Live indexed all six. Installed files match the private copies in `artist/studio/templates/`. Checked MIDI and print routing offline. All 26 NI instrument instances produced audio in an independent AU host. Preset-slot and Maschine directory warnings remain. Engineer Lab left untouched. No in-Live playback or recall test, singer decision, recording or bounce.
 
 Next compare Filled and Missing in 14 with the same vocal pickup on beat four. Does the bass rest help the first word land?
 
@@ -462,7 +462,7 @@ Tino requested a half-spoken Argentine baritone and Suno guitars following the a
 
 ### AstroPolaris Vintage 01 · 22 December 2026
 
-Installed six Instrument Racks and four Audio Effect Racks under the respective User Library preset folders in `AstroPolaris Vintage`. Search APV. [Guide and pairings](engineer/astro-polaris-vintage.md). Private archive in `artist/studio/AstroPolaris Vintage 01.zip` includes test MIDI. Live listed ten presets and loaded S1 Neon Keys in an untitled Set. Checked all 40 macro assignments on disk. Another operator reopened La ultima luz 08 during testing. No song edits or bounce. Next, audition all six staggered entries with the four inserts in a separate Set, match bypass levels and check saved recall. Tino requested the bank and has yet to select sounds.
+Installed six Instrument Racks and four Audio Effect Racks under the respective User Library preset folders in `AstroPolaris Vintage`. Search APV. [Guide and pairings](../../engineer/astro-polaris-vintage.md). Private archive in `artist/studio/AstroPolaris Vintage 01.zip` includes test MIDI. Live listed ten presets and loaded S1 Neon Keys in an untitled Set. Checked all 40 macro assignments on disk. Another operator reopened La ultima luz 08 during testing. No song edits or bounce. Next, audition all six staggered entries with the four inserts in a separate Set, match bypass levels and check saved recall. Tino requested the bank and has yet to select sounds.
 
 ### Dos veces si sos vos · Suno ideas
 
@@ -576,7 +576,7 @@ Tino chose the liked Suno recording as the main reference and requested reusable
 
 ### Hybrid v2 · 23 December 2026
 
-Backed up Untitled to artist/calibration/Before Hybrid Calibration Project before testing. Live restarted during the initial diagnostic load. Isolated the controller test in clip envelopes and rendered Hybrid Test 02.wav and Hybrid Test 03.wav in artist/calibration. See [results and cue sheet](engineer/hybrid-calibration.md). Tino asked to explore both acoustic packs and Mint arpeggios. No favorite chosen. Both new starters opened cleanly. Left Band v2 stopped at 1.1.1. Compare Hybrid-Guitars.wav at 0:04 and 0:08 before choosing the next song’s rhythm.
+Backed up Untitled to artist/calibration/Before Hybrid Calibration Project before testing. Live restarted during the initial diagnostic load. Isolated the controller test in clip envelopes and rendered Hybrid Test 02.wav and Hybrid Test 03.wav in artist/calibration. See [results and cue sheet](../../engineer/hybrid-calibration.md). Tino asked to explore both acoustic packs and Mint arpeggios. No favorite chosen. Both new starters opened cleanly. Left Band v2 stopped at 1.1.1. Compare Hybrid-Guitars.wav at 0:04 and 0:08 before choosing the next song’s rhythm.
 
 ### Dante · acoustic catalogue · 23 December 2026
 

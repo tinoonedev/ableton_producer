@@ -20,7 +20,7 @@ Search `artist/studio/ni-plugins.tsv` by bank and preset. Each row gives format,
 | 39 / 42 | OpenHH Elegance 1 / 2 | Compare the wider wash and swell, then test closure with 38 |
 | 41 | Slap Elegance | Try as an answer between snare hits |
 
-For NI Dusty FX put Utility **before** the effect at −12 dB. The raw kit peaked at −0.3 dBFS at velocity 90. A downstream fader cannot protect the insert. For separate outputs follow the [Maschine routing checks](../ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live).
+For NI Dusty FX put Utility **before** the effect at −12 dB. The raw kit peaked at −0.3 dBFS at velocity 90. A downstream fader cannot protect the insert. For separate outputs follow the [Maschine routing checks](../docs/production/ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live).
 
 **Kontrol Suitcase ADSR** · Komplete Kontrol 3.5.5. Choose One-shots → 70s Suitcase Tremolo C3 V2. Switch the sampler from One-shot to ADSR, Tune 0, loop off, attack 0, decay 217 ms, sustain 1, release 217 ms. NI Keys and Amps gave a rounded pulsing attack and distinct releases. The first three dominant frequencies measured 131, 139 and 147 Hz on notes 48–50. For tighter gaps shorten release first. With full sustain the decay knob has little leverage. Check a longer hold before using this single sample as a sustained piano. The two Release slots in this AU both displayed 217 ms. Changing ID 116 to 60.7 ms shortened the sound. Changing ID 128 alone to the same value left every sample unchanged. Verify by playback before mapping. After the scan, Massive X played inside both versions of Kontrol. See [nested controls and split routing](ni-routing.md).
 

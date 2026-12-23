@@ -1,6 +1,6 @@
 # Ear training and engineering decisions
 
-Use with the [field guide](README.md) and [production playbook](../ABLETON_PRODUCTION_PLAYBOOK.md). Tino owns the musical decisions. Start with what this passage should communicate. Keep the approved performance and rough mix intact. All instrumentation, genres and settings below are optional. Follow the current brief, studio safety rules and verified local mappings.
+Use with the [field guide](README.md) and [production playbook](../docs/production/ABLETON_PRODUCTION_PLAYBOOK.md). Tino owns the musical decisions. Start with what this passage should communicate. Keep the approved performance and rough mix intact. All instrumentation, genres and settings below are optional. Follow the current brief, studio safety rules and verified local mappings.
 
 For [Cambridge-MT multitrack practice](cambridge-mt.md), choose a project by the musical question. The notebook compares seven preview openings and follows the engineering decisions behind Young Griffo’s “Facade”.
 

@@ -1,6 +1,6 @@
 # Signal paths and effects
 
-Use these as listening experiments. Keep the unprocessed source. Match level downstream of the change, then check in context and mono. See the [mix playbook](../ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice) and [Live audio effects reference](https://www.ableton.com/en/live-manual/12/live-audio-effect-reference/).
+Use these as listening experiments. Keep the unprocessed source. Match level downstream of the change, then check in context and mono. See the [mix playbook](../docs/production/ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice) and [Live audio effects reference](https://www.ableton.com/en/live-manual/12/live-audio-effect-reference/).
 
 ## Third-party choices
 

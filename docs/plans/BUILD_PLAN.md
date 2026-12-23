@@ -2,7 +2,7 @@
 
 **First release goal** — Take a lyric, a voice memo or a one-sentence idea through two singable alternatives, a rehearsable Live Arrangement, hands-on work in the Live Set on this Mac, and one documented revision of a real bounce. Come back in a fresh Codex chat and know which take won, why, and what to do next.
 
-The interface is this Codex project plus direct operation of Live and the installed music apps through the Mac interface. The producer inspects the open Set, makes and auditions changes, records a new revision and prints deliverables there. Files remain the handoff to the two Forge apps and the durable record of decisions. No Live Set parser is needed for the first release. The artist brief, [producer instructions](AGENTS.md), [Live production playbook](ABLETON_PRODUCTION_PLAYBOOK.md), [session playbook](SESSION.md) and [listening study](study/README.md) are ready to try. The first two tools below are working. Further automation is planned.
+The interface is this Codex project plus direct operation of Live and the installed music apps through the Mac interface. The producer inspects the open Set, makes and auditions changes, records a new revision and prints deliverables there. Files remain the handoff to the two Forge apps and the durable record of decisions. No Live Set parser is needed for the first release. The artist brief, [producer instructions](../../AGENTS.md), [Live production playbook](../production/ABLETON_PRODUCTION_PLAYBOOK.md), [session playbook](../production/SESSION.md) and [listening study](../../study/README.md) are ready to try. The first two tools below are working. Further automation is planned.
 
 ## What goes where
 
@@ -87,7 +87,7 @@ Catalogue the rest by musical role, range, attack, density and what it can repla
 
 ## 3. Build the vocal and arrangement workflow
 
-1. **Brief.** Start with a sentence the song needs to say, a point where its meaning changes and a reference for one quality. Choose the main musical idea from the [artist brief](README.md). If a demo exists, identify what has to survive.
+1. **Brief.** Start with a sentence the song needs to say, a point where its meaning changes and a reference for one quality. Choose the main musical idea from the [artist brief](../../README.md). If a demo exists, identify what has to survive.
 2. **Voice.** Speak the lyric. Mark stressed syllables, pickups, breath windows, longest vowel and peak. Offer two original MIDI toplines, a sung rhythm on paper, a guide mix and a backing without the guide. Compare direct versus displaced phrasing over the same band. Transpose if the peak costs the words their character. Save the comfortable range and difficult vowels after an actual take.
 3. **Band.** Map sections, harmony, dynamics and entrances around the preferred line. Export Drumforge JSON and full-song MIDI. Use that performance as Bassforge's drum guide, reconcile grouping, load the vocal MIDI guide and compare Pocket with Hook or Melodic. Keep the best answers and lock them. Add guitar, then texture only where there is a job left.
 4. **Edit.** Check the last two bars into the next first bar. Try a stop, a held note or a displaced return before adding a fill. Compare one variable per revision whenever possible. Mark any broader arrangement comparison clearly.

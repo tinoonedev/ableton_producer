@@ -1,6 +1,6 @@
 # AstroStudio AI · Music Theory and Composition Engine
 
-**Proposed companion to [product plan v2.0](AstroStudio_AI_Bedroom_Producer_Plan_v2.0.md)** · [Roadmap](ASTROSTUDIO_ROADMAP.md) · [Sprint 01](ASTROSTUDIO_SPRINT_01.md)
+**Proposed companion to [product plan v2.0](ASTROSTUDIO_PRODUCT_PLAN_V2.md)** · [Roadmap](ASTROSTUDIO_ROADMAP.md) · [Sprint 01](ASTROSTUDIO_SPRINT_01.md)
 
 ## The first musical decision
 
@@ -54,7 +54,7 @@ A guitar playing only D and A leaves the third open. Report the two notes and po
 
 ## Integration design
 
-Start with pure Node ESM modules in a proposed `studio/theory/` directory. Reuse the [contracts](studio/contracts/index.mjs), [clock](studio/timeline.mjs), [revision store](studio/store.mjs) and [fixture](studio/lab.mjs). The fixture currently constructs its own events and accepts a limited workflow. Add an adapter with explicit validation before connecting a new provider. Keep the existing fixture deterministic.
+Start with pure Node ESM modules in a proposed `studio/theory/` directory. Reuse the [contracts](../../studio/contracts/index.mjs), [clock](../../studio/timeline.mjs), [revision store](../../studio/store.mjs) and [fixture](../../studio/lab.mjs). The fixture currently constructs its own events and accepts a limited workflow. Add an adapter with explicit validation before connecting a new provider. Keep the existing fixture deterministic.
 
 | Proposed record | Essential fields |
 |---|---|
@@ -87,7 +87,7 @@ These tickets extend [Sprint 01](ASTROSTUDIO_SPRINT_01.md). Begin with T01–T04
 
 ## T01–T04 · Verified symbolic exercise
 
-Run from the project root. The first three commands are read-only. The last two use a private session separate from `lab-riff`. Saving uses the [Drumforge reader](DEVELOPMENT.md) to verify each MIDI file before publication.
+Run from the project root. The first three commands are read-only. The last two use a private session separate from `lab-riff`. Saving uses the [Drumforge reader](../../DEVELOPMENT.md) to verify each MIDI file before publication.
 
 ```sh
 node studio.mjs analyze theory-riff
@@ -97,7 +97,7 @@ node studio.mjs save-endings theory-riff
 node studio.mjs recall theory-riff
 ```
 
-The [theory modules](studio/theory/) reuse the [synthetic guitar and kick patterns](studio/fixture-events.mjs). The chart supplies D minor where the guitar alone leaves D–A open. Transposition is limited to this fixture's move from D minor to E minor. All 40 pitched events and their whole-tone transpositions matched Tonal.js 6.20.0 in a separate comparison. The runtime has no Tonal dependency.
+The [theory modules](../../studio/theory/) reuse the [synthetic guitar and kick patterns](../../studio/fixture-events.mjs). The chart supplies D minor where the guitar alone leaves D–A open. Transposition is limited to this fixture's move from D minor to E minor. All 40 pitched events and their whole-tone transpositions matched Tonal.js 6.20.0 in a separate comparison. The runtime has no Tonal dependency.
 
 The archived proposal in `~/.astrostudio/sessions/theory-riff/r01/` contains `theory.json`, `original.mid`, `A.mid`, `B.mid` and `C.mid`. The JSON retains the chart, event IDs, backing, source digest, edit scope and proposed changes. The four MIDI files are full eight-bar bass parts on channel 1 at sounding pitch. Save again to verify and return the same revision. Copy files before editing them elsewhere. Recall verifies the checksums and replays the proposal rules.
 
@@ -110,19 +110,19 @@ Tests cover exact note differences, boundary conflicts, locked parts, stale pare
 The private Live project is `~/Music/AstroStudio/AstroStudio Lab 01 Project/`. All three Sets were saved as separate revisions in Live Suite 12.4.16, 110 BPM, 4/4. The earlier lab audio is muted. No vocal or song recording was used.
 
 - **Calibration.** `T05 Bass Probe 01.als` and its WAV test the Core Library Electric Bass Raw rack at velocity 88. MIDI 34, 36, 38, 40 and 41 gave fundamentals near 58.25, 65.25, 73.25, 82.25 and 87.25 Hz. The second harmonic was stronger. The two higher probe octaves tracked the same intervals. Use zero transposition for this exercise. This is a sampled patch and the test covers one velocity.
-- **Isolated bass.** `T05 Bass Takes 01.als` and its WAV contain the original, direct, descending and withdrawal parts, each with a reset bar. The [Live MIDI adapter](studio/theory/live.mjs) reads the archived notes. Live imported 57 notes and ended its MIDI clip at beat 136 after the last F2 release. Manually extended the print to 144 beats to preserve the empty bar and tail. Stereo WAV, 48 kHz, 24-bit, triangular dither, normalization off.
+- **Isolated bass.** `T05 Bass Takes 01.als` and its WAV contain the original, direct, descending and withdrawal parts, each with a reset bar. The [Live MIDI adapter](../../studio/theory/live.mjs) reads the archived notes. Live imported 57 notes and ended its MIDI clip at beat 136 after the last F2 release. Manually extended the print to 144 beats to preserve the empty bar and tail. Stereo WAV, 48 kHz, 24-bit, triangular dither, normalization off.
 - **Playback.** `T05 Bass Comparison 01.als` has the editable bass at −10 dB against the fixed synthetic guitar and kick at unity with Warp off. Locators at bars 1, 10, 19 and 28 follow the performance order above. These locator numbers are independent of blind labels. Reopened and checked the rack, fader and locators with no missing-media warning. System playback of bars 25–26 and the tail correlated 0.998 with the corresponding preview after sample-rate and capture-offset alignment. Final beat about −79 dBFS RMS in this capture. Stopped at 1.1.1.
-- **Listening files.** [The audio worker](workers/audio/endings.py) checked bass attacks, pitch evidence, withdrawal and release. It applied one playback trim per mix, from 0 to −0.43 dB, for −25.21 LUFS integrated across each full 885,818-frame preview. The Live faders retain the common balance. The matched files are in `~/.astrostudio/sessions/theory-listen/r01/`. The project file `T05 Endings - Original 1 2 3.wav` joins bars 6–8 and the one-second tail from each preview at 0, 7.545, 15.091 and 22.636 seconds. Each excerpt retains its full mix gain.
+- **Listening files.** [The audio worker](../../workers/audio/endings.py) checked bass attacks, pitch evidence, withdrawal and release. It applied one playback trim per mix, from 0 to −0.43 dB, for −25.21 LUFS integrated across each full 885,818-frame preview. The Live faders retain the common balance. The matched files are in `~/.astrostudio/sessions/theory-listen/r01/`. The project file `T05 Endings - Original 1 2 3.wav` joins bars 6–8 and the one-second tail from each preview at 0, 7.545, 15.091 and 22.636 seconds. Each excerpt retains its full mix gain.
 
-Run `node studio.mjs listen theory-riff` for the four paths and any recorded decision. The [comparison module](studio/theory/listen.mjs) stores the blind order, checksums and gains. Only after an explicit artist decision, use `node studio.mjs choose theory-riff --revision r01 --vote <choice> --reason "<artist reason>"` with 1, 2, 3, original or none. The vote applies to bars 7–8. Tests exercised simulated choices in temporary sessions. No artist decision was made. Next, try singing over the ending and check which version leaves the last word clear while keeping the pulse.
+Run `node studio.mjs listen theory-riff` for the four paths and any recorded decision. The [comparison module](../../studio/theory/listen.mjs) stores the blind order, checksums and gains. Only after an explicit artist decision, use `node studio.mjs choose theory-riff --revision r01 --vote <choice> --reason "<artist reason>"` with 1, 2, 3, original or none. The vote applies to bars 7–8. Tests exercised simulated choices in temporary sessions. No artist decision was made. Next, try singing over the ending and check which version leaves the last word clear while keeping the pulse.
 
 ## T06 · Rhythm partners
 
 The original T05 bass is the reference because the artist has not selected an ending. T06 introduces a separate kick, snare and closed-hat groove. In the first comparison, only one kick changes per alternative. Try a pickup on the last eighth of bar seven, omit the downbeat of bar eight, or leave the final bass attack without the kick. In the second comparison, the same reference kit stays under the three T05 bass alternatives. Both comparisons leave the final beat free of new notes.
 
-- `node studio.mjs rhythm theory-riff` creates or recalls the [rhythm projects](studio/theory/rhythm.mjs) in `~/.astrostudio/sessions/theory-rhythm/r01/`. It requires the T04 archive. Four Drumforge and four Bassforge JSON files each have a corresponding MIDI export. Use copies for edits. Bassforge uses universal sounding pitches only.
-- The [Forge adapter](studio/theory/forge.mjs) executes trusted scripts from the bundled instrument folders. Set `BASSFORGE_DIR` to the Bassforge folder and `DRUMFORGE_CORE` to the Drumforge core file beside its HTML and presets if needed. The test reopens serialized data through the installed loader and validation functions in fresh Node contexts and compares MIDI. Browser UI and browser storage recall remain untested. This version of Drumforge drops a numeric velocity edit at 64th step 56 on reload. T06 uses one-bar sections and sixteenth on/off switches. If the loader changes the MIDI, publication stops.
-- `node studio.mjs rhythm theory-riff --audio` separately renders or recalls `r02/compare-drums.wav` and `r02/compare-bass.wav`. The [worker](workers/audio/rhythm.py) uses the T05 Electric Bass Raw print, synthetic lab guitar and three Core Library drum samples on macOS. It reuses the original bass audio through bar six, switching in a quiet gap. The seven full mixes measured −25.24 LUFS each. The 48 kHz stereo comparisons use bars 6–8 plus one second of tail, retaining the gains of their full mixes. Each starts with the reference, then three independently shuffled alternatives at 7.55, 15.09 and 22.64 seconds. The manifest retains the order.
+- `node studio.mjs rhythm theory-riff` creates or recalls the [rhythm projects](../../studio/theory/rhythm.mjs) in `~/.astrostudio/sessions/theory-rhythm/r01/`. It requires the T04 archive. Four Drumforge and four Bassforge JSON files each have a corresponding MIDI export. Use copies for edits. Bassforge uses universal sounding pitches only.
+- The [Forge adapter](../../studio/theory/forge.mjs) executes trusted scripts from the bundled instrument folders. Set `BASSFORGE_DIR` to the Bassforge folder and `DRUMFORGE_CORE` to the Drumforge core file beside its HTML and presets if needed. The test reopens serialized data through the installed loader and validation functions in fresh Node contexts and compares MIDI. Browser UI and browser storage recall remain untested. This version of Drumforge drops a numeric velocity edit at 64th step 56 on reload. T06 uses one-bar sections and sixteenth on/off switches. If the loader changes the MIDI, publication stops.
+- `node studio.mjs rhythm theory-riff --audio` separately renders or recalls `r02/compare-drums.wav` and `r02/compare-bass.wav`. The [worker](../../workers/audio/rhythm.py) uses the T05 Electric Bass Raw print, synthetic lab guitar and three Core Library drum samples on macOS. It reuses the original bass audio through bar six, switching in a quiet gap. The seven full mixes measured −25.24 LUFS each. The 48 kHz stereo comparisons use bars 6–8 plus one second of tail, retaining the gains of their full mixes. Each starts with the reference, then three independently shuffled alternatives at 7.55, 15.09 and 22.64 seconds. The manifest retains the order.
 - Verified all unedited MIDI events, the common opening audio before playback trims, excerpt content and matching full-mix hashes on a second render. No new Live Set, recorded vocal or artist vote. Next listening question — Which kick placement gives the last word room while keeping the entrance clear? The next Live check is to try the chosen pair against a sung line in a separate working revision.
 
 ## T07 · Voice and harmony
@@ -135,13 +135,13 @@ Provisional lyric and E3–D4 melody at 110 BPM. Start “guar” on the last ei
 
 - **Harmony** — Hold C4 on “ta” while one keyboard note moves from A4 to A♭4 in bar seven. Does F minor give away the confession too soon? F major leaves the original progression intact.
 - **Phrasing** — Keep F major. Start “fui” on beat two of bar eight or a sixteenth after beat three. The second placement moves most of the hesitation before the admission. Keep the same duration and land “yo” on beat four in both. Which fits your breath and makes both words clear?
-- **Recall** — Run `node studio.mjs voice theory-riff` for the [score](studio/theory/voice.mjs) and four MIDI parts in `~/.astrostudio/sessions/theory-voice/r01/`. Add `--audio` for the [local render](workers/audio/voice.py) in `r02/`. This uses T05’s original bass print, T06’s original drum pattern and local kit. Synthetic keys replace the lab guitar to expose the changing third. A reed-like tone marks syllables.
+- **Recall** — Run `node studio.mjs voice theory-riff` for the [score](../../studio/theory/voice.mjs) and four MIDI parts in `~/.astrostudio/sessions/theory-voice/r01/`. Add `--audio` for the [local render](../../workers/audio/voice.py) in `r02/`. This uses T05’s original bass print, T06’s original drum pattern and local kit. Synthetic keys replace the lab guitar to expose the changing third. A reed-like tone marks syllables.
 - **Audition** — Play `compare-harmony.wav` and `compare-phrasing.wav`. Each contains bars 5–8 twice with a second of tail per pass. The second starts at 9.73 seconds. Each order is independently shuffled once and saved in the manifest. For the full eight bars use `reference.wav`, `harmony.wav` or `phrasing.wav`. Sing with `backing-major.wav` or `backing-minor.wav` for the guide-free versions.
 - **Verification** — Measured excerpt differences below 0.025 LU at unity gain. Verified the edit boundaries, excerpt order and five full-length WAV hashes on repeat rendering. Listening, actual range, articulation and artist preference remain open. No recording or Live Set change. Next in Live, try the preferred backing in a separate working revision and capture a dry take when the singer is ready.
 
 ## T08 · Extended rhythm
 
-Run `node studio.mjs meter first-study` for a [read-only timing check](studio/theory/meter.mjs) of the [first study](study/README.md). It checks eight MIDI files against the proposed 108 quarter-note BPM and alternating meter maps, plus four Forge projects for bar order and grouping. Seven counts as 3+2+2 and nine as 3+3+3. The report uses absolute ticks at 960 PPQ.
+Run `node studio.mjs meter first-study` for a [read-only timing check](../../studio/theory/meter.mjs) of the [first study](../../study/README.md). It checks eight MIDI files against the proposed 108 quarter-note BPM and alternating meter maps, plus four Forge projects for bar order and grouping. Seven counts as 3+2+2 and nine as 3+3+3. The report uses absolute ticks at 960 PPQ.
 
 | Phrase | A second bar | “voz” in both | B second bar | Both return |
 |---|---:|---:|---:|---:|
@@ -150,11 +150,11 @@ Run `node studio.mjs meter first-study` for a [read-only timing check](studio/th
 | 3 | 18720 | 19200 | 19680 | 23040 |
 | 4 | 26400 | 26880 | 27360 | 30720 |
 
-The voice and chime notes match across takes. In B, “voz” sustains across the second downbeat in every phrase. Both versions leave at least two eighths for breath. The drum and bass performances can differ. The [regression tests](studio/theory/meter.test.mjs) keep both maps outside the production 4/4 clock. Live placement and the singer’s preference remain open.
+The voice and chime notes match across takes. In B, “voz” sustains across the second downbeat in every phrase. Both versions leave at least two eighths for breath. The drum and bass performances can differ. The [regression tests](../../studio/theory/meter.test.mjs) keep both maps outside the production 4/4 clock. Live placement and the singer’s preference remain open.
 
 ## T09 · Fui yo
 
-[Lyric and rehearsal cues](studio/theory/fui-yo.md) · [Arrangement](studio/theory/arrangement.mjs) · [Render checks](workers/audio/arrangement.py)
+[Lyric and rehearsal cues](../../studio/theory/fui-yo.md) · [Arrangement](../../studio/theory/arrangement.mjs) · [Render checks](../../workers/audio/arrangement.py)
 
 The proposed 44-bar song opens with four bars of keys. The T07 reference verse occupies bars 5–12, pending the singer’s choice. In the first chorus the narrator sets the table for two and eats standing up. After the second verse the other person silently moves a chair closer. The bass and drums wait two bars before rejoining the last chorus. The coda changes the narrator’s answer to “Hoy me senté.”
 
@@ -167,7 +167,7 @@ The proposed 44-bar song opens with four bars of keys. The T07 reference verse o
 ## Listening gates
 
 1. **Lab riff** — Prove the exact edit and recall mechanically. A synthetic tone can establish timing. Instrument realism requires a performed or rendered part.
-2. **[First listening study](study/README.md)** — Keep the proposed 108 BPM, E-minor center and E3–E4 working range provisional. Compare 7/8 then 9/8 with the reverse order. At 960 PPQ the second bars start at ticks 3360 and 4320 and both pairs end at 7680. Keep “voz” fixed. Ask whether the band supports the vowel or rushes the singer. Use Live's UI for changing-meter Arrangement placement.
+2. **[First listening study](../../study/README.md)** — Keep the proposed 108 BPM, E-minor center and E3–E4 working range provisional. Compare 7/8 then 9/8 with the reverse order. At 960 PPQ the second bars start at ticks 3360 and 4320 and both pairs end at 7680. Keep “voz” fixed. Ask whether the band supports the vowel or rushes the singer. Use Live's UI for changing-meter Arrangement placement.
 3. **Sol de plomo** — In a future Save As revision, compare one shorter cello release in bars 53–56 against the same keyboard reply. Protect bass and drums. Ask whether the reply gains clarity without weakening the cello line.
 4. **Unseen material** — Use the roadmap's six-genre evaluation set. Compare the existing workflow with theory-assisted versions under equal time and attempt budgets. Record takes kept, time to first useful part, manual corrections, protected-part failures and artist comments. A no-change decision is valid.
 

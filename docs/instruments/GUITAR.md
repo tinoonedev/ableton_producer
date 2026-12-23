@@ -73,7 +73,7 @@ The user-supplied `blues-guitar-101-blues-licks-you-must-know.pdf` starts at pri
 
 ## Guitar Forge
 
-Double-click [Guitar Forge.command](Guitar%20Forge.command) on the Mac, or run `node studio/guitar/build.mjs` with Node 20 and open the resulting Guitar Forge.html. The generated file works offline. The launcher restores your project and selected take. The standalone HTML starts with a demo. Use [Band library](DEVELOPMENT.md#shared-band-library) in the launcher to share the selected performance and all editable alternatives. **Save** downloads an editable JSON copy of all takes. **Open** reads that copy or a Dante project.json. Keep the original revision folder unchanged.
+Double-click [Guitar Forge.command](../../Guitar%20Forge.command) on the Mac, or run `node studio/guitar/build.mjs` with Node 20 and open the resulting Guitar Forge.html. The generated file works offline. The launcher restores your project and selected take. The standalone HTML starts with a demo. Use [Band library](../../DEVELOPMENT.md#shared-band-library) in the launcher to share the selected performance and all editable alternatives. **Save** downloads an editable JSON copy of all takes. **Open** reads that copy or a Dante project.json. Keep the original revision folder unchanged.
 
 ### Dante’s acoustic vocabulary
 
@@ -105,9 +105,9 @@ Use CC1 to move between low and high voicings and pitch wheel for accent. Reset 
 | six | SA2 Martin O-17 | 21 | 138 | 102 of 112 | 70, 81, 82, 87, 88, 98, 100, 101, 102, 111 |
 | twelve | SA2 Guild F-412 | 13 | 78 | 49 of 51 | 49, 50 |
 
-[Factory index](studio/guitar/acoustic-bank.mjs) from the two installed libraries on 23 December 2026. IDs are zero-based within each instrument. The eight saved slot positions follow the snapshot's loaded pattern list, omitting empty trailing slots identified by the three INIT presets. The sound menu ID and wheel are stored values. Internal IDs can differ from Kontakt labels. Unassigned IDs need manual identification in the pattern browser. Compare SA1 Passengers 39 with Brit Pop 38 to try the same pattern ID 26 in two setups.
+[Factory index](../../studio/guitar/acoustic-bank.mjs) from the two installed libraries on 23 December 2026. IDs are zero-based within each instrument. The eight saved slot positions follow the snapshot's loaded pattern list, omitting empty trailing slots identified by the three INIT presets. The sound menu ID and wheel are stored values. Internal IDs can differ from Kontakt labels. Unassigned IDs need manual identification in the pattern browser. Compare SA1 Passengers 39 with Brit Pop 38 to try the same pattern ID 26 in two setups.
 
-The stereo and top-end descriptions are approximate measurements of whole factory Ogg demos. Side percentage is half the summed squared L−R signal divided by total channel energy, times 100. The brightness index is 1000 times the RMS first difference divided by RMS signal. It varies with playing and processing. The local build caches installed demos privately under `artist/guitar-previews`. Keep them out of distribution. Only the [12 marked slots](engineer/hybrid-calibration.md) have Live playback evidence. Roles and musical uses remain proposals.
+The stereo and top-end descriptions are approximate measurements of whole factory Ogg demos. Side percentage is half the summed squared L−R signal divided by total channel energy, times 100. The brightness index is 1000 times the RMS first difference divided by RMS signal. It varies with playing and processing. The local build caches installed demos privately under `artist/guitar-previews`. Keep them out of distribution. Only the [12 marked slots](../../engineer/hybrid-calibration.md) have Live playback evidence. Roles and musical uses remain proposals.
 
 ### Play and edit
 
@@ -123,9 +123,9 @@ With Playwright resolvable by Node and Chrome installed, run `node studio/guitar
 
 ### CLI example
 
-Use [the editable exercise](studio/guitar-example.json) to try three answers over the same eight bars. The high F stays put while D minor becomes B♭maj7. Compare the strum, the picked pattern and the line that waits until the second half of the bar. These are independent proposals. Try one under the voice at a time.
+Use [the editable exercise](../../studio/guitar-example.json) to try three answers over the same eight bars. The high F stays put while D minor becomes B♭maj7. Compare the strum, the picked pattern and the line that waits until the second half of the bar. These are independent proposals. Try one under the voice at a time.
 
-From the project root with [development dependencies](DEVELOPMENT.md#first-run) installed, use a fresh lowercase ID for each new sketch.
+From the project root with [development dependencies](../../DEVELOPMENT.md#first-run) installed, use a fresh lowercase ID for each new sketch.
 
 ```sh
 node studio.mjs guitar reply-study --request studio/guitar-example.json --audio
@@ -153,4 +153,4 @@ Choose one take. Archive its MIDI and use its isolated 48 kHz guide from tick ze
 node studio.mjs bridge reply-study preview /path/to/approved-copy.json
 ```
 
-Follow the [Bridge procedure](SUNO_BRIDGE.md) and [Skydive workflow](ABLETON_PRODUCTION_PLAYBOOK.md#bridge-and-skydive) for actual song work. Vary tone only. Align the returned stem to the original downbeat and compare each pitch, chord, attack, release and rest with the MIDI in Live. Keep the raw return. Mark added notes, omissions and timing drift. If an exact match is essential, use a verified instrument playing the original MIDI for any passage that fails. Bridge preview checks the guide and brief. It cannot guarantee a faithful performance.
+Follow the [Bridge procedure](../tools/SUNO_BRIDGE.md) and [Skydive workflow](../production/ABLETON_PRODUCTION_PLAYBOOK.md#bridge-and-skydive) for actual song work. Vary tone only. Align the returned stem to the original downbeat and compare each pitch, chord, attack, release and rest with the MIDI in Live. Keep the raw return. Mark added notes, omissions and timing drift. If an exact match is essential, use a verified instrument playing the original MIDI for any passage that fails. Bridge preview checks the guide and brief. It cannot guarantee a faithful performance.

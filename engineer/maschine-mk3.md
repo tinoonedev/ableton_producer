@@ -137,7 +137,7 @@ In the Audio plug-in, **Loop** runs while the Group has an active Pattern. **Gat
 
 ## Live
 
-[Routing, pp. 589–635](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=589) · [Studio procedure](../ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live)
+[Routing, pp. 589–635](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=589) · [Studio procedure](../docs/production/ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live)
 
 1. **Choose the sequencer.** For Live MIDI, start with an empty Maschine Scene. For Maschine Patterns silence duplicate Live clips. Test from a locator midway through the phrase. To move MIDI out, use Pattern Editor Group view for the kit or Keyboard for a single Sound. Check Output MIDI Channel and Transpose before dragging (pp. 576–580).
 2. **Map deliberately.** [Group → Input → MIDI](https://docs.native-instruments.com/online-guides/maschine-software-manual/en/audio-routing,-remote-control,-and-macro-controls#triggering-sounds-via-midi-notes) → Drumkit starts at C2 (48) in 2.8. Manual maps Start Note through Start + 15 to slots 1–16. The local Dusty setup uses Manual, Host, All, C1 (36), Thru off. Probe 36 kick, 37 snare, then 51 and 52 to test the upper boundary. Check the responding Sound, since an empty slot can be silent. For melody send a dedicated channel to a single Sound and test consecutive pitches. Change focus and repeat to detect accidental focus-dependent routing (pp. 618–620).

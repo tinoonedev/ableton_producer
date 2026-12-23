@@ -8,7 +8,7 @@
 | Original template | [AstroPolaris - Band and Amps.als](</Users/tino/Music/Ableton/User Library/Templates/AstroPolaris - Band and Amps.als>) in Live’s Templates library |
 | Producer handoff | [Copyable song sheet](#song-sheet) |
 | Current song | [Project log](</Users/tino/Documents/Skydive/Dos veces si sos vos Project/README.md>) and [33 Roce](</Users/tino/Documents/Skydive/Dos veces si sos vos Project/Dos veces si sos vos - 33 Roce.als>) |
-| Studio references | [Production playbook](</Users/tino/Desktop/ableton_producer/ABLETON_PRODUCTION_PLAYBOOK.md>) · [Bridge pilot](</Users/tino/Desktop/ableton_producer/SUNO_BRIDGE.md>) · [Band rehearsal](</Users/tino/Desktop/ableton_producer/BAND.md>) · [Listening method](</Users/tino/Desktop/ableton_producer/engineer/ear-training.md>) |
+| Studio references | [Production playbook](<ABLETON_PRODUCTION_PLAYBOOK.md>) · [Bridge pilot](<../tools/SUNO_BRIDGE.md>) · [Band rehearsal](<BAND.md>) · [Listening method](<../../engineer/ear-training.md>) |
 
 **Jump to** [Next song](#the-next-song-in-ten-passes) · [Live template](#4-start-a-band-session-from-the-installed-template) · [Drum channels](#5-split-the-kit-before-detailed-mixing) · [Bass](#6-make-the-bass-feel-played) · [Ghost notes](#ghost-note-pass) · [Guitar Rig](#7-guitar-playing-and-guitar-rig) · [Mix and delivery](#9-mix-listen-and-deliver) · [Troubleshooting](#recovery-table) · [Decisions](#decision-history) · [Handoff](#song-sheet)
 
@@ -108,7 +108,7 @@ In Live’s User Library → Templates open **AstroPolaris Hybrid 01 Band v2** b
 | Template lane | Starting level | Job and routing |
 |---|---:|---|
 | Voz · Guía / Coros · Guía | −6 / −10 dB | Empty audio inputs for aligned guides. Both go to Main. Keep guide audio separate from Tino’s dry microphone take. |
-| Strummed Acoustic / SA2 six / SA2 twelve | −8.87 each | Try one pattern player at a time. See the [v2 auditions](engineer/hybrid-calibration.md). |
+| Strummed Acoustic / SA2 six / SA2 twelve | −8.87 each | Try one pattern player at a time. See the [v2 auditions](../../engineer/hybrid-calibration.md). |
 | Mint · Arpeggios / Storm · Power | −4 / −8 dB | Kontakt Melody instruments into independent parallel Guitar Rig racks. Mint has Saturator after the rack. |
 | Piano · Uno / Strings · Long / Wavetable · Pad | −8 / −3 / −20 dB | Piano Uno Dark, long string rack and Wavetable. Give each an entrance and an exit or remove it. |
 | Batería · 70s Tight | 0 dB | Eight editable Kontakt lanes → group Glue → Main. Group expanded for direct access. |

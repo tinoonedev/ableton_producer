@@ -1,28 +1,28 @@
 # Producer's notebook
 
-**New song or resuming a production?** Start with [Hybrid](HYBRID.md). Run `scripts/song <song-id>` to recall the liked Suno reference, verified clock, four musicians’ proposals, MIDI and next action.
+**New song or resuming a production?** Start with [Hybrid](docs/production/HYBRID.md). Run `scripts/song <song-id>` to recall the liked Suno reference, verified clock, four musicians’ proposals, MIDI and next action.
 
 **The band tells stories. Every song is free to find its own sound, form and musical landscape.**
 
 **[Instrument editors](DEVELOPMENT.md#instrument-editors)** · [Drums](studio/drums/) · [Bass](studio/bass/) · [Guitar](studio/guitar/) · [Keys](studio/keys/)
 
-**AstroStudio AI** · [Product plan v2.0](AstroStudio_AI_Bedroom_Producer_Plan_v2.0.md) · [Build roadmap](ASTROSTUDIO_ROADMAP.md) · [Music theory and composition](ASTROSTUDIO_MUSIC_THEORY_PLAN.md) · [Sprint 01 · One riff, three takes](ASTROSTUDIO_SPRINT_01.md)
+**AstroStudio AI** · [Product plan v2.0](docs/plans/ASTROSTUDIO_PRODUCT_PLAN_V2.md) · [Build roadmap](docs/plans/ASTROSTUDIO_ROADMAP.md) · [Music theory and composition](docs/plans/ASTROSTUDIO_MUSIC_THEORY_PLAN.md) · [Sprint 01 · One riff, three takes](docs/plans/ASTROSTUDIO_SPRINT_01.md)
 
 **[Al otro lado · Session study](study/AstroStudio-Session/)** · Three 96-bar arrangements in E minor at 104 BPM, six eight-bar benchmarks and two Kontakt calibration clips. Open [Studio.html](study/AstroStudio-Session/Studio.html) locally to switch arrangements and save listening notes. Audition the [calibration clips](study/AstroStudio-Session/Calibration/) at 90 BPM first. Use one bass route at a time. See the [Mac session instructions](study/AstroStudio-Session/Skydive.txt) for playback and Bridge checks.
 
 Imagine a narrator who can’t bring himself to say goodbye. In one song, the band keeps playing the same four bars long after he’s run out of words. In another, we hear his voice through a wall until a door clicks shut. Either could be us.
 
-[Write full-song drums and bass with León and Simón](BAND.md#full-song-rhythm-section)
+[Write full-song drums and bass with León and Simón](docs/production/BAND.md#full-song-rhythm-section)
 
 **Meet the band** · **Sing Dos cafés** · **[Hear the first rehearsal](study/audio/vocal-rehearsal.m4a)**
 
 **Open Dos cafés in Live** · [Empty studio Set](Studio%2001%20Project/Plantilla%2001.als). For a new song, choose **Plantilla 01** in Live’s Templates library. For this song, start the rehearsal at bar one and sing after the second count.
 
-You sing lead and make the final musical decisions. The producer works with you in Codex on original melodies, phrasing, harmony, parts, sounds and mixes. We can write drums, bass, guitar and keys in Drumforge, Bassforge, [Guitar Forge](GUITAR.md#guitar-forge) and [Keys Forge](KEYS.md), play [Maschine instruments inside Live](ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live) or build a song from sounds we record ourselves. The first song can be recalled and checked with [the local studio tools](BUILD_PLAN.md#1-make-one-song-recallable).
+You sing lead and make the final musical decisions. The producer works with you in Codex on original melodies, phrasing, harmony, parts, sounds and mixes. We can write drums, bass, guitar and keys in Drumforge, Bassforge, [Guitar Forge](docs/instruments/GUITAR.md#guitar-forge) and [Keys Forge](docs/instruments/KEYS.md), play [Maschine instruments inside Live](docs/production/ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live) or build a song from sounds we record ourselves. The first song can be recalled and checked with [the local studio tools](docs/plans/BUILD_PLAN.md#1-make-one-song-recallable).
 
-Explore the instrument vocabulary and free writing exercises for [guitar](GUITAR.md), [bass](BASS.md) and [piano](PIANO.md). See the [sidechain map](ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map) and [mix exercises based on your recordings](ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice).
+Explore the instrument vocabulary and free writing exercises for [guitar](docs/instruments/GUITAR.md), [bass](docs/instruments/BASS.md) and [piano](docs/instruments/PIANO.md). See the [sidechain map](docs/production/ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map) and [mix exercises based on your recordings](docs/production/ABLETON_PRODUCTION_PLAYBOOK.md#mix-practice).
 
-**Start with [the two takes](study/README.md)** · **Read the [producer instructions](AGENTS.md)** · **Open the [Live production playbook](ABLETON_PRODUCTION_PLAYBOOK.md)** · **Read [the build plan](BUILD_PLAN.md)** · **Try [a session in Codex](SESSION.md)**
+**Start with [the two takes](study/README.md)** · **Read the [producer instructions](AGENTS.md)** · **Open the [Live production playbook](docs/production/ABLETON_PRODUCTION_PLAYBOOK.md)** · **Read [the build plan](docs/plans/BUILD_PLAN.md)** · **Try [a session in Codex](docs/production/SESSION.md)**
 
 ## What we take from your four references
 

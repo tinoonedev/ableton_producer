@@ -1,18 +1,18 @@
 # AstroStudio • Local production session
 
-For the song workflow, studio template, sound checks and decision log, start with the [AstroPolaris production guide](ASTROPOLARIS_PRODUCTION_GUIDE.md). The commands below cover the local production tools.
+For the song workflow, studio template, sound checks and decision log, start with the [AstroPolaris production guide](../production/ASTROPOLARIS_PRODUCTION_GUIDE.md). The commands below cover the local production tools.
 
 Run from the root of ableton_producer with Node 20+ and Python 3.12. See DEVELOPMENT.md for the bundled Forge tools. Start with original material. All examples below operate on local files. Generating real audio through Bridge remains an observed Mac operation.
 
 ## Start a production
 
-Run `scripts/song <song-id> --handoff` before a Live session. Verify the linked reference, drum lanes and Abbey Road overhead and room balance. Use `scripts/song <song-id>` for full recall and follow [Hybrid](HYBRID.md). Use the rehearsal engine inside the song manager to keep selection, map, scores, MIDI and handoff checks together.
+Run `scripts/song <song-id> --handoff` before a Live session. Verify the linked reference, drum lanes and Abbey Road overhead and room balance. Use `scripts/song <song-id>` for full recall and follow [Hybrid](../production/HYBRID.md). Use the rehearsal engine inside the song manager to keep selection, map, scores, MIDI and handoff checks together.
 
-After checking likes, run the [reconstruction action](HYBRID.md#automated-reference-reconstruction) before mapping. Use the generated Live Set and map draft as proposals.
+After checking likes, run the [reconstruction action](../production/HYBRID.md#automated-reference-reconstruction) before mapping. Use the generated Live Set and map draft as proposals.
 
 ## Standalone synthetic exercises
 
-Every song requires [Bridge and Skydive](ABLETON_PRODUCTION_PLAYBOOK.md#bridge-and-skydive) after the form plan. Use these local tools to prepare material and check results. Track the actual Bridge generation and Skydive comparison in the song log.
+Every song requires [Bridge and Skydive](../production/ABLETON_PRODUCTION_PLAYBOOK.md#bridge-and-skydive) after the form plan. Use these local tools to prepare material and check results. Track the actual Bridge generation and Skydive comparison in the song log.
 
 Use a new output folder each time. The commands create editable MIDI and offline review pages. Select a variation and bring matching files into Live together at 1.1.1.
 
@@ -40,7 +40,7 @@ The supplied example has 32 bars at 110 BPM and cycles through intro, verse, cho
 
 ## Rebuild a bass or drum take
 
-For an existing trial, use the commands in SUNO_BRIDGE.md. The guided operation `python3 studio/bridge_pilot.py bridge-bass-01 rebuild` takes a new ID and an existing take or raw MIDI ID. Inspect the new revision's review JSON, raw MIDI and corrected MIDI. A raw MIDI source remains in its parent revision. No approval is recorded. To make an editable neutral bass project, run the same helper with bassforge and supply the corrected ID and actual chord sequence. The adapter requires the bundled Forge projects, 1–32 bars, one chord per bar, MIDI channel one and notes 28–60. It verifies pitches, timing, lengths and velocities on reload before saving.
+For an existing trial, use the commands in the [Suno Bridge guide](SUNO_BRIDGE.md). The guided operation `python3 studio/bridge_pilot.py bridge-bass-01 rebuild` takes a new ID and an existing take or raw MIDI ID. Inspect the new revision's review JSON, raw MIDI and corrected MIDI. A raw MIDI source remains in its parent revision. No approval is recorded. To make an editable neutral bass project, run the same helper with bassforge and supply the corrected ID and actual chord sequence. The adapter requires the bundled Forge projects, 1–32 bars, one chord per bar, MIDI channel one and notes 28–60. It verifies pitches, timing, lengths and velocities on reload before saving.
 
 For independent files, substitute real file paths and the correct tempo. The final rest is a length in ticks. Tail is a length in frames.
 

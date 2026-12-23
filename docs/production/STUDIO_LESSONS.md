@@ -24,7 +24,7 @@ These are experiments to choose by ear. The song sets the style.
 | Ensemble | Try subtraction at a reveal. Let the next voice finish the thought. | [Dos veces si sos vos](ASTROPOLARIS_PRODUCTION_GUIDE.md#case-record), two replies around the reveal |
 | Engineer | Verify sounding register, rare hits and release tails in actual audio after recall. Compare the separate mix and master at equal loudness. | Suceder, missing drum outputs and 34 vs 35 |
 
-### Hybrid v2 · [Calibration evidence](engineer/hybrid-calibration.md)
+### Hybrid v2 · [Calibration evidence](../../engineer/hybrid-calibration.md)
 
 Try a muted acoustic pulse against a ringing pattern before adding a second rhythm player. Leave Mint room for a picked reply. On the tested Storm patch, use damping and release when velocity barely changes level. Let cymbal tails clear before measuring the next soft hit. Put pedal and bend tests inside the MIDI clip. The initial diagnostic with track-level controller envelopes crashed during load. The revised clip-based test rendered correctly.
 

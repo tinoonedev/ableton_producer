@@ -3,7 +3,7 @@ name: astro-ticket
 description: Implement or debug AstroStudio sprint tickets in the Node CLI, contracts, inventory, revision store or Forge adapters. Use for software changes and regression tests.
 ---
 
-Read the requested ticket and its dependencies in ASTROSTUDIO_SPRINT_01.md. Check ASTROSTUDIO_ROADMAP.md for the intended boundary. Inspect current exports and command dispatch before assuming a proposed interface exists.
+Read the requested ticket and its dependencies in docs/plans/ASTROSTUDIO_SPRINT_01.md. Check docs/plans/ASTROSTUDIO_ROADMAP.md for the intended boundary. Inspect current exports and command dispatch before assuming a proposed interface exists.
 
 1. Run `git status --short`, `make doctor` and `make test`. Record failing test names before changing anything. Look for work in untracked modules too.
 2. Build the smallest acceptance case with node:test. Use mkdtempSync and t.after cleanup. Create temporary inputs for mutations. Keep schema 1 checkSong strict, including missing Forge failures. Independent sketch inventory must work on WAV or MIDI alone without the adjacent Forge checkout.

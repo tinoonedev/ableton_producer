@@ -1,7 +1,7 @@
 # AstroStudio AI · From a bedroom sketch to a finished record
 
 **Proposed implementation plan · 18 December 2026**  
-[Product scope v2.0](AstroStudio_AI_Bedroom_Producer_Plan_v2.0.md) · [First sprint](ASTROSTUDIO_SPRINT_01.md) · [Music theory and composition](ASTROSTUDIO_MUSIC_THEORY_PLAN.md) · [Existing studio tools](BUILD_PLAN.md) · [Production practice](ABLETON_PRODUCTION_PLAYBOOK.md)
+[Product scope v2.0](ASTROSTUDIO_PRODUCT_PLAN_V2.md) · [First sprint](ASTROSTUDIO_SPRINT_01.md) · [Music theory and composition](ASTROSTUDIO_MUSIC_THEORY_PLAN.md) · [Existing studio tools](BUILD_PLAN.md) · [Production practice](../production/ABLETON_PRODUCTION_PLAYBOOK.md)
 
 ## The first session worth repeating
 
@@ -76,7 +76,7 @@ P0 covers the core recording workflow across releases 0–4. P1 follows a succes
 
 - **P0.** Start with a listen when available. Separate heard observations, measurements and hypotheses. Rank up to three problems by musical impact with time, affected word or instrument, reversible remedy and reason to undo it.
 - **P0.** Measure sample peaks, estimated true peaks, integrated and short-term loudness, crest factor, DC, clipping, silence, spectral balance, transient density, noise indicators, stereo correlation and mono changes. Identify possible masking from aligned stems. A stereo bounce alone cannot establish the guilty channel.
-- **P0.** Test level, note length, timing or register first. Where justified, compare EQ, compression, de-essing, noise treatment, saturation, amp, panning, room, delay, automation and bus balance. Inspect every channel, group, return and Main using the [sidechain map](ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map). Verify trigger, recovery and bypass.
+- **P0.** Test level, note length, timing or register first. Where justified, compare EQ, compression, de-essing, noise treatment, saturation, amp, panning, room, delay, automation and bus balance. Inspect every channel, group, return and Main using the [sidechain map](../production/ABLETON_PRODUCTION_PLAYBOOK.md#sidechain-map). Verify trigger, recovery and bypass.
 - **P0.** Save dry, bypassed and processed alternatives as appropriate. Record device, preset, parameters, gain trims, routing and before/after metrics. Apply supported changes in a working Set and verify recall. Keep unsupported settings as proposals.
 - **P1.** Recallable tracking and mix templates, alternate monitor checks, reference passage library and track-specific automation suggestions.
 
@@ -131,17 +131,17 @@ Store immutable revisions with explicit parents. Stage output in a fresh directo
 
 The [T09 arrangement](ASTROSTUDIO_MUSIC_THEORY_PLAN.md#t09--fui-yo) provides a local test for pilots B and D. The singer has yet to select a part. This test covers reconstruction and recall. The first player comparisons follow below. The artist selection and performance review remain open.
 
-Run `node studio.mjs stems fui-yo` after `node studio.mjs arrange fui-yo --audio`. The [command](studio/stems.mjs) checks the source revisions and creates or reopens `~/.astrostudio/sessions/fui-yo-stems/r01/`. It requires the archived T05 bass print, T07 guide revision and T09 score and mixes. A fresh render also uses the local Core Library kit and Python audio environment.
+Run `node studio.mjs stems fui-yo` after `node studio.mjs arrange fui-yo --audio`. The [command](../../studio/stems.mjs) checks the source revisions and creates or reopens `~/.astrostudio/sessions/fui-yo-stems/r01/`. It requires the archived T05 bass print, T07 guide revision and T09 score and mixes. A fresh render also uses the local Core Library kit and Python audio environment.
 
 - Start every WAV at 1.1.1, 110 BPM, 4/4, Warp off, centered at unity. Use bass and drums plus **one** piano file. Choose `keys.wav` for the three-note reply or `space.wav` for the exposed vowel. Add `guide.wav` for the instrumental melody. Mute the stereo rehearsal mixes when playing these tracks.
 - The five MIDI files match the score through bar 44. Bass uses sounding pitches. Its WAV contains the original Live print in bars 5–12 and synthesized bass elsewhere. Each stereo float32 WAV spans 4,656,000 frames at 48 kHz including a one-second tail. No normalization, limiting or dither was applied to the individual exports.
-- The [renderer](workers/audio/stems.py) checks all four combinations against the T09 stereo files. The largest measured absolute sample error was 2.98 × 10⁻⁸ of full scale. A second render matched every file hash, and recall rejected an altered test copy. The manifest lists the combinations and source hashes. See `qc.json` for peaks and residuals. The [Pistas 02 playback check](SESSION.md#fui-yo--pistas-02--19-december-2026) verified the saved MIDI, compared the separate tracks with a stereo reference across bars 12–13 and auditioned both piano parts at the bridge.
+- The [renderer](../../workers/audio/stems.py) checks all four combinations against the T09 stereo files. The largest measured absolute sample error was 2.98 × 10⁻⁸ of full scale. A second render matched every file hash, and recall rejected an altered test copy. The manifest lists the combinations and source hashes. See `qc.json` for peaks and residuals. The [Pistas 02 playback check](../production/SESSION.md#fui-yo--pistas-02--19-december-2026) verified the saved MIDI, compared the separate tracks with a stereo reference across bars 12–13 and auditioned both piano parts at the bridge.
 
 ### Pilot B · Fui yo rhythm comparisons
 
-Run `node studio.mjs players fui-yo` after the stem pack is available. The [score edits](studio/players.mjs) target “pie” on beat three of bar 40. Compare a shorter release, a longer release or an octave lift on the last bass note. Separately, move the last kick an eighth early or late, or omit it. The original bass remains the drum test reference pending a choice.
+Run `node studio.mjs players fui-yo` after the stem pack is available. The [score edits](../../studio/players.mjs) target “pie” on beat three of bar 40. Compare a shorter release, a longer release or an octave lift on the last bass note. Separately, move the last kick an eighth early or late, or omit it. The original bass remains the drum test reference pending a choice.
 
-The [worker](workers/audio/players.py) saves six full-length isolated WAVs alongside the corresponding MIDI files and two comparison WAVs in `~/.astrostudio/sessions/fui-yo-players/r01/`. Play each comparison from the beginning. Passes start at 0, 8.73, 17.45 and 26.18 seconds. The original comes first, then A/B/C in the order stored in the manifest. The same four-bar window measured within 0.10 LU across bass passes and 0.03 LU across drum passes at unity. Verified each excerpt against the stem sum and checked [Live recall](SESSION.md#fui-yo--ritmo-03--19-december-2026). Record a preference or rejection separately for each instrument.
+The [worker](../../workers/audio/players.py) saves six full-length isolated WAVs alongside the corresponding MIDI files and two comparison WAVs in `~/.astrostudio/sessions/fui-yo-players/r01/`. Play each comparison from the beginning. Passes start at 0, 8.73, 17.45 and 26.18 seconds. The original comes first, then A/B/C in the order stored in the manifest. The same four-bar window measured within 0.10 LU across bass passes and 0.03 LU across drum passes at unity. Verified each excerpt against the stem sum and checked [Live recall](../production/SESSION.md#fui-yo--ritmo-03--19-december-2026). Record a preference or rejection separately for each instrument.
 
 ### Six-genre evaluation set
 
