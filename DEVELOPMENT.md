@@ -39,7 +39,7 @@ make -k check
 
 The setup target installs the pinned audio dependencies in the ignored root `.venv`. Use `make audio-setup PYTHON=python3.12` to select the interpreter when creating it. The check target runs the environment check, Node tests, Dos cafés validation and resume, and Python unit tests. The `-k` flag runs independent checks even after a failure and preserves a failing exit status.
 
-For a quick loop use `make test`, `make legacy` or `make audio-test`. Name Node tests `*.test.mjs` and worker tests `workers/audio/test_*.py`. The stereo smoke test exercises in-memory WAV decoding and loudness measurement with opposite channel polarities. It needs no audio device.
+For a quick loop use `make test`, `make legacy` or `make audio-test`. Name Node tests `*.test.mjs` and worker tests `workers/audio/test_*.py`. The Node tests include [a link check](docs/links.test.mjs) for the guides, so run `make test` after moving or renaming a document. The stereo smoke test exercises in-memory WAV decoding and loudness measurement with opposite channel polarities. It needs no audio device.
 
 ## Instrument editors
 
