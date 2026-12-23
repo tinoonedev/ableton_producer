@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+for runtime in "${ASTRO_NODE:-node}" /opt/homebrew/opt/node@20/bin/node "$HOME"/.nvm/versions/node/v*/bin/node; do
+  if "$runtime" -e 'process.exit(Number(process.versions.node.split(".")[0]) < 20 ? 1 : 0)' 2>/dev/null; then
+    exec "$runtime" studio.mjs song "$@"
+  fi
+done
+echo 'Set ASTRO_NODE to a Node 20+ executable.' >&2
+exit 1

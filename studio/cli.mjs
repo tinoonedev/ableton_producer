@@ -1,3 +1,4 @@
+import { songSession } from './song.mjs'
 import { keys } from './keys.mjs'
 import { guitar } from './guitar.mjs'
 import { forgeSong } from './forge-song.mjs'
@@ -24,10 +25,11 @@ import { requireThat as check } from './contracts/index.mjs'
 export function run(command, song, folder, args, root) {
   const string = { type: 'string' }, flag = { type: 'boolean' }
   const { values: opt } = parseArgs({ args, options: {
-    'compare-keys': string, transpose: string, request: string, revision: string, provider: string, vote: string, reason: string,
+    'compare-keys': string, handoff: flag, section: string, transpose: string, request: string, revision: string, provider: string, vote: string, reason: string,
     audio: flag, blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
+    ['song',['request','section','handoff']],
     ['keys',['request','audio']],
     ['guitar',['request','audio']],
     ['forge',['request','audio']],
@@ -40,6 +42,7 @@ export function run(command, song, folder, args, root) {
   ])
   check(allowed.has(command) && Object.keys(opt).every(k => allowed.get(command).includes(k)),
     'Unknown command or invalid flags for ' + command)
+  if (command === 'song') return songSession(song,opt,root)
   if (command === 'keys') return keys(song,opt,root)
   if (command === 'guitar') return guitar(song,opt,root)
   if (command === 'forge') return forgeSong(song,opt,root)
