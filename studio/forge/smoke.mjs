@@ -15,7 +15,7 @@ try {
   for (const engine of [chromium,webkit]) {
     const first = engine===chromium
     const dir = join(temp,engine.name())
-    for (const name of ['drums','bass','forge'])
+    for (const name of ['drums','bass','forge','guitar','keys','keys-song-example.json','guitar-example.json','pitched-track.mjs'])
       cpSync(new URL('../'+name,import.meta.url),join(dir,name),{recursive:true,filter:path=>!path.endsWith('/node_modules')})
     const {serve} = await import(pathToFileURL(join(dir,'forge/server.mjs')))
     const browser = await engine.launch()
@@ -25,6 +25,26 @@ try {
       page.setDefaultTimeout(5000)
       const errors = []
       page.on('pageerror',error=>errors.push(error.message))
+      await page.goto(url+'guitar/index.html')
+      if (first) {
+        await page.locator('#tempo').fill('127')
+        await page.locator('#tempo').press('Tab')
+        await page.locator('#takes button').last().click()
+      }
+      assert.equal(await page.locator('#tempo').inputValue(),'127')
+      assert.equal(await page.locator('#takes button').last().getAttribute('class'),'active')
+      await page.goto(url+'keys/index.html')
+      if (first) {
+        await page.locator('#title').fill('Synthetic sketch')
+        await page.locator('#title').press('Tab')
+      }
+      assert.equal(await page.locator('#title').inputValue(),'Synthetic sketch')
+      await page.locator('#ensembleTab').click()
+      if (first) {
+        await page.locator('#mixTitle').fill('Synthetic ensemble')
+        await page.locator('#mixTitle').press('Tab')
+      }
+      assert.equal(await page.locator('#mixTitle').inputValue(),'Synthetic ensemble')
       await page.goto(url+'bass/index.html')
       if (first) await page.evaluate(()=>{ project.title='Synthetic bass'; persist() })
       else assert.equal(await page.locator('h1').first().textContent(),'Synthetic bass')
@@ -44,7 +64,7 @@ try {
       server.closeAllConnections()
     }
   }
-  console.log('Bass, Arranger and Studio restored across browser and checkout changes.')
+  console.log('All four instruments restored across browser and checkout changes.')
 } finally {
   rmSync(temp,{recursive:true,force:true})
 }

@@ -2,7 +2,7 @@ import { fork, execFileSync } from 'node:child_process'
 import { serve } from './server.mjs'
 
 const instrument = process.argv[2]
-if (!['drums','bass'].includes(instrument)) throw Error('Choose drums or bass')
+if (!['drums','bass','guitar','keys'].includes(instrument)) throw Error('Choose drums, bass, guitar or keys')
 if (process.send) {
   const {server,url} = await serve()
   process.send(url+instrument+'/index.html')

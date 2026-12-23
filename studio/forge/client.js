@@ -17,6 +17,39 @@ window.forgeStorage = (() => {
     return result.value
   }
   return {
+    draft(key,initial,validate) {
+      let current = initial, writable = true
+      const warn = text=>{
+        const message = document.createElement('div')
+        message.setAttribute('role','alert')
+        message.style.cssText='position:fixed;bottom:8px;left:8px;background:#511;color:white;padding:12px;z-index:9999'
+        message.textContent = text
+        document.body.append(message)
+        writable = false
+      }
+      try {
+        const value = this.getItem(key)
+        if (value!==null) {
+          const saved = JSON.parse(value)
+          validate(saved)
+          current = saved
+        }
+      } catch {
+        warn('Could not restore '+key+'. Autosave disabled. Original draft protected.')
+      }
+      let previous = JSON.stringify(current)
+      return {current, save:state=>{
+        if (!writable) return
+        const next = JSON.stringify(state)
+        if (next===previous) return
+        try {
+          this.setItem(key,next)
+          previous = next
+        } catch {
+          warn('Autosave stopped for '+key+'. Export edits before reloading.')
+        }
+      }}
+    },
     getItem(key) {
       return request({key})
     },

@@ -1,10 +1,20 @@
 import { createServer } from 'node:http'
 import { randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { createReadStream, readFileSync, statSync } from 'node:fs'
 import { once } from 'node:events'
+import { build as guitar } from '../guitar/build.mjs'
+import { build as keys } from '../keys/build.mjs'
+import { acousticBank } from '../guitar/acoustic-bank.mjs'
 import { storage } from './storage.mjs'
 
+const editors = new Map([['guitar/index.html',guitar],['keys/index.html',keys]])
+const previews = new Set(['artist/calibration/Hybrid Test 03.wav'])
+for (const [bank,{snapshots}] of Object.entries(acousticBank)) {
+  for (const [name] of snapshots) previews.add('artist/guitar-previews/'+bank+'/'+name+'.nksn.ogg')
+}
+
 const files = new Set([
+  ...editors.keys(),
   ...['index.html','style.css','midi.js','music.js','performance.js','composer.js',
     'intelligence.js','audio.js','studio.js','panels.js','actions.js'].map(name=>'bass/'+name),
   'drums/index.html','drums/drumforge-core.js','drums/drumforge-presets.js',
@@ -26,10 +36,27 @@ export async function serve(root) {
     if (req.headers.host!==host || !req.url.startsWith(prefix)) return send(403)
     const file = req.url.slice(prefix.length)
     try {
+      if (req.method==='GET' && file.startsWith('guitar/artist/')) {
+        const path = decodeURIComponent(file.slice(7))
+        if (!previews.has(path)) return send(404)
+        const audio = new URL('../../'+path,import.meta.url)
+        const {size} = statSync(audio)
+        // Safari requests byte ranges when seeking to a calibration cue.
+        const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range??'')
+        const start = Number(range?.[1]||0)
+        const end = Math.min(Number(range?.[2]||size-1),size-1)
+        if (start>end) return send(416)
+        res.writeHead(range?206:200,{'Content-Type':path.endsWith('.ogg')?'audio/ogg':'audio/wav',
+          'Cache-Control':'no-store','Accept-Ranges':'bytes','Content-Length':end-start+1,
+          ...(range?{'Content-Range':'bytes '+start+'-'+end+'/'+size}:{})})
+        const stream = createReadStream(audio,{start,end})
+        res.on('close',()=>stream.destroy())
+        return stream.on('error',()=>res.destroy()).pipe(res)
+      }
       if (req.method==='GET' && files.has(file)) {
-        let body = readFileSync(new URL('../'+file,import.meta.url),'utf8')
+        let body = editors.has(file) ? editors.get(file)() : readFileSync(new URL('../'+file,import.meta.url),'utf8')
         if (file.endsWith('.html')) {
-          body = body.replace('<head>',()=>'<head><script>'+client+'</script>')
+          body = body.replace(/<meta charset=[^>]+>/i,meta=>meta+'<script>'+client+'</script>')
           return send(200,body,'text/html')
         }
         return send(200,body,file.endsWith('.js')?'text/javascript':'text/css')

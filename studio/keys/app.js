@@ -1,6 +1,11 @@
 const $ = id=>document.getElementById(id)
 demo.catalogue = exampleBank(demo)
 let q = demo, index = 0, part, audio, timer, cursor, previewNotes
+const sketchDraft = globalThis.forgeStorage?.draft('keysforge.v1',q,saved=>{
+  composeKeys(saved)
+  mergeEntries([],saved.catalogue??[])
+})
+if (sketchDraft) q = sketchDraft.current
 const history = []
 const section = ()=>q.sections[index]
 const activeTake = ()=>section().useScaler?section().scaler:section()
@@ -66,6 +71,7 @@ function refresh() {
   $('count').textContent = count+(count===1?' note':' notes')
   edit()
   showBank()
+  sketchDraft?.save(q)
 }
 function clip() {
   const {start,end} = current()

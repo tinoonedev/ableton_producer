@@ -5,6 +5,7 @@ import { join } from 'node:path'
 
 export const defaultRoot = join(homedir(),'Library','Application Support','AstroStudio','Forge')
 export const keys = [
+  'guitarforge.v1','keysforge.v1','keysforge.ensemble.v1',
   'bassforge.v1','bassforge.library.v1','bassforge.rigs.v1',
   'drumforgeProjectV1','drumforgeLibraryV1','drumforge-grooves-1','df-2-albums',
   'df-shelf-1','drumforge-v1',

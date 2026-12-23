@@ -17,7 +17,7 @@ test('only the launcher can save, and reopening finds the same disk revision', a
     return {url,origin,request}
   }
   const {url,origin,request} = await start()
-  for (const path of ['bass/index.html','drums/index.html','drums/studio/Drumforge-2.0.0.html']) {
+  for (const path of ['guitar/index.html','keys/index.html','bass/index.html','drums/index.html','drums/studio/Drumforge-2.0.0.html']) {
     const html = await (await fetch(url+path)).text()
     assert.match(html,/window.forgeStorage = /)
   }

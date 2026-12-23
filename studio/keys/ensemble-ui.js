@@ -5,6 +5,8 @@ function bindEnsemble(){
         {profile:'rhodes',top:[77,77,77,76],energy:38},{profile:'texture',energy:20,shape:'minimal',octave:-1}]},
       {id:'turn',bars:2,meter:'7/8',chords:'Gm9@4 A7b9@3 | Dm9',layers:[
         {profile:'rhodes',motion:'euclidean'},{profile:'monark',motion:'omit'}]}]}
+  const ensembleDraft=globalThis.forgeStorage?.draft('keysforge.ensemble.v1',song,arrange)
+  if (ensembleDraft) song=ensembleDraft.current
   let si=0,li=0,mix,ctx,playing,offset=0,started=0,returns=[]
   const undo=[],sec=()=>song.sections[si],layer=()=>sec().layers[li]
   const lane=()=>mix.lanes.find(l=>l.section===si&&l.layer===li)
@@ -160,6 +162,7 @@ function bindEnsemble(){
     status(mix.warnings.join(' / '))
     plot()
     shelf()
+    ensembleDraft?.save(song)
   }
   $('ensembleTab').onclick=()=>{
     stop()

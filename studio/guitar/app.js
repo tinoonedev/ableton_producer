@@ -18,6 +18,12 @@ const pad = i=>String(i).padStart(2,'0')
 const status = (s,error=false)=>{ $('status').textContent=s; $('status').style.color=error?'var(--amber)':'' }
 const emptyFX = {bend:0,slide:0,vibrato:0}
 let project = structuredClone(demo), take='sweep', parts, notes, selected, page=0, cursor=0, mode='move'
+const guitarDraft = globalThis.forgeStorage?.draft('guitarforge.v1',{project,take},saved=>{
+  const choices = composeGuitars(saved.project)
+  check(Object.hasOwn(choices,saved.take),'Missing saved take')
+  if (saved.project.acoustic!==undefined) acousticPlan(saved.project)
+})
+if (guitarDraft) ({project,take}=guitarDraft.current)
 let steps=presets.Island, spread=14, looping=false
 const past=[],future=[]
 const activeBar = ()=>Math.floor(cursor/bar)
@@ -52,7 +58,7 @@ function commit(change,next=take,locate) {
     if (selected && locate) cursor=selected.startTick
     if (next!==past.at(-1).take) syncStrum()
     draw()
-    status('Edited locally · Save to keep this project')
+    status(guitarDraft?'Edited locally · Save exports JSON':'Edited locally · Save to keep this project')
     return true
   } catch (e) {
     draw()
@@ -347,6 +353,7 @@ function drawSteps() {
   }
 }
 function draw() {
+  guitarDraft?.save({project,take})
   $('acOpen').textContent=project.acoustic ? 'Acoustic · '+project.acoustic.name : 'Acoustic rhythm'
   $('undo').disabled=!past.length; $('redo').disabled=!future.length
   $('tempo').value=project.bpm
@@ -367,7 +374,7 @@ function draw() {
     }).join('')+'</svg>'
     b.append(k)
     b.onclick=()=>{
-      stop(); take=k; notes=parts[k]; syncStrum(); go(activeBar())
+      stop(); take=k; notes=parts[k]; guitarDraft?.save({project,take}); syncStrum(); go(activeBar())
       status(t.pattern+' · '+t.tone)
     }
     $('takes').append(b)
@@ -495,5 +502,6 @@ $('start').onsubmit=e=>{
   } catch(e) { $('warning').textContent=e.message }
 }
 parts=composeGuitars(project); notes=parts[take]; selected=notes[0]
+syncStrum()
 draw()
 status('Select a tab note, then click a fret to move it. Click empty tab space to add.')
