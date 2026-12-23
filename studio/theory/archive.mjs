@@ -6,12 +6,7 @@ import { forgeCore } from '../synthetic-song.mjs'
 import { store } from '../store.mjs'
 import { compose, applyEnding } from './endings.mjs'
 import { fixture } from './phrase.mjs'
-
-function delta(ticks) {
-  const bytes = [ticks & 127]
-  while ((ticks >>= 7) > 0) bytes.unshift(128 | (ticks & 127))
-  return bytes
-}
+import { pitchedTrack } from '../pitched-track.mjs'
 
 // Format 0, channel 1, monophonic sounding pitch. Drumforge's writer targets channel 10.
 export function bassMidi(events, reference) {
@@ -22,21 +17,7 @@ export function bassMidi(events, reference) {
 
 export function pitchedMidi(notes, reference, channel = 0) {
   const bpm = reference.tempoMap[0].bpm
-  const tempo = Math.round(60000000/bpm)
-  const track = [0,255,81,3,tempo>>16,(tempo>>8)&255,tempo&255, 0,255,88,4,4,2,24,8]
-  const messages = notes.flatMap(n => [
-    [n.startTick,144+channel,n.pitch,n.velocity], [n.endTickExclusive,128+channel,n.pitch,0]
-  ]).sort((a,b) => a[0]-b[0] || a[1]-b[1])
-  let tick = 0
-  for (const [at,status,pitch,velocity] of messages) {
-    check(at >= tick && at <= reference.endTickExclusive,'Invalid MIDI time')
-    track.push(...delta(at-tick),status,pitch,velocity)
-    tick = at
-  }
-  track.push(...delta(reference.endTickExclusive-tick),255,47,0)
-  const header = Buffer.from('4d546864000000060000000103c04d54726b00000000','hex')
-  header.writeUInt32BE(track.length,18)
-  const bytes = Buffer.concat([header,Buffer.from(track)])
+  const bytes = Buffer.from(pitchedTrack(notes,reference,channel))
   const clip = forgeCore().parseMidiFile(bytes)
   const expected = notes.map(n => ({ tick:n.startTick, duration:n.endTickExclusive-n.startTick,
     pitch:n.pitch, velocity:n.velocity, channel }))
