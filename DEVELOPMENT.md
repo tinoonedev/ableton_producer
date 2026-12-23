@@ -83,3 +83,5 @@ The [runtime](studio/forge-runtime.mjs) supplies the reader and [MIDI adapter](s
 To combine them, ask “Use astro_core to implement the assigned Node ticket, then have astro_reviewer independently review the diff.” The reviewer follows read-only instructions. All three profiles inherit the parent session’s permissions.
 
 Use the [roadmap](docs/plans/ASTROSTUDIO_ROADMAP.md) for intent and [Sprint 01](docs/plans/ASTROSTUDIO_SPRINT_01.md) for acceptance examples. Check the actual CLI before relying on proposed commands. Software tests leave Live playback, plug-in recall and singer approval as separate checks.
+
+The [documentation map](docs/README.md) shows where each guide lives and where a new note belongs.

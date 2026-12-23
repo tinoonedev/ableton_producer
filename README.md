@@ -1,6 +1,6 @@
 # Producer's notebook
 
-**New song or resuming a production?** Start with [Hybrid](docs/production/HYBRID.md). Run `scripts/song <song-id>` to recall the liked Suno reference, verified clock, four musicians’ proposals, MIDI and next action.
+**New song or resuming a production?** Start with [Hybrid](docs/production/HYBRID.md). Run `scripts/song <song-id>` to recall the liked Suno reference, verified clock, four musicians’ proposals, MIDI and next action. **Looking for a guide?** The [documentation map](docs/README.md) lists every document by what you are doing.
 
 **The band tells stories. Every song is free to find its own sound, form and musical landscape.**
 
