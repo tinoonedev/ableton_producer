@@ -306,3 +306,25 @@ test('production rounds upward by five while source frames follow the recorded c
   assert.throws(()=>send({...map,productionBpmOverride:0}),/BPM/)
   assert.equal(send({...map,productionBpmOverride:93.2}).bpm,93.2)
 })
+
+test('the shared room carries a Hybrid section through review and recall without a file exchange',t=>{
+  const {root,send,read}=session(t)
+  send(map)
+  const room=(...args)=>run('rehearsal','demo',null,['--section','intro',...args],root)
+  const q=rehearsal()
+  assert.equal(room().context.chords,section.chords)
+  for(const [from,to,tick,message] of q.exchange){
+    const {version,score}=room()
+    const p=q.players[from]
+    const first=p && !score.players[from]
+    const edit=first?{gesture:p.gesture,part:p.draft,...(from==='keys'?{keys:{lesson:p.lesson,vocabulary:[]}}:{})}:{}
+    room('--post',JSON.stringify({version,from,to,tick,message,...edit}))
+  }
+  const state=room('--commit',room().version)
+  assert.equal(state.phase,'comparison')
+  assert.equal(read().take,take)
+  const revision='song-'+state.revision+'-B-bass'
+  assert.equal(room('--take',revision).project.role,'bass')
+  assert.deepEqual(room().score.players.bass.draft,q.players.bass.draft)
+  assert.deepEqual(room().score.locked,['bass'])
+})

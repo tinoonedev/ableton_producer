@@ -1,0 +1,127 @@
+// A round is scoped to one song, section and source revision. The host and
+// players read the same immutable snapshots. Only the producer closes a round.
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { isDeepStrictEqual as same } from 'node:util'
+import { band, keysDetails, musicians, prepareRehearsal, rehearsalNotes } from './band.mjs'
+import { songSession } from './song.mjs'
+import { store, privateRoot } from './store.mjs'
+import { library } from './forge/library.mjs'
+import { id, requireThat as check } from './contracts/index.mjs'
+import { sha } from './inventory.mjs'
+import { clock } from './timeline.mjs'
+
+const people=['producer',...musicians]
+const text=x=>typeof x==='string' && x.trim()
+const notes=p=>p.reply??p.draft
+const parse=value=>JSON.parse(value==='-'?readFileSync(0,'utf8'):value)
+
+function begin({brief,bpm,bars,meter='4/4',locked=[],rests=[],anchors=[]}) {
+  check(text(brief) && Number.isInteger(bars) && bars>=1 && bars<=16,'Expected a brief and 1–16 bars')
+  const end=bars*3840
+  clock({ppq:960,tempoMap:[{tick:0,bpm}],meterMap:[{tick:0,meter}],endTickExclusive:end,sampleRate:48000})
+  check(Array.isArray(locked) && locked.every(role=>musicians.includes(role)),'Invalid locks')
+  check(Array.isArray(rests) && rests.every(([a,b])=>Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b<=end&&a<b),'Invalid rests')
+  check(Array.isArray(anchors) && anchors.every(([tick,role,pitch])=>musicians.includes(role) &&
+    Number.isInteger(tick)&&tick>=0&&tick<end&&Number.isInteger(pitch)&&pitch>=0&&pitch<128),'Invalid anchors')
+  return {brief,bpm,bars,meter,locked,rests,anchors,players:{},exchange:[]}
+}
+
+function post(score,entry) {
+  const {from,to,tick,message,gesture,part,keys}=entry
+  check(people.includes(from) && people.includes(to) && from!==to && text(message) &&
+    Number.isInteger(tick) && tick>=0 && tick<score.bars*3840,'Address a peer at a valid tick')
+  if (part!==undefined) {
+    check(musicians.includes(from) && text(gesture),'Only a player can submit their own part with a gesture')
+    rehearsalNotes(score,from,part)
+    const previous=score.players[from]
+    if (previous && score.locked.includes(from)) check(same(part,notes(previous)) && !keys,'Changed locked '+from)
+    const player=previous?{...previous,reply:part,gesture}:{draft:part,gesture}
+    if (keys!==undefined) {
+      check(from==='keys' && keys && Object.keys(keys).every(k=>['lesson','vocabulary','handoff'].includes(k)),'Invalid keys details')
+      Object.assign(player,keys)
+    }
+    if (from==='keys') keysDetails(player,previous)
+    score.players[from]=player
+  } else check(!keys && !gesture,'Include the complete part for a musical edit')
+  score.exchange.push([from,to,tick,message])
+}
+
+// These are observations from the score, never attributed player opinions.
+function review(score) {
+  const attacks=new Map(), changed=[], silent=[]
+  for (const [role,p] of Object.entries(score.players)) {
+    if (!same(p.draft,notes(p))) changed.push(role)
+    if (!notes(p).length) silent.push(role)
+    for (const [tick] of notes(p)) {
+      if (!attacks.has(tick)) attacks.set(tick,new Set())
+      attacks.get(tick).add(role)
+    }
+  }
+  const sharedAttacks=[...attacks].filter(([,roles])=>roles.size>1)
+    .sort(([a],[b])=>a-b).map(([tick,roles])=>[tick,...roles])
+  return {changed,silent,sharedAttacks,
+    missingParts:musicians.filter(role=>!score.players[role]),
+    missingVoices:people.filter(role=>!score.exchange.some(([from])=>from===role))}
+}
+
+export function rehearsal(song,opt,root) {
+  check(id(song) && (opt.section===undefined || id(opt.section)),'Invalid song or section')
+  check([opt.start,opt.post,opt.commit,opt.take].filter(x=>x!==undefined).length<=1,'Choose one operation')
+  check(!opt.audio || (opt.commit && !opt.section),'Use audio on a band commit')
+  const shared=library(root)
+  if (opt.take!==undefined) {
+    const take=shared.list(song).find(row=>row.revision===opt.take)
+    check(take,'Unknown song take')
+    return {take,notes:JSON.parse(shared.file(song,take.revision,'notes.json')),
+      project:JSON.parse(shared.file(song,take.revision,'project.json'))}
+  }
+
+  const source=opt.section?songSession(song,{},root):band(song,{},root)
+  const section=opt.section && source?.sections?.find(s=>s.id===opt.section)
+  if (opt.section) check(section && ['rehearsal','comparison'].includes(source.phase),'Expected an open mapped section')
+  const parent=source?.hash??null
+  const previous=opt.section?section.score:source?.score
+  const scope=sha(Buffer.from(JSON.stringify([song,opt.section??null,parent])))
+  const db=store(scope,join(root??privateRoot,'rehearsals'))
+  let head=db.head()
+  let score
+  if (head) score=JSON.parse(readFileSync(join(head.folder,'round.json')))
+  else if (previous) {
+    score=begin(previous)
+    for (const [role,p] of Object.entries(previous.players)) {
+      const {reply,...rest}=p
+      score.players[role]={...rest,draft:notes(p)}
+    }
+  } else if (section) {
+    score=begin({brief:source.brief+' · '+section.cue,bpm:source.bpm,meter:source.meter,bars:section.bars,locked:section.locked})
+  }
+  if (opt.start!==undefined) {
+    check(!score,'Resume the existing rehearsal')
+    score=begin(parse(opt.start))
+  }
+  const version=()=>head?.hash??scope
+  if (opt.post!==undefined) {
+    check(score,'Start a rehearsal first')
+    const entry=parse(opt.post)
+    check(entry.version===version(),'Stale review. Read the latest round before replying.')
+    post(score,entry)
+  }
+  if (opt.post!==undefined || opt.start!==undefined) {
+    head=db.commit(head?.hash??null,({write})=>{
+      write('round.json',score)
+      return {song,section:opt.section,parent,status:'proposal'}
+    })
+  }
+  if (opt.commit!==undefined) {
+    check(head && opt.commit===version(),'Stale round. Review the current parts first.')
+    prepareRehearsal(score,previous)
+    const request={...score,parent}
+    if (section) return songSession(song,{},root,undefined,{...request,action:'rehearse',section:section.id,take:source.take})
+    return band(song,{audio:opt.audio},root,request)
+  }
+  return {song,section:opt.section,version:version(),parent,status:'proposal',score,
+    review:score && review(score),previousExchange:previous?.exchange??[],
+    context:section && {chords:section.chords,startBar:section.startBar,cue:section.cue,key:source.key},
+    takes:shared.list(song)}
+}

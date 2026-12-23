@@ -23,7 +23,7 @@ const activeRoles = q => {
   return bandRoles.filter(role=>names.includes(role))
 }
 
-function keysDetails(player,previous) {
+export function keysDetails(player,previous) {
   const handoff = player.handoff
   const source = player.source
   check(source === undefined || source && typeof source === 'object' && !Array.isArray(source) &&
@@ -51,6 +51,25 @@ function keysDetails(player,previous) {
     for (const item of previous.vocabulary)
       check(same(vocabulary.find(next=>next.id===item.id),item),'Preserve the keys vocabulary')
   }
+}
+
+export function rehearsalNotes(q,role,notes) {
+  const end=q.bars*3840
+  const tick=t=>Number.isInteger(t) && t>=0 && t<end
+  check(Array.isArray(notes) && notes.length <= 2048,'Expected note list')
+  const releases = new Map()
+  return notes.map(row=>{
+    const [a,b,p,v] = row
+    check(Array.isArray(row) && row.length === 4 && row.every(Number.isInteger) &&
+      tick(a) && a<b && b<=end && p>=0 && p<=127 && v>=1 && v<=127,'Invalid note for '+role)
+    check(!q.rests.some(([x,y])=>a<y && b>x),'Protected rest crossed by '+role)
+    return {startTick:a,endTickExclusive:b,pitch:p,velocity:v}
+  }).sort((a,b)=>a.startTick-b.startTick || a.pitch-b.pitch).map(n=>{
+    const key = role === 'bass' ? role : n.pitch
+    check(!(releases.get(key)>n.startTick),'Overlapping '+role)
+    releases.set(key,n.endTickExclusive)
+    return n
+  })
 }
 
 export function prepareRehearsal(q,previous) {
@@ -86,27 +105,11 @@ export function prepareRehearsal(q,previous) {
       check(same(q.players.keys.source,previous.players.keys.source) &&
         same(q.players.keys.handoff,previous.players.keys.handoff),'Changed locked keys source or handoff')
   }
-  function events(role,notes) {
-    check(Array.isArray(notes) && notes.length <= 2048,'Expected note list')
-    const releases = new Map()
-    return notes.map(row=>{
-      const [a,b,p,v] = row
-      check(Array.isArray(row) && row.length === 4 && row.every(Number.isInteger) &&
-        tick(a) && a<b && b<=end && p>=0 && p<=127 && v>=1 && v<=127,'Invalid note for '+role)
-      check(!q.rests.some(([x,y])=>a<y && b>x),'Protected rest crossed by '+role)
-      return {startTick:a,endTickExclusive:b,pitch:p,velocity:v}
-    }).sort((a,b)=>a.startTick-b.startTick || a.pitch-b.pitch).map(n=>{
-      const key = role === 'bass' ? role : n.pitch
-      check(!(releases.get(key)>n.startTick),'Overlapping '+role)
-      releases.set(key,n.endTickExclusive)
-      return n
-    })
-  }
   const A = {}, B = {}, changed = []
   for (const role of roles) {
     const p = q.players[role]
-    A[role] = events(role,p.draft)
-    B[role] = events(role,agreed(p))
+    A[role] = rehearsalNotes(q,role,p.draft)
+    B[role] = rehearsalNotes(q,role,agreed(p))
     if (!same(A[role],B[role])) {
       check(!q.locked.includes(role),'Changed locked '+role)
       changed.push(role)
@@ -131,23 +134,27 @@ function preview(stage,{timing,takes,roles}) {
   return JSON.parse(result.stdout)
 }
 
-export function band(song,opt,root) {
+export function band(song,opt,root,round) {
   const db = store('band-'+song,root)
   let current = db.head()
   if (opt['compare-keys'] !== undefined) {
     check(!opt.request && current,'Compare an existing rehearsal separately from --request')
     return compareKeys(song,current,JSON.parse(readFileSync(opt['compare-keys'])),opt.audio,root)
   }
-  check(!opt.audio || opt.request,'Supply a request to render')
-  if (opt.request) {
-    const q = JSON.parse(readFileSync(opt.request))
+  check(!opt.audio || opt.request || round,'Supply a request to render')
+  if (opt.request || round) {
+    const q = round ?? JSON.parse(readFileSync(opt.request))
     check(q.parent === (current?.hash ?? null),'Stale rehearsal')
     const previous = current && score(current)
     const plan = prepareRehearsal(q,previous)
     let keysSource = null
     if (q.players.keys?.source) {
-      const sourcePath = resolve(dirname(resolve(opt.request)),q.players.keys.source.file)
-      try { keysSource = readFileSync(sourcePath) }
+      try {
+        if (round) {
+          check(current?.files['keys-source.mid'] && same(q.players.keys.source,previous.players.keys.source),'Missing archived Scaler source')
+          keysSource = readFileSync(join(current.folder,'keys-source.mid'))
+        } else keysSource = readFileSync(resolve(dirname(resolve(opt.request)),q.players.keys.source.file))
+      }
       catch (error) {
         if (current?.files['keys-source.mid'] && same(q.players.keys.source,previous?.players.keys.source))
           keysSource = readFileSync(join(current.folder,'keys-source.mid'))

@@ -192,14 +192,14 @@ function apply(s,q,{write,revision}) {
   return {kind:'hybrid',action:q.action,phase:s.phase,...(q.action==='rehearse'?{section:q.section}:{})}
 }
 
-export function songSession(song,opt,root,starterFixture) {
+export function songSession(song,opt,root,starterFixture,round) {
   const db = store('song-'+song,root)
   check(!opt.handoff || (!opt.request && opt.section===undefined),'Request the read-only handoff separately')
   check(!(opt.request && opt.section!==undefined),'Request a section brief separately')
   let head = db.head()
   const sheet = () => head && JSON.parse(readFileSync(join(head.folder,'song.json')))
-  if (opt.request) {
-    const q = JSON.parse(readFileSync(opt.request))
+  if (opt.request || round) {
+    const q = round ?? JSON.parse(readFileSync(opt.request))
     check(q.song===undefined || q.song===song,'Request belongs to another song')
     check(q.parent===(head?.hash ?? null),'Stale song. Resume before editing.')
     const s = sheet()
