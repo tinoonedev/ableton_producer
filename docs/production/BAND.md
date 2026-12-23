@@ -4,7 +4,7 @@ In a fresh project chat, say “Use the AstroPolaris agents. Rehearse four bars 
 
 ## Running a rehearsal
 
-Before drafting, the producer and every player read and apply [Studio lessons](STUDIO_LESSONS.md). Return findings with the agreed parts so the host can update the record.
+Before drafting, the producer and every player read and apply [Studio lessons](STUDIO_LESSONS.md). Return findings with the agreed parts so the host can update the record. Follow the [continuous musicianship protocol](BAND_LEARNING.md) at the start and close of each passage or song: retrieve scoped verified lessons, record evidence, compare protected revisions, and promote only demonstrated improvements.
 
 1. The host takes the [producer](../../.codex/agents/astro_producer.toml) chair. If the producer runs separately, the host relays messages and handles storage. With four available slots keep the producer in the host. Read the song notes and prior rehearsal first. Identify the story, lead player, section, tempo, meter, harmony, vocal placement, boundaries and locks. Protect source material. For Live work follow AGENTS.md.
 2. For a requested band session, delegate to [León](../../.codex/agents/astro_drums.toml), [Simón](../../.codex/agents/astro_bass.toml), [Dante](../../.codex/agents/astro_guitar.toml) and [Lucio](../../.codex/agents/astro_keys.toml) as siblings named drums, bass, guitar and keys. Lucio is a permanent core arranger, not an optional finishing layer. Give all four the same brief and ask for independent drafts. Any musician may return a deliberate rest when the song does not need their instrument. If custom profiles are unavailable, give each requested agent its TOML instructions verbatim. Identify any single-agent simulation.
