@@ -73,7 +73,7 @@ Use one-based bar numbers. Rows hold start tick, exclusive end tick, MIDI pitch 
 ## Private exports and Suno
 
 ```sh
-node studio.mjs keys keys-study --request studio/keys-example.json --audio
+node studio.mjs keys keys-study --request studio/keys-song-example.json --audio
 node studio.mjs keys keys-study
 ```
 

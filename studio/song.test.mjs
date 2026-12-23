@@ -27,7 +27,7 @@ function session(t,initial=likes,template='band') {
 }
 function rehearsal() {
   const score = JSON.parse(readFileSync(new URL('./band-example.json',import.meta.url)))
-  score.players.keys = {gesture:'Rest for the line',draft:[]}
+  score.players.keys = {gesture:'Rest for the line',draft:[],vocabulary:[],lesson:'Leave the lyric alone'}
   score.exchange.push(['keys','bass',0,'Leave this register to you.'])
   const {players,exchange,anchors,locked,rests} = score
   return {action:'rehearse',take,section:'intro',players,exchange,anchors,locked,rests}
@@ -68,7 +68,7 @@ test('four players, Scaler MIDI, protected revisions and aligned full-song files
   assert.equal(a.midiFolder,null)
   const b = rehearsal()
   b.section = 'return'
-  b.players.keys = {gesture:'Test synthetic Scaler export',draft:[]}
+  b.players.keys = {gesture:'Test synthetic Scaler export',draft:[],vocabulary:[],lesson:'Check the Scaler import',handoff:{platform:'Kontakt',instrument:'Test piano',preset:'default',channel:2,routing:'Keys MIDI track'}}
   b.scalerMidi = path
   assert.throws(()=>send(b),/Protected rest/)
   assert.equal(read().hash,a.hash)
@@ -110,7 +110,7 @@ test('a source MIDI remains byte-exact while the four players negotiate a separa
   const q = rehearsal()
   q.rests = []
   q.sourceMidi = {keys:file}
-  q.players.keys = {gesture:'Drop out for the lyric',reply:[]}
+  q.players.keys = {gesture:'Drop out for the lyric',reply:[],vocabulary:[],lesson:'Drop out for the lyric',handoff:{platform:'Kontakt',instrument:'Test piano',preset:'default',channel:2,routing:'Keys MIDI track'}}
   const a = send(q)
   assert.deepEqual(readFileSync(join(a.folder,'original-keys.mid')),readFileSync(file))
   assert.ok(existsSync(join(a.folder,'first-keys.mid')))

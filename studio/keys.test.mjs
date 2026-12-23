@@ -8,7 +8,7 @@ import { run } from './cli.mjs'
 import { bridge } from './bridge.mjs'
 import { composeKeys, modes } from './keys/core.mjs'
 
-const example = (name='keys')=>JSON.parse(readFileSync(new URL('./'+name+'-example.json',import.meta.url)))
+const example = (name='keys-song')=>JSON.parse(readFileSync(new URL('./'+name+'-example.json',import.meta.url)))
 test('Keys Forge follows the rhythm section chart, preserves manual bars and leaves room at the end',()=>{
   assert.equal(composeKeys(example('forge')).end,52*3840)
   const q = example()

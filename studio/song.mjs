@@ -228,7 +228,10 @@ export function songSession(song,opt,root,starterFixture) {
     check(part,'Unknown mapped section')
     const previous = part.score
     const players = Object.fromEntries(musicians.map(role=>[role,{
-      gesture:'',draft:previous ? agreed(previous.players[role]) : null
+      gesture:'',draft:previous ? agreed(previous.players[role]) : null,
+      ...(role==='keys' ? {vocabulary:previous?.players.keys.vocabulary ?? [],lesson:'',
+        ...(previous?.players.keys.handoff ? {handoff:previous.players.keys.handoff} : {}),
+        ...(previous?.players.keys.source ? {source:previous.players.keys.source} : {})} : {})
     }]))
     return {song,action:'rehearse',parent:head.hash,take:s.take,section:part.id,
       context:{reconstruction:sectionEvidence(s,db.dir,part),template:s.template.file,

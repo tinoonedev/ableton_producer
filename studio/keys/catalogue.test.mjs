@@ -46,7 +46,7 @@ import { join } from 'node:path'
 import { keys } from '../keys.mjs'
 
 test('Each demo section has three independently playable proposals. The CLI records the same shortlist',t=>{
-  const q = JSON.parse(readFileSync(new URL('../keys-example.json',import.meta.url)))
+  const q = JSON.parse(readFileSync(new URL('../keys-song-example.json',import.meta.url)))
   q.catalogue = exampleBank(q)
   assert.equal(q.catalogue.length,21)
   q.sections[0].brief = {mood:'hypnotic',density:'busy'}

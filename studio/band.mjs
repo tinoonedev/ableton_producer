@@ -10,6 +10,7 @@ import { pitchedMidi } from './theory/archive.mjs'
 
 const coreRoles = ['drums','bass','guitar']
 const bandRoles = [...coreRoles,'keys']
+export const musicians = Object.freeze(bandRoles)
 const vocabularyKinds = ['motif','texture','accent','voicing','rhythm','silence']
 const text = s => typeof s === 'string' && s.trim()
 const score = r => JSON.parse(readFileSync(join(r.folder,'score.json')))
@@ -52,7 +53,7 @@ function keysDetails(player,previous) {
   }
 }
 
-function prepare(q,previous) {
+export function prepareRehearsal(q,previous) {
   check(text(q.brief) && Number.isInteger(q.bars) && q.bars >= 1 && q.bars <= 16,'Expected brief and 1–16 bars')
   const roles = activeRoles(q)
   check(roles.length === bandRoles.length,
@@ -142,7 +143,7 @@ export function band(song,opt,root) {
     const q = JSON.parse(readFileSync(opt.request))
     check(q.parent === (current?.hash ?? null),'Stale rehearsal')
     const previous = current && score(current)
-    const plan = prepare(q,previous)
+    const plan = prepareRehearsal(q,previous)
     let keysSource = null
     if (q.players.keys?.source) {
       const sourcePath = resolve(dirname(resolve(opt.request)),q.players.keys.source.file)
@@ -196,7 +197,7 @@ function compareKeys(song,current,placement,audio,root) {
   const endBarExclusive = startBar+q.bars
   check(Number.isInteger(entranceBar) && entranceBar >= startBar && entranceBar < endBarExclusive,
     'Place the entrance inside the passage')
-  const plan = prepare(q)
+  const plan = prepareRehearsal(q)
   const backing = coreRoles.filter(role=>plan.takes.B[role].length)
   check(backing.length,'The comparison needs backing')
   const secondsAt = bar => startSeconds+(bar-startBar)*240/bpm

@@ -25,7 +25,7 @@ import { motions, shapes } from './ensemble.mjs'
 import { build } from './build.mjs'
 
 test('frozen sketch preserves manual rests and sounding note edges across reload',()=>{
-  const chart=JSON.parse(readFileSync(new URL('../keys-example.json',import.meta.url)))
+  const chart=JSON.parse(readFileSync(new URL('../keys-song-example.json',import.meta.url)))
   chart.sections[0].edits={1:[],2:[[33,4300,68,101]]}
   const q=fromChart(chart)
   assert.deepEqual(arrange(JSON.parse(JSON.stringify(q))).lanes.filter(l=>!l.muted).flatMap(l=>l.notes),composeKeys(chart).notes)
