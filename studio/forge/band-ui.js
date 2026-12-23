@@ -20,12 +20,13 @@ window.forgeBand = (anchor,capture)=>{
       form,article,header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
       form{align-items:end}label,section,h2{flex:1;min-width:135px}
       article{padding:14px 0;border-bottom:1px solid #344844}a{color:#a4e9d1}
+      pre{flex-basis:100%;max-height:210px;overflow:auto;white-space:pre-wrap;font:13px/1.6 ui-monospace,monospace;color:#d0e7de}
       strong{display:block;overflow-wrap:anywhere}output{display:block;padding:12px 0;color:#f2d399}
       button{color:#caf4e5;background:#203c36}form button{background:#acf1ce;color:#152320;font-weight:600}
     </style>
     <dialog aria-label="Band library">
       <header><h2>Band library</h2><button id="refresh">Refresh</button><button id="close">Close</button></header>
-      <p>Share the current part on this Mac. Each proposal keeps its own MIDI, project and notes.</p>
+      <p>Rehearsal passes and generated parts appear here automatically. Review a take or share an extra editor draft.</p>
       <form>
         <label>Song ID<input name="song" list="songs" placeholder="song-id" required maxlength="80" pattern="[a-z0-9][a-z0-9_\\-]{0,79}"></label>
         <datalist id="songs"></datalist>
@@ -54,7 +55,34 @@ window.forgeBand = (anchor,capture)=>{
       detail.textContent=[row.song,row.revision,row.role,row.editor===row.role?'':row.editor,row.take,
         Number(row.bpm.toFixed(2))+' BPM start'].filter(Boolean).join(' · ')
       text.append(title,detail)
-      item.append(text)
+      const review=document.createElement('button')
+      review.textContent='Review'
+      review.onclick=async()=>{
+        const current=item.querySelector('pre')
+        if (current) { current.remove();review.textContent='Review';return }
+        const part=document.createElement('pre')
+        item.append(part)
+        review.textContent='Hide'
+        part.textContent='Reading notes…'
+        try {
+          const read=async file=>{
+            const response=await fetch([base,row.song,row.revision,file].join('/'))
+            if (!response.ok) throw Error()
+            return response.json()
+          }
+          const clip=await read('notes.json')
+          const lines=[clip.ppq+' PPQ · end tick '+clip.endTick]
+          if (row.editor==='rehearsal') {
+            const {exchange}=await read('project.json')
+            for(const [from,to,tick,line] of exchange) lines.push(tick+' · '+from+' → '+to+' · '+line)
+          }
+          const events=clip.tracks.flatMap(t=>t.notes).sort((a,b)=>a.tick-b.tick)
+          lines.push(events.length?'Start → release · pitch · velocity':'Rest for the full passage')
+          for (const n of events) lines.push(n.tick+' → '+(n.tick+n.duration)+' · '+n.pitch+' · '+n.velocity)
+          part.textContent=lines.join('\n')
+        }catch{part.textContent='Could not read this revision. Refresh the library.'}
+      }
+      item.append(text,review)
       for(const [file,name] of [['part.mid','MIDI'],['project.json','Project'],['notes.json','Notes']]){
         const link=document.createElement('a')
         link.textContent=name
@@ -74,6 +102,9 @@ window.forgeBand = (anchor,capture)=>{
       display()
     } catch {message.textContent='Library unavailable. Reopen through the launcher and check the saved revisions.'}
   }
+  window.addEventListener('focus',()=>{
+    if (dialog.open && !find('pre')) refresh()
+  })
   song.oninput=display
   button.onclick=()=>{message.textContent='';dialog.showModal();refresh()}
   find('#refresh').onclick=()=>{message.textContent='';refresh()}

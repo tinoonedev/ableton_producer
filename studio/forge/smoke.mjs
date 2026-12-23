@@ -37,6 +37,8 @@ try {
         } else {
           await dialog.locator('article').nth(5).waitFor()
           assert.equal(await dialog.locator('article').count(),6)
+          await dialog.getByText('Review',{exact:true}).first().click()
+          await dialog.locator('pre').filter({hasText:'PPQ'}).waitFor()
           const href=await dialog.getByText('MIDI',{exact:true}).first().getAttribute('href')
           const bytes=await (await fetch(new URL(href,url))).arrayBuffer()
           assert.equal(Buffer.from(bytes).toString('ascii',0,4),'MThd')
