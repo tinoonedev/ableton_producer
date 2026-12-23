@@ -1,3 +1,4 @@
+const draftStorage = () => globalThis.forgeStorage || localStorage;
 // Keep the original application stores intact. A failed read must never overwrite a draft.
 const DRAFT='df-1.9-working', SHELF='df-1.9-library';
 let songId=crypto.randomUUID(),last='',past=[],future=[],restoring=false;
@@ -15,8 +16,8 @@ function persist(){
     }
     last=data;
     try{
-      if(!draftBlocked)localStorage.setItem(DRAFT,data);
-      $('storage').textContent=draftBlocked?'Draft protected. Download JSON to keep new edits.':'Draft saved in this browser';
+      if(!draftBlocked)draftStorage().setItem(DRAFT,data);
+      $('storage').textContent=draftBlocked?'Draft protected. Download JSON to keep new edits.':globalThis.forgeStorage?'Draft saved on this Mac':'Draft saved in this browser';
     }catch{
       $('storage').textContent='Autosave failed. Download project JSON now.';
     }
@@ -48,7 +49,7 @@ $('release').onclick=()=>{
 };
 function startDraft(){
   try{
-    const raw=localStorage.getItem(DRAFT)??localStorage.getItem('df-1.8-working')??localStorage.getItem('df-1.7-working')??localStorage.getItem('df-1.6-working')??localStorage.getItem('df-1.5-working')??localStorage.getItem('df-1.4-working')??localStorage.getItem('df-1.3-working')??localStorage.getItem('df-1.2-working')??localStorage.getItem('df-1.1-working')??localStorage.getItem('drumforge-v1');
+    const raw=draftStorage().getItem(DRAFT)??draftStorage().getItem('df-1.8-working')??draftStorage().getItem('df-1.7-working')??draftStorage().getItem('df-1.6-working')??draftStorage().getItem('df-1.5-working')??draftStorage().getItem('df-1.4-working')??draftStorage().getItem('df-1.3-working')??draftStorage().getItem('df-1.2-working')??draftStorage().getItem('df-1.1-working')??draftStorage().getItem('drumforge-v1');
     if(raw!==null){openProject(JSON.parse(raw));return}
   }catch{draftBlocked=true;msg('Could not read the previous draft. It remains untouched.')}
   template('full');

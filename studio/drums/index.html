@@ -731,12 +731,15 @@
       $("railTitle").textContent = project.title;
       persistProject();
     };
+    // Rendering during restore must not save defaults or replace the loaded draft.
+    let autosaveReady = false;
     const persistProject = function () {
+      if (!autosaveReady) return;
       try {
-        localStorage.setItem("drumforgeProjectV1", JSON.stringify(project));
-        $("saveStatus").textContent = "Saved in this browser";
+        (globalThis.forgeStorage || localStorage).setItem("drumforgeProjectV1", JSON.stringify(project));
+        $("saveStatus").textContent = globalThis.forgeStorage ? "Saved on this Mac" : "Saved in this browser";
       } catch (e) {
-        $("saveStatus").textContent = "Session active";
+        $("saveStatus").textContent = "Autosave failed. Save JSON to keep edits.";
       }
     };
     const makeId = function () { return "s" + Math.random().toString(36).slice(2,9); };
@@ -773,14 +776,14 @@
     }
     function readUserLibrary() {
       try {
-        const stored=localStorage.getItem("drumforgeLibraryV1");
+        const stored=(globalThis.forgeStorage || localStorage).getItem("drumforgeLibraryV1");
         const parsed=stored?JSON.parse(stored):[];
         const source=Array.isArray(parsed)?parsed:(parsed&&Array.isArray(parsed.presets)?parsed.presets:[]);
         return source.slice(0,200).map(normalizeLibraryPreset).filter(Boolean);
       } catch (error) { return []; }
     }
     function persistUserLibrary(entries) {
-      try { localStorage.setItem("drumforgeLibraryV1",JSON.stringify(entries)); return true; }
+      try { (globalThis.forgeStorage || localStorage).setItem("drumforgeLibraryV1",JSON.stringify(entries)); return true; }
       catch (error) { return false; }
     }
     function renderMeterControls() {
@@ -1380,10 +1383,14 @@
       $("meter").innerHTML=core.meterPresets.map(function(m){return '<option value="'+m.key+'">'+m.key+'</option>';}).join("");
       userLibrary=readUserLibrary();
       try {
-        const stored=localStorage.getItem("drumforgeProjectV1");
+        const stored=(globalThis.forgeStorage || localStorage).getItem("drumforgeProjectV1");
         if(stored)loadProjectObject(JSON.parse(stored),true);
-      } catch (e) {}
-      renderAllControls();
+        renderAllControls();
+        autosaveReady = true;
+      } catch (e) {
+        renderAllControls();
+        $("saveStatus").textContent = "Draft protected. Save JSON to keep edits.";
+      }
       document.querySelectorAll("[data-library-filter]").forEach(function(button){button.addEventListener("click",function(){selectedLibraryFilter=button.dataset.libraryFilter;libraryExpanded=false;renderLibrary();});});
       $("librarySearch").addEventListener("input",function(){libraryExpanded=false;renderLibrary();});
       $("toggleLibraryMore").addEventListener("click",function(){libraryExpanded=!libraryExpanded;renderLibrary();});

@@ -9,12 +9,12 @@ function initVault(){
     bank=data?.items||[];vRev=data?.rev||0;
     if(!bank.every(validItem))throw Error('Invalid pattern in collection');
     vReady=true;
-    $('vStorage').textContent='Saved locally in '+(vDB?'IndexedDB':'browser storage')+'. Back up before changing browser or file location.';
+    $('vStorage').textContent=globalThis.forgeStorage?'Saved on this Mac.':'Saved locally in '+(vDB?'IndexedDB':'browser storage')+'. Back up before changing browser or file location.';
     refreshVault();
   };
   const failed=()=>{$('vStorage').textContent='Could not open the pattern store. Existing data was left untouched.'};
-  if(typeof indexedDB==='undefined'){
-    try{init(JSON.parse(localStorage.getItem(vaultKey)||'null'))}catch{failed()}
+  if(globalThis.forgeStorage || typeof indexedDB==='undefined'){
+    try{init(JSON.parse(draftStorage().getItem(vaultKey)||'null'))}catch{failed()}
     return;
   }
   try{
@@ -53,8 +53,8 @@ async function storeBank(items){
       };
     });
     else{
-      if((JSON.parse(localStorage.getItem(vaultKey)||'null')?.rev||0)!==vRev)throw Error('Collection changed. Reload first.');
-      localStorage.setItem(vaultKey,JSON.stringify(data));
+      if((JSON.parse(draftStorage().getItem(vaultKey)||'null')?.rev||0)!==vRev)throw Error('Collection changed. Reload first.');
+      draftStorage().setItem(vaultKey,JSON.stringify(data));
     }
     bank=items;vRev=data.rev;
   }finally{vBusy=false}

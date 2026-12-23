@@ -262,7 +262,7 @@ aside label,aside .full{margin:0}aside .two{grid-template-columns:repeat(2,minma
 <details class="panel" id="shelf" open><summary>Song &amp; groove library</summary>
 <div class="fields"><label>Song or groove name<input id="songTitle" maxlength="70" placeholder="e.g. Mi Montaña"></label><label>Kit used<input id="kitName" maxlength="70" list="kits" placeholder="Choose or type a kit"><datalist id="kits"><option value="Abbey Road 70s Open Kit"><option value="Abbey Road 70s Tight Kit"></datalist></label><label>Preset, feel or tags<input id="notes" maxlength="240" placeholder="Dry verse, late snare"></label></div>
 <div class="shelfrow"><button id="archive" class="primary">Save new version</button><button id="bundle">↓ Song folder ZIP</button><button id="backup">↓ Library ZIP</button></div>
-<p class="hint">Versions stay in this browser. Download a ZIP for a permanent copy. Kit names document the sound. Set drum mapping separately.</p>
+<p class="hint">Versions stay local. Download a ZIP for a portable copy. Kit names document the sound. Set drum mapping separately.</p>
 <div id="notice" role="status"></div>
 <div class="shelfrow"><input id="findSong" type="search" style="flex:1 1 150px" placeholder="Search title, style, BPM, kit…" aria-label="Search library"><select id="versions" aria-label="Saved versions"></select><button id="recall">Open version</button></div>
 <div class="shelfrow"><select id="patterns" aria-label="Saved patterns"></select><button id="insert">Insert after selection</button><button id="clip">↓ Pattern MIDI</button></div></details>
@@ -2606,6 +2606,7 @@ return pad(i+1)+' - '+s.type+(p.sections.filter(x=>x.type===s.type).length>1?' '
 const caption=p=>[p.meta.songTitle,E.genres[p.cfg.genre].name,p.cfg.bpm+' BPM',p.meta.kitName,'v'+pad(p.rev)].join(' - ');
 const folder=p=>[clean(p.meta.songTitle),clean(E.genres[p.cfg.genre].name),p.cfg.bpm+' BPM',clean(p.meta.kitName),'v'+pad(p.rev)].join(' - ');
 
+const draftStorage = () => globalThis.forgeStorage || localStorage;
 // Keep the original application stores intact. A failed read must never overwrite a draft.
 const DRAFT='df-1.9-working', SHELF='df-1.9-library';
 let songId=crypto.randomUUID(),last='',past=[],future=[],restoring=false;
@@ -2623,8 +2624,8 @@ function persist(){
     }
     last=data;
     try{
-      if(!draftBlocked)localStorage.setItem(DRAFT,data);
-      $('storage').textContent=draftBlocked?'Draft protected. Download JSON to keep new edits.':'Draft saved in this browser';
+      if(!draftBlocked)draftStorage().setItem(DRAFT,data);
+      $('storage').textContent=draftBlocked?'Draft protected. Download JSON to keep new edits.':globalThis.forgeStorage?'Draft saved on this Mac':'Draft saved in this browser';
     }catch{
       $('storage').textContent='Autosave failed. Download project JSON now.';
     }
@@ -2656,7 +2657,7 @@ $('release').onclick=()=>{
 };
 function startDraft(){
   try{
-    const raw=localStorage.getItem(DRAFT)??localStorage.getItem('df-1.8-working')??localStorage.getItem('df-1.7-working')??localStorage.getItem('df-1.6-working')??localStorage.getItem('df-1.5-working')??localStorage.getItem('df-1.4-working')??localStorage.getItem('df-1.3-working')??localStorage.getItem('df-1.2-working')??localStorage.getItem('df-1.1-working')??localStorage.getItem('drumforge-v1');
+    const raw=draftStorage().getItem(DRAFT)??draftStorage().getItem('df-1.8-working')??draftStorage().getItem('df-1.7-working')??draftStorage().getItem('df-1.6-working')??draftStorage().getItem('df-1.5-working')??draftStorage().getItem('df-1.4-working')??draftStorage().getItem('df-1.3-working')??draftStorage().getItem('df-1.2-working')??draftStorage().getItem('df-1.1-working')??draftStorage().getItem('drumforge-v1');
     if(raw!==null){openProject(JSON.parse(raw));return}
   }catch{draftBlocked=true;msg('Could not read the previous draft. It remains untouched.')}
   template('full');
@@ -3591,7 +3592,7 @@ $('albumZip').onclick=()=>{
 
 const albumsKey='df-2-albums';
 function readAlbums(){
-  const albums=JSON.parse(localStorage.getItem(albumsKey)||'[]');
+  const albums=JSON.parse(draftStorage().getItem(albumsKey)||'[]');
   if(!Array.isArray(albums)||!albums.every(a=>typeof a.name==='string'&&Array.isArray(a.ids)&&I.valid(a.profile)))
     throw Error('Cannot read album library. Saved data was left untouched.');
   return albums;
@@ -3609,7 +3610,7 @@ $('saveAlbum').onclick=()=>{
     if(!name||!ids.length)throw Error('Enter an album name and choose songs.');
     const albums=readAlbums(),others=albums.filter(a=>a.name!==name);
     if(others.length!==albums.length&&!confirm('Replace the saved album selection and drummer?'))return;
-    localStorage.setItem(albumsKey,JSON.stringify([{name,ids,profile},...others]));
+    draftStorage().setItem(albumsKey,JSON.stringify([{name,ids,profile},...others]));
     showAlbums();invalidateAlbum();$('albumReport').textContent='Saved '+name+' · '+profile.name;
   }catch(e){$('albumReport').textContent=e.message}
 };
@@ -3628,7 +3629,7 @@ $('loadAlbum').onclick=()=>{
 };
 
 let library=[];
-try{const all=JSON.parse(localStorage.getItem(SHELF)??localStorage.getItem('df-1.8-library')??localStorage.getItem('df-1.7-library')??localStorage.getItem('df-1.6-library')??localStorage.getItem('df-1.5-library')??localStorage.getItem('df-1.4-library')??localStorage.getItem('df-1.3-library')??localStorage.getItem('df-1.2-library')??localStorage.getItem('df-1.1-library')??localStorage.getItem('df-shelf-1')??'[]');
+try{const all=JSON.parse(draftStorage().getItem(SHELF)??draftStorage().getItem('df-1.8-library')??draftStorage().getItem('df-1.7-library')??draftStorage().getItem('df-1.6-library')??draftStorage().getItem('df-1.5-library')??draftStorage().getItem('df-1.4-library')??draftStorage().getItem('df-1.3-library')??draftStorage().getItem('df-1.2-library')??draftStorage().getItem('df-1.1-library')??draftStorage().getItem('df-shelf-1')??'[]');
 if(!Array.isArray(all)||!all.every(validProject))throw Error('Invalid archive');
 library=all.map(p=>({...p,songId:p.songId||crypto.randomUUID()}))}catch{shelfBlocked=true;msg('Library storage unavailable. Use Song folder ZIP.')}
 function current(){
@@ -3647,7 +3648,7 @@ const items=library.flatMap((p,i)=>q.every(w=>(caption(p)+' '+p.meta.notes).toLo
 $('versions').replaceChildren(...(items.length?items:[option('','No saved matches')]));listPatterns();$('backup').disabled=!library.length}
 $('versions').onchange=listPatterns;$('findSong').oninput=listSongs;listSongs();
 $('archive').onclick=()=>{const p=current();if(!p)return;
-try{if(shelfBlocked)throw Error();localStorage.setItem(SHELF,JSON.stringify([p,...library]))}catch{msg('Browser storage full or unavailable. Download the song ZIP instead.');return}
+try{if(shelfBlocked)throw Error();draftStorage().setItem(SHELF,JSON.stringify([p,...library]))}catch{msg('Browser storage full or unavailable. Download the song ZIP instead.');return}
 library.unshift(p);$('findSong').value='';listSongs();msg('Saved '+caption(p))};
 $('recall').onclick=()=>{if(confirm('Replace the working arrangement with this saved version?')){openProject(structuredClone(chosen()));msg('Opened '+caption(chosen()))}};
 $('insert').onclick=()=>{if(sections.length>=64)return msg('Maximum 64 sections.');stop();const p=chosen(),s=structuredClone(p.sections[$('patterns').value]);s.id=String(counter++);s.frozen=true;sections.splice(++selected,0,s);bar=0;render();msg('Inserted '+s.type+' at the current tempo and mapping.')};
@@ -3679,12 +3680,12 @@ function initVault(){
     bank=data?.items||[];vRev=data?.rev||0;
     if(!bank.every(validItem))throw Error('Invalid pattern in collection');
     vReady=true;
-    $('vStorage').textContent='Saved locally in '+(vDB?'IndexedDB':'browser storage')+'. Back up before changing browser or file location.';
+    $('vStorage').textContent=globalThis.forgeStorage?'Saved on this Mac.':'Saved locally in '+(vDB?'IndexedDB':'browser storage')+'. Back up before changing browser or file location.';
     refreshVault();
   };
   const failed=()=>{$('vStorage').textContent='Could not open the pattern store. Existing data was left untouched.'};
-  if(typeof indexedDB==='undefined'){
-    try{init(JSON.parse(localStorage.getItem(vaultKey)||'null'))}catch{failed()}
+  if(globalThis.forgeStorage || typeof indexedDB==='undefined'){
+    try{init(JSON.parse(draftStorage().getItem(vaultKey)||'null'))}catch{failed()}
     return;
   }
   try{
@@ -3723,8 +3724,8 @@ async function storeBank(items){
       };
     });
     else{
-      if((JSON.parse(localStorage.getItem(vaultKey)||'null')?.rev||0)!==vRev)throw Error('Collection changed. Reload first.');
-      localStorage.setItem(vaultKey,JSON.stringify(data));
+      if((JSON.parse(draftStorage().getItem(vaultKey)||'null')?.rev||0)!==vRev)throw Error('Collection changed. Reload first.');
+      draftStorage().setItem(vaultKey,JSON.stringify(data));
     }
     bank=items;vRev=data.rev;
   }finally{vBusy=false}

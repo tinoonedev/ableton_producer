@@ -206,7 +206,7 @@ $('albumZip').onclick=()=>{
 
 const albumsKey='df-2-albums';
 function readAlbums(){
-  const albums=JSON.parse(localStorage.getItem(albumsKey)||'[]');
+  const albums=JSON.parse(draftStorage().getItem(albumsKey)||'[]');
   if(!Array.isArray(albums)||!albums.every(a=>typeof a.name==='string'&&Array.isArray(a.ids)&&I.valid(a.profile)))
     throw Error('Cannot read album library. Saved data was left untouched.');
   return albums;
@@ -224,7 +224,7 @@ $('saveAlbum').onclick=()=>{
     if(!name||!ids.length)throw Error('Enter an album name and choose songs.');
     const albums=readAlbums(),others=albums.filter(a=>a.name!==name);
     if(others.length!==albums.length&&!confirm('Replace the saved album selection and drummer?'))return;
-    localStorage.setItem(albumsKey,JSON.stringify([{name,ids,profile},...others]));
+    draftStorage().setItem(albumsKey,JSON.stringify([{name,ids,profile},...others]));
     showAlbums();invalidateAlbum();$('albumReport').textContent='Saved '+name+' · '+profile.name;
   }catch(e){$('albumReport').textContent=e.message}
 };

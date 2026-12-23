@@ -1,4 +1,5 @@
 #!/bin/zsh
 set -e
+export PATH="/opt/homebrew/opt/node@20/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 cd "${0:A:h}"
-open "studio/bass/index.html"
+node studio/forge/launch.mjs bass

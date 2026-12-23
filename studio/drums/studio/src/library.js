@@ -1,5 +1,5 @@
 let library=[];
-try{const all=JSON.parse(localStorage.getItem(SHELF)??localStorage.getItem('df-1.8-library')??localStorage.getItem('df-1.7-library')??localStorage.getItem('df-1.6-library')??localStorage.getItem('df-1.5-library')??localStorage.getItem('df-1.4-library')??localStorage.getItem('df-1.3-library')??localStorage.getItem('df-1.2-library')??localStorage.getItem('df-1.1-library')??localStorage.getItem('df-shelf-1')??'[]');
+try{const all=JSON.parse(draftStorage().getItem(SHELF)??draftStorage().getItem('df-1.8-library')??draftStorage().getItem('df-1.7-library')??draftStorage().getItem('df-1.6-library')??draftStorage().getItem('df-1.5-library')??draftStorage().getItem('df-1.4-library')??draftStorage().getItem('df-1.3-library')??draftStorage().getItem('df-1.2-library')??draftStorage().getItem('df-1.1-library')??draftStorage().getItem('df-shelf-1')??'[]');
 if(!Array.isArray(all)||!all.every(validProject))throw Error('Invalid archive');
 library=all.map(p=>({...p,songId:p.songId||crypto.randomUUID()}))}catch{shelfBlocked=true;msg('Library storage unavailable. Use Song folder ZIP.')}
 function current(){
@@ -18,7 +18,7 @@ const items=library.flatMap((p,i)=>q.every(w=>(caption(p)+' '+p.meta.notes).toLo
 $('versions').replaceChildren(...(items.length?items:[option('','No saved matches')]));listPatterns();$('backup').disabled=!library.length}
 $('versions').onchange=listPatterns;$('findSong').oninput=listSongs;listSongs();
 $('archive').onclick=()=>{const p=current();if(!p)return;
-try{if(shelfBlocked)throw Error();localStorage.setItem(SHELF,JSON.stringify([p,...library]))}catch{msg('Browser storage full or unavailable. Download the song ZIP instead.');return}
+try{if(shelfBlocked)throw Error();draftStorage().setItem(SHELF,JSON.stringify([p,...library]))}catch{msg('Browser storage full or unavailable. Download the song ZIP instead.');return}
 library.unshift(p);$('findSong').value='';listSongs();msg('Saved '+caption(p))};
 $('recall').onclick=()=>{if(confirm('Replace the working arrangement with this saved version?')){openProject(structuredClone(chosen()));msg('Opened '+caption(chosen()))}};
 $('insert').onclick=()=>{if(sections.length>=64)return msg('Maximum 64 sections.');stop();const p=chosen(),s=structuredClone(p.sections[$('patterns').value]);s.id=String(counter++);s.frozen=true;sections.splice(++selected,0,s);bar=0;render();msg('Inserted '+s.type+' at the current tempo and mapping.')};

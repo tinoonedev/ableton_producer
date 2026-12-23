@@ -106,7 +106,7 @@ button.rowlabel[aria-pressed=true],#freeze[aria-pressed=true]{color:var(--orange
 <details class="panel" id="shelf" open><summary>Song &amp; groove library</summary>
 <div class="fields"><label>Song or groove name<input id="songTitle" maxlength="70" placeholder="e.g. Mi Montaña"></label><label>Kit used<input id="kitName" maxlength="70" list="kits" placeholder="Choose or type a kit"><datalist id="kits"><option value="Abbey Road 70s Open Kit"><option value="Abbey Road 70s Tight Kit"></datalist></label><label>Preset, feel or tags<input id="notes" maxlength="240" placeholder="Dry verse, late snare"></label></div>
 <div class="shelfrow"><button id="archive" class="primary">Save new version</button><button id="bundle">↓ Song folder ZIP</button><button id="backup">↓ Library ZIP</button></div>
-<p class="hint">Versions stay in this browser. Download a ZIP for a permanent copy. Kit names document the sound. Set drum mapping separately.</p>
+<p class="hint">Versions stay local. Download a ZIP for a portable copy. Kit names document the sound. Set drum mapping separately.</p>
 <div id="notice" role="status"></div>
 <div class="shelfrow"><input id="findSong" type="search" style="flex:1 1 150px" placeholder="Search title, style, BPM, kit…" aria-label="Search library"><select id="versions" aria-label="Saved versions"></select><button id="recall">Open version</button></div>
 <div class="shelfrow"><select id="patterns" aria-label="Saved patterns"></select><button id="insert">Insert after selection</button><button id="clip">↓ Pattern MIDI</button></div></details>

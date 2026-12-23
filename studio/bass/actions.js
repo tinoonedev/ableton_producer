@@ -4,7 +4,7 @@ const storeKey = "bassforge.v1",
 let fileKind;
 function persist() {
   try {
-    localStorage.setItem(storeKey, JSON.stringify(project));
+    (globalThis.forgeStorage || localStorage).setItem(storeKey, JSON.stringify(project));
     saved = "Saved locally";
   } catch {
     saved = "Download JSON to save";
@@ -199,7 +199,7 @@ function validate(p) {
 }
 function saveLibrary() {
   try {
-    localStorage.setItem(libKey, JSON.stringify(personal));
+    (globalThis.forgeStorage || localStorage).setItem(libKey, JSON.stringify(personal));
   } catch {
     toast("Library storage full. Download your library JSON.");
   }
@@ -278,7 +278,7 @@ function configureSection(add, keep) {
 const presetKey = "bassforge.rigs.v1";
 function savedRigs() {
   try {
-    const data = JSON.parse(localStorage.getItem(presetKey) || "[]");
+    const data = JSON.parse((globalThis.forgeStorage || localStorage).getItem(presetKey) || "[]");
     return Array.isArray(data) ? data.filter((r) => r?.name && Array.isArray(r.disabled)) : [];
   } catch {
     return [];
@@ -713,7 +713,7 @@ function dispatch(action) {
       if (!r.name) throw Error("Name this setup first.");
       const rigs = savedRigs();
       if (rigs.some((x) => x.name === r.name)) throw Error("Choose a new name to preserve the saved setup.");
-      localStorage.setItem(presetKey, JSON.stringify([...rigs, r]));
+      (globalThis.forgeStorage || localStorage).setItem(presetKey, JSON.stringify([...rigs, r]));
       return rigPanel(r);
     }
     case "loadRig":
@@ -1169,13 +1169,13 @@ document.addEventListener("drop", (e) => {
   if (f) load(f, f.name.endsWith(".json") ? "open" : "drums");
 });
 try {
-  const data = localStorage.getItem(storeKey);
+  const data = (globalThis.forgeStorage || localStorage).getItem(storeKey);
   if (data) {
     project = validate(JSON.parse(data));
     index = 0;
     saved = "Saved locally";
   }
-  const lib = JSON.parse(localStorage.getItem(libKey) || "[]");
+  const lib = JSON.parse((globalThis.forgeStorage || localStorage).getItem(libKey) || "[]");
   if (Array.isArray(lib)) personal = lib;
 } catch (e) {
   saved = "Autosave unavailable";
