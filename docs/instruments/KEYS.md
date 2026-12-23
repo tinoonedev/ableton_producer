@@ -62,7 +62,7 @@ Use format 0 or 1, one sounding track and channel, constant tempo, 4/4, MIDI pit
 
 ## Host and keys player
 
-The proposed [player profile](../../studio/keys/astro_keys.toml) can be read directly as a brief. It is not registered automatically. Pass the chart, current notes and protected phrases. Ask for complete replacement bars and compare the top voice with the vocal. A section in the request can look like this.
+The [keys player profile](../../.codex/agents/astro_keys.toml) can be read directly as a brief. Pass the chart, current notes and protected phrases. Ask for complete replacement bars and compare the top voice with the vocal. A section in the request can look like this.
 
 ```json
 {"id":"verse","mode":"piano","bars":4,"energy":40,"chords":"Dm | Bbmaj7 | F | Am","edits":{"2":[[960,2780,74,58],[975,2880,77,68]],"4":[]}}
