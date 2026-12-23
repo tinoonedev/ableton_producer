@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keys Forge · AstroStudio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1380px;padding:3vw;background:#111415;color:#f6f0df;font:15px system-ui;--gold:#ffc675;--mint:#94e2cb;--edge:#363d3f}
+header,nav,.row,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{margin-bottom:28px}
+h1,h2{margin:0;letter-spacing:-.04em;font-weight:560}
+h1{font-size:36px}
+h2{font-size:22px}
+small,label,.tag{font:12px ui-monospace,monospace;color:#b4c0be}
+.tag{letter-spacing:2px;color:var(--gold)}
+label{display:grid;gap:7px}
+.grow{flex:1}
+button,input,select,textarea{border-radius:7px;border:1px solid var(--edge);background:#121617;color:inherit;font:15px system-ui;padding:10px 13px;max-width:100%}
+input,select,textarea{color:white;width:100%}
+input[type=number]{width:94px}
+button{cursor:pointer;background:#242a2b}
+button:disabled{opacity:.42;cursor:default}
+button:hover,button.active{border-color:var(--mint);color:var(--mint)}
+strong,.accent{color:var(--mint)}
+.primary{background:var(--gold);color:#13191b;font-weight:650}
+.primary:hover{color:black;background:#ffe2b8}
+section{border:1px solid var(--edge);border-radius:14px;background:#1a1f20;padding:20px;margin:14px 0}
+nav{flex-wrap:nowrap;overflow:auto;padding:4px 0}
+nav button{flex:1;min-width:114px;text-align:left;line-height:1.6;border-top:3px solid #525c5e}
+nav .active{background:#233832}
+.row{margin:14px 0}
+#roll{width:100%;height:245px;display:block;background:#101415;border-radius:9px;margin:12px 0}
+#message{color:var(--gold);min-height:22px;margin:6px 0}
+textarea{font:14px ui-monospace,monospace;height:90px}
+details{margin-top:16px}
+#bank{padding:14px;border:1px solid var(--edge);border-radius:10px;background:#141819}
+#bank summary{font-weight:650}
+#bank input[type=checkbox]{width:auto}
+#cards{max-height:390px;overflow:auto}
+#cards article{border-top:1px solid var(--edge);padding:12px 0}
+#cards .row{margin:5px 0}
+#cards small,#plan{line-height:1.6;display:block;overflow-wrap:anywhere}
+#cards input{min-width:100px}
+#bank .grow{min-width:110px}
+summary{cursor:pointer;color:var(--mint)}
+footer{color:#a1afac;font-size:13px}
+@media(max-width:740px){.grow{flex-basis:100%}section{padding:12px}}
+</style>
+<style>
+[hidden]{display:none!important}
+#ensemble input[type=checkbox]{width:20px;height:20px;accent-color:var(--mint)}
+#ensemble label{min-width:0}
+#ensemble summary{padding:6px 0}
+#ensemble textarea{width:100%}
+#ensemble small{line-height:1.6}
+#ensemble canvas{display:block;width:100%;height:190px;background:#101415;border-radius:10px}
+#ensemble output{display:block;color:var(--gold);min-height:22px;overflow-wrap:anywhere}
+#ensemble .row{align-items:end}
+#ensemble audio{max-width:100%}
+#ensemble .strip{border-bottom:1px solid var(--edge);padding-bottom:14px}
+@media(max-width:640px){#ensemble label{max-width:100%}#ensemble button{max-width:100%}#ensemble .row{gap:8px}}
+</style>
+<div class="row"><button id="classicTab" class="active">Sketch & Scaler</button><button id="ensembleTab">Ensemble · layers & expression</button></div>
+<!-- ENSEMBLE -->
+<main id="classic">
+<header><div class="grow"><div class="tag">ASTROSTUDIO / 04</div><h1>Keys Forge</h1></div>
+<button id="load">Open chart</button><input hidden id="file" type="file" accept=".json">
+<button id="save">Save project</button><button id="export" class="primary">Export song MIDI ↓</button></header>
+<div class="row"><label class="grow">PROJECT<input id="title"></label><label>KEY LABEL<input id="key" size="10"></label>
+<label>BPM<input type="number" id="bpm"></label><label>REST · TICKS<input type="number" id="restTicks"></label>
+<strong id="duration"></strong></div>
+<nav id="sections"></nav>
+<section>
+<div class="row"><h2 class="grow">Section</h2><button id="add">+ Section</button><button id="remove">Remove</button><button id="undo">Undo</button></div>
+<div class="row">
+<label>ID<input id="id" size="12"></label><label>BARS<input id="bars" type="number"></label>
+<label class="grow">CHORDS · ONE PER BAR, REPEATS<input id="chords"></label>
+<label>ENERGY<input type="number" id="energy"></label></div>
+<div class="row"><label>ROLE<select id="mode"></select></label>
+<label>VARIATION<select id="variation"><option>A · Main</option><option>B · Alternate</option></select></label>
+<label class="grow">LIVE INSTRUMENT NOTE<input id="sound" list="sounds"></label><datalist id="sounds"></datalist>
+<button id="clip">Section MIDI ↓</button></div>
+<div class="row"><strong>Scaler 3</strong>
+<button id="guide">Chords MIDI ↓</button>
+<button id="importTake">Import performance</button><input hidden id="takeFile" type="file" accept=".mid,.midi">
+<label>ACTIVE PART<select id="source"><option>Keys Forge</option><option>Imported take</option></select></label>
+<button id="clearTake">Clear take</button>
+<small class="grow" id="origin"></small></div>
+<details id="bank" open><summary id="bankTitle">Performance catalogue</summary>
+<small id="plan"></small>
+<details><summary>Scaler factory index · 20 groups</summary>
+<small>Arrange → Motions → Expressions. Counts are browser entries. Import MIDI to measure a performance.</small>
+<div id="factory"></div></details>
+<div class="row">
+<label>DENSITY<select id="density"><option value="">By energy</option><option>sparse</option><option>medium</option><option>busy</option></select></label>
+<label>REGISTER<select id="register"><option value="">Any</option><option>low</option><option>middle</option><option>high</option></select></label>
+<label class="grow">MOOD<input id="mood" placeholder="wistful"></label>
+<label class="grow">FEEL<input id="feel" placeholder="syncopated"></label>
+<label class="grow">GENRE<input id="genre" placeholder="art rock"></label>
+<label>VOCAL SPACE<input type="checkbox" id="vocal"></label>
+</div>
+<div class="row">
+<button id="batch">+ MIDI files</button><input hidden multiple type="file" accept=".mid,.midi" id="batchFiles">
+<button id="capture">Keep active take</button>
+<button id="saveBank">Save catalogue</button><button id="openBank">Merge catalogue</button>
+<input type="file" hidden id="bankFile" accept=".json">
+<label class="grow">SEARCH<input id="search" placeholder="Name, family or tag"></label></div>
+<small id="bankStatus" role="status"></small>
+<div id="cards"></div></details>
+<div id="message" role="status"></div>
+<div class="row"><button id="play" class="primary">▶ Section</button><button id="song">▶ Song</button><button id="stop">■ Stop</button>
+<small class="grow">Dry synth guide · 4/4 · 960 PPQ</small><strong id="count"></strong></div>
+<canvas id="roll"></canvas>
+<details><summary>Edit a bar by hand</summary>
+<div class="row"><label>BAR<select id="which"></select></label><small class="grow">One note per line · start tick, end tick, MIDI pitch, velocity · 3840 ticks per bar · end can extend into the next bar</small>
+<button id="reset">Use generated</button><button id="apply">Keep this bar</button></div>
+<textarea id="rows" aria-label="Notes"></textarea></details>
+</section>
+<footer>Save the project JSON before closing. Open a Forge chart to follow the band. The chord symbols determine pitch. Instrument names are routing notes for Live.</footer>
+</main>
+<script type="module">/* SCRIPT */</script>
+</html>

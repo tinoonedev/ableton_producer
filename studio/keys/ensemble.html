@@ -1,0 +1,72 @@
+<main hidden id="ensemble">
+<header><div class="grow"><div class="tag">KEYS FORGE / ENSEMBLE</div><h1>Arrangement</h1></div>
+<button id="bring">Copy sketch</button><button id="openMix">Open arrangement</button>
+<input hidden type="file" id="mixFile" accept=".json">
+<button id="saveMix">Save arrangement</button><button id="exportMix" class="primary">Multitrack MIDI ↓</button></header>
+<div class="row"><label class="grow">TITLE<input id="mixTitle"></label><label>BPM<input id="mixBpm" type="number"></label>
+<label>SEED<input id="mixSeed" type="number"></label><label>FINAL REST · TICKS<input id="mixRestTicks" type="number"></label>
+<label class="grow">SHARED MOTIF · MIDI<input id="mixMotif"></label></div>
+<nav id="mixSections"></nav>
+<section>
+<div class="row strip"><label>SECTION<input size="10" id="mixId"></label><label>BARS<input type="number" id="mixBars"></label>
+<label>METER<input size="5" id="mixMeter"></label><label class="grow">CHORDS · SPACE FOR CHANGES, | FOR BARS<input id="mixChords" placeholder="Dm9@4 G13@3 | Bbmaj7"></label>
+<button id="mixAdd">+ Section</button><button id="mixDelete">Remove</button></div>
+<nav id="mixLayers"></nav>
+<div class="row"><button id="addLayer">+ Layer</button><button id="dropLayer">Remove layer</button>
+<button id="freezeLayer"></button><button id="restoreNotes">Restore original</button><button id="mixUndo">Undo</button>
+<label>MUTE<input type="checkbox" id="mixMute"></label><label>SOLO<input type="checkbox" id="mixSolo"></label><strong id="mixInfo"></strong></div>
+<div class="row"><label>CHARACTER<select id="character"></select></label><button id="addCharacter">Add as new layer</button>
+<small class="grow">Try a new player without changing the selected take. Solo to compare.</small></div>
+<div class="row"><label>PLAYER<select id="mixProfile"></select></label><label class="grow">PATCH NOTE<input id="mixSound"></label>
+<label>VOICING<select id="mixShape"></select></label><label>BAND<select id="mixInteraction"></select></label>
+<label>PHRASE<select id="mixMotion"></select></label><label>ENERGY<input id="mixEnergy" type="number"></label>
+<label>OCTAVE<input id="mixOctave" type="number"></label></div>
+<div class="row"><label class="grow">TOP NOTES · ONE PER CHORD<input id="mixTop" placeholder="77, 77, 77, 76"></label>
+<label>LEFT HAND<input type="checkbox" id="mixLeft"></label>
+<label>FIFTH PICKUP<input type="checkbox" id="mixWalk"></label>
+<label>ROLL<select id="mixRoll"><option>up</option><option>down</option><option>flat</option></select></label>
+<label>ORNAMENT<select id="mixOrnament"><option>none</option><option>grace</option></select></label>
+<label>TOUCH · TICKS<input id="mixTouch" type="number"></label>
+<label>CYCLE<input id="mixCycle" type="number"></label><label>PULSES<input id="mixPulses" type="number"></label>
+<button id="mixSeedNext">New take</button></div>
+<output role="status" id="mixStatus"></output>
+<canvas id="mixRollView" aria-label="Section notes, selected layer in gold"></canvas>
+<div class="row"><button id="hearSection" class="primary">▶ Section</button><button id="hearMix">▶ Song</button><button id="mixStop">■ Stop</button>
+<button id="oneMidi">Layer MIDI ↓</button><small class="grow" id="mixSummary"></small></div>
+<small>Dry note preview. Automation plays through MIDI in your DAW. Gold shows the selected layer. Other sounding layers appear in mint.</small>
+<details><summary>Session player · compare proposals</summary>
+<p id="playerBrief"></p>
+<div class="row"><button id="proposalA">A · Support</button><button id="proposalB">B · Reply</button><button id="proposalC">C · Leave space</button><button id="keepProposal">Add last as muted layer</button></div>
+<small id="playerReport"></small>
+</details>
+<details><summary>Band & Scaler · section MIDI</summary>
+<div class="row"><label>INPUT<select id="bandRole"><option>vocal</option><option>drums</option><option>bass</option><option>guitar</option><option>scaler</option></select></label>
+<label>SCALER TRANSFER<select id="mixTransfer"><option>groove</option><option>rhythm</option><option>contour</option><option>simplify</option><option>dynamics</option><option>develop</option></select></label><button id="bandLoad">Import MIDI</button><input hidden id="bandFile" type="file" accept=".mid,.midi">
+<button id="bankLoad">Use active sketch take</button><button id="bandClear">Clear input</button></div>
+<small id="bandInfo"></small>
+<p>Import isolated notes at the section origin. Use sustained vocal notes to mark protected phrases. Scaler adapts pitches to the current harmony. Keep the original in Sketch.</p>
+</details>
+<details><summary>Expression & note editing</summary>
+<div class="row"><label class="grow">AUTOMATION · TICK, CC NUMBER OR bend OR pressure, VALUE<textarea id="mixCC"></textarea></label>
+<button id="pedal">Pedal by chord</button><button id="swell">CC11 swell</button><button id="applyCC">Apply automation</button></div>
+<label>NOTES · START, END, PITCH, VELOCITY<textarea id="mixNotes"></textarea></label><button id="applyNotes">Keep edited notes</button>
+</details>
+<details><summary>Performance shelf · save, rate and reuse</summary>
+<div class="row"><label class="grow">NAME OR TAGS<input id="shelfName"></label><label>STARS<input type="number" min="0" max="5" value="0" id="shelfStars"></label>
+<button id="archiveLayer">Keep copy</button><button id="shelfSave">Save shelf</button><button id="shelfOpen">Merge shelf</button>
+<input hidden type="file" id="shelfFile" accept=".json"></div>
+<div class="row"><label class="grow">FIND<input id="shelfSearch"></label><label class="grow">PERFORMANCE<select id="shelfItems"></select></label>
+<button id="recallLayer">Add exact</button><button id="adaptLayer">Adapt rhythm</button></div></details>
+<details><summary>Live audition · selected layer</summary>
+<p>Choose a dedicated virtual MIDI bus routed to one monitored instrument in Live. Use channel 1. Avoid routing the instrument back to the same bus. This sends the selected section, including automation, even if muted.</p>
+<div class="row"><button id="ports">List MIDI outputs</button><label class="grow">DEDICATED OUTPUT<select id="outPort"><option value="">Choose a bus</option></select></label>
+<button id="sendKeys">Play layer via MIDI</button><button id="stopKeys">Stop MIDI</button></div>
+<small id="portStatus"></small>
+</details>
+<details><summary>Live returns · compare local renders</summary>
+<p>Load aligned WAVs of the same passage. Switch takes at the same position. Playback uses a common peak ceiling and matches average power over the whole file.</p>
+<input type="file" multiple accept=".wav" id="returns"><div class="row" id="returnChoices"></div><small id="returnInfo"></small>
+</details>
+</section>
+<footer>Save the arrangement separately from the sketch. Patch names are suggestions. No plug-ins load in this browser.</footer>
+</main>
