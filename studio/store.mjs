@@ -6,7 +6,7 @@ import { id, requireThat as check } from './contracts/index.mjs'
 
 const label = n => 'r' + String(n).padStart(2, '0')
 const encode = data => JSON.stringify(data, null, 2) + '\n'
-const filename = name => check(/^[A-Za-z0-9_-]+\.(wav|json|mid)$/.test(name) && name !== 'manifest.json', 'Invalid pack filename')
+const filename = (name,songId) => check((songId.startsWith('song-') && name==='Hybrid.als') || /^[A-Za-z0-9_-]+\.(wav|json|mid)$/.test(name) && name !== 'manifest.json', 'Invalid pack filename')
 export const privateRoot = join(homedir(), '.astrostudio', 'sessions')
 
 export function store(songId, root = privateRoot) {
@@ -25,7 +25,7 @@ export function store(songId, root = privateRoot) {
     const manifest = JSON.parse(raw)
     check(manifest.songId === songId && manifest.revision === revision, 'Mismatched revision')
     for (const [name, hash] of Object.entries(manifest.files)) {
-      filename(name)
+      filename(name,songId)
       check(sha(readFileSync(safePath(join(folder,name)))) === hash,
         songId + '/' + revision + '/' + name + ' checksum mismatch. Recover from backup.')
     }
@@ -53,14 +53,14 @@ export function store(songId, root = privateRoot) {
     check(bavail * bsize > reserve + 512 * 1024 ** 2, 'Insufficient free disk space')
     const stage = mkdtempSync(join(dir,'.incomplete-'))
     const write = (name, data) => {
-      filename(name)
+      filename(name,songId)
       writeFileSync(join(stage,name), Buffer.isBuffer(data) ? data : encode(data), { flag: 'wx' })
     }
     signal?.throwIfAborted()
     const data = build({ stage, write, revision, parent })
     const files = {}
     for (const name of readdirSync(stage)) {
-      filename(name)
+      filename(name,songId)
       const path = safePath(join(stage,name))
       check(lstatSync(path).isFile() && lstatSync(path).nlink === 1, 'Expected private regular file')
       files[name] = sha(readFileSync(path))
