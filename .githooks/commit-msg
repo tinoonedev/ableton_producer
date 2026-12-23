@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+subject=$(head -n 1 "$1")
+case "$subject" in
+  "Merge "*|'Revert "'*| "fixup! "*|"squash! "*|"amend! "*) exit 0 ;;
+esac
+if ! printf '%s\n' "$subject" | LC_ALL=C grep -Eq '^(feature|fix|docs|test|refactor|perf|chore|music)(\([a-z0-9]+(-[a-z0-9]+)*\))?: [^[:space:]].*[^.[:space:]]$'; then
+  echo 'Use label(scope): imperative summary or label: imperative summary' >&2
+  echo 'Example: fix(bass): preserve note lengths on export' >&2
+  echo 'See DEVELOPMENT.md under Commit messages for labels and scopes.' >&2
+  exit 1
+fi

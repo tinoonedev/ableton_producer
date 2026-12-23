@@ -4,6 +4,8 @@
 
 Commit often. Make a small local Git commit after each coherent, verified milestone. Review the staged diff and include only work belonging to that milestone. Leave unrelated concurrent changes alone. Push only when requested.
 
+Apply the same standard across all instruments, software, studio notes and tooling. Split independent changes by purpose, using partial staging for shared files. Keep related tests with the change.
+
 Use `label: summary` or `label(scope): summary` for every new commit you write. Choose one lowercase label from [Commit messages](DEVELOPMENT.md#commit-messages) and start the summary with an imperative verb.
 
 ## AstroStudio software development

@@ -19,6 +19,14 @@ Use `label: summary` or `label(scope): summary`. Choose one label for the main p
 
 Keep related tests with the feature or fix they verify. Split unrelated changes into separate commits.
 
+These conventions apply to code, tooling, documentation and studio work across the repository. Prefer a stable scope such as `drums`, `bass`, `guitar`, `keys`, `band`, `audio`, `hybrid` or `cli`. Use a song slug for song work and omit the scope for project-wide changes. Use lowercase letters, digits and single hyphens in scopes.
+
+- Give each commit one purpose that a reviewer can describe and revert independently. Split unrelated changes even when they share a file. Keep required fixtures, tests and usage changes with the behavior they cover.
+- Aim for a subject of 72 characters or fewer. Name the affected behavior. Use a body when the reasoning, verification or migration steps would help a future reader.
+- Stage explicit paths or hunks. Review `git diff --cached`, run `git diff --cached --check` and verify the change before committing. Keep private data and generated local artifacts out of Git.
+
+The [commit-msg hook](.githooks/commit-msg) checks the label, scope syntax, spacing and final punctuation. Review the verb and commit size manually. Git-generated merge, revert and autosquash subjects are allowed. To enable the hook in a fresh standard checkout without replacing any existing hook, run `ln -s ../../.githooks/commit-msg .git/hooks/commit-msg` from the root. If you use a custom hooks directory, invoke the checker from your existing commit-msg hook instead.
+
 ## First run
 
 Tested with Node 20 and Python 3.12. The Node CLI uses built-ins and the bundled Forge instruments. No sibling checkout is required.
