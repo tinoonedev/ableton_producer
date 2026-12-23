@@ -23,13 +23,13 @@ import { requireThat as check } from './contracts/index.mjs'
 export function run(command, song, folder, args, root) {
   const string = { type: 'string' }, flag = { type: 'boolean' }
   const { values: opt } = parseArgs({ args, options: {
-    transpose: string, request: string, revision: string, provider: string, vote: string, reason: string,
+    'compare-keys': string, transpose: string, request: string, revision: string, provider: string, vote: string, reason: string,
     audio: flag, blind: flag, 'dry-run': flag, ending: flag, simulated: flag
   } })
   const allowed = new Map([
     ['guitar',['request','audio']],
     ['forge',['request','audio']],
-    ['band',['request','audio']],
+    ['band',['request','audio','compare-keys']],
     ['players',[]], ['stems',[]], ['arrange',['audio']], ['meter',[]], ['voice',['audio']], ['rhythm',['audio']], ['listen',[]], ['choose',['revision','vote','reason','simulated']],
     ['analyze',['transpose']], ['propose',[]], ['save-endings',[]], ['recall',[]],
     ['inventory',['dry-run']], ['fixture',[]], ['request',['ending']], ['plan',['request']],

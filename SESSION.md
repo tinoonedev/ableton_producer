@@ -12,7 +12,7 @@ Start each song with the current [studio lessons](STUDIO_LESSONS.md). Record new
 
 When rebuilding a performance or adding an electronic pulse, revisit [Suceder · What changed the groove](ASTROPOLARIS_PRODUCTION_GUIDE.md#suceder--what-changed-the-groove). Pick the experiment that fits the song. Keep the performance the singer likes available for a level-matched comparison.
 
-For requested band sessions, use the [short rehearsal and Live handoff](BAND.md#short-rehearsal-and-live-handoff). Share one brief, let the players draft in parallel and test the combined passage before revising a whole song.
+For requested band sessions, use the [short rehearsal and Live handoff](BAND.md#short-rehearsal-and-live-handoff). Share one brief with all four permanent members, let each propose a part or a deliberate rest, and test the combined passage before revising a whole song. Preserve exact Scaler 3 source MIDI and the Komplete instrument handoff when keys sound.
 
 ### Rhythm section defaults
 
