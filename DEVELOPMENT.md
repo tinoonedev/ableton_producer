@@ -48,11 +48,19 @@ Double-click the matching `.command` file in the project root on macOS. Keep cha
 | Editor | Source | Launch behavior |
 |---|---|---|
 | Drum Forge | [studio/drums](studio/drums/) | Opens the Arranger. Choose Studio for the timeline editor. |
-| Bass Forge | [studio/bass](studio/bass/) | Opens the offline app directly. |
+| Bass Forge | [studio/bass](studio/bass/) | Opens the bass editor with disk autosave. |
 | Guitar Forge | [studio/guitar](studio/guitar/) | Builds and opens Guitar Forge.html. |
 | Keys Forge | [studio/keys](studio/keys/) | Builds and opens Keys Forge.html. |
 
-Browsers can store drafts by file location. Export project JSON and any saved libraries from the old pages before switching, then import them in the new editors.
+### Drum and bass autosave
+
+Use **Drum Forge.command** and **Bass Forge.command** to resume on this Mac. With Node 20+, each launcher opens a private loopback session in the default browser. Reopen through the launcher after closing the tab. The temporary URL expires when the local process exits about a minute after the last tab closes. Opening index.html directly still uses separate browser storage.
+
+Both launchers save under `~/Library/Application Support/AstroStudio/Forge/`, independent of the repository, browser and profile. The Arranger, Drumforge Studio and Bassforge have separate drafts. Their libraries, groove collections, albums and bass rigs use separate folders too. Each folder keeps its first JSON snapshot and the ten most recent revisions. The highest number is current. A stale tab cannot replace a newer revision. On an autosave warning, export the open project before reloading.
+
+Back up the whole Forge folder to preserve all revisions. On another Mac, close the editors and copy the backup into the same location under your account before the first launch. To recover one earlier project, open a copy of its numbered JSON in the matching editor. Edits made separately in legacy browser pages need an explicit JSON import.
+
+For the optional cross-browser test, make Playwright with Chromium and WebKit available to Node and run `node studio/forge/smoke.mjs`. It moves the editors between temporary paths and checks synthetic drafts.
 
 Run `make test` from the root. Drumforge Studio rebuilds in a temporary directory during tests. After editing its source, refresh the bundled HTML with `npm --prefix studio/drums run build`. To generate optional Bassforge downloads under the ignored release folder, run `node studio/bass/package.mjs`.
 

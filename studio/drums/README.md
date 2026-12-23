@@ -4,7 +4,9 @@ A standalone, browser-based drum arrangement and MIDI generator. It has no insta
 
 ## Run it
 
-Open index.html in Chrome, Edge, Firefox, or Safari. The current arrangement autosaves in that browser's local storage. Use **Save project** or **Save editable project (.json)** to keep a portable copy.
+In AstroStudio on macOS, use **Drum Forge.command** in the project root for disk autosave across browser and checkout changes. See [backup and recovery](../../DEVELOPMENT.md#drum-and-bass-autosave).
+
+For standalone use, open index.html in Chrome, Edge, Firefox, or Safari. The current arrangement autosaves in that browser's local storage. Use **Save project** or **Save editable project (.json)** to keep a portable copy.
 
 ## Studio 2.0
 

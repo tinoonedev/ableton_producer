@@ -1,6 +1,8 @@
 # Bassforge
 
-Open [index.html](index.html) in a recent desktop browser. Keep the JavaScript files and stylesheet beside it. Bassforge works offline. There is no installation, server or sign-in.
+In AstroStudio on macOS, use **Bass Forge.command** in the project root for disk autosave across browser and checkout changes. See [backup and recovery](../../DEVELOPMENT.md#drum-and-bass-autosave).
+
+For standalone use, open [index.html](index.html) in a recent desktop browser. Keep the JavaScript files and stylesheet beside it. Bassforge works offline. There is no installation, server or sign-in.
 
 ## Start with a song
 
