@@ -4,6 +4,8 @@ In a fresh project chat, say “Use the AstroPolaris agents. Rehearse four bars 
 
 ## Running a rehearsal
 
+Open [Rehearsal Room.command](../../Rehearsal%20Room.command) for the private visual shared room. All standalone practice sessions created there use the [fixed four-instrument practice rig and mastery ladder](REHEARSAL_ROOM.md), including Guitar Rig 7 Pro for bass and guitar. Existing approved production setups remain unchanged.
+
 Before drafting, the producer and every player read and apply [Studio lessons](STUDIO_LESSONS.md). Return findings with the agreed parts so the host can update the record. Follow the [continuous musicianship protocol](BAND_LEARNING.md) at the start and close of each passage or song: retrieve scoped verified lessons, record evidence, compare protected revisions, and promote only demonstrated improvements.
 
 1. The host takes the [producer](../../.codex/agents/astro_producer.toml) chair. If the producer runs separately, the host relays messages and handles storage. With four available slots keep the producer in the host. Read the song notes and prior rehearsal first. Identify the story, lead player, section, tempo, meter, harmony, vocal placement, boundaries and locks. Protect source material. For Live work follow AGENTS.md.

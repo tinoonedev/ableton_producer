@@ -2,10 +2,10 @@ import { fork, execFileSync } from 'node:child_process'
 import { serve } from './server.mjs'
 
 const instrument = process.argv[2]
-if (!['drums','bass','guitar','keys'].includes(instrument)) throw Error('Choose drums, bass, guitar or keys')
+if (!['drums','bass','guitar','keys','room'].includes(instrument)) throw Error('Choose drums, bass, guitar, keys or room')
 if (process.send) {
   const {server,url} = await serve()
-  process.send(url+instrument+'/index.html')
+  process.send(url+(instrument==='room'?'room.html':instrument+'/index.html'))
   // Exit after the last editor closes, allowing time for reloads and navigation.
   let idle = Date.now()
   setInterval(()=>server.getConnections((error,count)=>{

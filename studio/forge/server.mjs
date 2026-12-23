@@ -7,6 +7,7 @@ import { build as keys } from '../keys/build.mjs'
 import { acousticBank } from '../guitar/acoustic-bank.mjs'
 import { library } from './library.mjs'
 import { storage } from './storage.mjs'
+import { roomIndex, roomState, startRoom } from './room.mjs'
 
 const editors = new Map([['guitar/index.html',guitar],['keys/index.html',keys]])
 const previews = new Set(['artist/calibration/Hybrid Test 03.wav'])
@@ -63,6 +64,13 @@ export async function serve(root) {
         }
         return send(200,body,file.endsWith('.js')?'text/javascript':'text/css')
       }
+      if (req.method==='GET' && file==='room.html') return send(200,readFileSync(new URL('room.html',import.meta.url)),'text/html')
+      if (req.method==='GET' && file==='room-ui.js') return send(200,readFileSync(new URL('room-ui.js',import.meta.url)),'text/javascript')
+      if (req.method==='GET' && file==='room-index') return send(200,JSON.stringify(roomIndex(root)),'application/json')
+      if (req.method==='GET' && file.startsWith('room-state?')) {
+        const query=new URL(req.url,'http://'+host).searchParams
+        return send(200,JSON.stringify(roomState(query.get('song'),query.get('section')||undefined,root)),'application/json')
+      }
       if (req.method==='GET' && file==='alive') {
         // A tab holds the server open even while timers are suspended.
         res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store'})
@@ -76,16 +84,17 @@ export async function serve(root) {
         res.setHeader('Content-Disposition','attachment')
         return send(200,content,name==='part.mid'?'audio/midi':'application/json')
       }
-      if (req.method!=='POST' || !['data','band'].includes(file)) return send(404)
+      if (req.method!=='POST' || !['data','band','room-start'].includes(file)) return send(404)
       if (req.headers.origin!=='http://'+host || req.headers['content-type']!=='application/json') return send(403)
       const chunks = []
       let size = 0
       for await (const chunk of req) {
         size += chunk.length
-        if (size>64*1024*1024) return send(413)
+        if (size>(file==='room-start'?16*1024:64*1024*1024)) return send(413)
         chunks.push(chunk)
       }
       const data = JSON.parse(Buffer.concat(chunks).toString())
+      if (file==='room-start') return send(201,JSON.stringify(startRoom(data,root)),'application/json')
       if (file==='band') {
         const row = band.share({...data,midi:Buffer.from(data.midi,'base64')})
         return send(201,JSON.stringify(row),'application/json')
