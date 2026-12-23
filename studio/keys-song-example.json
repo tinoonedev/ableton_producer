@@ -1,0 +1,13 @@
+{
+  "title":"Afterimage", "key":"D minor", "bpm":102, "restTicks":960,
+  "intent":"Keep a thread of high notes above the bass, then let the voice finish alone.",
+  "sections":[
+    {"id":"intro","bars":4,"energy":32,"chords":"Dm | Bbmaj7 | F | Am","mode":"piano"},
+    {"id":"verse","bars":8,"energy":42,"chords":"Dm | Bbmaj7 | F | Am","mode":"rhythm"},
+    {"id":"rise","bars":4,"energy":59,"chords":"Gm | Bb | Dm | A7","mode":"arp"},
+    {"id":"chorus","bars":8,"energy":82,"chords":"F | C/E | Dm | Bb","mode":"organ"},
+    {"id":"bridge","bars":4,"energy":29,"chords":"Gm | Dm | Bb | A7","mode":"texture"},
+    {"id":"return","bars":4,"energy":88,"chords":"F | C | Dm | Bb","mode":"cinematic"},
+    {"id":"outro","bars":4,"energy":48,"chords":"Dm | Bbmaj7 | F | Dm","mode":"lead"}
+  ]
+}
