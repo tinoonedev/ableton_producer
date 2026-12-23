@@ -1,12 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, realpathSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { pitchedTrack } from '../pitched-track.mjs'
 import { serve } from './server.mjs'
 
 test('only the launcher can save, and reopening finds the same disk revision', async t=>{
-  const root = mkdtempSync(join(tmpdir(),'forge-server-'))
+  const root = realpathSync(mkdtempSync(join(tmpdir(),'forge-server-')))
   t.after(()=>rmSync(root,{recursive:true,force:true}))
   const start = async ()=>{
     const {server,url} = await serve(root)
@@ -33,4 +34,16 @@ test('only the launcher can save, and reopening finds the same disk revision', a
   assert.notEqual(other.url,url)
   assert.equal((await other.request({...data,value:'{}'})).status,409)
   assert.deepEqual(await (await other.request({key})).json(),{revision:1,value:data.value})
+
+  const midi=Buffer.from(pitchedTrack([],{endTickExclusive:3840,tempoMap:[{bpm:110}]}))
+  const body=JSON.stringify({song:'fixture',editor:'keys',label:'Intentional rest',project:{title:'Silent'},midi:midi.toString('base64')})
+  const post = source=>fetch(url+'band',{method:'POST',headers:{origin:source,'content-type':'application/json'},body})
+  assert.equal((await post('https://example.org')).status,403)
+  assert.equal((await post(origin)).status,201)
+  const [proposal]=await (await fetch(other.url+'band')).json()
+  assert.equal(proposal.status,'proposal')
+  assert.equal(proposal.endTick,3840)
+  const folder=other.url+'band/fixture/r01/'
+  assert.deepEqual(Buffer.from(await (await fetch(folder+'part.mid')).arrayBuffer()),midi)
+  assert.equal((await fetch(folder+'manifest.json')).status,400)
 })

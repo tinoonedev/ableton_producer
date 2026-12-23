@@ -8,6 +8,9 @@ function bindEnsemble(){
   const ensembleDraft=globalThis.forgeStorage?.draft('keysforge.ensemble.v1',song,arrange)
   if (ensembleDraft) song=ensembleDraft.current
   let si=0,li=0,mix,ctx,playing,offset=0,started=0,returns=[]
+  globalThis.forgeBand?.('#ensembleTab',()=>$('ensemble').hidden
+    ? {editor:'keys',project:q,midi:pitchedTrack(part.notes,{endTickExclusive:part.end,tempoMap:[{bpm:q.bpm}]})}
+    : {editor:'ensemble',project:song,midi:ensembleMidi(mix)})
   const undo=[],sec=()=>song.sections[si],layer=()=>sec().layers[li]
   const lane=()=>mix.lanes.find(l=>l.section===si&&l.layer===li)
   const length=()=>sec().bars*meterTicks(sec().meter)

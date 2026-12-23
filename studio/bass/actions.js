@@ -333,6 +333,10 @@ function midiFor(list, rig, report) {
     report,
   );
 }
+globalThis.forgeBand?.("header .transport", () => ({
+  editor: "bass", project,
+  midi: midiFor(project.sections.map(s => ({s, t: active(s)})), project.rig),
+}));
 function exportReview() {
   const rig = { ...project.rig, profile: +val("profile") };
   const list = project.sections.map((s) => ({ s, t: active(s) }));

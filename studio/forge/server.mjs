@@ -5,6 +5,7 @@ import { once } from 'node:events'
 import { build as guitar } from '../guitar/build.mjs'
 import { build as keys } from '../keys/build.mjs'
 import { acousticBank } from '../guitar/acoustic-bank.mjs'
+import { library } from './library.mjs'
 import { storage } from './storage.mjs'
 
 const editors = new Map([['guitar/index.html',guitar],['keys/index.html',keys]])
@@ -20,12 +21,13 @@ const files = new Set([
   'drums/index.html','drums/drumforge-core.js','drums/drumforge-presets.js',
   'drums/studio/Drumforge-2.0.0.html'
 ])
-const client = readFileSync(new URL('client.js',import.meta.url),'utf8')
+const client = ['client.js','band-ui.js'].map(name=>readFileSync(new URL(name,import.meta.url),'utf8')).join('\n')
 
 // Each launcher gets a private loopback address. Only editor assets and known
 // storage keys are served. No project directory or arbitrary filesystem routes.
 export async function serve(root) {
   const db = storage(root)
+  const band = library(root)
   const prefix = '/'+randomUUID()+'/'
   const server = createServer(async (req,res)=>{
     function send(status,body='',type='text/plain') {
@@ -67,7 +69,14 @@ export async function serve(root) {
         res.write(': connected\n\n')
         return
       }
-      if (req.method!=='POST' || file!=='data') return send(404)
+      if (req.method==='GET' && file==='band') return send(200,JSON.stringify(band.list()),'application/json')
+      if (req.method==='GET' && file.startsWith('band/')) {
+        const [,song,revision,name] = file.split('/')
+        const content = band.file(song,revision,name)
+        res.setHeader('Content-Disposition','attachment')
+        return send(200,content,name==='part.mid'?'audio/midi':'application/json')
+      }
+      if (req.method!=='POST' || !['data','band'].includes(file)) return send(404)
       if (req.headers.origin!=='http://'+host || req.headers['content-type']!=='application/json') return send(403)
       const chunks = []
       let size = 0
@@ -76,7 +85,12 @@ export async function serve(root) {
         if (size>64*1024*1024) return send(413)
         chunks.push(chunk)
       }
-      const {key,revision,value} = JSON.parse(Buffer.concat(chunks).toString())
+      const data = JSON.parse(Buffer.concat(chunks).toString())
+      if (file==='band') {
+        const row = band.share({...data,midi:Buffer.from(data.midi,'base64')})
+        return send(201,JSON.stringify(row),'application/json')
+      }
+      const {key,revision,value} = data
       const result = revision===undefined ? db.read(key) : {revision:db.write(key,revision,value)}
       send(200,JSON.stringify(result),'application/json')
     } catch (error) {

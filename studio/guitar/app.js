@@ -397,6 +397,7 @@ function download(name,data,type) {
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),5000)
 }
+globalThis.forgeBand?.('#save',()=>({editor:'guitar',project,take,midi:guitarMidi(notes,project.bpm,endTick())}))
 $('save').onclick=()=>download(project.section+'.json',JSON.stringify(project,null,2),'application/json')
 $('export').onclick=()=>download(project.section+'-'+take+'.mid',guitarMidi(notes,project.bpm,endTick()),'audio/midi')
 $('open').onclick=()=>$('file').click()
@@ -405,11 +406,13 @@ $('file').onchange=async()=>{
   if (!file) return
   $('file').value=''
   try {
-    const q=JSON.parse(await file.text())
-    composeGuitars(q)
+    const data=JSON.parse(await file.text())
+    const q=data.project??data
+    const chosen=data.project?data.take:Object.keys(q.takes)[0]
+    check(Object.hasOwn(composeGuitars(q),chosen),'Missing take')
     if (q.acoustic!==undefined) acousticPlan(q)
     past.push(snapshot()); future.length=0
-    restore({project:q,take:Object.keys(q.takes)[0],cursor:0,page:0})
+    restore({project:q,take:chosen,cursor:0,page:0})
     status('Opened '+file.name)
   } catch(e) {status(e.message,true)}
 }

@@ -2614,6 +2614,7 @@ let draftBlocked=false,shelfBlocked=false;
 function snapshot(){
   return {version:3,drummer,songId,cfg,sections,counter,meta:metadata()};
 }
+globalThis.forgeBand?.('#undo',()=>({editor:'studio',project:snapshot(),midi:E.midi(sections,cfg)}));
 function persist(){
   const data=JSON.stringify(snapshot());
   if(data!==last){

@@ -1452,6 +1452,7 @@
       $("projectFile").addEventListener("change",function(){const file=this.files&&this.files[0];if(!file)return;const reader=new FileReader();reader.onload=function(){try{loadProjectObject(JSON.parse(reader.result));}catch(e){showToast(e.message||"Unable to open that project.");}};reader.readAsText(file);this.value="";});
     }
     init();
+    globalThis.forgeBand?.('.topbar .crumb',()=>({editor:'drums',project,midi:midiBytes()}));
   })();
   </script>
 </body>
