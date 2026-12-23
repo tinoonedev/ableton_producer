@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { store, privateRoot } from '../store.mjs'
 import { rehearsal } from '../rehearsal.mjs'
+import { practiceSetup, practiceBrief } from '../practice-setup.mjs'
 import { list as lessons } from '../learning.mjs'
 import { id, requireThat as check } from '../contracts/index.mjs'
 
@@ -43,7 +44,7 @@ export function roomState(song,section,root) {
     l=>l.status!=='retired'&&(l.status==='verified'||l.evidence.some(e=>e.context===song)))
     .map(({id,role,kind,status,scope,cue,action,guard})=>({id,role,kind,status,scope,cue,action,guard}))
   return {song,section:state.section??null,version:state.version,context:state.context??null,
-    brief:score?.brief??null,bpm:score?.bpm??null,bars:score?.bars??null,meter:score?.meter??null,
+    brief:score?.brief??null,setup:score?.setup??null,bpm:score?.bpm??null,bars:score?.bars??null,meter:score?.meter??null,
     exchange:score?.exchange??[],previousExchange:state.previousExchange??[],review:state.review??null,
     rests:score?.rests??[],anchors:score?.anchors??[],players:playerStates,takes:state.takes,learning}
 }
@@ -52,6 +53,7 @@ export function startRoom(input,root) {
   check(id(song)&&typeof brief==='string'&&brief.trim().length>0&&brief.length<=2000,'Invalid song or brief')
   check(Number.isFinite(bpm)&&bpm>=40&&bpm<=240&&Number.isInteger(bars)&&bars>=1&&bars<=16,'Choose 40–240 BPM and 1–16 bars')
   const rig='Fixed rehearsal rig: '+chairs.map(c=>c.name+' – '+c.instrument+' ('+c.patch+')').join('; ')+'. Simón and Dante also use Guitar Rig 7 Pro for separate tone practice. No instrument substitutions. '
-  rehearsal(song,{start:JSON.stringify({brief:rig+brief,bpm,bars,meter:'4/4'})},root)
+  const setup=practiceSetup(input.setup,brief)
+  rehearsal(song,{start:JSON.stringify({brief:rig+practiceBrief(setup),setup,bpm,bars,meter:'4/4'})},root)
   return roomState(song,undefined,root)
 }

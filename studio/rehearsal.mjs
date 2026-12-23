@@ -10,13 +10,14 @@ import { library } from './forge/library.mjs'
 import { id, requireThat as check } from './contracts/index.mjs'
 import { sha } from './inventory.mjs'
 import { clock } from './timeline.mjs'
+import { practiceSetup } from './practice-setup.mjs'
 
 const people=['producer',...musicians]
 const text=x=>typeof x==='string' && x.trim()
 const notes=p=>p.reply??p.draft
 const parse=value=>JSON.parse(value==='-'?readFileSync(0,'utf8'):value)
 
-function begin({brief,bpm,bars,meter='4/4',locked=[],rests=[],anchors=[]}) {
+function begin({brief,bpm,bars,meter='4/4',locked=[],rests=[],anchors=[],setup}) {
   check(text(brief) && Number.isInteger(bars) && bars>=1 && bars<=16,'Expected a brief and 1–16 bars')
   const end=bars*3840
   clock({ppq:960,tempoMap:[{tick:0,bpm}],meterMap:[{tick:0,meter}],endTickExclusive:end,sampleRate:48000})
@@ -24,7 +25,7 @@ function begin({brief,bpm,bars,meter='4/4',locked=[],rests=[],anchors=[]}) {
   check(Array.isArray(rests) && rests.every(([a,b])=>Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b<=end&&a<b),'Invalid rests')
   check(Array.isArray(anchors) && anchors.every(([tick,role,pitch])=>musicians.includes(role) &&
     Number.isInteger(tick)&&tick>=0&&tick<end&&Number.isInteger(pitch)&&pitch>=0&&pitch<128),'Invalid anchors')
-  return {brief,bpm,bars,meter,locked,rests,anchors,players:{},exchange:[]}
+  return {brief,bpm,bars,meter,locked,rests,anchors,...(setup?{setup:practiceSetup(setup)}:{}),players:{},exchange:[]}
 }
 
 function post(score,entry) {

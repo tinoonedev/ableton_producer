@@ -8,6 +8,7 @@ import { acousticBank } from '../guitar/acoustic-bank.mjs'
 import { library } from './library.mjs'
 import { storage } from './storage.mjs'
 import { roomIndex, roomState, startRoom } from './room.mjs'
+import { practiceOptions } from '../practice-setup.mjs'
 
 const editors = new Map([['guitar/index.html',guitar],['keys/index.html',keys]])
 const previews = new Set(['artist/calibration/Hybrid Test 03.wav'])
@@ -66,6 +67,7 @@ export async function serve(root) {
       }
       if (req.method==='GET' && file==='room.html') return send(200,readFileSync(new URL('room.html',import.meta.url)),'text/html')
       if (req.method==='GET' && file==='room-ui.js') return send(200,readFileSync(new URL('room-ui.js',import.meta.url)),'text/javascript')
+      if (req.method==='GET' && file==='room-config') return send(200,JSON.stringify({version:2,...practiceOptions}),'application/json')
       if (req.method==='GET' && file==='room-index') return send(200,JSON.stringify(roomIndex(root)),'application/json')
       if (req.method==='GET' && file.startsWith('room-state?')) {
         const query=new URL(req.url,'http://'+host).searchParams
