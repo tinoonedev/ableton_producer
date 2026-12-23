@@ -47,7 +47,7 @@ Links lead to the free material or its publisher's download page. Some sites als
 
 ## Reading the local blues scan
 
-The user-supplied `blues-guitar-101-blues-licks-you-must-know.pdf` starts at printed page 6. Use PDF page numbers below. These are selected visual checks from the 36-page scan. Keep the book local and use its analytical ideas for original material.
+The user-supplied `reference/blues-guitar-101-blues-licks-you-must-know.pdf` starts at printed page 6. Use PDF page numbers below. These are selected visual checks from the 36-page scan. Keep the book local and use its analytical ideas for original material.
 
 | PDF page | What to look for | Transfer to a new part |
 |---|---|---|

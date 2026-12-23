@@ -1,6 +1,6 @@
 # Maschine MK3 at the studio desk
 
-[NI MK3 manual, software 2.8](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf) · February 2019. Printed pages match the PDF viewer. Start with the [controller diagram](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=49). Page links require the local PDF and a viewer supporting page fragments.
+[NI MK3 manual, software 2.8](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf) · February 2019. Printed pages match the PDF viewer. Start with the [controller diagram](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=49). Page links require the local PDF and a viewer supporting page fragments.
 
 Use the [online software manual](https://docs.native-instruments.com/online-guides/maschine-software-manual/en/index-en) for signal flow and the [online MK3 manual](https://docs.native-instruments.com/online-guides/maschine-mk3-manual/en/welcome-to-maschine-mk3) for button sequences. Numbered pages refer to 2.8 unless labeled otherwise. These are documented procedures and proposed listening tests. For Maschine 3.7.3 use the [local kit measurements](native-instruments.md) and [tested AU and VST3 routes](ni-routing.md#separate-maschine-outputs). Verify controls against the running version. The Remote Script installation on pp. 115–116 describes an older Live setup.
 
@@ -8,7 +8,7 @@ Use the [online software manual](https://docs.native-instruments.com/online-guid
 
 ## Live controls
 
-**Check the target before REC.** The [2016 template manual](../MASCHINE_Ableton_Live_Template_Manual_English_2016_12_09.pdf#page=6) covers Live 9.1 and earlier controller models. Its Clip, Pad and Control layouts do not establish MK3 mappings.
+**Check the target before REC.** The [2016 template manual](../reference/MASCHINE_Ableton_Live_Template_Manual_English_2016_12_09.pdf#page=6) covers Live 9.1 and earlier controller models. Its Clip, Pad and Control layouts do not establish MK3 mappings.
 
 For **Live 12.1+ on Mac**, follow the MK3-specific section of [NI’s installation guide](https://support.native-instruments.com/support/solutions/articles/69000879783-native-instruments-how-to-install-maschine-templates-for-ableton-live). The MK3 script uses both `_NativeInstruments` and `Maschine_Mk3`. Select the MK3 control surface with its Input and Output set to None. These are control surface settings. Keep musical MIDI routing separate. With other instances open, SHIFT + PLUG-IN → select Ableton Live → press encoder. SHIFT + CHANNEL instead uses a Controller Editor MIDI template.
 
@@ -51,25 +51,25 @@ A short adaptation of [Getting Started 2.8](https://docs.native-instruments.com/
 | Live control surface, if configured | Select Live via the instance picker. Left/right selects tracks, up/down navigates slots. SHIFT + REC starts Arrangement recording here. In standalone it starts a count-in. pp. 117–118 |
 | MIDI controller | SHIFT + CHANNEL enters MIDI mode. Check the active template and receiving port before expecting notes or CCs. Return to native control for Maschine editing. pp. 51, 106–108 |
 
-**Find the destination** ([pp. 38–64](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=38), 91–108, 225–259). Choose Group A–H, then SELECT + pad to focus a Sound silently. Focus determines what is displayed. Check for additional selected channels before editing. CHANNEL exposes routing, groove and macros. PLUG-IN exposes the device chain. Check Sound, Group or Master level. Hold a temporary mode such as PATTERN and tap B1 to pin it. Tap B1 again to unpin. AUTO uses SHIFT + AUTO and loses its pin on exit.
+**Find the destination** ([pp. 38–64](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=38), 91–108, 225–259). Choose Group A–H, then SELECT + pad to focus a Sound silently. Focus determines what is displayed. Check for additional selected channels before editing. CHANNEL exposes routing, groove and macros. PLUG-IN exposes the device chain. Check Sound, Group or Master level. Hold a temporary mode such as PATTERN and tap B1 to pin it. Tap B1 again to unpin. AUTO uses SHIFT + AUTO and loses its pin on exit.
 
-**Load without losing the performance** ([pp. 163–224](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=163), 330–351). BROWSER → B1/B2 file type → B4 User or factory → K1–4 product/bank → K5–7 tags → K8 results → B8 Load. Check Autoload before scrolling. SHIFT + B8 toggles Prehear. In 2.8 preview a Loop with transport running to hear it in time (pp. 30, 195–196). For a kit swap, disable +PATTERNS with SHIFT + B4 while browsing Groups. Enabled, it replaces the focused Group’s Patterns. Disabled, existing notes survive but may play different instruments. Also switch off +ROUTING with SHIFT + B3 to retain the existing audio and MIDI paths (p. 198). Check every used slot. SHIFT + BROWSE opens the plug-in chooser. Instruments occupy Sound slot one in the **device chain**. Select an empty downstream slot to add an effect.
+**Load without losing the performance** ([pp. 163–224](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=163), 330–351). BROWSER → B1/B2 file type → B4 User or factory → K1–4 product/bank → K5–7 tags → K8 results → B8 Load. Check Autoload before scrolling. SHIFT + B8 toggles Prehear. In 2.8 preview a Loop with transport running to hear it in time (pp. 30, 195–196). For a kit swap, disable +PATTERNS with SHIFT + B4 while browsing Groups. Enabled, it replaces the focused Group’s Patterns. Disabled, existing notes survive but may play different instruments. Also switch off +ROUTING with SHIFT + B3 to retain the existing audio and MIDI paths (p. 198). Check every used slot. SHIFT + BROWSE opens the plug-in chooser. Instruments occupy Sound slot one in the **device chain**. Select an empty downstream slot to add an effect.
 
 ## Play
 
-[Pads and performance, pp. 275–329](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=275)
+[Pads and performance, pp. 275–329](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=275)
 
 - **Kit.** PAD MODE spreads 16 Sounds across the pads. FIXED VEL removes strike variation. SHIFT + FIXED VEL spreads one Sound across 16 velocities. Use that to find the transition from ghost hit to accent, then restore touch sensitivity.
 - **Hats.** Hold PAD MODE, first page. K1 selects Choke group and K2 sets direction. Make closed hat Master and open hat Slave for a one-way cut. Both Masters cut each other. K3/K4 set Link group and direction for layers. A Master can fire a room layer while the receiver remains independently playable. Choke and Link also act on playback. The resulting cuts and extra hits do not become separate recorded events.
 - **Pitched parts.** KEYBOARD plays one Sound across pitches. Use B5–8 for root and the scale controls in KEYBOARD. In CHORDS use K3/K4 for Harmonizer for scale degrees or Chord Set for 12 prepared chords. Settings belong to the Group within the Project. The engine writes the resulting notes from the pads. Changing the scale later leaves existing notes intact. Check keyswitches separately. For a vocal arrangement, release inner notes early and listen for the word they were masking.
 - **Rolls.** Hold NOTE REPEAT in Pad Mode, choose a rate with B5–8 and vary pressure. In Keyboard this becomes Arp. Gate at 50% leaves half a division silent, 100% reaches the next attack. Record a short pass and inspect the generated notes. Check Sound, Group and Master swing together before nudging anything.
-- **Smart Strip.** PITCH and MOD control expression. NOTES sweeps held pads in order, or the entire pad layout when none are held. For an echo on just the last syllable’s answering drum hit, PLUG-IN → Group → SHIFT + PERFORM → K1 Burst Echo → PERFORM. Touch briefly, then check the tail across the next downbeat. [Perform FX, pp. 779–800](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=779).
+- **Smart Strip.** PITCH and MOD control expression. NOTES sweeps held pads in order, or the entire pad layout when none are held. For an echo on just the last syllable’s answering drum hit, PLUG-IN → Group → SHIFT + PERFORM → K1 Burst Echo → PERFORM. Touch briefly, then check the tail across the next downbeat. [Perform FX, pp. 779–800](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=779).
 
-**Sound design starting points** ([pp. 352–478](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=352)). For a disappearing double hit, check Sampler polyphony before raising velocity. One-shot runs to the end, AHD shapes a fixed hit, ADSR follows the held note and release. For synthesized drums start at kick 395, snare 414, hats 435, toms 445, percussion 456 or cymbals 467. Shorten a kick until the bass pitch reads clearly. Compare separated and overlapping notes on mono Bass Synth (474–478).
+**Sound design starting points** ([pp. 352–478](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=352)). For a disappearing double hit, check Sampler polyphony before raising velocity. One-shot runs to the end, AHD shapes a fixed hit, ADSR follows the held note and release. For synthesized drums start at kick 395, snare 414, hats 435, toms 445, percussion 456 or cymbals 467. Shorten a kick until the bass pitch reads clearly. Compare separated and overlapping notes on mono Bass Synth (474–478).
 
 ## Edit
 
-[Patterns and recording, pp. 479–545](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=479)
+[Patterns and recording, pp. 479–545](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=479)
 
 1. **Keep a fallback.** Hold DUPLICATE + PATTERN, tap source then an empty destination. An occupied target gets overwritten. Select the copy and confirm its name before recording (p. 574).
 2. **Set time.** SHIFT + FOLLOW opens Grid. Perform schedules jumps, Arrange governs lengths, Step sets placement and quantization, Nudge sets movement. On B4 STEP use K4 for Nudge. A smaller nudge lets the snare sit late without moving it a full step.
@@ -91,7 +91,7 @@ A short adaptation of [Getting Started 2.8](https://docs.native-instruments.com/
 
 ## Arrange
 
-[Arranger, pp. 801–861](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=801)
+[Arranger, pp. 801–861](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=801)
 
 - SHIFT + ARRANGER then SHIFT + B1 for Ideas or SHIFT + B2 for Song (p. 81). In Ideas combine one Pattern per participating Group into a Scene. Hold SCENE, press B3 Append, tap Scene pads in order and release SCENE to build the Song. Sections can reference the same Scene.
 - For a different second verse, duplicate the Scene. Hold SCENE, select the copy’s pad and use B2 Unique to give it independent Patterns. For a linked Section select its pad in Section mode and use B2 Unique (pp. 824–826, 845–846). Edit the fill there and verify the first verse stays intact.
@@ -100,7 +100,7 @@ A short adaptation of [Getting Started 2.8](https://docs.native-instruments.com/
 
 ## Sample
 
-[Record and edit, pp. 862–889](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=862) · [Audio plug-in, pp. 380–389](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=380)
+[Record and edit, pp. 862–889](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=862) · [Audio plug-in, pp. 380–389](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=380)
 
 Focus an empty Sound, SAMPLING → B1 Record. Choose external mono for a single input, stereo for a pair, or Internal for a Group or Master. To resample one Sound in 2.8, solo it and capture its parent Group. Account for Group processing. Check the input meter and avoid a monitor return feeding the source. B5 Start arms capture.
 
@@ -114,22 +114,22 @@ Focus an empty Sound, SAMPLING → B1 Record. Choose external mono for a single 
 
 In the Audio plug-in, **Loop** runs while the Group has an active Pattern. **Gate** reveals the running loop only under notes. A late note exposes a later portion of the recording. For a fresh attack on every press, use Sampler. In Stretch/Gate, C3 is original pitch. Check source tempo and loop length before correcting pitch.
 
-**Turn a recording into a playable kit** ([pp. 890–911](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=890)). Keep the original. SAMPLING → B3 Slice. Use Split for equal divisions, Grid for note lengths, Detect for attacks or K1 Manual for phrasing. Pad 1 starts the first slice, then hit successive flashing pads at the cuts. Audition quietly through Cue. On Edit page 2 select with K1 and trim starts/ends with K3/K4. Check Pattern creation before B8 Apply and confirm an empty destination.
+**Turn a recording into a playable kit** ([pp. 890–911](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=890)). Keep the original. SAMPLING → B3 Slice. Use Split for equal divisions, Grid for note lengths, Detect for attacks or K1 Manual for phrasing. Pad 1 starts the first slice, then hit successive flashing pads at the cuts. Audition quietly through Cue. On Edit page 2 select with K1 and trim starts/ends with K3/K4. Check Pattern creation before B8 Apply and confirm an empty destination.
 
 - **One Sound** maps slices chromatically from MIDI 0. Use an otherwise empty Group so the shared root can follow the slices. If pad 1 plays the wrong cut after Apply, compare its base key with C-2 (p. 909).
 - **One Group** puts the first 16 slices in separate Sounds, replacing existing contents. Choose this for independent processing or choke settings. Create Pattern reconstructs the source rhythm. Check for doubled playback against the original.
-- **Pitched instrument** ([pp. 912–936](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=912)). Set each Zone’s Root Key to the recorded pitch. Set Key Lo/Hi and Vel Lo/Hi. Play two neighboring notes inside one zone, then cross each key and velocity boundary. Listen for gaps, doubled attacks and pitch jumps. Hold a note through the loop seam, adjust loop points and crossfade, then check release.
+- **Pitched instrument** ([pp. 912–936](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=912)). Set each Zone’s Root Key to the recorded pitch. Set Key Lo/Hi and Vel Lo/Hi. Play two neighboring notes inside one zone, then cross each key and velocity boundary. Listen for gaps, doubled attacks and pitch jumps. Hold a note through the loop seam, adjust loop points and crossfade, then check release.
 
 ## Mix
 
-[Mixer and effects, pp. 646–800](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=646)
+[Mixer and effects, pp. 646–800](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=646)
 
 - MIXER → page to the desired bank → B1–8 focus, K1–8 adjust the displayed parameter. MUTE or SOLO + channel button isolates a path. Sound event mute lets an existing tail ring. In MUTE mode hold B8 Audio and tap a pad to change its mute behavior. SHIFT + MUTE chokes playing notes (pp. 288–293).
 - In the plug-in list, check the selected device before SHIFT + B7 bypass or SHIFT + B5/B6 reorder (pp. 342–348). Match output before judging the insert. For shared reverb use an empty Sound with the effect fully wet and send from Output → Aux. Post follows level and pan, Pre stays independent (pp. 603, 701–709).
 - For bass masking a kick, try shortening the bass first. If needed add Compressor to the bass Sound, open Side-Chain Input and select Drums → Kick as source. Check whether gain reduction follows the kick and recovers before the next bass attack. Filter the detector if low sustain holds it down (pp. 692–695, 713 onward).
 - **Lock** (pp. 322–327). In CHANNEL or PLUG-IN tap LOCK, change parameters or mutes, then tap LOCK to recall. SHIFT + LOCK opens 64 slots across four banks. Travel begins immediately over the chosen time. Target aims for a grid boundary. Test a dry verse against a wider refrain. Retain a saved revision for changes to notes, samples or devices.
 
-**Choose where motion belongs** ([pp. 546–554](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=546), 623–645).
+**Choose where motion belongs** ([pp. 546–554](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=546), 623–645).
 
 1. For a repeating gesture, play the Pattern, hold AUTO and move a Sound or Group knob. Touch Auto-write can write simply from touching it (p. 108). Continuous modulation offsets the current value. For one accent in STEP hold its pad, display PLUG-IN or CHANNEL and move the parameter (p. 513). Try Gate off and modulate Hi-hat Decay for a gradual opening (p. 445).
 2. For a song-long ride open the Assignment area → Automation → Host → Enable under the parameter. Record the assigned ID. Host automation sets an absolute base, including at Master level. If the filter still pulses, check Pattern modulation. MIDI Learn listens for external controllers on the MIDI tab.
@@ -137,7 +137,7 @@ In the Audio plug-in, **Loop** runs while the Group has an active Pattern. **Gat
 
 ## Live
 
-[Routing, pp. 589–635](../MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=589) · [Studio procedure](../docs/production/ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live)
+[Routing, pp. 589–635](../reference/MASCHINE_2.0_MK3_Manual_English_2_8.pdf#page=589) · [Studio procedure](../docs/production/ABLETON_PRODUCTION_PLAYBOOK.md#maschine-inside-live)
 
 1. **Choose the sequencer.** For Live MIDI, start with an empty Maschine Scene. For Maschine Patterns silence duplicate Live clips. Test from a locator midway through the phrase. To move MIDI out, use Pattern Editor Group view for the kit or Keyboard for a single Sound. Check Output MIDI Channel and Transpose before dragging (pp. 576–580).
 2. **Map deliberately.** [Group → Input → MIDI](https://docs.native-instruments.com/online-guides/maschine-software-manual/en/audio-routing,-remote-control,-and-macro-controls#triggering-sounds-via-midi-notes) → Drumkit starts at C2 (48) in 2.8. Manual maps Start Note through Start + 15 to slots 1–16. The local Dusty setup uses Manual, Host, All, C1 (36), Thru off. Probe 36 kick, 37 snare, then 51 and 52 to test the upper boundary. Check the responding Sound, since an empty slot can be silent. For melody send a dedicated channel to a single Sound and test consecutive pitches. Change focus and repeat to detect accidental focus-dependent routing (pp. 618–620).

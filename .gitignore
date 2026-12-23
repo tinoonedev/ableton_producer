@@ -35,16 +35,11 @@ Ableton Project Info/
 # Private songs: Live Sets, sources, exports and session notes
 /songs/
 
-# Third-party reference material
-blues-guitar-101-blues-licks-you-must-know.pdf
-Abbey_Road_70s_Drummer_Manual_English_2012_07.zip
-Session-Guitarist-Electric-Ruby-Manual-English-120825.pdf
-ELECTRIC_MINT_Manual_English_01_07_22.pdf
-PRIME_BASS_Manual_English_17_02_2022.pdf
-MASCHINE_Ableton_Live_Template_Manual_English_2016_12_09.pdf
-MASCHINE_2.0_MK3_Manual_English_2_8.pdf
-MASCHINE_MK3_Cheat_Sheet_English_091018.pdf
-MASCHINE_MK3_Manual_English_2_15_20_05_22.pdf
+# Third-party reference material: vendor manuals and PDFs the studio uses
+/reference/
+
+# Editor pages the Guitar and Keys launchers rebuild. Guitar Forge finds its
+# preview cache relative to the page, so keep them at the repository root.
 /Guitar Forge.html
 /Keys Forge.html
 
