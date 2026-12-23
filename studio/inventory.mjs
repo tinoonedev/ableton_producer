@@ -14,7 +14,7 @@ export function safePath(path) {
   return here
 }
 
-function dimensions(b) {
+export function dimensions(b) {
   const tag = i => b.toString('latin1', i, i+4)
   requireThat(tag(0) === 'RIFF' && tag(8) === 'WAVE' && b.readUInt32LE(4) + 8 === b.length, 'Invalid RIFF/WAV length')
   let channels, sampleRate, stride, size

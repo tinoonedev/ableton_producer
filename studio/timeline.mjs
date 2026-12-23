@@ -16,3 +16,10 @@ export function clock({ ppq, tempoMap, meterMap, sampleRate, endTickExclusive, p
   const end = frame(endTickExclusive)
   return { frame, tick: f => Math.round(f / ratio), start, end, frames: end - start + tailFrames }
 }
+
+// Apply at the song boundary only. Source measurements and past revisions stay exact.
+export function productionBpm(sourceBpm,override) {
+  const valid=n=>Number.isFinite(n) && n>=20 && n<=400
+  if (!valid(sourceBpm) || (override!==undefined && !valid(override))) throw Error('Check BPM')
+  return override ?? 5*Math.ceil(sourceBpm/5)
+}
