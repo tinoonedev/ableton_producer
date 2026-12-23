@@ -55,3 +55,17 @@ test('new rounds begin with the previous replies and keep the exact approved anc
   assert.deepEqual(next.score.anchors,q.anchors)
   assert.equal(next.history.length,2)
 })
+
+test('a player can start from a generated take by ID, with role and clock checks',t=>{
+  const {room,post,root}=setup(t)
+  run('guitar','song',null,['--request',new URL('./guitar-example.json',import.meta.url).pathname],root)
+  const {version}=room('--start',JSON.stringify({brief:'Synthetic reply',bpm:110,bars:8}))
+  const edit={gesture:'Pick',use:'guitar-r01-answer'}
+  assert.throws(()=>post(version,'bass','producer','Take',edit),/own take/)
+  const state=post(version,'guitar','producer','Keep this answer',edit)
+  const notes=room('--take',edit.use).notes.tracks[0].notes
+  assert.deepEqual(state.score.players.guitar.draft,notes.map(n=>[n.tick,n.tick+n.duration,n.pitch,n.velocity]))
+  run('keys','song',null,['--request',new URL('./keys-song-example.json',import.meta.url).pathname],root)
+  assert.throws(()=>post(state.version,'keys','guitar','Wrong clock',{gesture:'Roll',use:'keys-r01-keys'}),/clock/)
+  assert.equal(room().version,state.version)
+})

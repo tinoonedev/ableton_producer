@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { id, requireThat as check } from '../contracts/index.mjs'
-import { rehearsalId, rehearsals, rehearsalFile } from './rehearsals.mjs'
+import { generatedId, generatedFile, rehearsalId, rehearsals, rehearsalFile } from './rehearsals.mjs'
 import { store, privateRoot } from '../store.mjs'
 import core from '../drums/drumforge-core.js'
 import { defaultRoot } from './storage.mjs'
@@ -44,6 +44,7 @@ export function library(root=defaultRoot) {
   }
   function file(song,revision,name) {
     check(assets.includes(name),'Unknown band file')
+    if (generatedId.test(revision)) return generatedFile(sessions,song,revision,name)
     if (rehearsalId.test(revision)) return rehearsalFile(sessions,song,revision,name)
     return readFileSync(join(store(song,dir).load(revision).folder,name))
   }
@@ -55,5 +56,9 @@ if (resolve(process.argv[1]??'')===fileURLToPath(import.meta.url)) {
   const band = library()
   const rows = editor ? [band.share({song,editor,label,take,
     project:JSON.parse(readFileSync(json,'utf8')),midi:readFileSync(mid)})] : band.list(song)
-  console.log(JSON.stringify(rows.map(row=>({...row,folder:row.editor==='rehearsal'?join(privateRoot,row.revision.split('-')[0]+'-'+row.song,row.revision.split('-')[1]):join(band.dir,row.song,row.revision)})),null,2))
+  console.log(JSON.stringify(rows.map(row=>{
+    const [kind,number]=row.revision.split('-')
+    const folder=number?join(privateRoot,kind+'-'+row.song,number):join(band.dir,row.song,row.revision)
+    return {...row,folder}
+  }),null,2))
 }

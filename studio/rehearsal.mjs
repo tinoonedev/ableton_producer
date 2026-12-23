@@ -70,13 +70,14 @@ export function rehearsal(song,opt,root) {
   check([opt.start,opt.post,opt.commit,opt.take].filter(x=>x!==undefined).length<=1,'Choose one operation')
   check(!opt.audio || (opt.commit && !opt.section),'Use audio on a band commit')
   const shared=library(root)
-  if (opt.take!==undefined) {
-    const take=shared.list(song).find(row=>row.revision===opt.take)
+  function inspect(revision) {
+    const take=shared.list(song).find(row=>row.revision===revision)
     check(take,'Unknown song take')
     return {take,notes:JSON.parse(shared.file(song,take.revision,'notes.json')),
       project:JSON.parse(shared.file(song,take.revision,'project.json'))}
   }
 
+  if (opt.take!==undefined) return inspect(opt.take)
   const source=opt.section?songSession(song,{},root):band(song,{},root)
   const section=opt.section && source?.sections?.find(s=>s.id===opt.section)
   if (opt.section) check(section && ['rehearsal','comparison'].includes(source.phase),'Expected an open mapped section')
@@ -105,6 +106,19 @@ export function rehearsal(song,opt,root) {
     check(score,'Start a rehearsal first')
     const entry=parse(opt.post)
     check(entry.version===version(),'Stale review. Read the latest round before replying.')
+    if (entry.use!==undefined) {
+      check(text(entry.message),'Describe the musical choice')
+      const {take,project,notes:clip}=inspect(entry.use)
+      check(entry.from===take.role && entry.part===undefined,'Start from your own take or submit a new part')
+      check(clip.endTick===score.bars*3840 && clip.sourcePpq===960 &&
+        clip.tempos.every(t=>Math.abs(t.bpm-score.bpm)<0.001) &&
+        clip.meters.every(m=>m.numerator===4 && m.denominator===4),'Take clock differs from rehearsal')
+      if (take.role==='bass' && take.editor!=='rehearsal')
+        check(project.rig?.profile===2 && project.rig.offset===0,'Use sounding bass notes without keyswitches')
+      entry.part=clip.tracks.flatMap(track=>track.notes.map(n=>[n.tick,n.tick+n.duration,n.pitch,n.velocity]))
+        .sort((a,b)=>a[0]-b[0]||a[2]-b[2])
+      entry.message='['+entry.use+'] '+entry.message
+    }
     post(score,entry)
   }
   if (opt.post!==undefined || opt.start!==undefined) {

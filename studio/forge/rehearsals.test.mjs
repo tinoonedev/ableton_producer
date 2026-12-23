@@ -20,3 +20,19 @@ test('committed rehearsals immediately expose both passes, exact MIDI and timed 
   assert.equal(rest.tracks[0].notes.length,0)
   assert.throws(()=>band.file('demo','band-r01-B-keys','score.json'))
 })
+
+test('the four instrument generators feed the same review without manual sharing',t=>{
+  const root=realpathSync(mkdtempSync(join(tmpdir(),'generated-')))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  for(const [command,example] of [['guitar','guitar'],['keys','keys-song'],['forge','forge']])
+    run(command,'demo',null,['--request',new URL('../'+example+'-example.json',import.meta.url).pathname],root)
+  const room=(...args)=>run('rehearsal','demo',null,args,root)
+  const list=room().takes
+  assert.deepEqual(new Set(list.map(r=>r.role)),new Set(['drums','bass','guitar','keys']))
+  for(const row of list) {
+    const {notes,project}=room('--take',row.revision)
+    assert.ok(notes.tracks.some(t=>t.notes.length) && project)
+    assert.equal(notes.endTick,row.endTick)
+  }
+  assert.throws(()=>library(root).file('demo','guitar-r01-bridge','project.json'))
+})
