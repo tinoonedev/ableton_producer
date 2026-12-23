@@ -93,7 +93,7 @@ const btn = (a, icon = "", text = "", title = "", cls = "") =>
   `<button data-a="${esc(a)}" class="${text ? "" : "icon "}${cls}" title="${esc(title || text)}">${icon ? ic(icon) : ""}${esc(text)}</button>`;
 const field = (label, content) => '<label class="field">' + esc(label) + content + "</label>";
 const select = (id, arr, v) => `<select id="${id}">${opt(arr, v)}</select>`;
-const num = (id, v, min, max) => `<input type="number" id="${id}" min="${min}" max="${max}" value="${v}">`;
+const num = (id, v, min, max) => `<input type="number" id="${id}" min="${min}" max="${max}" value="${esc(v)}">`;
 function slider(key, label, value, min = 0, max = 100) {
   return `<label class="slider"><span class="spread">${esc(label)}<output>${value}</output></span><input data-slider="${key}" value="${value}" min="${min}" max="${max}" type="range" style="--pct:${(100 * (value - min)) / (max - min)}%"></label>`;
 }

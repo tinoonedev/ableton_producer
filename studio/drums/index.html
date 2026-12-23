@@ -807,7 +807,7 @@
     function renderGuideControls() {
       const guide=project.guideMidi, tracks=guide&&Array.isArray(guide.tracks)?guide.tracks.filter(function(track){return track.noteCount>0;}):[];
       const trackSelect=$("guideTrack"), modeSelect=$("guideMode"), strength=$("guideStrength"), remove=$("clearGuide");
-      trackSelect.innerHTML=tracks.map(function(track){return '<option value="'+track.index+'">'+esc(track.name)+' · '+track.noteCount+' notes</option>';}).join("");
+      trackSelect.innerHTML=tracks.map(function(track){return '<option value="'+esc(track.index)+'">'+esc(track.name)+' · '+esc(track.noteCount)+' notes</option>';}).join("");
       const selected=tracks.find(function(track){return String(track.index)===String(project.guideTrack);})||tracks[0];
       if(selected)project.guideTrack=selected.index;
       trackSelect.disabled=!selected; modeSelect.disabled=!selected; strength.disabled=!selected; remove.disabled=!guide;
