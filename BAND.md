@@ -14,16 +14,21 @@ Before drafting, the producer and every player read and apply [Studio lessons](S
 
 ## Shared Forge takes
 
-The producer and all four players use the same song ID. Run `node studio/forge/library.mjs <song-id>` to find the shared folders. Omit the ID to list all proposals. Each revision includes the editable `project.json`, the exact `part.mid` and a parsed `notes.json` with tracks, tempo, meter and tick positions. Refer to the song ID, revision and editor in a reply. Compare the full tempo and meter maps, origin, pitch mapping, rests and releases before combining parts. The default clock in a MIDI file may differ from the working clock.
+The host runs the exchange automatically during rehearsals. Never ask Tino to move files between players. Use one song ID and the same section for all five participants. The host relays actual messages and posts on behalf of any player who cannot write. Keep the author and wording intact. Notify peers after a post and bring them back for replies. The local store does not wake agents.
 
-Use [Band library](DEVELOPMENT.md#shared-band-library) in any launched editor. For generated CLI parts, the host can also share the matched JSON and MIDI from a verified revision. For example, from the repository root with the guitar revision folder in `$pack` run
+1. **Open the passage.** Run `node studio.mjs rehearsal <song-id>` for a standalone rehearsal. For Hybrid add `--section <section-id>` on every command after checking the liked source and section brief. A mapped section or previously committed score opens automatically. For a new standalone passage supply `--start` with JSON containing brief, bpm, bars and optional meter, locked, rests and anchors. Use the existing 1–16 bar, constant 4/4 rehearsal grid. Keep other meters and longer performances on their native clocks.
+2. **Read each other’s work.** The response contains the current version, score, previous exchange, missing participants, shared attacks and available takes. The instrument commands `forge`, `guitar` and `keys` appear automatically, along with A and B from `band` and Hybrid section rehearsals. Use `--take <revision>` to inspect a project and its notes in memory. Compare tempo, meter, origin, keyswitches and releases. Read the actual score before attributing a musical intention to anyone.
+3. **Post one contribution.** Use `--post` with inline JSON or `--post -` with JSON on stdin. Include the latest `version`, `from`, `to`, `tick` and `message`. Use role names producer, drums, bass, guitar and keys. A player adds a `gesture` and complete `part` rows or an empty array for a deliberate rest. The first part establishes the draft. Later posts update the reply. A compatible own take ID in `use` can replace the rows. This copies note timing, pitch and velocity only. Keep the original revision for controllers and articulations. Keys also supplies `keys` with lesson, vocabulary and a handoff when sounding. Preserve original Scaler sources through the existing source workflow.
+4. **Review and answer.** Send at least one concrete observation or question to another player about a tick, breath or release. Return the reply to the room. After a stale write, reread the current parts and reconsider the change before reposting. A comment alone leaves all music intact. The producer checks the full exchange, protected rests, anchors, locks and each player’s response. Never fabricate a review to finish a round.
+5. **Keep the comparison.** The producer runs `--commit <reviewed-version>` on the same command after agreement. Add `--audio` for a standalone comparison when useful. This saves the actual drafts and replies as a proposal. The next round starts with the last replies, keeping the previous exchange available. Singer decisions remain separate.
 
-```sh
-node studio/forge/library.mjs rehearsal-01 guitar "Verse answer" "$pack/project.json" "$pack/answer.mid" answer
-node studio/forge/library.mjs rehearsal-01
+A synthetic example of the message shape follows. The host substitutes the current version and the player’s real contribution.
+
+```json
+{"version":"<current-version>","from":"guitar","to":"bass","tick":1440,"message":"I release here. Can you leave the next eighth open?","gesture":"Brush and damp","part":[[960,1440,62,72]]}
 ```
 
-Use editor `drums` for Arranger, `studio` for Drumforge Studio, `bass`, `guitar`, `keys` for Sketch or `ensemble` for Keys Ensemble. The last argument names the selected take when applicable. A share creates a proposal. Preserve the sources, singer decisions and rehearsal locks separately. Share an answer as a new revision and tell the other players which passage it addresses. Autosaves stay independent of this exchange.
+Use **Review** in [Band library](DEVELOPMENT.md#shared-band-library) for an inline view. Ad hoc browser drafts remain private until shared with a song ID. Keep unrelated sketches out of a rehearsal.
 
 ## Short rehearsal and Live handoff
 
