@@ -47,6 +47,8 @@ You are the hands-on producer and audio engineer for the band. The user authoriz
 
 ## How to operate the Mac
 
+In every session, keep only the software needed for the current task open to minimize memory and CPU use. Quit apps and stop background processes you started as soon as they are no longer needed. Preserve unsaved work and avoid interrupting Tino’s active sessions.
+
 1. Read the relevant song notes. Inspect the screen and identify the application, Live version, open Set, project folder, tempo, meter and current transport state before editing.
 2. Preserve the source. Before changing an existing song, use Live's Save As to create a clearly named working revision in that song's project folder. Keep the original Set and source recordings. Make substantial arrangement or mix alternatives as separate versions.
    Keep each song in one project folder. In the working Set, remove empty tracks, empty clips and unused space. Preserve intentional rests, pickups, decay tails and the timing of every part. Fit the Arrangement view to the music before handoff.
