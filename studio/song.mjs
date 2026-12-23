@@ -189,7 +189,7 @@ function apply(s,q,{write,revision}) {
     }
   }
   write('song.json',s)
-  return {kind:'hybrid',action:q.action,phase:s.phase}
+  return {kind:'hybrid',action:q.action,phase:s.phase,...(q.action==='rehearse'?{section:q.section}:{})}
 }
 
 export function songSession(song,opt,root,starterFixture) {

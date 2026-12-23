@@ -2,7 +2,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { id, requireThat as check } from '../contracts/index.mjs'
-import { store } from '../store.mjs'
+import { rehearsalId, rehearsals, rehearsalFile } from './rehearsals.mjs'
+import { store, privateRoot } from '../store.mjs'
 import core from '../drums/drumforge-core.js'
 import { defaultRoot } from './storage.mjs'
 
@@ -10,6 +11,7 @@ const instruments = {drums:'drums',studio:'drums',bass:'bass',guitar:'guitar',ke
 const assets = ['part.mid','project.json','notes.json']
 
 export function library(root=defaultRoot) {
+  const sessions = root===defaultRoot ? privateRoot : root
   const dir = join(root,'Band')
   const summary = ({songId,revision,data})=>({song:songId,revision,...data})
   function share({song,editor,label,project,midi,take}) {
@@ -31,7 +33,7 @@ export function library(root=defaultRoot) {
   }
   function list(song) {
     const songs = song!==undefined ? [song] : existsSync(dir)?readdirSync(dir).filter(id):[]
-    const rows = []
+    const rows = rehearsals(sessions,song)
     for (const name of songs) {
       const db = store(name,dir)
       if (!existsSync(db.dir)) continue
@@ -42,6 +44,7 @@ export function library(root=defaultRoot) {
   }
   function file(song,revision,name) {
     check(assets.includes(name),'Unknown band file')
+    if (rehearsalId.test(revision)) return rehearsalFile(sessions,song,revision,name)
     return readFileSync(join(store(song,dir).load(revision).folder,name))
   }
   return {share,list,file,dir}
@@ -52,5 +55,5 @@ if (resolve(process.argv[1]??'')===fileURLToPath(import.meta.url)) {
   const band = library()
   const rows = editor ? [band.share({song,editor,label,take,
     project:JSON.parse(readFileSync(json,'utf8')),midi:readFileSync(mid)})] : band.list(song)
-  console.log(JSON.stringify(rows.map(row=>({...row,folder:join(band.dir,row.song,row.revision)})),null,2))
+  console.log(JSON.stringify(rows.map(row=>({...row,folder:row.editor==='rehearsal'?join(privateRoot,row.revision.split('-')[0]+'-'+row.song,row.revision.split('-')[1]):join(band.dir,row.song,row.revision)})),null,2))
 }
