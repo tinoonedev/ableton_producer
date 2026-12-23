@@ -13,7 +13,7 @@ help:
 doctor:
 	@node -e 'console.log("Node",process.version); if (+process.versions.node.split(".")[0]<20) throw Error("Use Node 20 or newer")'
 	@$(PYTHON) --version
-	@node -e 'const p=require("node:path").resolve(process.env.DRUMFORGE_CORE || "../midi_drummer/drumforge-core.js"); console.log("Drumforge",p); if(require(p).TICKS_PER_QUARTER!==960) throw Error("Expected 960 PPQ. Check DRUMFORGE_CORE")'
+	@node --input-type=module -e 'import {forgeCore, forgePaths} from "./studio/forge-runtime.mjs"; console.log("Drumforge",forgePaths().core); if(forgeCore().TICKS_PER_QUARTER!==960) throw Error("Expected 960 PPQ. Check DRUMFORGE_CORE")'
 
 test:
 	node --test

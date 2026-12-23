@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
+import { forgeCore } from './studio/forge-runtime.mjs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual as same } from 'node:util'
@@ -21,9 +21,7 @@ function expand(sections) {
 
 // Use the reader from the same Drumforge checkout that writes the drum MIDI.
 export function checkSong(folder) {
-  const forge = createRequire(import.meta.url)(process.env.DRUMFORGE_CORE
-    ? resolve(process.env.DRUMFORGE_CORE)
-    : '../midi_drummer/drumforge-core.js')
+  const forge = forgeCore()
   const song = json(join(folder, 'song.json'))
   expect(validId(song.revision), 'Invalid revision')
   expect(song.schemaVersion === 1 && song.ppq === forge.TICKS_PER_QUARTER, 'Expected schema 1 and 960 PPQ')

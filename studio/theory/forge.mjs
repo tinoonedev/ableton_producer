@@ -1,14 +1,12 @@
 import { readFileSync, existsSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { dirname, join } from 'node:path'
 import { runInNewContext } from 'node:vm'
 import { isDeepStrictEqual as same } from 'node:util'
 import { requireThat as check } from '../contracts/index.mjs'
-import { forgeCore } from '../synthetic-song.mjs'
+import { forgeCore, forgePaths } from '../forge-runtime.mjs'
 
-const adjacent = fileURLToPath(new URL('../../../',import.meta.url))
-const bassDir = resolve(process.env.BASSFORGE_DIR || join(adjacent,'midi_bass'))
-const drumDir = process.env.DRUMFORGE_CORE ? dirname(resolve(process.env.DRUMFORGE_CORE)) : join(adjacent,'midi_drummer')
+const { core, bassDir } = forgePaths()
+const drumDir = dirname(core)
 export const installed = existsSync(join(bassDir,'actions.js')) && existsSync(join(drumDir,'index.html'))
 const read = path => readFileSync(path,'utf8')
 

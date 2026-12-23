@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import { join, resolve } from 'node:path'
+import { forgeCore } from './forge-runtime.mjs'
+import { join } from 'node:path'
 
 // A small invented song for software tests: three bars (4/4, 3/4, 4/4) at 120 BPM.
 // It follows the saved-song layout that checkSong reads and holds no private material.
@@ -14,11 +14,7 @@ const lengths = bars.map(bar => PPQ * 4 * bar.numerator / bar.denominator)
 const total = lengths.reduce((a, b) => a + b, 0)
 const lead = [[0, 62, 480], [960, 64, 480], [3840, 65, 960], [6720, 62, 960]]
 
-export function forgeCore() {
-  return createRequire(import.meta.url)(process.env.DRUMFORGE_CORE
-    ? resolve(process.env.DRUMFORGE_CORE)
-    : '../../midi_drummer/drumforge-core.js')
-}
+export { forgeCore }
 
 function midiFromNotes(forge, notes, variation = 0) {
   const events = []
