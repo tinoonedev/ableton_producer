@@ -75,6 +75,40 @@ The user-supplied `blues-guitar-101-blues-licks-you-must-know.pdf` starts at pri
 
 Double-click [Guitar Forge.command](Guitar%20Forge.command) on the Mac, or run `node studio/guitar/build.mjs` with Node 20 and open the resulting Guitar Forge.html. The generated file works offline. The browser starts with a demo on every launch. **Save** downloads an editable JSON copy of all takes. **Open** reads that copy or a Dante project.json. Keep the original revision folder unchanged.
 
+### Dante’s acoustic vocabulary
+
+Start with the liked Suno take. Mark the first stroke, last release, pulse, swing, chord changes and gaps against the voice. Sing that rhythm to León and Simón. Choose a snapshot only if its accents fit. For a mismatch, keep the hand-written take or play the part. A factory groove is a proposal.
+
+Open **Acoustic rhythm**. Dante suggests starting points from section, feel and intent. Search within the instrument by name, role, tone or exact internal ID such as `#26`. Compare at matched level in Live. **Factory preview** plays the installed demo, while ▶ plays our C to Am test. Neither follows the open chart. The ordinary transport still plays the tab.
+
+| What the passage needs | First comparison | What Dante listens for |
+|---|---|---|
+| A close verse | SA2 six Handmade 36 vs SA1 Passengers 37 | Space across the change vs a muted pulse. Let the last consonant finish. |
+| An insistent loop | SA1 Passengers 36 vs 39, then Straight 8ths | Keep the same two bars until the story turns. Check the gap after the snare. |
+| A refrain that opens | SA1 Passengers 38 vs SA2 twelve Country 36 | Ring vs octave shimmer. Ask keys to drop the high double. Try the twelve only on the last line. |
+| More motion without a louder guitar | Dead Notes vs Offbeat or Island Strum | Trade a scratch with the hats. Leave the bass pickup clear. |
+| A short rise | Crescendos vs a held chord | Remove the swell if the drum fill already announces the change. |
+| A reply to the voice | SA2 six Arpeggios vs Electric Mint | Pick one answer. Use Mint for editable individual notes and let keys have the next gap. |
+| A different subdivision | Swing, Triplets, John's Waltz or 3-4 Patterns | Count against the source before choosing a pattern. Rehearse compound and triple meters in Live. |
+
+**Capture** one snapshot per section. Click a switch for all bars, then set individual bars to another populated switch or Rest. Use **Keep in project**, then **Save**. Changing snapshots starts a fresh draft. Undo returns to the previous kept version. Export Kontakt MIDI separately from the pitched take. The CLI writes `acoustic.json` with each new guitar revision and adds `Kontakt.mid` when the request includes a selection. A four-bar example is `"acoustic":{"bank":"sa1","name":"Passengers","switches":[37,37,null,38]}`. Use one entry per bar.
+
+**In Live** load the exact instrument and snapshot, check the sound linkage and set Latch off. Place the clip two bars before the section so chart bar one lands at clip bar three. Start before the first switch. The 4/4 guide uses MIDI 36–43 for slots and compact chord triggers derived from the grip, one chord per bar. The switch starts 70 ms early and overlaps by 70 ms. Recheck at song tempo. Keep the original MIDI for exact inversions, pickups and damping. Verify slash chords, automatic alternating bass and actual tails against Simón. A rest releases the chord, so check the decay.
+
+Use CC1 to move between low and high voicings and pitch wheel for accent. Reset automation before comparing patches. Audition endings on 44–48 and pickups on 49–51 for SA1 or 49–50 for SA2. These controls are manual options. Check the installed manuals under Pattern Selection, Endings and Pickups, Voicing and Accent. Record the chosen switch, handoff, sound, release and rejected alternative in the song sheet.
+
+#### Catalogue coverage
+
+| Bank | Guitar | Snapshots | Filled slots | Unique IDs mapped | IDs without a snapshot assignment |
+|---|---|---:|---:|---:|---|
+| sa1 | Martin D-35 | 31 | 186 | 102 of 102 | None |
+| six | SA2 Martin O-17 | 21 | 138 | 102 of 112 | 70, 81, 82, 87, 88, 98, 100, 101, 102, 111 |
+| twelve | SA2 Guild F-412 | 13 | 78 | 49 of 51 | 49, 50 |
+
+[Factory index](studio/guitar/acoustic-bank.mjs) from the two installed libraries on 23 December 2026. IDs are zero-based within each instrument. The eight saved slot positions follow the snapshot's loaded pattern list, omitting empty trailing slots identified by the three INIT presets. The sound menu ID and wheel are stored values. Internal IDs can differ from Kontakt labels. Unassigned IDs need manual identification in the pattern browser. Compare SA1 Passengers 39 with Brit Pop 38 to try the same pattern ID 26 in two setups.
+
+The stereo and top-end descriptions are approximate measurements of whole factory Ogg demos. Side percentage is half the summed squared L−R signal divided by total channel energy, times 100. The brightness index is 1000 times the RMS first difference divided by RMS signal. It varies with playing and processing. The local build caches installed demos privately under `artist/guitar-previews`. Keep them out of distribution. Only the [12 marked slots](engineer/hybrid-calibration.md) have Live playback evidence. Roles and musical uses remain proposals.
+
 ### Play and edit
 
 - Select **Answer** and bar 8 to try the slide and the final bend with vibrato. Space starts playback at the current bar. Loop repeats that bar. The moving line follows the audio clock. The browser uses a synthesized pluck for all takes.

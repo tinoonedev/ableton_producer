@@ -92,3 +92,14 @@ form label{display:block;margin:16px 0}form .row{justify-content:end}
 #library button{font-size:12px;padding:6px 9px}
 #warning{color:var(--amber)}
 #project{margin-left:auto}
+#acoustics{width:min(720px,95vw);max-height:90vh;overflow:auto;line-height:1.45}
+#acoustics .row{flex-wrap:wrap;margin:10px 0}
+#acClose{margin-left:auto}
+#acoustics select,#acSearch{flex:auto;color:white;max-width:100%}
+#acSlots,#acChart{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:6px}
+#acSlots div{display:grid;gap:3px}
+#acSlots button{white-space:normal}
+#acChart label{display:grid;gap:4px;overflow-wrap:anywhere}
+#acTone,#acHelp{color:var(--mint);font-size:12px}
+#acMessage{color:var(--amber)}
+#acDetail{border-top:1px solid var(--line);padding-top:14px}

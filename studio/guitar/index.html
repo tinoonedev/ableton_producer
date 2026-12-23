@@ -23,7 +23,7 @@
   <section class="summary row">
     <div><small>DANTE / GUITAR TAKES</small><h2 id="title"></h2></div>
     <div class="row" id="takes"></div>
-    <button id="new">＋ New take</button><button id="project">New project</button>
+    <button id="acOpen">Acoustic rhythm</button><button id="new">＋ New take</button><button id="project">New project</button>
   </section>
   <nav id="bars" aria-label="Chord progression"></nav>
   <div class="work">
@@ -77,5 +77,27 @@
   <p>Uses this project’s chords and tuning. Strum uses the current 16 steps.</p>
   <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Generate</button></div>
 </form></dialog>
+<dialog id="acoustics" aria-labelledby="acTitle">
+  <div class="row"><small>DANTE / SESSION GUITARIST</small><button id="acClose">Close</button></div>
+  <h2 id="acTitle">Acoustic rhythm</h2>
+  <p id="acIdea"></p>
+  <div id="acPicks" class="row"></div>
+  <div class="row">
+    <select id="acBank" aria-label="Acoustic instrument"></select>
+    <input type="search" id="acSearch" placeholder="Name, role, tone or #ID" aria-label="Filter snapshots">
+    <select id="acPatch" aria-label="Factory snapshot"></select>
+  </div>
+  <div id="acDetail">
+    <h3 id="acName"></h3><p id="acGesture"></p>
+    <div class="row"><button id="acHear">Factory preview</button><button id="acStop">Stop</button><span id="acTone"></span></div>
+    <p>Choose a switch for the whole section, then edit individual bars below. ▶ plays a four-second Live test at 120 BPM.</p>
+    <div id="acSlots"></div>
+    <p id="acHelp"></p>
+    <div id="acChart"></div>
+    <p>Load the named snapshot in Kontakt with Latch off. Place the clip two bars early. Bar 3 starts the chart. Check chord recognition and releases against the liked take.</p>
+    <div class="row"><button id="acApply">Keep in project</button><button id="acExport" class="primary">Export Kontakt MIDI</button></div>
+  </div>
+  <p role="status" id="acMessage"></p>
+</dialog>
 <script type="module">/* SCRIPT */</script>
 </html>

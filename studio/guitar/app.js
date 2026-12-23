@@ -347,6 +347,7 @@ function drawSteps() {
   }
 }
 function draw() {
+  $('acOpen').textContent=project.acoustic ? 'Acoustic · '+project.acoustic.name : 'Acoustic rhythm'
   $('undo').disabled=!past.length; $('redo').disabled=!future.length
   $('tempo').value=project.bpm
   $('title').textContent=project.section+' · '+project.key
@@ -399,6 +400,7 @@ $('file').onchange=async()=>{
   try {
     const q=JSON.parse(await file.text())
     composeGuitars(q)
+    if (q.acoustic!==undefined) acousticPlan(q)
     past.push(snapshot()); future.length=0
     restore({project:q,take:Object.keys(q.takes)[0],cursor:0,page:0})
     status('Opened '+file.name)
@@ -449,7 +451,7 @@ $('apply').onclick=()=>{
   }
 }
 document.addEventListener('keydown',e=>{
-  if ($('setup').open || $('create').open || e.target.matches('input,select,textarea')) return
+  if ($('acoustics').open || $('setup').open || $('create').open || e.target.matches('input,select,textarea')) return
   if (e.code==='Space') { e.preventDefault(); play() }
   if (['Backspace','Delete'].includes(e.key)) {e.preventDefault();remove()}
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='z') {
