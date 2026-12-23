@@ -13,6 +13,7 @@ test('project-independent snapshots preserve original imports and reject stale s
   const raw = '{"sections":[{}]}'
   assert.deepEqual(a.read(key),{revision:0,value:null})
   assert.equal(a.write(key,0,raw),1)
+  assert.equal(a.write(key,1,raw),1)
   assert.throws(()=>b.write(key,0,'{}'),/changed/)
   assert.throws(()=>a.write(key,1,'{'),SyntaxError)
   assert.throws(()=>a.read('../other'),/Unknown/)

@@ -34,6 +34,7 @@ export function storage(root=defaultRoot) {
     if (typeof value!=='string') throw Error('Expected JSON text')
     JSON.parse(value)
     if (latest(dir)!==revision) throw Error('Draft changed')
+    if (revision && readFileSync(join(dir,revision+'.json'),'utf8')===value) return revision
     const next = revision+1
     // Publish complete bytes only. Racing tabs cannot replace the same revision.
     const temp = join(dir,randomUUID()+'.tmp')
