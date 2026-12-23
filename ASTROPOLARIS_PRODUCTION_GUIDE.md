@@ -306,6 +306,29 @@ Use the track’s Kontakt output into an Audio Effect Rack with two chains. **Di
 - [Full Roce listening pass](</Users/tino/Documents/Skydive/Dos veces si sos vos Project/Notes/Listening/Captures/33 Roce - listening.wav>). 48 kHz stereo, 24 bit, 4:24.042. Approximately −23.69 LUFS integrated and −3.77 dBFS sample peak. This is a working mix with guide vocals. The local template line check is a separate test.
 - Velo measured about −23.70 LUFS, −3.77 dBTP estimated and a 0.26 LU stereo-to-mono change. Neither figure is a target for another song.
 
+### Suceder · What changed the groove
+
+During *Nocturno*, Tino asked whether the drum pattern had changed. The seven acoustic parts still matched. The electronic layer had introduced another set of accents. Tino liked the pulse and wanted more room to hear the drummer. The useful distinction for the next song is between what the player did and what the listener hears the whole band doing.
+
+#### What worked
+
+| Listen in Suceder | What helped | Experiment for another song |
+|---|---|---|
+| 0:28–0:32 · between vocal lines | A separate Abbey Road pass put quiet snare and closed hat strokes in the gaps. The hat peaks were about 22 dB below the ghost snares before balancing. | Listen to the rendered strokes in the band. Shape individual attacks before lifting the entire kit. Leave the next sung pickup clear. |
+| 1:18 and 2:32 · answers after the vocal | Editing Metal · Máquina from 508 to 328 hits gave the replies space. Removing doubled hats and aligning shared hits kept the independent syncopations audible. | Mute the electronic layer alone. Decide which hits reinforce the player and which answer them. Keep the answer audible through the next entrance. |
+| 2:51–3:12 · instrumental break | The original guitar carried sustained phrasing alongside Komplete parts. Moving levels by phrase let the guitar hand the foreground to the pulse. | Compare the source alone, the replacement alone and a deliberate blend. Check the loudest chord and the quietest release for doubling. |
+| 3:07–3:30 · repeated bass notes | Prime Bass kept all 433 pitches and starts. Small velocity changes on 50 notes and earlier damping on 32 gave the repeats a different touch. | Compare 31 Relieve and 32 Tacto. Try changing the release on one repeated figure before touching timing. Protect fills and long notes. |
+| 3:33–3:44 · radio voice | A narrower voice and the echo after the last word made a single thought sound distant. The return to a close voice completes the effect. | Pick the line that changes the listener’s point of view. Audition the effect through the first untreated line. |
+
+#### What caught us out
+
+- **The source clock moved.** The brief proposed 96 BPM. The chosen take ran at 91.3. Recheck the map against the selected audio and retain an unwarped reference. Closely matched piano attacks still left uncertainty about pad voicings and releases.
+- **A room can double the kit.** In the extra Abbey Road instance we isolated the M50 room pair and muted the close and overhead channels. Solo the return, then bring it under the kit. Back off if the snare loses its leading edge.
+- **MIDI can survive while audio disappears.** Early renders lost snare or toms even with notes present. Reopen, freeze without flattening when needed and check actual audio at a known hit for every piece, especially rare fills. Repeat after unfreezing.
+- **A louder master can hide a weaker attack.** Keep a full-resolution mix print and a separate mastering Set. Match loudness for the comparison. Check a quiet ghost note, a chorus, the last full-band entrance, mono bass and the complete decay. The settings and loudness belong to this song.
+
+The private session log at `songs/suceder/Plan.md` records revisions and open decisions. These are listening experiments. Tino still chooses the final balance.
+
 ## Song sheet
 
 Copy this block to the next project README. Replace blanks as decisions happen. Put the newest decision first. Keep this short enough that a new producer can resume without reading the chat.
