@@ -114,3 +114,42 @@ assert any(m.type=='control_change' and m.control==6 and m.value==12 for m in tr
   q.takes.answer.edits[1][0][6].slide = -4
   assert.throws(()=>composeGuitars(q),/slide/)
 })
+
+import { acousticBank } from './guitar/acoustic-bank.mjs'
+import { acousticCatalogue, acousticPlan, acousticShortlist } from './guitar/acoustic.mjs'
+
+test('Acoustic snapshots distinguish three instruments, shared patterns and Live evidence',()=>{
+  assert.equal(acousticCatalogue.length,65)
+  assert.equal(acousticCatalogue.flatMap(p=>p.slots).filter(s=>s.seconds!==undefined).length,12)
+  for (const [bank,count] of Object.entries({sa1:102,six:102,twelve:49})) {
+    const rows=acousticCatalogue.filter(p=>p.bank===bank)
+    assert.ok(rows.every(p=>p.gesture && p.side>=0 && p.edge>0 && p.sound>0 &&
+      p.slots.every((s,i)=>s.midi===36+i && s.midi<=43 && s.id>=0 && s.id<acousticBank[bank].count)))
+    assert.equal(new Set(rows.flatMap(p=>p.slots.map(s=>s.id))).size,count)
+  }
+  assert.equal(acousticShortlist({section:'pre-chorus'}).role,'build')
+  assert.equal(acousticShortlist({section:'chorus'}).options[0].midi,38)
+  assert.equal(acousticShortlist({intent:'picked reply'}).options[0].name,'Arpeggios')
+})
+
+test('Kontakt companion preserves pitched takes, delay, switch changes, rests and recall',t=>{
+  const {generate}=lab(t), q=example()
+  q.bpm=120
+  const before=generate(q)
+  q.parent=before.hash
+  q.acoustic={bank:'six',name:'Handmade',switches:[36,36,null,36,37,37,38,39]}
+  const {folder}=generate(q)
+  const {triggers}=JSON.parse(readFileSync(join(folder,'acoustic.json')))
+  assert.deepEqual(triggers,acousticPlan(q))
+  assert.deepEqual(readFileSync(join(folder,'answer.mid')),readFileSync(join(before.folder,'answer.mid')))
+  assert.equal(readFileSync(join(folder,'Kontakt.mid')).toString('ascii',0,4),'MThd')
+  assert.deepEqual(triggers.notes.filter(n=>n.pitch<57).map(n=>n.pitch),[36,36,37,38,39])
+  assert.equal(triggers.notes[0].startTick,7680-134)
+  assert.equal(triggers.notes[0].endTickExclusive,7680+134)
+  assert.deepEqual(triggers.notes.filter(n=>n.startTick===7680).map(n=>n.pitch).sort(),[62,65,69])
+  assert.equal(triggers.notes.at(-1).endTickExclusive,38400-960)
+  q.acoustic.switches[0]=43
+  assert.throws(()=>acousticPlan(q),/populated/)
+  q.acoustic.name="John's Waltz"
+  assert.throws(()=>acousticPlan(q),/meter/)
+})

@@ -9,6 +9,7 @@ import { store } from './store.mjs'
 import { pitchedMidi } from './theory/archive.mjs'
 
 import { composeGuitars, guitarMidi, pitchCurve } from './guitar/core.mjs'
+import { acousticShortlist, acousticPlan } from './guitar/acoustic.mjs'
 export { composeGuitars }
 const bar = 3840
 
@@ -52,11 +53,14 @@ export function guitar(song,opt,root) {
   if (opt.request) {
     const q = JSON.parse(readFileSync(opt.request,'utf8'))
     const parts = composeGuitars(q)
+    const triggers=q.acoustic===undefined ? null : acousticPlan(q)
     const ref = {ppq:960,tempoMap:[{tick:0,bpm:q.bpm}],endTickExclusive:q.bars.length*bar}
     head = db.commit(q.parent,job=>{
       const {write} = job
       write('project.json',q)
       write('notes.json',parts)
+      write('acoustic.json',{proposal:acousticShortlist(q),triggers})
+      if (triggers) write('Kontakt.mid',Buffer.from(guitarMidi(triggers.notes,q.bpm,triggers.endTickExclusive)))
       for (const [name,notes] of Object.entries(parts)) write(name+'.mid',
         notes.some(n=>n.fx) ? Buffer.from(guitarMidi(notes,q.bpm,ref.endTickExclusive)) : pitchedMidi(notes,ref))
       return {kind:'guitar',status:'proposal',takes:Object.keys(parts),
