@@ -74,7 +74,7 @@ León owns Drumforge and Simón owns Bassforge. For a rhythm duo session, bring 
 
 ### Run the engines
 
-Use Node 20 and the trusted adjacent checkouts described in [the adapter notes](ASTROSTUDIO_MUSIC_THEORY_PLAN.md). For another installation set DRUMFORGE_CORE to the core file beside the HTML and presets and BASSFORGE_DIR to the Bassforge directory. Audio uses [the local Python environment](DEVELOPMENT.md).
+Use Node 20 and the bundled instruments described in [the adapter notes](ASTROSTUDIO_MUSIC_THEORY_PLAN.md). For another installation set DRUMFORGE_CORE to the core file beside the HTML and presets and BASSFORGE_DIR to the Bassforge directory. Audio uses [the local Python environment](DEVELOPMENT.md).
 
 ```sh
 node studio.mjs forge my-demo

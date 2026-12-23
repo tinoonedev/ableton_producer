@@ -15,7 +15,7 @@ node studio.mjs check dos-cafes
 node studio.mjs resume dos-cafes
 ```
 
-Record the baseline and protect unrelated edits. The initial check returned eight bars, 30,720 ticks and six MIDI files. Resolve the adjacent Drumforge core through the existing DRUMFORGE_CORE override if needed. Leave existing song data, private recordings, Live Sets and bridge configuration untouched during software tests.
+Record the baseline and protect unrelated edits. The initial check returned eight bars, 30,720 ticks and six MIDI files. The bundled Drumforge core is the default. DRUMFORGE_CORE can select another trusted version. Leave existing song data, private recordings, Live Sets and bridge configuration untouched during software tests.
 
 ## Ordered implementation tickets
 

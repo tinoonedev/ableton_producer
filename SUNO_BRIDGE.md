@@ -14,7 +14,7 @@ make audio-setup
 make -k check
 ```
 
-Node 20+, Python with the project's pinned audio packages and mido 1.3.3. The legacy suite uses the separate midi_drummer checkout or DRUMFORGE_CORE. Bridge itself uses no Forge runtime. For the focused checks use make audio-test and node --test studio/bridge.test.mjs after setup.
+Node 20+, Python with the project's pinned audio packages and mido 1.3.3. The legacy suite uses the bundled Drumforge reader or DRUMFORGE_CORE. Bridge itself uses no Forge runtime. For the focused checks use make audio-test and node --test studio/bridge.test.mjs after setup.
 
 ## Start a session
 

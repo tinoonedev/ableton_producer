@@ -26,7 +26,7 @@ node studio.mjs check dos-cafes
 node --test studio.test.mjs
 ```
 
-`resume` reads the last five decisions and the open question. `check` uses the adjacent `../midi_drummer/drumforge-core.js` or the file specified by `DRUMFORGE_CORE`. It checks the fixed-tempo bar map, beat groups, selected bass take IDs, regenerated drum MIDI, primary vocal, Bassforge vocal guide and all listed MIDI timelines. It does not audition instruments, compare every bass note or judge the mix. The portable saves were separately reopened and exported in both apps for revision 01. Song initialization, packaging and automated browser export checks remain future work.
+`resume` reads the last five decisions and the open question. `check` uses the bundled `studio/drums/drumforge-core.js` or the file specified by `DRUMFORGE_CORE`. It checks the fixed-tempo bar map, beat groups, selected bass take IDs, regenerated drum MIDI, primary vocal, Bassforge vocal guide and all listed MIDI timelines. It does not audition instruments, compare every bass note or judge the mix. The portable saves were separately reopened and exported in both apps for revision 01. Song initialization, packaging and automated browser export checks remain future work.
 
 ```text
 studio/instruments.json                 local observations and usable profiles

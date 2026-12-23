@@ -2,7 +2,7 @@
 
 For the song workflow, studio template, sound checks and decision log, start with the [AstroPolaris production guide](ASTROPOLARIS_PRODUCTION_GUIDE.md). The commands below cover the local production tools.
 
-Run from the root of ableton_producer with Node 20+ and Python 3.12. See DEVELOPMENT.md for the adjacent Forge tools. Start with original material. All examples below operate on local files. Generating real audio through Bridge remains an observed Mac operation.
+Run from the root of ableton_producer with Node 20+ and Python 3.12. See DEVELOPMENT.md for the bundled Forge tools. Start with original material. All examples below operate on local files. Generating real audio through Bridge remains an observed Mac operation.
 
 ## Open a first session
 
@@ -34,7 +34,7 @@ The supplied example has 32 bars at 110 BPM and cycles through intro, verse, cho
 
 ## Rebuild a bass or drum take
 
-For an existing trial, use the commands in SUNO_BRIDGE.md. The guided operation `python3 studio/bridge_pilot.py bridge-bass-01 rebuild` takes a new ID and an existing take or raw MIDI ID. Inspect the new revision's review JSON, raw MIDI and corrected MIDI. A raw MIDI source remains in its parent revision. No approval is recorded. To make an editable neutral bass project, run the same helper with bassforge and supply the corrected ID and actual chord sequence. The adapter requires the adjacent Forge projects, 1–32 bars, one chord per bar, MIDI channel one and notes 28–60. It verifies pitches, timing, lengths and velocities on reload before saving.
+For an existing trial, use the commands in SUNO_BRIDGE.md. The guided operation `python3 studio/bridge_pilot.py bridge-bass-01 rebuild` takes a new ID and an existing take or raw MIDI ID. Inspect the new revision's review JSON, raw MIDI and corrected MIDI. A raw MIDI source remains in its parent revision. No approval is recorded. To make an editable neutral bass project, run the same helper with bassforge and supply the corrected ID and actual chord sequence. The adapter requires the bundled Forge projects, 1–32 bars, one chord per bar, MIDI channel one and notes 28–60. It verifies pitches, timing, lengths and velocities on reload before saving.
 
 For independent files, substitute real file paths and the correct tempo. The final rest is a length in ticks. Tail is a length in frames.
 

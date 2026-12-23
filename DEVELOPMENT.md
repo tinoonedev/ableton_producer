@@ -21,7 +21,7 @@ Keep related tests with the feature or fix they verify. Split unrelated changes 
 
 ## First run
 
-Tested with Node 20 and Python 3.12. The Node CLI uses built-ins and the adjacent Drumforge reader. If that checkout lives elsewhere, set `DRUMFORGE_CORE` to the absolute path of your trusted `drumforge-core.js` before running the checks.
+Tested with Node 20 and Python 3.12. The Node CLI uses built-ins and the bundled Forge instruments. No sibling checkout is required.
 
 ```sh
 make doctor
@@ -32,6 +32,23 @@ make -k check
 The setup target installs the pinned audio dependencies in the ignored root `.venv`. Use `make audio-setup PYTHON=python3.12` to select the interpreter when creating it. The check target runs the environment check, Node tests, Dos cafés validation and resume, and Python unit tests. The `-k` flag runs independent checks even after a failure and preserves a failing exit status.
 
 For a quick loop use `make test`, `make legacy` or `make audio-test`. Name Node tests `*.test.mjs` and worker tests `workers/audio/test_*.py`. The stereo smoke test exercises in-memory WAV decoding and loudness measurement with opposite channel polarities. It needs no audio device.
+
+## Instrument editors
+
+Double-click the matching `.command` file in the project root on macOS. Keep changes to each editor in its instrument folder.
+
+| Editor | Source | Launch behavior |
+|---|---|---|
+| Drum Forge | [studio/drums](studio/drums/) | Opens the Arranger. Choose Studio for the timeline editor. |
+| Bass Forge | [studio/bass](studio/bass/) | Opens the offline app directly. |
+| Guitar Forge | [studio/guitar](studio/guitar/) | Builds and opens Guitar Forge.html. |
+| Keys Forge | [studio/keys](studio/keys/) | Builds and opens Keys Forge.html. |
+
+Browsers can store drafts by file location. Export project JSON and any saved libraries from the old pages before switching, then import them in the new editors.
+
+Run `make test` from the root. Drumforge Studio rebuilds in a temporary directory during tests. After editing its source, refresh the bundled HTML with `npm --prefix studio/drums run build`. To generate optional Bassforge downloads under the ignored release folder, run `node studio/bass/package.mjs`.
+
+The [runtime](studio/forge-runtime.mjs) supplies the reader and [MIDI adapter](studio/theory/forge.mjs). To test another trusted version, set `DRUMFORGE_CORE` to the absolute path of drumforge-core.js beside its presets and index.html, or `BASSFORGE_DIR` to the folder containing actions.js. Unset either variable to restore its bundled default.
 
 ## Example Codex requests
 
