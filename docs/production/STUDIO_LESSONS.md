@@ -30,7 +30,7 @@ Try a muted acoustic pulse against a ringing pattern before adding a second rhyt
 
 ### Reference reconstruction
 
-In the eight-bar synthetic Hybrid test, kick attacks alone produced short bass estimates. Check ambiguous notes against the isolated low part before assigning Prime Bass. Keep a real bass and kick unison when the recording supports it. Check the pulse over a long stretch before accepting half-time. See [the reconstruction session](SESSION.md#hybrid-reconstruction--23-december-2026).
+In the eight-bar synthetic Hybrid test, kick attacks alone produced short bass estimates. Check ambiguous notes against the isolated low part before assigning Prime Bass. Keep a real bass and kick unison when the recording supports it. Check the pulse over a long stretch before accepting half-time. See [the reconstruction session](../log/hybrid-setup.md#hybrid-reconstruction--23-december-2026).
 
 ## Keep this current
 
