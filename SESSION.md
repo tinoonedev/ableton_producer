@@ -6,6 +6,8 @@ Use this playbook for a trial session. The producer instructions in [AGENTS.md](
 
 ## What we have decided
 
+Start each song with the current [studio lessons](STUDIO_LESSONS.md). Record new evidence there as the session develops.
+
 ### Lessons to revisit · 23 December 2026
 
 When rebuilding a performance or adding an electronic pulse, revisit [Suceder · What changed the groove](ASTROPOLARIS_PRODUCTION_GUIDE.md#suceder--what-changed-the-groove). Pick the experiment that fits the song. Keep the performance the singer likes available for a level-matched comparison.

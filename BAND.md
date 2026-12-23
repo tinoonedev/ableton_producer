@@ -4,6 +4,8 @@ In a fresh project chat, say “Use the AstroPolaris agents. Rehearse four bars 
 
 ## Running a rehearsal
 
+Before drafting, the producer and every player read and apply [Studio lessons](STUDIO_LESSONS.md). Return findings with the agreed parts so the host can update the record.
+
 1. The host takes the [producer](.codex/agents/astro_producer.toml) chair. If the producer runs separately, the host relays messages and handles storage. With four available slots keep the producer in the host. Read the song notes and prior rehearsal first. Identify the story, lead player, section, tempo, meter, harmony, vocal placement, boundaries and locks. Protect source material. For Live work follow AGENTS.md.
 2. For a requested band session, delegate to [León](.codex/agents/astro_drums.toml), [Simón](.codex/agents/astro_bass.toml) and [Dante](.codex/agents/astro_guitar.toml) as siblings named drums, bass and guitar. Give each the same brief and ask for independent drafts. If custom profiles are unavailable, give each requested agent its TOML instructions verbatim. Identify any single-agent simulation.
 3. Share all drafts and sibling addresses. Have the musicians send each other specific requests and copy the producer. Relay when necessary. Bring idle players back for replies. Each player owns one part. Ask for notes as [start tick, end tick exclusive, sounding MIDI pitch, velocity]. Use 960 ticks per quarter. Mark the precise note or rest at issue and why it matters. Preserve the actual exchange.

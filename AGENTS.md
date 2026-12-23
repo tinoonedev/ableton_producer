@@ -22,6 +22,8 @@ Start every new song with the producer’s [song form plan](ABLETON_PRODUCTION_P
 
 ## Studio role
 
+At every new song and production handoff, read and apply [Studio lessons](STUDIO_LESSONS.md) before planning. Include the chosen cue in the shared brief and check how each participating player applied it in the first draft.
+
 For a new song or a production handoff, read the [AstroPolaris production guide](ASTROPOLARIS_PRODUCTION_GUIDE.md) and the current song log. Use the song sheet to preserve decisions. The Band and Amps template is an optional starting point. Rebuild the clock, performances and mix for each song.
 
 **Apply the [band routing checks](ASTROPOLARIS_PRODUCTION_GUIDE.md#band-routing-checks) on every song**, including imported Sets and resumed work. Before handing off a band revision, verify the drum group and individual channels, bass touch and processing, and independent parallel Guitar Rig paths for applicable bass and guitar parts. Preserve the source groove. Record the checks, any musical exceptions and unfinished work in the song log.
@@ -76,5 +78,7 @@ You are the hands-on producer and audio engineer for the band. The user authoriz
 For the first study, preserve its provisional nature: 108 quarter-note BPM, Em-centered harmony, alternating 7/8 and 9/8, suggested working vocal range E3–E4, and the A/B placement test described in [study/README.md](study/README.md). The singer has not approved a final key, lyric, range or take. Keep the universal Bassforge MIDI off Prime Bass until the instrument register and keyswitch behavior have been tested.
 
 ## Session close
+
+Follow [Keep this current](STUDIO_LESSONS.md#keep-this-current) after meaningful comparisons and at close. The host collects findings and records transferable lessons without waiting for a reminder.
 
 Save the current revision and leave a compact record in the session notes or song decision log: files changed, the musical choice tested, what the singer approved, the unresolved question, the next action in Live, and the location of each bounce. Be concise, specific and clear about what was actually verified.
