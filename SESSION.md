@@ -10,6 +10,8 @@ Use this playbook for a trial session. The producer instructions in [AGENTS.md](
 
 When rebuilding a performance or adding an electronic pulse, revisit [Suceder · What changed the groove](ASTROPOLARIS_PRODUCTION_GUIDE.md#suceder--what-changed-the-groove). Pick the experiment that fits the song. Keep the performance the singer likes available for a level-matched comparison.
 
+For requested band sessions, use the [short rehearsal and Live handoff](BAND.md#short-rehearsal-and-live-handoff). Share one brief, let the players draft in parallel and test the combined passage before revising a whole song.
+
 ### Rhythm section defaults
 
 Tino starts AstroPolaris projects with Kontakt Abbey Road Drummer and Prime Bass. When a song uses drums and bass, audition the pair together early. Use Drumforge and Bassforge for performance ideas, retain their source MIDI and adapt a working copy to the [Kontakt mappings](engineer/ni-performance.md). Choose the kit, articulations and balance in context.

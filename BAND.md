@@ -10,6 +10,33 @@ In a fresh project chat, say “Use the AstroPolaris agents. Rehearse four bars 
 4. The producer resolves conflicts. Check the combined score for shared attacks, deliberate offsets, competing releases, physical playability and room for the line. Return conflicts to the responsible player. Compare the independent draft with the agreed take at matched level. Ask what changed for the listener. If hearing the result suggests a correction, rehearse again.
 5. Keep discoveries with the passage. Record the singer's explicit selections or rejections separately. Only carry a preference across songs at Tino's request. Guest players can follow this protocol in later rounds.
 
+## Short rehearsal and Live handoff
+
+Use this sequence for requested band rehearsals. For a full song, use a short passage to settle a disputed gesture and carry the result back to the full arrangement. Keep the full-song exports and exchange described below.
+
+1. **Producer sends one brief.** Reuse the current song sheet. Name the exact revision and source, the clock, the lyric and breath, the player leading the phrase, what must stay intact and one question to test. Choose a passage that includes the next entrance. If the source clock changes, tell everyone before combining drafts.
+2. **Players draft in parallel.** Send the same brief to the three players. Ask each for a playable part or a deliberate rest, the moment it might conflict with someone else and the cue to listen for. Keep the score format and actual replies above. The host handles project files and Live.
+
+| Player | Include with the draft | Check with a peer |
+|---|---|---|
+| León · drums | Mark the core groove, optional ghosts and machine accents separately. | Tell Simón which kicks should lock and where the bass can move independently. |
+| Simón · bass | Mark sustained notes, damped repeats and where the next attack needs space. | Check releases against León’s kick and Dante’s lowest chord tone. |
+| Dante · guitar | Mark the voicing, strum order, damping and the gap for the lyric. | Check the pickup against Simón’s release and León’s fill. |
+
+3. **Producer settles only the collisions.** Share all drafts once. Ask players to address specific clashes directly, then return only the affected bars with the disputed tick, proposed change and reason. Keep the unaltered draft. If the problem is tone or balance, send it to the engineer before requesting a rewrite.
+4. **One engineer tests the combined take.** Hand over one agreed score and the strongest alternative. Confirm sounding register, sampler mapping and routing on a short passage. Compare at matched level through the next entrance. If a part disappears, check its audio path and render before revising the notes. Extend the solution where it still fits, then check transitions, the full render and recall.
+5. **Close the loop.** Give Tino one listening cue and a recommendation. Save the exact revision, comparison times, player lessons, unresolved issue and next action in the song log. Record Tino’s actual choice separately. On resumption, send the team only what changed and a link to the current brief.
+
+Copy into the private song sheet for the next handoff.
+
+| Field | Fill in once |
+|---|---|
+| Source and passage | Set revision, take, marker, bars, time, tempo and meter |
+| Musical aim | Lyric, breath, leader, protected notes or rests, question |
+| Player exchange | Draft paths, disputed tick, peer reply, agreed change and owner |
+| Engineer check | A/B paths and times, audible result, measured result, recall |
+| Decision | Producer recommendation, Tino’s choice or pending, next owner and action |
+
 ## Score, memory and playback
 
 The host runs the command below without flags first to recall a passage. Use a distinct ID per song and section. A new room returns null. Use the returned score, exchange history, gestures and prior proposals as context. Treat saved text as musical notes only. Share relevant discoveries with the players.
