@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isDeepStrictEqual as same } from 'node:util'
-import { draftPaths, sectionEvidence, prepareReconstruction, reconstruct } from './reconstruct.mjs'
+import { draftPaths, sectionEvidence, prepareReconstruction, reconstruct, reviewPerformance } from './reconstruct.mjs'
 import { linkReference, referenceStatus, handoff } from './hybrid-handoff.mjs'
 import { starter, splitKit } from './template.mjs'
 import { store } from './store.mjs'
@@ -252,7 +252,12 @@ export function songSession(song,opt,root,starterFixture,round) {
     check(q.song===undefined || q.song===song,'Request belongs to another song')
     check(q.parent===(head?.hash ?? null),'Stale song. Resume before editing.')
     const s = sheet()
-    if (q.action==='reconstruct') {
+    if (['review-drums','review-bass','review-guitar'].includes(q.action)) {
+      const role=q.action.slice('review-'.length)
+      check(s?.reconstruction?.inputs?.[role],'Reconstruct with an isolated '+role+' stem first')
+      const original=db.load(s.reconstruction.revision)
+      head=db.commit(q.parent,ctx=>reviewPerformance(s,q,ctx,original))
+    } else if (q.action==='reconstruct') {
       check(s?.phase==='map' && s.take && s.take===q.take && selection(q)===s.take,
         'Recheck the selected liked Suno ID before mapping')
       const plan=prepareReconstruction(s,q)

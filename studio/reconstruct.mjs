@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, readFileSync, lstatSync } from 'node:fs'
+import { join, isAbsolute } from 'node:path'
 import { homedir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { requireThat as check } from './contracts/index.mjs'
@@ -78,6 +78,9 @@ export function reconstruct(s,plan,ctx,dir,starter) {
     meter:'4/4',bpm:sourceBpm,productionBpmOverride:clock.productionBpmOverride,offsetSeconds,alignment:'',key:'',sections})
   s.reconstruction={status:'proposal',revision:ctx.revision,bpm,sourceBpm,offsetSeconds,beatSupport,counts,
     startBeat,barOneBeat,templateHash,inputs,bassKickOverlaps:report.bassKickOverlapIndices.length}
+  if (sources.bass) s.reconstruction.bassCheck={revision:ctx.revision,
+    repeatCandidates:report.bassRepeatCandidates,uncertain:report.bassReviewUncertain}
+  if (sources.drums) s.reconstruction.drumCheck={revision:ctx.revision,flagged:report.drumReviewCount}
   ctx.write('song.json',s)
   return {kind:'hybrid',action:'reconstruct',phase:s.phase}
 }
@@ -85,7 +88,10 @@ export function reconstruct(s,plan,ctx,dir,starter) {
 export function draftPaths(s,dir) {
   if (!s.reconstruction) return null
   const r=s.reconstruction, folder=join(dir,r.revision)
-  return {...r,liveSet:join(folder,'Hybrid.als'),analysis:join(folder,'analysis.json'),
+  const drumReview=r.drumCheck ? join(dir,r.drumCheck.revision,'drum-review.json') : null
+  const bassReview=r.bassCheck ? join(dir,r.bassCheck.revision,'bass-review.json') : null
+  const guitarReview=r.guitarCheck ? join(dir,r.guitarCheck.revision,'guitar-review.json') : null
+  return {...r,drumReview,bassReview,guitarReview,liveSet:join(folder,'Hybrid.als'),analysis:join(folder,'analysis.json'),
     mapDraft:join(folder,'map-draft.json'),events:join(folder,'events.json'),
     midi:Object.fromEntries(Object.entries(r.counts).filter(([,n])=>n).map(([role])=>[role,join(folder,'draft-'+role+'.mid')]))}
 }
@@ -106,4 +112,52 @@ export function sectionEvidence(s,dir,part) {
       crossing:local.filter(([a,b])=>a<0 || b>duration)}
   }
   return {...draft,candidates,clockChanged:confirmed!==original || s.bpm!==draft.bpm || s.offsetSeconds!==draft.offsetSeconds}
+}
+
+// Score local prints against the immutable draft clock. Never rewrite a part or advance phase.
+export function reviewPerformance(s,q,ctx,original) {
+  check(['review-drums','review-bass','review-guitar'].includes(q.action),'Unknown performance review')
+  const role=q.action.slice('review-'.length)
+  const prefix=role==='drums'?'drum':role
+  if (role==='guitar') check(q.midi===undefined && q.repeat===undefined,'Compare two isolated guitar prints')
+  const tailFrames=q.tailFrames??0
+  check(Number.isSafeInteger(tailFrames) && tailFrames>=0 && (!tailFrames || role==='bass'),
+    'Check tailFrames for bass prints')
+  const r=s.reconstruction
+  const gain=q.sourceGainDb??0
+  check(Number.isFinite(gain) && Math.abs(gain)<=60,'Check sourceGainDb')
+  const files={
+    source:{path:join(original.folder,role+'.wav'),sha256:r.inputs[role]},
+    events:{path:join(original.folder,'events.json'),sha256:original.files['events.json']}
+  }
+  for (const name of ['baseline','candidate','repeat']) {
+    if (name==='repeat' && q.repeat===undefined) continue
+    const item={}
+    linkReference(item,q[name])
+    files[name]=item.audio
+  }
+  if (q.kit!==undefined) {
+    check(role==='bass' && r.inputs.drums,'Use a fixed kit with isolated drums and review-bass')
+    const item={}
+    linkReference(item,q.kit)
+    files.kit=item.audio
+    files.drums={path:join(original.folder,'drums.wav'),sha256:r.inputs.drums}
+  }
+  if (q.midi!==undefined) {
+    check(typeof q.midi==='string' && isAbsolute(q.midi) && /\.mid$/i.test(q.midi),'Supply absolute performance MIDI')
+    const path=safePath(q.midi), stat=lstatSync(path)
+    check(stat.isFile() && stat.size<=4*1024**2,'Use a regular MIDI file up to 4 MiB')
+    files.midi={path,sha256:sha(readFileSync(path))}
+  }
+  const {sourceBpm,bpm,endTick}=JSON.parse(readFileSync(join(original.folder,'analysis.json')))
+  const result=spawnSync(local('.venv/bin/python'),[local('workers/audio/'+prefix+'_review.py')],{
+    cwd:ctx.stage,encoding:'utf8',timeout:600000,
+    input:JSON.stringify({files,gain,sourceBpm,bpm,endTick,tailFrames})
+  })
+  if (result.error) throw result.error
+  check(result.status===0,result.stderr.trim().split('\n').at(-1)||'Performance review failed')
+  const {regressions,uncertain}=JSON.parse(readFileSync(join(ctx.stage,prefix+'-review.json')))
+  r[prefix+'Check']={revision:ctx.revision,regressions,uncertain}
+  ctx.write('song.json',s)
+  return {kind:'hybrid',action:q.action,phase:s.phase}
 }

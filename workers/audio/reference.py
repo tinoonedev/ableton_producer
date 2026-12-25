@@ -151,6 +151,12 @@ def analyse(x, stems, opts):
     start = bar_one-offset*bpm/60
     end = math.ceil(len(x)*bpm*16/RATE)
     bass,_ = pitched(stems.get('bass',x),31,170)
+    repeat_count = 0
+    if 'bass' in stems and bass:
+        from bass_review import split_repeats
+        original_count = len(bass)
+        bass = split_repeats(stems['bass'], bass)
+        repeat_count = len(bass)-original_count
     lead,_ = pitched(stems.get('melody',x),165,1200)
     _, chroma = pitched(stems.get('keys',x),100,1200,True)
     parts = dict(drums=hits,bass=bass,melody=lead)
@@ -191,4 +197,4 @@ def analyse(x, stems, opts):
     if not 20<=target<=400:
         raise ValueError('Check production BPM')
     return dict(bpm=target,sourceBpm=bpm,offsetSeconds=offset,barOneBeat=bar_one,startBeat=start,endTick=end,
-                beatSupport=support,bassKickOverlapIndices=ambiguous,bars=bars,sectionStarts=[n+1 for n in sections]),notes
+                beatSupport=support,bassRepeatCandidates=repeat_count,bassKickOverlapIndices=ambiguous,bars=bars,sectionStarts=[n+1 for n in sections]),notes

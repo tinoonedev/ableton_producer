@@ -130,3 +130,87 @@ test('93.2 becomes 95 in Live and MIDI with a separate matched guide and an exac
   assert.deepEqual(readFileSync(override.events),readFileSync(draft.events))
   assert.doesNotMatch(gunzipSync(readFileSync(override.liveSet)).toString(),/Matched ·/)
 })
+
+test('isolated drums get a review plan and a reversible render comparison',t=>{
+  const root=mkdtempSync(join(realpathSync(tmpdir()),'kit-review-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const data=template(), starter={path:join(root,'starter.als'),sha256:sha(data)}
+  writeFileSync(starter.path,data)
+  const request=join(root,'request.json'), sourceWav=join(root,'source.wav')
+  const song=()=>songSession('kit',{handoff:true},root,starter)
+  const send=q=>{
+    writeFileSync(request,JSON.stringify({parent:songSession('kit',{},root,starter)?.hash??null,...q}))
+    return songSession('kit',{request},root,starter)
+  }
+  const take='synthetic',likes=[take]
+  writeFileSync(sourceWav,wave())
+  send({action:'start',brief:'Synthetic test',form:'pulse',likes:[]})
+  send({action:'select',likes})
+  const draft=send({action:'reconstruct',take,likes,sourceWav,stems:{drums:sourceWav}})
+  const plan=JSON.parse(readFileSync(song().reconstruction.drumReview))
+  assert.equal(plan.hits.length,16)
+  const candidate=join(root,'candidate.wav')
+  const req={action:'review-drums',baseline:sourceWav,candidate,repeat:sourceWav}
+  writeFileSync(candidate,wave(true))
+  assert.throws(()=>send(req),/Silent/)
+  assert.equal(songSession('kit',{},root,starter).hash,draft.hash)
+  const quiet=wave()
+  for(let i=44;i<quiet.length;i+=2) quiet.writeInt16LE(quiet.readInt16LE(i)/2,i)
+  writeFileSync(candidate,quiet)
+  const reviewed=send(req)
+  const report=JSON.parse(readFileSync(song().reconstruction.drumReview))
+  assert.equal(report.regressions,16)
+  assert.equal(reviewed.phase,draft.phase)
+  assert.equal(song().reconstruction.liveSet,draft.reconstruction.liveSet)
+  assert.throws(()=>send({...req,parent:draft.hash}),/Stale/)
+  const baseline=readFileSync(draft.reconstruction.midi.drums)
+  send({...req,midi:draft.reconstruction.midi.drums,sourceGainDb:-6})
+  const levelMatched=JSON.parse(readFileSync(song().reconstruction.drumReview))
+  assert.equal(levelMatched.inputs.midi,sha(baseline))
+  assert.equal(levelMatched.regressions,0)
+  assert.deepEqual(readFileSync(draft.reconstruction.midi.drums),baseline)
+})
+
+test('bass review keeps the Hybrid draft, drum evidence and approval state',t=>{
+  const root=mkdtempSync(join(realpathSync(tmpdir()),'bass-review-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const data=template(), starter={path:join(root,'starter.als'),sha256:sha(data)}
+  writeFileSync(starter.path,data)
+  const request=join(root,'request.json'), sourceWav=join(root,'source.wav')
+  const session=opt=>songSession('basslab',opt,root,starter)
+  const send=q=>{
+    writeFileSync(request,JSON.stringify({parent:session({})?.hash??null,...q}))
+    return session({request})
+  }
+  const take='synthetic', likes=[take]
+  writeFileSync(sourceWav,wave())
+  send({action:'start',brief:'Synthetic test',form:'pulse',likes:[]})
+  send({action:'select',likes})
+  const draft=send({action:'reconstruct',take,likes,sourceWav,stems:{bass:sourceWav,drums:sourceWav,guitar:sourceWav}})
+  const d=draft.reconstruction
+  const plan=JSON.parse(readFileSync(d.bassReview))
+  assert.ok(plan.notes.length>0)
+  const req={action:'review-bass',kit:sourceWav,baseline:sourceWav,candidate:sourceWav,midi:d.midi.bass}
+  assert.throws(()=>send({...req,tailFrames:-1}),/tailFrames/)
+  assert.equal(session({}).hash,draft.hash)
+  const result=send(req)
+  const r=session({handoff:true}).reconstruction
+  assert.equal(r.drumReview,d.drumReview)
+  assert.equal(r.liveSet,d.liveSet)
+  assert.equal(result.phase,draft.phase)
+  assert.notEqual(r.bassReview,d.bassReview)
+  assert.equal(JSON.parse(readFileSync(r.bassReview)).regressions,0)
+  const paired=JSON.parse(readFileSync(r.bassReview))
+  assert.equal(paired.inputs.kit,sha(wave()))
+  assert.ok(paired.rhythm.kicks.length>0)
+  assert.equal(paired.rhythm.kicks[0].candidate.attackDb,0)
+  const guitar={action:'review-guitar',baseline:sourceWav,candidate:sourceWav}
+  assert.throws(()=>send({...guitar,midi:d.midi.bass}),/two isolated/)
+  send(guitar)
+  const after=session({handoff:true}).reconstruction
+  assert.equal(after.bassReview,r.bassReview)
+  assert.equal(after.liveSet,d.liveSet)
+  const report=JSON.parse(readFileSync(after.guitarReview))
+  assert.equal(report.regressions,0)
+  assert.equal(report.inputs.source,sha(wave()))
+})

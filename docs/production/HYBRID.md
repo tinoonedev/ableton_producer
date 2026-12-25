@@ -135,3 +135,120 @@ Use 1–16 bars per section. Chord cycles repeat. Spaces divide a bar and Gm9@3 
 Use [the band example](../../studio/band-example.json) for the score format. Set each gesture and draft. An empty array means a deliberate rest. A reply replaces the whole part. The first draft is the transcription. On revisions every draft equals the prior agreement. Keep locked roles, protected rests and required attacks. For the first pass only, sourceMidi can map roles to isolated section MIDI paths. Omit the corresponding draft fields. For a Scaler keys alternative set scalerMidi to its file path and omit the keys reply. Use note-only copies. Preserve expressive originals in the project.
 
 Each section writes A and B MIDI for sounding parts. Once all sections are ready, midiFolder contains full-length first and song files. Use kit files for the individual Abbey Road lanes, keeping the combined drum track muted. Identify kit-unmapped hits before signing off. All files share the same origin. Audition with the reference in Live before treating any transcription as faithful.
+
+### Review the rendered kit
+
+When a reconstruction includes an isolated drum stem, the handoff exposes
+`reconstruction.drumReview`. The private JSON lists source-band levels, overlapping
+attacks, short repeat candidates and snare runs. Check the actual stem before
+deleting a possible flam. Draft detection estimates kick, snare and hat. Supply
+a corrected, clip-relative 960 PPQ kit export to audit detailed articulations.
+Exclude the room mirror and any pre-roll before the source clip.
+
+After rendering the isolated kit, submit a new request through the same song manager.
+Replace the parent hash and paths with local values. Use the same source trim across
+comparisons. Set `sourceGainDb` to the combined reference fader and Main trim in dB.
+
+```json
+{
+  "action": "review-drums",
+  "parent": "current song revision hash",
+  "baseline": "/absolute/path/previous-kit.wav",
+  "repeat": "/absolute/path/unchanged-kit.wav",
+  "candidate": "/absolute/path/revised-kit.wav",
+  "midi": "/absolute/path/kit.mid",
+  "sourceGainDb": 0
+}
+```
+
+Use isolated WAVs starting at clip zero with identical processing except the change
+under test. Export the original duration multiplied by source BPM divided by production
+BPM, without an extra tail. The worker checks duration within one frame and allows
+different supported sample rates. It cannot verify the chosen start, solo or gain.
+The optional repeat is a second unchanged baseline render. Omit MIDI to use draft
+anchors. Use the same timing and mapping for both prints. This compares dynamics
+at fixed positions and cannot establish missing hits or independent timing under overlap.
+
+The new revision preserves the original Set, phase and MIDI. Open the latest
+`drumReview` path. Compare signed candidate differences for attack, body, stick
+and cymbal decay. A positive value means the measured band is louder. The change
+in mean absolute error must exceed both 1 dB and the observed repeat difference
+to flag a regression. A flag prompts listening through the next entrance. The
+worker never applies a song's EQ or velocities to another kit or approves a take.
+
+### Review the rendered bass
+
+An isolated bass stem enables repeat detection within sustained notes and a
+per-note report at `bassReview`. The neutral draft keeps the pitch and last
+release when a strong internal transient suggests another pluck. Inspect those
+splits for string noise or bleed. Compare local timing across several notes
+before moving a phrase. Avoid treating the strongest harmonic as a new register.
+
+After rendering the solo bass twice with the same chain, submit a song request.
+
+```json
+{
+  "action": "review-bass",
+  "parent": "current song revision hash",
+  "baseline": "/absolute/path/previous-bass.wav",
+  "candidate": "/absolute/path/revised-bass.wav",
+  "repeat": "/absolute/path/unchanged-bass.wav",
+  "midi": "/absolute/path/anchors.mid",
+  "sourceGainDb": 0,
+  "tailFrames": 0
+}
+```
+
+Start each WAV at the source clip origin. Render source duration times source
+BPM divided by production BPM, plus the specified tail in each file's sample
+frames. The start and solo need an ear check. Choose one fixed source gain
+for both comparisons. Repeat is an optional unchanged baseline. Optional
+monophonic MIDI replaces draft anchors for measurement only. Exclude switches,
+count-ins and overlaps. Use a single shared timing map for both prints.
+
+Read timing in production milliseconds, pitch in semitones, body in dBFS and
+attack brightness and release relative to body in dB. Inspect a rise in mean
+absolute level error above both 1 dB and the repeat spread. Check timing and
+pitch separately even on flagged notes. Weak evidence, slides and adjacent
+transients need listening through the next kick. The report cannot certify
+an articulation or detect every missing note. It leaves the Set, sampler
+mapping and approval state untouched.
+
+### Review isolated guitars
+
+With an isolated guitar stem in the reconstruction, send `review-guitar`
+with the current parent hash and absolute `baseline` and `candidate` WAV paths.
+Print the same guitar tracks from clip zero through the source duration in
+beats at production tempo, without normalization or extra tail. Optional
+`sourceGainDb` adjusts the reference level for both comparisons.
+
+Open `guitarReview` for quarter-note windows at 960 ticks per beat. Check the
+first 60 ms against the whole beat, stereo side level, spectral similarity
+and dominant frequency agreement. A drop above 0.10 in similarity or more
+than 3 dB additional absolute level error marks a beat for inspection. Check
+quiet source beats separately for rests. These measures cannot identify a
+voicing, bend or pick direction. Listen solo and with the same rhythm section
+before choosing a take. The review preserves the draft and approval state.
+
+### Listen to drums and bass together
+
+When the original reconstruction includes both isolated stems, add
+`"kit": "/absolute/path/fixed-kit.wav"` to a `review-bass` request. Use one
+unchanged solo drum print starting at clip zero, production clock, no extra
+tail. The bass prints retain their declared tail. Keep each pair at its actual
+mix balance. The original draft drum notes 35 and 36 anchor both comparisons.
+Leave out the kit when those anchors no longer describe the performance.
+
+Read `rhythm.kicks` in the bass report. One gain derived from the baseline
+applies to both sums. In the 35–180 Hz band compare the first 60 ms, the next
+90 ms relative to that attack and the bass-to-kit ratio over all 150 ms.
+Positive differences mean more than the reference. A missing balance means
+insufficient bass. When both kit rises and all three plucks are measurable,
+`bassMinusKickMs` gives signed production milliseconds. Negative means bass
+first. Nearby drum hits, bleed and different attack shapes can bias the result.
+Listen through a bass rest and the next entrance before acting on a ratio.
+
+For ambiguous octaves inspect lower and odd harmonics across the phrase.
+For glides compare a sequence of short pitch windows, reset the bend before
+the next note, then remeasure attacks after tone changes. Keep the performance
+MIDI with bends separate from the note-only anchor file.

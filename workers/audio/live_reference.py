@@ -187,6 +187,23 @@ def run(job):
         sources[role] = dict(sampleRate=rate,frames=frames,sha256=digest,size=len(data))
     report, notes = analyse(audio.pop('reference'),audio,job['clock'])
     bpm = report['bpm']
+    if 'drums' in sources:
+        from drum_review import review
+        drum_data = Path('drums.wav').read_bytes()
+        if hashlib.sha256(drum_data).hexdigest() != sources['drums']['sha256']:
+            raise ValueError('Drum stem changed')
+        plan = review(notes['drums'], drum_data, report['sourceBpm'], bpm)
+        Path('drum-review.json').write_text(json.dumps(plan, allow_nan=False))
+        report['drumReviewCount'] = sum(h['review'] for h in plan['hits'])
+    if 'bass' in sources:
+        from bass_review import review as review_bass
+        bass_data = Path('bass.wav').read_bytes()
+        if hashlib.sha256(bass_data).hexdigest() != sources['bass']['sha256']:
+            raise ValueError('Bass stem changed')
+        plan = review_bass(notes['bass'], bass_data, report['sourceBpm'], bpm)
+        plan['repeatCandidates'] = report['bassRepeatCandidates']
+        Path('bass-review.json').write_text(json.dumps(plan, allow_nan=False))
+        report['bassReviewUncertain'] = plan['uncertain']
     harmony = []
     for bar in report['bars']:
         name = bar['chord']
