@@ -25,6 +25,41 @@ function session(t,initial=likes,template='band') {
   send({action:'start',brief,form:'Intro into chorus',likes:initial,template})
   return {root,send,read,handoff:()=>run('song','demo',null,['--handoff'],root),sectionBrief:name=>run('song','demo',null,['--section',name],root)}
 }
+const archive = {action:'stem-archive',take,likes,inventory:'mock checksum list',instruments:[
+  {part:'guitar',wav:'mock guitar.wav',midi:'mock guitar.mid'}
+]}
+function keepOriginal(send) {
+  send(archive)
+  send({action:'stem-choice',take,part:'guitar',choice:'original',approved:true,artistDecision:'simulated keep'})
+}
+
+test('full stem pass preserves separate choices and requires verified settings',t=>{
+  const {send,read,handoff}=session(t)
+  assert.match(read().next,/stem-archive/)
+  assert.throws(()=>send({...archive,likes:[]}),/likes/)
+  assert.throws(()=>send({...archive,instruments:[...archive.instruments,...archive.instruments]}),/distinct/)
+  send({...archive,instruments:[...archive.instruments,{part:'strings',wav:'mock.wav',midiGap:'unavailable'}]})
+  const batch={action:'stem-returns',take,part:'guitar',route:'chrome-suno.com',model:'v6.1',audioInfluence:100,
+    fullLength:true,returns:['mock-a','mock-b']}
+  const before=read().hash
+  assert.throws(()=>send({...batch,route:'bridge'}),/Chrome/)
+  assert.throws(()=>send({...batch,model:'v6'}),/v6.1/)
+  assert.throws(()=>send({...batch,audioInfluence:99}),/100/)
+  assert.throws(()=>send({...batch,fullLength:false}),/full/)
+  assert.equal(read().hash,before)
+  send(batch)
+  assert.throws(()=>send(batch),/distinct/)
+  const pick={action:'stem-choice',take,part:'guitar',choice:'mock-b',artistDecision:'simulated B'}
+  assert.throws(()=>send(pick),/approval/)
+  assert.throws(()=>send({...pick,approved:true,part:'strings'}),/return/)
+  send({...pick,approved:true})
+  assert.match(handoff().next,/strings/)
+  assert.equal(handoff().stemPass.instruments[0].choice,'mock-b')
+  send({...pick,part:'strings',choice:'original',artistDecision:'simulated keep',approved:true})
+  assert.match(read().next,/reconstruct/)
+  assert.equal(read().take,take)
+})
+
 function rehearsal() {
   const score = JSON.parse(readFileSync(new URL('./band-example.json',import.meta.url)))
   score.players.keys = {gesture:'Rest for the line',draft:[],vocabulary:[],lesson:'Leave the lyric alone'}
@@ -87,6 +122,8 @@ test('four players, Scaler MIDI, protected revisions and aligned full-song files
   send({action:'comparison',take,bridgeReturn:'mock',skydiveRevision:'mock',passage:'bar 2',result:'simulated pending'})
   const arrangement = {action:'arrangement',drumMics:micCheck,take,liveSet:'mock',routing:'mock',recall:'mock',artistDecision:'simulated'}
   assert.throws(()=>send(arrangement),/approval/)
+  assert.throws(()=>send({...arrangement,approved:true}),/stem-archive/)
+  keepOriginal(send)
   send({...arrangement,approved:true})
   send({action:'performance',take,liveSet:'mock',vocal:'mock',artistDecision:'simulated',approved:true})
   send({action:'mix',take,liveSet:'mock',mixPrint:'mock',listening:'mock',artistDecision:'simulated',approved:true})
@@ -195,6 +232,7 @@ test('Hybrid checks both native mic perspectives for sounding drums only',t=>{
     assert.equal(Object.keys(read().template.drums).length,8)
     send(rehearsal())
     send({action:'comparison',take,bridgeReturn:'mock',skydiveRevision:'mock',passage:'bar 2',result:'simulated'})
+    keepOriginal(send)
     const q={action:'arrangement',take,liveSet:'mock',routing:'mock',recall:'mock',artistDecision:'simulated',approved:true}
     const before=read()
     assert.throws(()=>send(q),/overheads/)
@@ -214,6 +252,7 @@ test('an intentional drum rest needs no invented microphone evidence',t=>{
   q.anchors=q.anchors.filter(a=>a[1]!=='drums')
   assert.deepEqual(send(q).kit.lanes,[])
   send({action:'comparison',take,bridgeReturn:'mock',skydiveRevision:'mock',passage:'bar 2',result:'simulated'})
+  keepOriginal(send)
   assert.equal(send({action:'arrangement',take,liveSet:'mock',routing:'mock',recall:'mock',
     artistDecision:'simulated',approved:true}).phase,'performance')
 })

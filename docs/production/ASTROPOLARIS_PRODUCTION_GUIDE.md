@@ -20,6 +20,7 @@
 | 2 • Draft | Write the full lyric, stress map and style prompt. Generate the whole idea in Suno’s **abletonAstro** workspace with **v6.1**. | A short list of take IDs, lengths and settings |
 | 3 • Selection | Read the likes for this song. Use Tino’s single thumbs-up. | Selected URL and ID checked again before extraction |
 | 4 • Archive | Download the full reference, all WAV parts and their MIDI. Keep raw files untouched and inventory gaps. | A verified source folder and a source-only Set |
+| 4b • Instrument takes | [Full instrument pass](HYBRID.md#full-instrument-pass) on suno.com in Chrome, v6.1 with 100% Audio Influence per full isolated stem. | Original and returns with Tino’s choice per instrument |
 | 5 • Clock | Align the recording and transcription. Verify the first, middle and last attacks. Mark every section and transition. | Tempo, meter, key, offset, locators and playable source A |
 | 6 • Band | Establish kit and bass together. Add guitars, piano and other voices by musical role. | A complete editable performance with guides and no doubled sources |
 | 7 • Bridge | Use Skydive to prepare cleared guides. Generate one meaningful Suno Bridge alternative and compare it in Live through the next entrance. | Original returns, costs and a recorded A/B decision or pending choice |

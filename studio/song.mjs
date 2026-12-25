@@ -32,6 +32,50 @@ function selection(q) {
   return q.likes.length === 1 ? q.likes[0] : q.choice ?? null
 }
 
+// The operator observes Suno and records Tino's choices. No network or credit use.
+function stemNext(s) {
+  if (!s.take || !s.stemPass) return
+  const parts=s.stemPass.instruments
+  if (!parts) return 'Archive all WAVs and MIDI, then record stem-archive'
+  const open=parts.filter(p=>!p.choice)
+  if (!open.length) return
+  const queue=open.filter(p=>!p.returns.length).map(p=>p.part)
+  const review=open.filter(p=>p.returns.length).map(p=>p.part)
+  return [queue.length && 'Chrome on suno.com · full isolated Suno v6.1, 100% Audio Influence for '+queue.join(', '),
+    review.length && 'Await Tino’s stem-choice for '+review.join(', ')].filter(Boolean).join(' · ')
+}
+
+function stemAction(s,q,revision) {
+  check(['map','rehearsal','comparison','arrangement'].includes(s.phase),'Reopen the arrangement first')
+  if (q.action==='stem-archive') {
+    check(selection(q)===s.take,'Recheck Suno likes before the stem pass')
+    check(!s.stemPass?.instruments && text(q.inventory),'Supply one complete source inventory')
+    check(Array.isArray(q.instruments) && q.instruments.length &&
+      list(q.instruments.map(p=>p?.part),text),'Supply distinct instrument names')
+    const instruments=q.instruments.map(({part,wav,midi,midiGap})=>{
+      check(text(wav) && (text(midi)!==text(midiGap)),'Record each WAV and MIDI or MIDI gap')
+      return {part,wav,midi,midiGap,returns:[]}
+    })
+    s.stemPass={inventory:q.inventory,instruments,revision}
+    return
+  }
+  const parts=s.stemPass?.instruments
+  const part=parts?.find(p=>p.part===q.part)
+  check(part,'Identify a stem-archive instrument')
+  if (q.action==='stem-returns') {
+    check(q.route==='chrome-suno.com','Use Chrome on suno.com directly for stem returns')
+    check(q.model==='v6.1' && q.audioInfluence===100 && q.fullLength===true,
+      'Use full-length Suno v6.1 at 100% Audio Influence')
+    const used=new Set(['original',s.take,...parts.flatMap(p=>p.returns.map(r=>r.id))])
+    check(list(q.returns,x=>text(x) && !used.has(x)) && q.returns.length,'Supply distinct new return IDs')
+    for (const id of q.returns) part.returns.push({id,revision,route:q.route,model:q.model,audioInfluence:q.audioInfluence,fullLength:true})
+  } else {
+    check(q.approved===true && text(q.artistDecision),'Explicit artist approval required for each instrument')
+    check(q.choice==='original' || part.returns.some(r=>r.id===q.choice),'Choose the original or this instrument’s return')
+    Object.assign(part,{choice:q.choice,artistDecision:q.artistDecision,decisionRevision:revision})
+  }
+}
+
 function reference(s) {
   return {ppq:960,tempoMap:[{tick:0,bpm:s.bpm}],meterMap:[{tick:0,meter:s.meter}],
     sampleRate:48000,endTickExclusive:s.sections.reduce((sum,x)=>sum+x.bars*bar,0)}
@@ -141,7 +185,7 @@ function rehearse(s,q,write,revision) {
 function apply(s,q,{write,revision}) {
   if (!s) {
     check(q.action==='start' && text(q.brief) && text(q.form),'Start with the story and form plan')
-    s = {mode:'hybrid',template:starter(q.template),phase:'selection',brief:q.brief,form:q.form,musicians,checks:{},notes:[]}
+    s = {mode:'hybrid',stemPass:{},template:starter(q.template),phase:'selection',brief:q.brief,form:q.form,musicians,checks:{},notes:[]}
   } else check(q.action!=='start','Song already started')
   if (s.phase==='selection') {
     check(['start','select'].includes(q.action),'Wait for a liked Suno take')
@@ -152,7 +196,8 @@ function apply(s,q,{write,revision}) {
     check(q.take===s.take,'Keep the selected Suno ID')
     if (s.audio && !['note','link'].includes(q.action))
       check(referenceStatus(s)==='matched','Restore or relink the original reference WAV before continuing')
-    if (q.action==='link') {
+    if (['stem-archive','stem-returns','stem-choice'].includes(q.action)) stemAction(s,q,revision)
+    else if (q.action==='link') {
       check(selection(q)===s.take,'Recheck Suno likes before linking the reference')
       linkReference(s,q.sourceWav)
     } else if (q.action==='note') {
@@ -177,6 +222,10 @@ function apply(s,q,{write,revision}) {
       const fields = stages[s.phase]
       check(fields.every(k=>text(q[k])),'Record '+fields.join(', '))
       if (s.phase!=='comparison') check(q.approved===true,'Explicit artist approval required')
+      if (s.phase==='arrangement') {
+        const pending=stemNext(s)
+        check(!pending,pending)
+      }
       s.checks[s.phase] = {revision,...Object.fromEntries(fields.map(k=>[k,q[k]]))}
       if (s.phase==='arrangement' && s.kit.lanes.length) {
         const fields=['passage','overheads','room','mono']
@@ -250,8 +299,8 @@ export function songSession(song,opt,root,starterFixture,round) {
     arrangement:'Record '+stages.arrangement.join(', ')+(s.kit?.lanes.length?' and drumMics (passage, overheads, room, mono)':''),
     complete:'Verified handoff recorded'
   }
-  const instruction=next[s.phase] ?? 'Record '+stages[s.phase].join(', ')
-  if (opt.handoff) return {...handoff(song,s,head,db,instruction),reconstruction:draftPaths(s,db.dir)}
+  const instruction=stemNext(s) ?? next[s.phase] ?? 'Record '+stages[s.phase].join(', ')
+  if (opt.handoff) return {...handoff(song,s,head,db,instruction),stemPass:s.stemPass,reconstruction:draftPaths(s,db.dir)}
   const history = []
   for (let r=head;r;r=r.parentRevision && db.load(r.parentRevision))
     history.push({revision:r.revision,action:r.data.action,phase:r.data.phase})

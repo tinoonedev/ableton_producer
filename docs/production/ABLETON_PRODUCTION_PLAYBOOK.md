@@ -99,7 +99,9 @@ Live's Arrangement time-signature markers control the bar grid. For the study, i
 
 ### Generating stems
 
-1. Request an isolated, dry performance from Suno Bridge or any other generator by default. Ask for no added reverb, delay, bus processing or mastering. Keep the playing and instrument character the song needs.
+After archiving the liked song, run the [full instrument pass](HYBRID.md#full-instrument-pass) directly on suno.com in Chrome with v6.1 and 100% Audio Influence. Keep Bridge for the separate passage trial. Apply the dry sound guidance below to both.
+
+1. Request an isolated, dry performance by default. Ask for no added reverb, delay, bus processing or mastering. Keep the playing and instrument character the song needs.
 2. Save the untouched file in the song project. Listen solo through a pause and the tail. Label it **Dry** only when verified. Use **Source** when uncertain and note audible effects or bleed. Keep any cleanup as a separate edit.
 3. Keep a **Processed reference** of the same performance when available. If a printed effect defines the part, preserve that version and request a dry companion when possible. A different generation is a separate take.
 4. Align source and reference to the same start in Live, or document the bar and source offset for excerpts. Keep original MIDI when available. Build mix effects on editable devices and returns. Match levels for comparison and mute the reference during normal playback.
