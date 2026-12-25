@@ -41,11 +41,24 @@ export function prepareReconstruction(s,q) {
       sources[role]=stem.audio
     }
   }
-  return {sources,clock,reserve:Object.values(sources).reduce((sum,x)=>sum+x.frames*x.channels*4,128*1024**2)}
+  let drumSourceMidi
+  if (q.drumSourceMidi!==undefined) {
+    check(sources.drums,'Supply the original isolated drums stem with its exported MIDI')
+    const m=q.drumSourceMidi
+    check(m && typeof m==='object' && typeof m.path==='string' && isAbsolute(m.path) && /\.mid$/i.test(m.path) &&
+      Number.isFinite(m.offsetMs) && Math.abs(m.offsetMs)<=sources.drums.frames*1000/sources.drums.sampleRate &&
+      typeof m.alignment==='string' && m.alignment.trim(),'Document the supplied neutral source MIDI and its signed WAV-relative offset')
+    const path=safePath(m.path),stat=lstatSync(path)
+    check(stat.isFile() && stat.size<=4*1024**2,'Use a regular source MIDI up to 4 MiB')
+    const bytes=readFileSync(path)
+    check(bytes.subarray(0,4).toString('ascii')==='MThd','Expected source MIDI')
+    drumSourceMidi={path,sha256:sha(bytes),offsetMs:m.offsetMs,alignment:m.alignment,size:stat.size}
+  }
+  return {sources,clock,drumSourceMidi,reserve:Object.values(sources).reduce((sum,x)=>sum+x.frames*x.channels*4,128*1024**2)+(drumSourceMidi?.size??0)}
 }
 
 export function reconstruct(s,plan,ctx,dir,starter) {
-  const {sources,clock}=plan
+  const {sources,clock,drumSourceMidi}=plan
   const {variant,file,version,drums}=s.template
   check(version==='v2' && Object.hasOwn(reviewed,variant),'Review the Hybrid v2 template')
   const archive=join(local('artist/templates/v2'),file)
@@ -59,10 +72,15 @@ export function reconstruct(s,plan,ctx,dir,starter) {
     ctx.write(role+'.wav',bytes)
     inputs[role]=source.sha256
   }
+  if (drumSourceMidi) {
+    const bytes=readFileSync(safePath(drumSourceMidi.path))
+    check(sha(bytes)===drumSourceMidi.sha256,'Source MIDI changed before reconstruction')
+    ctx.write('drum-source.mid',bytes)
+  }
   const destination=join(dir,ctx.revision)
   const result=spawnSync(local('.venv/bin/python'),[local('workers/audio/live_reference.py')],{
     cwd:ctx.stage,encoding:'utf8',timeout:600000,
-    input:JSON.stringify({inputs,clock,template,templateHash,kit:drums,destination})
+    input:JSON.stringify({inputs,clock,template,templateHash,kit:drums,destination,drumSourceMidi})
   })
   if (result.error) throw result.error
   check(result.status===0,result.stderr.trim().split('\n').at(-1)||'Reconstruction failed')
@@ -80,9 +98,97 @@ export function reconstruct(s,plan,ctx,dir,starter) {
     startBeat,barOneBeat,templateHash,inputs,bassKickOverlaps:report.bassKickOverlapIndices.length}
   if (sources.bass) s.reconstruction.bassCheck={revision:ctx.revision,
     repeatCandidates:report.bassRepeatCandidates,uncertain:report.bassReviewUncertain}
-  if (sources.drums) s.reconstruction.drumCheck={revision:ctx.revision,flagged:report.drumReviewCount}
+  if (sources.drums) {
+    s.reconstruction.drumCheck={revision:ctx.revision,flagged:report.drumReviewCount}
+    s.reconstruction.drumTranscriptionEvidence={revision:ctx.revision,...report.drumTranscriptionEvidence}
+  }
   ctx.write('song.json',s)
   return {kind:'hybrid',action:'reconstruct',phase:s.phase}
+}
+
+
+// A clean return is an optional observation aid, never the source of truth.
+// Reuse the existing host-observed Suno return ledger; no network or credit call.
+export const isDrumPart = part => typeof part==='string' && /^(drums?|bater[ií]a)$/i.test(part.trim())
+
+export function prepareDrumSourceGate(s,q,original) {
+  check(s?.reconstruction?.inputs?.drums,'Reconstruct with the original isolated drums stem first')
+  check(q.take===s.take,'Compare against the selected original Suno take')
+  const part=s.stemPass?.instruments?.find(p=>p.part===q.part && isDrumPart(p.part))
+  const returned=part?.returns.find(r=>r.id===q.returnId)
+  check(returned?.route==='chrome-suno.com' && returned.model==='v6.1' &&
+    returned.audioInfluence===100 && returned.fullLength===true,
+    'Record this full-length drum-only Suno v6.1 return at 100% Audio Influence with stem-returns first')
+  check(q.drumOnly===true,'Attest that the candidate is drum-only, not a new arrangement')
+  const item={}
+  linkReference(item,q.candidate)
+  const prior=s.reconstruction.drumSourceGates?.find(g=>g.returnId===q.returnId)
+  check(part.choice!==q.returnId || prior?.candidateSha256===item.audio.sha256,
+    'Keep the approved return bytes; choose the original before comparing a different export')
+  const files={
+    source:{path:join(original.folder,'drums.wav'),sha256:s.reconstruction.inputs.drums},
+    candidate:item.audio
+  }
+  return {files,provenance:{status:'host-attested',originalTake:s.take,returnId:returned.id,
+    returnRevision:returned.revision,part:part.part,route:returned.route,model:returned.model,
+    audioInfluence:returned.audioInfluence,fullLength:returned.fullLength,drumOnly:true}}
+}
+
+export function compareDrumSource(s,plan,ctx) {
+  const result=spawnSync(local('.venv/bin/python'),[local('workers/audio/drum_source_gate.py')],{
+    cwd:ctx.stage,encoding:'utf8',timeout:600000,
+    input:JSON.stringify(plan)
+  })
+  if (result.error) throw result.error
+  check(result.status===0,result.stderr.trim().split('\n').at(-1)||'Drum source comparison failed')
+  const report=JSON.parse(readFileSync(join(ctx.stage,'drum-source-gate.json')))
+  check(report.sourceSha256===plan.files.source.sha256 && report.candidateSha256===plan.files.candidate.sha256 &&
+    report.automaticUse===false && report.originalAuthoritative===true,'Invalid source comparison')
+  const r=s.reconstruction
+  const gate={revision:ctx.revision,returnId:plan.provenance.returnId,part:plan.provenance.part,
+    status:report.status,originalSha256:report.sourceSha256,candidateSha256:report.candidateSha256,
+    candidatePath:plan.files.candidate.path,counts:report.counts,automaticUse:false}
+  r.drumSourceGates=[...(r.drumSourceGates??[]).filter(g=>g.returnId!==gate.returnId),gate]
+  ctx.write('song.json',s)
+  return {kind:'hybrid',action:'compare-drum-stems',phase:s.phase}
+}
+
+
+export function prepareDrumAlignment(s,q,original) {
+  check(s?.reconstruction?.inputs?.drums,'Reconstruct with the original isolated drums stem first')
+  check(q.take===s.take,'Estimate against the selected original Suno take')
+  check(q.neutralSource===true,'Attest this is the selected take’s neutral exported drum MIDI, not a native kit render')
+  check(typeof q.sourceMidi==='string' && isAbsolute(q.sourceMidi) && /\.mid$/i.test(q.sourceMidi),
+    'Supply the original selected take’s exported neutral drum MIDI path')
+  const path=safePath(q.sourceMidi),stat=lstatSync(path)
+  check(stat.isFile() && stat.size<=4*1024**2,'Use a regular source MIDI up to 4 MiB')
+  const bytes=readFileSync(path)
+  check(bytes.subarray(0,4).toString('ascii')==='MThd','Expected source MIDI')
+  const maxOffsetMs=q.maxOffsetMs??2000
+  check(Number.isSafeInteger(maxOffsetMs) && maxOffsetMs>=100 && maxOffsetMs<=5000,'Search range must be 100–5000 ms')
+  const files={source:{path:join(original.folder,'drums.wav'),sha256:s.reconstruction.inputs.drums},
+    midi:{path,sha256:sha(bytes)}}
+  return {files,sourceTake:s.take,sourceKind:'host-attested-neutral-suno-midi',maxOffsetMs}
+}
+
+export function estimateDrumAlignment(s,plan,ctx) {
+  const bytes=readFileSync(safePath(plan.files.midi.path))
+  check(sha(bytes)===plan.files.midi.sha256,'Source MIDI changed before alignment estimate')
+  ctx.write('drum-alignment-source.mid',bytes)
+  const result=spawnSync(local('.venv/bin/python'),[local('workers/audio/drum_alignment.py')],{
+    cwd:ctx.stage,encoding:'utf8',timeout:600000,input:JSON.stringify(plan)
+  })
+  if (result.error) throw result.error
+  check(result.status===0,result.stderr.trim().split('\n').at(-1)||'Drum alignment estimate failed')
+  const report=JSON.parse(readFileSync(join(ctx.stage,'drum-alignment-report.json')))
+  check(report.sourceSha256===plan.files.source.sha256 && report.sourceMidiSha256===plan.files.midi.sha256 &&
+    report.automaticAlignment===false && report.automaticWarp===false && report.automaticMidiReplacement===false,
+    'Invalid drum alignment evidence')
+  s.reconstruction.drumAlignmentEvidence={revision:ctx.revision,status:report.status,
+    candidateOffsetMs:report.candidateOffsetMs,sourceSha256:report.sourceSha256,sourceMidiSha256:report.sourceMidiSha256,
+    scoreMargin:report.scoreMargin,reasons:report.reasons,automaticAlignment:false}
+  ctx.write('song.json',s)
+  return {kind:'hybrid',action:'estimate-drum-alignment',phase:s.phase}
 }
 
 export function draftPaths(s,dir) {
@@ -91,7 +197,13 @@ export function draftPaths(s,dir) {
   const drumReview=r.drumCheck ? join(dir,r.drumCheck.revision,'drum-review.json') : null
   const bassReview=r.bassCheck ? join(dir,r.bassCheck.revision,'bass-review.json') : null
   const guitarReview=r.guitarCheck ? join(dir,r.guitarCheck.revision,'guitar-review.json') : null
-  return {...r,drumReview,bassReview,guitarReview,liveSet:join(folder,'Hybrid.als'),analysis:join(folder,'analysis.json'),
+  const drumAlignmentReport=r.drumAlignmentEvidence ? join(dir,r.drumAlignmentEvidence.revision,'drum-alignment-report.json') : null
+  const drumAlignmentSourceMidi=r.drumAlignmentEvidence ? join(dir,r.drumAlignmentEvidence.revision,'drum-alignment-source.mid') : null
+  const drumTranscriptionAudit=r.drumTranscriptionEvidence ? join(dir,r.drumTranscriptionEvidence.revision,'drum-transcription-audit.json') : null
+  const drumSourceMidi=r.drumTranscriptionEvidence?.sourceMidiSha256 ? join(dir,r.drumTranscriptionEvidence.revision,'drum-source.mid') : null
+  const drumSourceGates=(r.drumSourceGates??[]).map(g=>({...g,report:join(dir,g.revision,'drum-source-gate.json')}))
+  const drumSourceGate=drumSourceGates.at(-1)?.report??null
+  return {...r,drumReview,bassReview,guitarReview,drumSourceGates,drumSourceGate,drumTranscriptionAudit,drumSourceMidi,drumAlignmentReport,drumAlignmentSourceMidi,liveSet:join(folder,'Hybrid.als'),analysis:join(folder,'analysis.json'),
     mapDraft:join(folder,'map-draft.json'),events:join(folder,'events.json'),
     midi:Object.fromEntries(Object.entries(r.counts).filter(([,n])=>n).map(([role])=>[role,join(folder,'draft-'+role+'.mid')]))}
 }

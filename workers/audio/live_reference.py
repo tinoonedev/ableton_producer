@@ -217,6 +217,29 @@ def run(job):
     for role,rows in notes.items():
         if rows:
             Path('draft-'+role+'.mid').write_bytes(midi(rows,bpm,report['endTick'],role=='drums'))
+    if 'drums' in sources:
+        from drum_transcription_audit import audio_audit, compare_midi, read_midi
+        # The existing three-class draft remains exactly as exported. This
+        # independent ledger preserves unresolved source-time observations.
+        audit=audio_audit(drum_data,notes['drums'],report['sourceBpm'])
+        evidence=dict(status=audit['status'],counts=audit['counts'],automaticExportChange=False)
+        if 'drumSourceMidi' in job:
+            m=job['drumSourceMidi']
+            source_midi=Path('drum-source.mid').read_bytes()
+            if hashlib.sha256(source_midi).hexdigest()!=m['sha256']:
+                raise ValueError('Drum source MIDI changed')
+            evidence['sourceMidiSha256']=m['sha256']
+            if notes['drums']:
+                symbolic=compare_midi(source_midi,Path('draft-drums.mid').read_bytes(),m['offsetMs'],report['sourceBpm'],m['alignment'])
+            else:
+                symbolic=dict(status='draft-has-no-drum-notes',automaticExportChange=False,
+                              alignment=m['alignment'],source=read_midi(source_midi,offset_ms=m['offsetMs']),
+                              warning='No symbolic comparison; draft contains no drum note-ons.')
+            audit['symbolic']=symbolic
+            evidence['symbolicStatus']=symbolic['status']
+            if 'counts' in symbolic:evidence['symbolicCounts']=symbolic['counts']
+        Path('drum-transcription-audit.json').write_text(json.dumps(audit,allow_nan=False))
+        report['drumTranscriptionEvidence']=evidence
     report.update(status='proposal',sources=sources,counts={k:len(v) for k,v in notes.items()},
                   clockInputs=job['clock'],meter='4/4',ppq=960)
     raw = Path(job['template']).read_bytes()

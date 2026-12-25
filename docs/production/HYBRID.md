@@ -63,6 +63,76 @@ Run `scripts/song my-song --handoff` and open the returned `reconstruction.liveS
 - **analysis.json** records source hashes, frame counts, bar RMS, candidate chords, section starts and the clock. Beat support is the share of detected attack strength near the proposed pulse. A low value can indicate syncopation, tempo movement or a wrong beat. **events.json** and the MIDI files use WAV start as zero. Place external draft files at `startBeat` in quarter notes from Live zero. The first mapped downbeat falls at `barOneBeat`. The lead-in protects pickups.
 - **map-draft.json** is a starting request. Copy it outside the revision, add the new parent and fresh likes, check key and attacks, replace unknown chords marked `?`, name the sections, add cues and locks, then submit `map`. The section brief exposes estimates inside the selected span and lists boundary crossings separately. Preserve overlaps in Live. No candidate overwrites a player's transcription or a locked agreement.
 
+
+### Dirty or unclear original drums: optional clean-return evidence gate
+
+The original isolated drum WAV from the **selected Suno take remains the primary reference**, even if it is noisy, contains bleed, or is difficult to interpret. Start from it, archive the downloaded WAV and any Suno MIDI independently, and retain the original reconstruction. If it is too unclear, the host may use already authorized Suno credits on suno.com in Chrome to request a **single full-length drum-only return**, model v6.1 and **Audio Influence 100%**. That is a request to preserve the performance, not proof that the returned groove is identical. Never trigger this generation from the local manager or substitute the returned stem blindly.
+
+After the original isolated drums reconstruction and existing `stem-archive` / `stem-returns` record:
+
+```json
+{
+  "action": "compare-drum-stems",
+  "parent": "latest-song-hash",
+  "take": "selected-original-id",
+  "part": "drums",
+  "returnId": "recorded-drum-only-return-id",
+  "drumOnly": true,
+  "candidate": "/absolute/path/clean-drums.wav"
+}
+```
+
+The `part` must match the archived drums instrument (drums/drum/batería), and the return ID must have the previously recorded host-observed full-length v6.1 / 100% influence settings. These are host attestations, not a local verification of Suno's generation. This creates only a new checksummed evidence revision; the original draft Set, stem, MIDI, clocks, arrangement and approval phase remain untouched. `--handoff` returns the latest `reconstruction.drumSourceGate` report and the indexed `reconstruction.drumSourceGates` per return.
+
+- A mismatched frame count or sample rate is **blocked-clock**. Do not silently crop, quantize, shift or time-stretch the original. Re-export a candidate on the same origin and sample clock; matching duration alone does not establish alignment.
+- Identical bytes are a **duplicate-source-control**, not evidence of a cleaner performance. Silence, malformed WAVs, or insufficient measurable candidates cannot qualify.
+- Native-rate stereo power is analyzed in four independent frequency bands at 5 ms spacing with a 20 ms window. Compare candidates in both directions, one-to-one within 20 ms; report all missing and extra candidates, possible alternate pairings, signed timing differences and relative dynamics after each band's median gain is removed. Review timing differences greater than 10 ms and relative attack-level residuals greater than 3 dB. These are review thresholds, not assertions about human perception or drum velocity.
+- **Discrepancies-review-required** means compare every flagged passage against the original. **Manual-review-required** still does not establish identical performance. A band onset is not a physical hit. Concurrent strokes, very short flams, ghosts, rolls, open/closed/pedal hats, cymbal and tom identity, bleed, decay and genuine velocity remain unresolved without event-level evidence and listening. Never convert band labels into native Abbey Road/Modern Drummer notes.
+- A non-original drums `stem-choice` now requires a clock-compatible, nonduplicate comparison for that exact recorded return, verified unchanged bytes, `originalCompared: true`, a nonempty `drumReconciliation` documenting how discrepancies were reviewed against the original, and the existing explicit artist approval and decision. The clean stem can assist interpretation; original audio remains authoritative, and no MIDI or DAW project is automatically replaced. If differences are unresolved, retain `original`. Native articulation/kit calibration and audible owner review remain separate.
+
+The long-term target is an independently scored **event-by-event MIDI comparison** against the original and user-owned exported source MIDI where available: precision/recall per physical instrument and articulation, simultaneous hits, quiet ghosts, rolls/flams, timing and dynamics/velocity calibration, hi-hat openings/closures/pedal events, toms/cymbals and releases. Keep neutral MIDI separate from verified native mappings. A measured candidate-count match is never a 100% transcription claim.
+
+
+### Source-time transcription audit and exported source MIDI
+
+Every isolated-drums `reconstruct` now writes `drum-transcription-audit.json` beside the unchanged three-code draft. Its source-time ledger uses native-rate stereo band observations, 10 ms clusters (no chaining across fast events), and nearby draft notes within 20 ms. It keeps concurrent band observations distinct, marks uncertain class and physical-hit count as unknown, and lists clusters with no nearby draft or draft notes with no nearby band evidence. Quiet relative energy, rapid same-band reattacks, and short/sustained high-frequency energy are **review cues**, not classified ghosts, flams/rolls, open/closed/pedal hats, toms or cymbals. A following same-band onset can invalidate the late-energy window; real kit calibration remains necessary. The original source audio remains authoritative and neither the existing MIDI nor a DAW set is automatically changed.
+
+If the owner supplied the original selected take's exported neutral drum MIDI, optionally add this field to the existing `reconstruct` request, alongside `stems.drums`:
+
+```json
+"drumSourceMidi": {
+  "path": "/absolute/path/original-suno-drums.mid",
+  "offsetMs": 0,
+  "alignment": "Document inspected MIDI origin relative to the original isolated WAV, including first/middle/last cues."
+}
+```
+
+The exported MIDI is copied byte-for-byte to the private revision as `drum-source.mid`. The report retains individual note-ons including simultaneous same-time codes, raw velocities, gates, zero-duration events, overlapping events and controller messages. The supplied source MIDI's variable tempo map is integrated with its actual PPQ, then the explicitly stated signed offset is applied; the generated draft is evaluated at the **source BPM** rather than its possibly rounded production playback tempo. It reports one-to-one same-raw-code matches within 25 ms, every unmatched source/draft event, raw velocity/gate residuals and codes absent from the draft. These are symbolic comparisons, not physical instrument labels or audio hit accuracy. Never assume that raw Suno codes equal the installed Kontakt patch or that an exported MIDI is fully faithful to the WAV. Confirm alignment by ear; a nominal zero offset benchmark is not a calibrated timing result. If no source MIDI is available, the independent audio evidence still exists.
+
+The handoff exposes `reconstruction.drumTranscriptionAudit` and optionally `reconstruction.drumSourceMidi`. Review the report and compare an independent source-MIDI-guided proposal against the original audio, before introducing verified kit-specific articulations. Do not silently fill missing notes or approve matching counts as 100% accuracy.
+
+
+### Estimate source MIDI alignment without applying it
+
+An exported drum MIDI can contain hundreds of tempo changes and a different time origin from the original WAV. Before supplying a possibly guessed offset to `reconstruct`, run this local evidence action **after the selected original isolated drums reconstruction**:
+
+```json
+{
+  "action": "estimate-drum-alignment",
+  "parent": "latest-song-hash",
+  "take": "selected-original-id",
+  "sourceMidi": "/absolute/path/original-suno-drums.mid",
+  "neutralSource": true,
+  "maxOffsetMs": 2000
+}
+```
+
+`neutralSource` is the host's attestation that this is the selected take's neutral exported MIDI, not a native kit performance. The source MIDI is archived byte-for-byte, and the worker integrates the actual PPQ and variable tempo map. It searches a bounded signed range (default ±2000 ms; allowed 100–5000 ms). Offset convention: **add the candidate offset to integrated source MIDI times** to estimate time in the original WAV. The estimate never moves audio, MIDI, the Live arrangement, the song's offset, or the tempo map.
+
+For evidence, raw codes 35/36 and 38/40 supply independent low-frequency and stick/body alignment hypotheses only; no native kit identity is presumed. MIDI velocity prioritizes stronger symbolic cues (not audio level calibration), native-rate stereo band observations supply audio cues, and eight chronological blocks alternate between four training and four held-out blocks. Competing offset peaks are ranked from training only, then challenged with held-out events, one-to-one pairing and timing residuals, alternate peaks, blockwise coverage and density-based chance checks. A broadband hit or cymbal tail can create multiple band cues. A repeated groove may fit several offsets. Coverage is not a physical-hit accuracy percentage or probability of alignment. Weak chronological support, competing peaks, insufficient independent cues, different clock span, implicit default tempo, a candidate at the search boundary, heavily ambiguous held-out pairings, and potential drift must return ambiguity or a block rather than guess.
+
+`--handoff` returns `reconstruction.drumAlignmentReport` and `reconstruction.drumAlignmentSourceMidi`. The report includes candidate offset (if any), training and held-out pairs, competing offsets, first/middle/last and weak-block manual cue suggestions. **candidate-review-required** is still not an approved offset. **ambiguous-review-required**, **insufficient-evidence**, and **blocked-clock-span** require more original-source inspection or independently annotated anchors. Listen to the unwarped original, resolve the weak blocks, preserve real simultaneous hits/flams, confirm first/middle/last timing, and explicitly record the reviewed offset and rationale using the existing `drumSourceMidi` reconstruction field. If drift requires local warping, use only a separately reviewed copy with documented markers. Never silently stretch the source or infer hat pedal, velocity, tom/cymbal articulation, native mapping, or exact hit identity from alignment alone.
+
 ### Listening pass
 
 Check a quiet entrance, a busy middle bar and the last release against the liked take at matched level. Alternate source and draft. Verify pitch direction, repeated notes, kick and bass separation, the shortest gap and the softest attack. Isolated stems help when harmonics, vocals and cymbals overlap. Check for false bass notes from kicks and missed chords. The analysis lists zero-based `bassKickOverlapIndices` into the bass events for short notes near kick attacks in a shared mix. Keep genuine unison. Keep the audio if a guide loses the phrase.
@@ -100,7 +170,9 @@ The last command returns a ready-to-fill rehearsal request with the production t
 |---|---|
 | start | brief, form, likes as an array of observed IDs. Optional template is band or rhythm. |
 | select | Updated likes while waiting. Use choice only for multiple liked IDs. |
-| reconstruct | Fresh likes, take, choice if needed and sourceWav unless linked. Optional stems, bpm and offsetSeconds. |
+| reconstruct | Fresh likes, take, choice if needed and sourceWav unless linked. Optional stems, bpm, offsetSeconds and drumSourceMidi (original neutral export + documented alignment). |
+| compare-drum-stems | Original selected take, archived drums part, recorded returnId, drumOnly true and absolute candidate WAV. Evidence only; original stays authoritative. |
+| estimate-drum-alignment | Original selected take, absolute neutral exported sourceMidi, neutralSource true, optional maxOffsetMs 100–5000. Evidence only, no timing applied. |
 | link | Selected take ID in take, fresh likes, choice if needed and absolute sourceWav path. |
 | map | Selected take ID in take, fresh likes and choice if needed, source, sourceWav if available, alignment, bpm, meter, key, offsetSeconds and ordered sections. |
 | rehearse | Fill the section request as described below. |

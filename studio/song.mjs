@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isDeepStrictEqual as same } from 'node:util'
-import { draftPaths, sectionEvidence, prepareReconstruction, reconstruct, reviewPerformance } from './reconstruct.mjs'
+import { draftPaths, sectionEvidence, prepareReconstruction, reconstruct, reviewPerformance, isDrumPart, prepareDrumSourceGate, compareDrumSource, prepareDrumAlignment, estimateDrumAlignment } from './reconstruct.mjs'
 import { linkReference, referenceStatus, handoff } from './hybrid-handoff.mjs'
 import { starter, splitKit } from './template.mjs'
 import { store } from './store.mjs'
@@ -42,6 +42,8 @@ function stemNext(s) {
   const queue=open.filter(p=>!p.returns.length).map(p=>p.part)
   const review=open.filter(p=>p.returns.length).map(p=>p.part)
   return [queue.length && 'Chrome on suno.com · full isolated Suno v6.1, 100% Audio Influence for '+queue.join(', '),
+    open.some(p=>isDrumPart(p.part) && p.returns.some(returned=>!s.reconstruction?.drumSourceGates?.some(g=>g.returnId===returned.id && g.part===p.part))) &&
+      'Compare the drum-only return against the immutable original with compare-drum-stems before choice',
     review.length && 'Await Tino’s stem-choice for '+review.join(', ')].filter(Boolean).join(' · ')
 }
 
@@ -72,6 +74,22 @@ function stemAction(s,q,revision) {
   } else {
     check(q.approved===true && text(q.artistDecision),'Explicit artist approval required for each instrument')
     check(q.choice==='original' || part.returns.some(r=>r.id===q.choice),'Choose the original or this instrument’s return')
+    if (isDrumPart(part.part) && q.choice!=='original') {
+      const gate=s.reconstruction?.drumSourceGates?.find(g=>g.returnId===q.choice && g.part===part.part)
+      check(gate && gate.originalSha256===s.reconstruction.inputs.drums &&
+        ['discrepancies-review-required','manual-review-required'].includes(gate.status),
+        'Compare this drum-only return against the original before choice; blocked, duplicate or insufficient evidence cannot substitute')
+      check(q.originalCompared===true && text(q.drumReconciliation),
+        'Document original-versus-clean review and reconciliation of any timing, hit or articulation discrepancies')
+      const observed={}
+      linkReference(observed,gate.candidatePath)
+      check(observed.audio.sha256===gate.candidateSha256,'Drum return changed after comparison; compare again')
+      Object.assign(part,{drumSourceGateRevision:gate.revision,drumReconciliation:q.drumReconciliation,originalAuthoritative:true})
+    } else if (isDrumPart(part.part)) {
+      delete part.drumSourceGateRevision
+      delete part.drumReconciliation
+      part.originalAuthoritative=true
+    }
     Object.assign(part,{choice:q.choice,artistDecision:q.artistDecision,decisionRevision:revision})
   }
 }
@@ -257,6 +275,16 @@ export function songSession(song,opt,root,starterFixture,round) {
       check(s?.reconstruction?.inputs?.[role],'Reconstruct with an isolated '+role+' stem first')
       const original=db.load(s.reconstruction.revision)
       head=db.commit(q.parent,ctx=>reviewPerformance(s,q,ctx,original))
+    } else if (q.action==='estimate-drum-alignment') {
+      check(s?.reconstruction?.inputs?.drums,'Reconstruct with the original isolated drums stem first')
+      const original=db.load(s.reconstruction.revision)
+      const plan=prepareDrumAlignment(s,q,original)
+      head=db.commit(q.parent,ctx=>estimateDrumAlignment(s,plan,ctx))
+    } else if (q.action==='compare-drum-stems') {
+      check(s?.reconstruction?.inputs?.drums,'Reconstruct with the original isolated drums stem first')
+      const original=db.load(s.reconstruction.revision)
+      const plan=prepareDrumSourceGate(s,q,original)
+      head=db.commit(q.parent,ctx=>compareDrumSource(s,plan,ctx,original))
     } else if (q.action==='reconstruct') {
       check(s?.phase==='map' && s.take && s.take===q.take && selection(q)===s.take,
         'Recheck the selected liked Suno ID before mapping')
