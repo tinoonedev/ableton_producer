@@ -12,6 +12,8 @@ import { sha } from './inventory.mjs'
 import { clock } from './timeline.mjs'
 import { practiceSetup } from './practice-setup.mjs'
 import { specialistRoles, specialistRoster, specialistDetails, inviteSpecialists, specialistsIn } from './specialists.mjs'
+import { rehearsalKnowledge } from './study-memory.mjs'
+import { fileURLToPath } from 'node:url'
 
 const people=score=>['producer',...musicians,...specialistsIn(score)]
 const text=x=>typeof x==='string' && x.trim()
@@ -148,7 +150,9 @@ export function rehearsal(song,opt,root) {
     if (section) return songSession(song,{},root,undefined,{...request,action:'rehearse',section:section.id,take:source.take})
     return band(song,{audio:opt.audio},root,request)
   }
-  return {song,section:opt.section,version:version(),parent,status:'proposal',score,specialistRoster,
+  const learningRoot=root===undefined?fileURLToPath(new URL('../artist/learning',import.meta.url)):join(root,'learning')
+  const knowledgeBrief=rehearsalKnowledge(learningRoot,{song,section:opt.section,score,cue:section?.cue})
+  return {song,section:opt.section,version:version(),parent,status:'proposal',score,specialistRoster,knowledgeBrief,
     review:score && review(score),previousExchange:previous?.exchange??[],
     context:section && {chords:section.chords,startBar:section.startBar,cue:section.cue,key:source.key},
     takes:shared.list(song)}

@@ -26,7 +26,7 @@ test('room uses fixed rig, shares the real existing rehearsal, and does not fake
 test('room server exposes only authorized loopback assets, read-only state and explicit room start',async t=>{
  const root=fixture(t),{server,url}=await serve(root);t.after(()=>server.close())
  const get=p=>fetch(url+p), post=(body,origin=new URL(url).origin)=>fetch(url+'room-start',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)})
- const html=await (await get('room.html')).text();assert.match(html,/Rehearsal Room/);assert.match(html,/Start metronome/)
+ const html=await (await get('room.html')).text();assert.match(html,/Rehearsal Room/);assert.match(html,/Start metronome/);assert.match(html,/retention-progress/);assert.match(html,/study-brief/)
  assert.equal((await get('room-ui.js')).status,200);assert.match(html,/New practice/);assert.equal((await (await get('room-config')).json()).version,2)
  assert.deepEqual(await (await get('room-index')).json(),[])
  const data={song:'roomdemo',brief:'Synthetic rehearsal',bpm:90,bars:4}
@@ -35,7 +35,7 @@ test('room server exposes only authorized loopback assets, read-only state and e
  assert.equal((await post({...data,setup:{style:123}})).status,400)
  assert.equal((await post({...data,setup:{instrument:'Other instrument'}})).status,400)
  assert.equal((await post(data)).status,201)
- const s=await (await get('room-state?song=roomdemo')).json();assert.equal(s.bars,4);assert.equal(s.players.length,4)
+ const s=await (await get('room-state?song=roomdemo')).json();assert.equal(s.bars,4);assert.equal(s.players.length,4);assert.equal(s.retention.length,7);assert.equal(s.studyProgress.roles.length,7)
  assert.equal((await get('room-state?song=..%2fsecret')).status,400)
  assert.equal((await get('room.html/../../AGENTS.md')).status,403)
  assert.equal((await post(data)).status,400)

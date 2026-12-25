@@ -5,6 +5,8 @@ import { store, privateRoot } from '../store.mjs'
 import { rehearsal } from '../rehearsal.mjs'
 import { practiceSetup, practiceBrief } from '../practice-setup.mjs'
 import { list as lessons } from '../learning.mjs'
+import { dashboard as retentionDashboard } from '../retention.mjs'
+import { publicKnowledge, studyCounts } from '../study-memory.mjs'
 import { id, requireThat as check } from '../contracts/index.mjs'
 
 export const chairs = Object.freeze([
@@ -40,13 +42,14 @@ export function roomState(song,section,root) {
       vocabulary:chair.role==='keys'?p?.vocabulary??[]:[]}
   })
   // Do not expose raw evidence references or source paths to the browser.
-  const learning=lessons(root===undefined?privateLearning:join(root,'learning')).filter(
+  const learningRoot=root===undefined?privateLearning:join(root,'learning')
+  const learning=lessons(learningRoot).filter(
     l=>l.status!=='retired'&&(l.status==='verified'||l.evidence.some(e=>e.context===song)))
     .map(({id,role,kind,status,scope,cue,action,guard})=>({id,role,kind,status,scope,cue,action,guard}))
   return {song,section:state.section??null,version:state.version,context:state.context??null,
     brief:score?.brief??null,setup:score?.setup??null,bpm:score?.bpm??null,bars:score?.bars??null,meter:score?.meter??null,
     exchange:score?.exchange??[],previousExchange:state.previousExchange??[],review:state.review??null,
-    rests:score?.rests??[],anchors:score?.anchors??[],players:playerStates,takes:state.takes,learning}
+    rests:score?.rests??[],anchors:score?.anchors??[],players:playerStates,takes:state.takes,learning,retention:retentionDashboard(learningRoot),studyBrief:publicKnowledge(state.knowledgeBrief),studyProgress:studyCounts(learningRoot)}
 }
 export function startRoom(input,root) {
   const {song,brief,bpm,bars}=input
