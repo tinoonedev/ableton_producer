@@ -5,7 +5,8 @@ import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { roles, recommend } from './retention.mjs'
 const defaultRoot=fileURLToPath(new URL('../artist/learning',import.meta.url))
-const roleMap={'León':'drums','Simón':'bass','Dante':'guitar','Lucio':'keys','Nilo':'electronics','Evo':'lead','Producer/engineer':'producer','Producer':'producer'}
+// Display identities are mutable, but archived names must resolve to the same stable roles.
+const roleMap={'León':'drums','Luna':'bass','Simón':'bass','Dante':'guitar','Boro':'keys','Lucio':'keys','Berlin':'electronics','Nilo':'electronics','Evo':'lead','Producer/engineer':'producer','Producer':'producer'}
 const stop=new Set('a an the and or to for of in with on from at as by versus vs through into across using without between study lesson recall retrieve compared comparison existing actual written role musical music instrument player native source evidence contextual'.split(' '))
 const normalize=s=>String(s??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()
 const terms=s=>[...new Set(normalize(s).match(/[a-z][a-z0-9-]{2,}/g)??[])].filter(x=>!stop.has(x))

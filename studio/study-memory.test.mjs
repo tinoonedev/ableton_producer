@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, symlinkSync, readdirSync, realpathSync } from 'node:fs'
+import { mkdtempSync, rmSync, mkdirSync, writeFileSync, symlinkSync, readdirSync, realpathSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { studyBrief, rehearsalKnowledge, publicKnowledge } from './study-memory.mjs'
@@ -56,4 +56,18 @@ test('missing or malformed study corpus does not pretend available knowledge or 
  assert.equal(studyBrief(learning,{context:'x',role:'bass',query:'bass'}).corpus,'unavailable')
  assert.equal(studyBrief(join(root,'other'),{context:'x',role:'bass',query:'bass'}).corpus,'missing')
  assert.equal(rehearsal('song-a',{start:JSON.stringify({brief:'Bass drive',bpm:100,bars:4})},root).knowledgeBrief[0].corpus,'unavailable')
+})
+
+test('new display aliases retrieve existing historical and newly named card roles without loss',t=>{
+ const {learning,base}=fixture(t)
+ const q=JSON.parse(readFileSync(join(base,'queue.json'),'utf8'))
+ for(const [id,role] of [['HW009','Luna'],['HW010','Boro'],['HW011','Berlin']]){
+  const card='cards/'+id.slice(2).padStart(4,'0')+'-alias.md'
+  q.push({id,role,topic:'Bass drive alias',status:'completed',card})
+  writeFileSync(join(base,card),'Synthetic alias study')
+ }
+ writeFileSync(join(base,'queue.json'),JSON.stringify(q))
+ assert.equal(studyBrief(learning,{context:'x',role:'bass',query:'bass drive'}).availableWritten,2)
+ assert.equal(studyBrief(learning,{context:'x',role:'keys',query:'bass drive'}).availableWritten,1)
+ assert.equal(studyBrief(learning,{context:'x',role:'electronics',query:'bass drive'}).availableWritten,2)
 })
