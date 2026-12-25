@@ -68,3 +68,69 @@ First real-song challenge: owner reports verse drum gaps, original groove mismat
 
 ## Next engineering increment
 After adoption in a real session, add optional automatic evidence record import from the existing drum/bass/guitar/rhythm review reports (measurements only, never auto-listening), lesson summaries in band review UI, targeted practice fixture library and regression cases. Keep audio, artist and user choices private; no autonomous credits, background desktop operation, git push or upload. Host must check existing concurrent project sessions before work. No pretend self-training.
+
+### Private completed-homework search (advisory only)
+
+The existing rehearsal study brief already surfaces topic-matched cards alongside
+separately verified lessons. For more targeted standalone research across a
+musician's completed written cards, use the local read-only CLI:
+
+```sh
+printf '%s' '{"role":"León","query":"hi-hat pedal articulation","limit":3}' | node studio/homework-search.mjs -
+printf '%s' '{"role":"Berlin","tags":["Absynth","modulation","envelopes"],"limit":3}' | node studio/homework-search.mjs -
+```
+
+A JSON file path may replace `-`. The search ranks exact ID/topic first, then
+lexical topic, source, focus and card-body matches, returning a brief matching
+extract with exact lesson ID, declared role, source, local reference and full
+card SHA-256. It excludes queued, missing, malformed, duplicate and unsafe-path
+cards. Current/historical aliases such as Luna/Simón, Boro/Lucio, Berlin/Nilo and
+León resolve together. Ruby and Storm are separate from Dante (legacy `guitar`
+means Dante); if there are no independently assigned cards, return none instead
+of borrowing Dante's. `includeProducer:true` optionally includes separately
+marked producer studies. A completed written card is always labelled
+`WRITTEN_STUDY_NOT_VERIFIED`; no automatic promotion, score, recall retry,
+underlying model retraining, queue editing, or claim of instrumental mastery.
+Use the exact source to select a deliberate exercise; independent native mapping,
+listening and application remain the evidence gate.
+
+### Independent written-technique recall (separate practice ledger)
+
+`studio/homework-recall.mjs` tracks actual written recall, not verified musical
+performance. Existing `recall-challenges/HW201…207-{player,evaluator}.md` are the
+initial prompt pairs. The separate private `artist/learning/homework-recall/`
+ledger only records new actually performed challenges; do not backfill historical
+pilot results. Read-only entry points:
+
+```sh
+node studio/homework-recall.mjs due
+node studio/homework-recall.mjs dashboard
+```
+
+Only one open challenge is permitted. Host uses `issue FILE` with `lessonId`,
+`context`, `host`, `blind:true`, `newScenario:true` after preparing genuine unseen
+question/evaluator criteria. `player ID` publishes only ID/context/question;
+never give the player evaluator or issue-record file. `attempt ID FILE` freezes
+actual initial `answer`, independently chosen advisory `query`, `player`,
+`independent:true`, `evaluatorUnseen:true`; the engine runs that exact lookup once
+and stores returned IDs/hashes. No target ID in query. Independent evaluator uses
+`record ID FILE` with `reviewer`, `criteria`, `correction` (or explicit none),
+`independentReview:true`, and `outcome` (`pass`, `partial`, `fail`, `untested`).
+The outcome measures conceptual answer quality, not whether the target card was
+retrieved; retrieval is separately exact-target, not-retrieved, or
+reviewer-evidence-equivalent (`equivalentId` must actually have been returned and
+`equivalentReason` must document why). Untested may close without an invented
+attempt. Each record is exclusive append-only, and drift in the card, prompt or
+returned card hashes refuses scoring. Human/agent independence is an attestation,
+not something code can guarantee. A host should restrict player access to the
+question and not disclose the target/key or coach the initial answer.
+
+Conceptual pass schedules next independent scenario after 1, 3, 7, then 14 days;
+partial retries after 12h, fail after 1h, untested after one day. Fail/partial
+reset progression. Subsequent pairs must be authored separately as
+`HW201-attempt2-{player,evaluator}.md`, then `attempt3`, etc. Each requires a new
+question, context and evaluator scenario; same question or evaluator hash is
+refused. If not available, `due` shows `promptReady:false`, not a repeated answer.
+No score is automatically generated from search, no underlying model re-training,
+no queue reordering or verified retention changes. Native technical application,
+actual matched-level listening and independent transfer are separate existing gates.
