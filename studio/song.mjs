@@ -90,7 +90,7 @@ function rehearse(s,q,write,revision) {
   check(part.locked.every(role=>locked?.includes(role)),'Preserve mapped locks')
   const previous = part.score
   const score = {brief:s.brief+' · '+part.cue,bpm:s.bpm,meter:s.meter,bars:part.bars,
-    players,exchange,locked,rests,anchors}
+    players,exchange,locked,rests,anchors,...(q.specialists===undefined?{}:{specialists:q.specialists})}
   if (q.sourceMidi) {
     check(!previous && Object.keys(q.sourceMidi).every(r=>musicians.includes(r)),
       'Import source parts only on the first pass')
@@ -239,7 +239,7 @@ export function songSession(song,opt,root,starterFixture,round) {
         brief:s.brief,form:s.form,bpm:s.bpm,sourceBpm:s.sourceBpm??s.bpm,meter:s.meter,key:s.key,
         offsetSeconds:s.offsetSeconds,startBar:part.startBar,bars:part.bars,chords:part.chords,cue:part.cue,
         scalerGuide:join(db.dir,s.mapRevision,'scaler-'+part.id+'.mid')},
-      players,exchange:[],locked:previous?.locked ?? part.locked,rests:previous?.rests ?? [],
+      players,exchange:[],...(previous?.specialists?{specialists:previous.specialists}:{}),locked:previous?.locked ?? part.locked,rests:previous?.rests ?? [],
       anchors:previous?.anchors ?? []}
   }
   const next = {

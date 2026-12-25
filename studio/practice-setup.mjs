@@ -1,10 +1,10 @@
 import { requireThat as check } from './contracts/index.mjs'
 const field=(value,fallback,max,multiline=false)=>{const v=value===undefined?fallback:value;check(typeof v==='string'&&v.trim().length>0&&v.length<=max&&!(multiline?/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/:/[\u0000-\u001f]/).test(v),'Invalid practice setup field');return v.trim()}
 export const practiceOptions=Object.freeze({
- styles:['Alternative rock','Grunge','Psychedelic rock','Progressive rock','Post-punk','Art rock','Blues rock','Funk rock','Trip-hop','Jazz-rock','Acoustic rock'],
+ styles:['Alternative rock','Grunge','Psychedelic rock','Progressive rock','Post-punk','Art rock','Blues rock','Funk rock','Trip-hop','Jazz-rock','Acoustic rock','Electronic art-rock','Acid / psychedelic trance'],
  feels:['Straight, relaxed','Straight, driving','Behind the beat','Shuffle / swing','Half-time','Double-time','Syncopated','Sparse / spacious'],
  intensities:['Quiet','Build','Moderate','Strong','Contrast / dynamic changes'],
- focuses:['Whole band','Drum feel and articulation','Bass phrasing and kick interplay','Acoustic guitar patterns and tone','Piano voicings and touch','Transitions and listening','Dynamics and space']
+ focuses:['Whole band','Drum feel and articulation','Bass phrasing and kick interplay','Acoustic guitar patterns and tone','Piano voicings and touch','Electronic rhythm and sound design','Lead phrasing and tone','Transitions and listening','Dynamics and space']
 })
 export function practiceSetup(input={},notes='Use the fixed instrument rig. Preserve the original draft and compare one change at a time.') {
   check(input&&typeof input==='object'&&!Array.isArray(input),'Invalid practice setup')

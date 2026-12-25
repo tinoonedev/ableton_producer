@@ -52,3 +52,12 @@ test('reject invalid IDs and malformed proposals',t=>{
   assert.throws(()=>run(['show','../../etc/passwd'],root),/Invalid lesson ID/)
   assert.throws(()=>propose(root,{...p,evidence:[]}),/evidence/)
 })
+
+test('instrument-specific guitar experts use existing evidence ledger independent of band membership',t=>{
+  const {root,p}=fixture(t)
+  for(const role of ['guitar-ruby','guitar-acoustics','guitar-storm']){
+    const lesson=propose(root,{...p,role,kind:'instrument'})
+    assert.equal(lesson.role,role); assert.equal(lesson.status,'proposed')
+    assert.deepEqual(brief(root,role,['verse']),[])
+  }
+})

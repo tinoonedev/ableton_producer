@@ -7,6 +7,7 @@ import { requireThat as check } from './contracts/index.mjs'
 import { store } from './store.mjs'
 import { clock } from './timeline.mjs'
 import { pitchedMidi } from './theory/archive.mjs'
+import { specialistsIn } from './specialists.mjs'
 
 const coreRoles = ['drums','bass','guitar']
 const bandRoles = [...coreRoles,'keys']
@@ -77,7 +78,8 @@ export function prepareRehearsal(q,previous) {
   const roles = activeRoles(q)
   check(roles.length === bandRoles.length,
     'Keys is a permanent band member. Use an empty part when the song needs no keys.')
-  const people = [...roles,'producer']
+  const specialists=specialistsIn(q,true)
+  const people = [...roles,...specialists,'producer']
   const end = q.bars*3840
   const ref = {ppq:960,tempoMap:[{tick:0,bpm:q.bpm}],meterMap:[{tick:0,meter:q.meter}],
     endTickExclusive:end,sampleRate:48000,tailFrames:48000}
@@ -86,7 +88,7 @@ export function prepareRehearsal(q,previous) {
   check(Array.isArray(q.exchange) && q.exchange.every(([from,to,t,line]) =>
     people.includes(from) && people.includes(to) && from !== to && tick(t) && text(line)) &&
     people.every(name => q.exchange.some(([from]) => name === from)) &&
-    q.exchange.some(([from,to]) => roles.includes(from) && roles.includes(to)), 'Include producer and player exchange')
+    q.exchange.some(([from,to]) => [...roles,...specialists].includes(from) && [...roles,...specialists].includes(to)), 'Include producer and player exchange')
   check(Array.isArray(q.rests) && q.rests.every(([a,b]) => tick(a) && tick(b-1) && a<b),'Invalid rest')
   check(Array.isArray(q.locked) && q.locked.every(role=>roles.includes(role)) &&
     Object.keys(q.players).length === roles.length && roles.every(role=>text(q.players[role]?.gesture)),
@@ -180,9 +182,10 @@ export function band(song,opt,root,round) {
   if (!current) return null
   const history = []
   for (let r=current; r; r=r.parentRevision && db.load(r.parentRevision)) {
-    const {brief,exchange,players} = score(r)
+    const {brief,exchange,players,specialists} = score(r)
     const roles = activeRoles({players})
     history.push({revision:r.revision,brief,exchange,roles,
+      ...(specialists ? {specialists} : {}),
       gestures:roles.map(role=>[role,players[role].gesture]),
       ...(players.keys ? {keys:{vocabulary:players.keys.vocabulary,lesson:players.keys.lesson,
         source:players.keys.source ?? null,sourceHash:r.files['keys-source.mid'] ?? null,

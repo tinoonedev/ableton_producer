@@ -11,13 +11,14 @@ import { id, requireThat as check } from './contracts/index.mjs'
 import { sha } from './inventory.mjs'
 import { clock } from './timeline.mjs'
 import { practiceSetup } from './practice-setup.mjs'
+import { specialistRoles, specialistRoster, specialistDetails, inviteSpecialists, specialistsIn } from './specialists.mjs'
 
-const people=['producer',...musicians]
+const people=score=>['producer',...musicians,...specialistsIn(score)]
 const text=x=>typeof x==='string' && x.trim()
 const notes=p=>p.reply??p.draft
 const parse=value=>JSON.parse(value==='-'?readFileSync(0,'utf8'):value)
 
-function begin({brief,bpm,bars,meter='4/4',locked=[],rests=[],anchors=[],setup}) {
+function begin({brief,bpm,bars,meter='4/4',locked=[],rests=[],anchors=[],setup,specialists}) {
   check(text(brief) && Number.isInteger(bars) && bars>=1 && bars<=16,'Expected a brief and 1–16 bars')
   const end=bars*3840
   clock({ppq:960,tempoMap:[{tick:0,bpm}],meterMap:[{tick:0,meter}],endTickExclusive:end,sampleRate:48000})
@@ -25,14 +26,26 @@ function begin({brief,bpm,bars,meter='4/4',locked=[],rests=[],anchors=[],setup})
   check(Array.isArray(rests) && rests.every(([a,b])=>Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b<=end&&a<b),'Invalid rests')
   check(Array.isArray(anchors) && anchors.every(([tick,role,pitch])=>musicians.includes(role) &&
     Number.isInteger(tick)&&tick>=0&&tick<end&&Number.isInteger(pitch)&&pitch>=0&&pitch<128),'Invalid anchors')
-  return {brief,bpm,bars,meter,locked,rests,anchors,...(setup?{setup:practiceSetup(setup)}:{}),players:{},exchange:[]}
+  const invited=Array.isArray(specialists)?inviteSpecialists(specialists):specialists
+  const score={brief,bpm,bars,meter,locked,rests,anchors,...(setup?{setup:practiceSetup(setup)}:{}),
+    ...(invited===undefined?{}:{specialists:invited}),players:{},exchange:[]}
+  specialistsIn(score)
+  return score
 }
 
 function post(score,entry) {
-  const {from,to,tick,message,gesture,part,keys}=entry
-  check(people.includes(from) && people.includes(to) && from!==to && text(message) &&
+  const {from,to,tick,message,gesture,part,keys,specialist}=entry
+  // Producer invitations can join an existing four-player round without restarting it.
+  if (from==='producer' && specialistRoles.includes(to) && !specialistsIn(score).includes(to))
+    score.specialists={...score.specialists,[to]:null}
+  const participants=people(score)
+  check(participants.includes(from) && participants.includes(to) && from!==to && text(message) &&
     Number.isInteger(tick) && tick>=0 && tick<score.bars*3840,'Address a peer at a valid tick')
-  if (part!==undefined) {
+  if (specialist!==undefined) {
+    check(specialistRoles.includes(from) && part===undefined && keys===undefined && gesture===undefined,
+      'Specialists submit only existing-source handoffs or explicit rests')
+    score.specialists[from]=specialistDetails(from,specialist)
+  } else if (part!==undefined) {
     check(musicians.includes(from) && text(gesture),'Only a player can submit their own part with a gesture')
     rehearsalNotes(score,from,part)
     const previous=score.players[from]
@@ -61,9 +74,9 @@ function review(score) {
   }
   const sharedAttacks=[...attacks].filter(([,roles])=>roles.size>1)
     .sort(([a],[b])=>a-b).map(([tick,roles])=>[tick,...roles])
-  return {changed,silent,sharedAttacks,
-    missingParts:musicians.filter(role=>!score.players[role]),
-    missingVoices:people.filter(role=>!score.exchange.some(([from])=>from===role))}
+  return {changed,silent:[...silent,...specialistsIn(score).filter(role=>score.specialists[role]?.status==='rest')],sharedAttacks,
+    missingParts:[...musicians.filter(role=>!score.players[role]),...specialistsIn(score).filter(role=>!score.specialists[role])],
+    missingVoices:people(score).filter(role=>!score.exchange.some(([from])=>from===role))}
 }
 
 export function rehearsal(song,opt,root) {
@@ -135,7 +148,7 @@ export function rehearsal(song,opt,root) {
     if (section) return songSession(song,{},root,undefined,{...request,action:'rehearse',section:section.id,take:source.take})
     return band(song,{audio:opt.audio},root,request)
   }
-  return {song,section:opt.section,version:version(),parent,status:'proposal',score,
+  return {song,section:opt.section,version:version(),parent,status:'proposal',score,specialistRoster,
     review:score && review(score),previousExchange:previous?.exchange??[],
     context:section && {chords:section.chords,startBar:section.startBar,cue:section.cue,key:source.key},
     takes:shared.list(song)}

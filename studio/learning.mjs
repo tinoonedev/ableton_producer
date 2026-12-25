@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, linkSy
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const roles = ['drums','bass','guitar','keys','producer','engineer','band']
+import { specialistRoles } from './specialists.mjs'
+const roles = ['drums','bass','guitar','keys',...specialistRoles,'guitar-ruby','guitar-acoustics','guitar-storm','producer','engineer','band']
 const kinds = ['technique','instrument','interplay','preference']
 const levels = ['hypothesis','measurement','listening','owner-feedback','owner-approval','peer-review']
 const defaultRoot = fileURLToPath(new URL('../artist/learning',import.meta.url))
