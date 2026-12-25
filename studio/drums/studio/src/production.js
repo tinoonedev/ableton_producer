@@ -73,7 +73,7 @@ const production=(()=>{
     const fallback=[...new Set(seq.filter(n=>n.art&&!expression.mapped(cfg,n.art)).map(n=>n.art))];
     const report={bpm:cfg.bpm,channel:+cfg.channel+1,mapping:cfg.mapping,factory:factoryActive(cfg),
       strokes:check.strokes,notes:seq.length,merged:check.strokes-seq.length,baseVoiceFallbacks:fallback,
-      warnings:check.issues,workload:expression.workload(check).flags};
+      warnings:check.issues,hatTransitions:check.hatTransitions,workload:expression.workload(check).flags};
     put('Full Song.mid',midi(sections,cfg,seq));
     if(Object.hasOwn(factory,cfg.mapping)){
       put('Calibration/'+cfg.mapping+'-check.mid',testMidi({...cfg,bpm:90,channel:0}));
@@ -105,6 +105,7 @@ const production=(()=>{
       'Use only one version. Route to your drum instrument and check its note assignments.',
       'Clips are standalone sections. Early hits at clip boundaries may shift. Room.csv gives manual dB moves.',
       report.warnings.length+' playability warnings, '+report.workload.length+' workload alerts, '+report.merged+' merged notes.',
+      report.hatTransitions.length+' rapid opening changes to audition. See hatTransitions in Quality.json.',
       'Articulations using base voices: '+(fallback.join(', ')||'none')+'. See Quality.json.'
     ].join('\n'));
     return {result,report};

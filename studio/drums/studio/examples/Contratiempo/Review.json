@@ -1377,6 +1377,7 @@
         "trigger": "pedal"
       }
     ],
+    "hatTransitions": [],
     "finalHat": "closed",
     "strokes": 127
   }

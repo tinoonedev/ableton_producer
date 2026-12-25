@@ -1720,6 +1720,7 @@
       "trigger": "hat"
     }
   ],
+  "hatTransitions": [],
   "finalHat": "closed",
   "strokes": 181
 }

@@ -111,3 +111,33 @@ test('Ableton parts reconstruct every full-song note across section boundaries',
   const saved=JSON.parse(new TextDecoder().decode(get('Project.json')));
   assert.deepEqual(studio.midi(saved.sections,saved.cfg),get('Full Song.mid'));
 });
+
+test('hat review finds rapid changes across sections without rewriting a locked performance',()=>{
+  const cfg={bpm:100,channel:0,mapping:'tight',maps:{tight:{...studio.production.factory.tight,loose:79}}};
+  const hit=(tick,voice,art)=>({tick,bar:0,voice,art,velocity:95,offset:0});
+  const sections=[[hit(3776,'open','wide')],[hit(0,'open','loose'),hit(200,'pedal'),hit(216,'open','half')]]
+    .map(events=>({type:'Verse',bars:1,energy:65,events,frozen:true}));
+  const before=JSON.stringify(sections);
+  const {report,result}=studio.production.files({sections,cfg});
+  assert.equal(report.hatTransitions.length,1);
+  const cue=report.hatTransitions[0];
+  assert.deepEqual([cue.tick,cue.from,cue.to,cue.gapMs,cue.protected],[3840,78,79,40,true]);
+  assert.equal(JSON.stringify(sections),before);
+  const notes=studio.parseSMF(result.find(f=>f.name==='Full Song.mid').data).notes;
+  assert.deepEqual(Array.from(notes,n=>n.note),[78,79,44,77]);
+  const saved=JSON.parse(new TextDecoder().decode(result.find(f=>f.name==='Quality.json').data));
+  assert.equal(saved.hatTransitions[0].tick,3840);
+  assert.equal(studio.inspectPlaying(sections,{...cfg,bpm:60}).hatTransitions.length,0);
+});
+
+test('hat review respects mapped pitches, grace notes and the 50 ms boundary',()=>{
+  const cfg={bpm:100,mapping:'tight',maps:studio.production.factory};
+  const check=(tick,art,stroke)=>studio.inspectPlaying([{bars:1,events:[
+    {bar:0,tick:0,voice:'open',art:'quarter',velocity:90,offset:0},
+    {bar:0,tick,voice:'open',art,velocity:88,offset:0,stroke}
+  ]}],cfg).hatTransitions;
+  assert.equal(check(80,'wide').length,1);
+  assert.equal(check(81,'wide').length,0);
+  assert.equal(check(64,'quarter').length,0);
+  assert.equal(check(120,'half','flam').length,0);
+});

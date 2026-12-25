@@ -4,7 +4,8 @@ const expression=(()=>{
   const arts={
     tightTip:['hat','Tight tip','T'],shank:['hat','Closed shank','S'],
     quarter:['open','Quarter open','¼'],half:['open','Half open','½'],
-    wide:['open','Three-quarter open','¾'],bell:['ride','Ride bell','B'],
+    wide:['open','Three-quarter open','¾'],loose:['open','Loose open (custom)','L'],
+    bell:['ride','Ride bell','B'],
     rideEdge:['ride','Ride edge','E'],crashTip:['crash','Crash tip','t'],
     centerL:['snare','Centre left','L'],centerR:['snare','Centre right','R'],
     softL:['ghost','Soft left','L'],softR:['ghost','Soft right','R'],

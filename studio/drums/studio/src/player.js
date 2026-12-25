@@ -5,6 +5,22 @@ const protectedHit=(s,n)=>!!(s.frozen||s.locks?.includes(family(n.voice))||
 const xKit={hat:-2,open:-2,crash:-1.6,snare:-1,rim:-1,ghost:-1,stick:-1,high:0,mid:1,low:2,ride:2.4};
 function inspectPlaying(sections,cfg,{left=false,protectedBy=protectedHit}={}){
   const {hits,perMs}=strokes(sections,cfg,true);
+  // Inspect the performed clock before limb assignment can suppress a stroke.
+  // A change of articulation may be a single pedal gesture or an intentional double.
+  const hatTransitions=[];
+  let previousHat;
+  for(const h of hits){
+    if(family(h.voice)!=='hats')continue;
+    const prev=previousHat;
+    previousHat=h;
+    if(!prev||prev.grace||h.grace||prev.voice!=='open'||h.voice!=='open'||prev.note===h.note)continue;
+    const gapMs=(h.tick-prev.tick)/perMs;
+    if(gapMs>50)continue;
+    const fixed=x=>protectedBy(sections[x.si],sections[x.si].events[x.ei],x.si);
+    hatTransitions.push({tick:h.tick,previousTick:prev.tick,section:h.si+1,from:prev.note,to:h.note,
+      gapMs:rounded(gapMs),protected:!!(fixed(prev)||fixed(h)),
+      cue:'Check for a second stick attack in the stem. Compare one opening through the next closure and match room triggers.'});
+  }
   const groups=new Map();
   for(const h of hits){
     const key=h.si+'/'+h.ei;
@@ -83,5 +99,5 @@ function inspectPlaying(sections,cfg,{left=false,protectedBy=protectedHit}={}){
     hat=next;
   }
   return {bpm:cfg.bpm,preferredHand:lead,ppq:960,issues:issues.sort((a,b)=>a.tick-b.tick),
-    assigned,pedal,finalHat:hat,strokes:hits.length};
+    assigned,pedal,hatTransitions,finalHat:hat,strokes:hits.length};
 }

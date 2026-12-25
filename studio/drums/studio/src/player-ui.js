@@ -39,6 +39,10 @@ function showInspection(r,removed=[]){
   const load=E.expression.workload(r);
   write('Peak strokes per second · '+Object.entries(load.peaks).map(([k,n])=>k+' '+n).join(' · ')+' · '+load.flags.length+' workload alerts');
   write(r.pedal.length+' hat state or pedal events · Ending '+r.finalHat);
+  for(const h of r.hatTransitions.slice(0,12)){
+    write('Hat · section '+h.section+' · tick '+h.tick+' · '+h.from+' → '+h.to+' in '+h.gapMs+' ms'+(h.protected?' (protected)':'')+' · '+h.cue);
+  }
+  if(r.hatTransitions.length>12)write('Export the report for all '+r.hatTransitions.length+' rapid opening changes.');
   const describe=(x,label)=>label+' · Section '+x.section+', bar '+x.bar+', beat '+x.beat+' · '+x.voice+' · '+x.reason+(x.protected?' (protected)':'');
   for(const x of removed)write(describe(x,'Proposed removal'));
   for(const x of r.issues.slice(0,100))write(describe(x,'Review'));

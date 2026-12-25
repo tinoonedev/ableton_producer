@@ -199,3 +199,11 @@ Mark favourites freely. Tick Approved and Save details for the specific examples
 Browser IndexedDB stores the pattern collection when available. A browser-storage fallback is used if IndexedDB is absent. Writes reject stale revisions. Pattern backup exports every item, including ratings and assignments. Restore reviews and merges the backup. Existing equivalent copies keep their local metadata. A conflicting identity stops the merge. Matching MIDI ZIP includes one folder per collection and a Patterns.json for the visible results. Restore accepts the extracted JSON, not the ZIP. Existing project drafts and versioned songs are separate and use their own JSON or ZIP exports. Browser storage can vary with file location. Back up before moving builds.
 
 Run sh verify.sh to rebuild and execute the engine and simulated-control tests. Tests use Node storage doubles. IndexedDB, browser audio and real Kontakt playback need separate verification. The supplied browser smoke test requires Playwright and a Chromium installation.
+
+### Review hi-hat openings
+
+Use **Check full song** after assigning the kit. The Sticking report and the Ableton ZIP’s `Quality.json` list `hatTransitions` in absolute 960 PPQ ticks. A cue marks two different open pitches within 50 ms after timing offsets, including across section boundaries. The check skips grace notes and resets on a closed or foot stroke. It never edits notes or overrides a lock.
+
+Listen for a second stick attack in the isolated reference before keeping a rapid pair. If you hear a single swell, audition one discrete opening and mirror it on the room track. Check its attack and the fade into the next closure separately. If it dies early, try one step more open at the same velocity before raising the volume. Confirm the result under the vocal.
+
+For a patch with an extra opening between wide and full, assign **Loose open (custom)** in the project map before importing MIDI. Audition the note in Kontakt first. Factory maps and continuous pedal controls are unchanged.

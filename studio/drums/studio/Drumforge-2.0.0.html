@@ -1314,6 +1314,22 @@ const protectedHit=(s,n)=>!!(s.frozen||s.locks?.includes(family(n.voice))||
 const xKit={hat:-2,open:-2,crash:-1.6,snare:-1,rim:-1,ghost:-1,stick:-1,high:0,mid:1,low:2,ride:2.4};
 function inspectPlaying(sections,cfg,{left=false,protectedBy=protectedHit}={}){
   const {hits,perMs}=strokes(sections,cfg,true);
+  // Inspect the performed clock before limb assignment can suppress a stroke.
+  // A change of articulation may be a single pedal gesture or an intentional double.
+  const hatTransitions=[];
+  let previousHat;
+  for(const h of hits){
+    if(family(h.voice)!=='hats')continue;
+    const prev=previousHat;
+    previousHat=h;
+    if(!prev||prev.grace||h.grace||prev.voice!=='open'||h.voice!=='open'||prev.note===h.note)continue;
+    const gapMs=(h.tick-prev.tick)/perMs;
+    if(gapMs>50)continue;
+    const fixed=x=>protectedBy(sections[x.si],sections[x.si].events[x.ei],x.si);
+    hatTransitions.push({tick:h.tick,previousTick:prev.tick,section:h.si+1,from:prev.note,to:h.note,
+      gapMs:rounded(gapMs),protected:!!(fixed(prev)||fixed(h)),
+      cue:'Check for a second stick attack in the stem. Compare one opening through the next closure and match room triggers.'});
+  }
   const groups=new Map();
   for(const h of hits){
     const key=h.si+'/'+h.ei;
@@ -1392,7 +1408,7 @@ function inspectPlaying(sections,cfg,{left=false,protectedBy=protectedHit}={}){
     hat=next;
   }
   return {bpm:cfg.bpm,preferredHand:lead,ppq:960,issues:issues.sort((a,b)=>a.tick-b.tick),
-    assigned,pedal,finalHat:hat,strokes:hits.length};
+    assigned,pedal,hatTransitions,finalHat:hat,strokes:hits.length};
 }
 
 // The base voice is always playable. Additional note numbers require explicit
@@ -1401,7 +1417,8 @@ const expression=(()=>{
   const arts={
     tightTip:['hat','Tight tip','T'],shank:['hat','Closed shank','S'],
     quarter:['open','Quarter open','¼'],half:['open','Half open','½'],
-    wide:['open','Three-quarter open','¾'],bell:['ride','Ride bell','B'],
+    wide:['open','Three-quarter open','¾'],loose:['open','Loose open (custom)','L'],
+    bell:['ride','Ride bell','B'],
     rideEdge:['ride','Ride edge','E'],crashTip:['crash','Crash tip','t'],
     centerL:['snare','Centre left','L'],centerR:['snare','Centre right','R'],
     softL:['ghost','Soft left','L'],softR:['ghost','Soft right','R'],
@@ -2372,7 +2389,7 @@ const production=(()=>{
     const fallback=[...new Set(seq.filter(n=>n.art&&!expression.mapped(cfg,n.art)).map(n=>n.art))];
     const report={bpm:cfg.bpm,channel:+cfg.channel+1,mapping:cfg.mapping,factory:factoryActive(cfg),
       strokes:check.strokes,notes:seq.length,merged:check.strokes-seq.length,baseVoiceFallbacks:fallback,
-      warnings:check.issues,workload:expression.workload(check).flags};
+      warnings:check.issues,hatTransitions:check.hatTransitions,workload:expression.workload(check).flags};
     put('Full Song.mid',midi(sections,cfg,seq));
     if(Object.hasOwn(factory,cfg.mapping)){
       put('Calibration/'+cfg.mapping+'-check.mid',testMidi({...cfg,bpm:90,channel:0}));
@@ -2404,6 +2421,7 @@ const production=(()=>{
       'Use only one version. Route to your drum instrument and check its note assignments.',
       'Clips are standalone sections. Early hits at clip boundaries may shift. Room.csv gives manual dB moves.',
       report.warnings.length+' playability warnings, '+report.workload.length+' workload alerts, '+report.merged+' merged notes.',
+      report.hatTransitions.length+' rapid opening changes to audition. See hatTransitions in Quality.json.',
       'Articulations using base voices: '+(fallback.join(', ')||'none')+'. See Quality.json.'
     ].join('\n'));
     return {result,report};
@@ -2971,6 +2989,10 @@ function showInspection(r,removed=[]){
   const load=E.expression.workload(r);
   write('Peak strokes per second · '+Object.entries(load.peaks).map(([k,n])=>k+' '+n).join(' · ')+' · '+load.flags.length+' workload alerts');
   write(r.pedal.length+' hat state or pedal events · Ending '+r.finalHat);
+  for(const h of r.hatTransitions.slice(0,12)){
+    write('Hat · section '+h.section+' · tick '+h.tick+' · '+h.from+' → '+h.to+' in '+h.gapMs+' ms'+(h.protected?' (protected)':'')+' · '+h.cue);
+  }
+  if(r.hatTransitions.length>12)write('Export the report for all '+r.hatTransitions.length+' rapid opening changes.');
   const describe=(x,label)=>label+' · Section '+x.section+', bar '+x.bar+', beat '+x.beat+' · '+x.voice+' · '+x.reason+(x.protected?' (protected)':'');
   for(const x of removed)write(describe(x,'Proposed removal'));
   for(const x of r.issues.slice(0,100))write(describe(x,'Review'));
