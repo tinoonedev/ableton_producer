@@ -68,6 +68,26 @@ export function dashboard(root,now=Date.now()) {
     return {role,verified:rows.length,candidates:lessons.filter(l=>l.status==='proposed').length,due:rows.filter(r=>!r.pending&&timestamp(r.dueAt)<=now).length,pending:rows.filter(r=>r.pending).length,maintaining:rows.filter(r=>r.stage===5).length,recall:counts('recall'),application:counts('application'),transfer:counts('transfer')}
   })
 }
+// Conservative lexical fallback: exact tags always outrank expansion. Only
+// explicit musical anchors and curated aliases qualify for partial matches;
+// avoid arbitrary overlap on words such as space, section, and variation.
+const anchorAliases = new Map(Object.entries({arrangement:'arrangement',arrangements:'arrangement',
+  vocal:'vocals',vocals:'vocals',vocalist:'vocals',motif:'motif',motifs:'motif',
+  sampler:'sampler',samplers:'sampler',synth:'synth',synths:'synth',synthesizer:'synth',synthesizers:'synth',
+  phrasing:'phrasing',harmony:'harmony',harmonic:'harmony',polyrhythm:'polyrhythm',polyrhythms:'polyrhythm',
+  articulation:'articulation',articulations:'articulation'}))
+const words = tag => norm(tag).normalize('NFKC').match(/[\p{L}\p{N}]+/gu)??[]
+const normalizedCompound = tag => words(tag).join(' ')
+function expandedMatch(a,b) {
+  const x=words(a), y=words(b)
+  if(!x.length||!y.length) return false
+  if(normalizedCompound(a)===normalizedCompound(b)) return true
+  // Do not match two different compound phrases just because one word overlaps.
+  const single=x.length===1?x:y.length===1?y:null
+  if(!single) return false
+  const other=single===x?y:x, anchor=anchorAliases.get(single[0])
+  return Boolean(anchor&&other.some(w=>anchorAliases.get(w)===anchor))
+}
 // Pure recommendation: no model calls, no writes. Narrow lessons stay in their evidenced context.
 export function recommend(root,input) {
   const role=roleCheck(input.role), context=norm(str(input.context,'Context required'))
@@ -75,8 +95,13 @@ export function recommend(root,input) {
   const tags=new Set(input.tags.map(norm)), limit=input.limit??5
   check(Number.isInteger(limit)&&limit>0&&limit<=30,'Limit must be 1–30')
   return list(root).filter(l=>l.status==='verified'&&applicable(l,role)&&(l.verification.transferable||contexts(l).has(context)))
-    .map(l=>({id:l.id,role:l.role,kind:l.kind,scope:l.scope,cue:l.cue,action:l.action,guard:l.guard,transferable:l.verification.transferable,matches:l.tags.filter(t=>tags.has(t)).length}))
-    .filter(l=>l.matches).sort((a,b)=>b.matches-a.matches||a.id.localeCompare(b.id)).slice(0,limit)
+    .map(l=>{
+      const distinct=[...new Set(l.tags.map(norm))], exactMatches=distinct.filter(t=>tags.has(t)).length
+      const expandedMatches=distinct.filter(t=>!tags.has(t)&&[...tags].some(q=>expandedMatch(t,q))).length
+      return {id:l.id,role:l.role,kind:l.kind,scope:l.scope,cue:l.cue,action:l.action,guard:l.guard,
+        transferable:l.verification.transferable,matches:exactMatches+expandedMatches,exactMatches,expandedMatches}
+    })
+    .filter(l=>l.matches).sort((a,b)=>b.exactMatches-a.exactMatches||b.expandedMatches-a.expandedMatches||a.id.localeCompare(b.id)).slice(0,limit)
 }
 export function issue(root,input,now=Date.now()) {
   const role=roleCheck(input.role), lesson=get(root,idCheck(input.lessonId)), s=state(root)

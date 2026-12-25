@@ -62,3 +62,20 @@ test('a blind challenge cannot cherry-pick multiple retrieval attempts',t=>{
   assert.throws(()=>retrieve(root,{...input,tags:['drive']},now),/already recorded/);
   assert.equal(assess(root,c.id,{reviewer:'Fixture',observation:'First attempt',traceId:tr.traceId},now).outcome,'fail')
 })
+test('natural compound tags retrieve conservative music anchors while exact matches rank first',t=>{
+  const {root,lesson,base}=fixture(t), target=lesson({role:'band',tags:['arrangement','ensemble','motif','verse','vocals']}), exact=lesson({role:'electronics',tags:['sampler']}), narrow=lesson({role:'electronics',tags:['vocal','motif'],cue:'Narrow'},false), wrong=lesson({role:'keys',tags:['arrangement']});
+  propose(root,{...base,role:'electronics',tags:['electronic textures'],cue:'Unverified'});
+  const query={role:'electronics',context:'song-c',tags:['electronic textures','arrangement restraint','vocal space','motif variation','section transitions','sampler']};
+  const result=recommend(root,query);assert.deepEqual(result.map(x=>x.id),[exact.id,target.id]);assert.equal(result[0].exactMatches,1);assert.equal(result[1].expandedMatches,3);
+  assert.deepEqual(recommend(root,{...query,tags:['section space','texture variation','manual transition','travel']}),[]);
+  assert.equal(recommend(root,{...query,context:'song-a'}).some(x=>x.id===narrow.id),true);assert.equal(result.some(x=>x.id===wrong.id),false);
+  assert.deepEqual(recommend(root,{...query,tags:['vocal space','vocal-space','VOCALS','motifs']} ).find(x=>x.id===target.id).matches,2);
+})
+test('expanded lookup after a closed failed recall preserves exact query and immutable failed assessment',t=>{
+  const {root,lesson}=fixture(t), l=lesson({role:'band',tags:['arrangement','motif','vocals']}),now=Date.parse(l.verification.recordedAt)+DAY,c=open(root,l,now,{role:'electronics'});
+  const query={role:'electronics',context:'song-c',challengeId:c.id,tags:['unrelated space']}, tr=retrieve(root,query,now);
+  assert.equal(assess(root,c.id,{reviewer:'Fixture',observation:'First failed attempt',traceId:tr.traceId},now).outcome,'fail');
+  const assessment=join(root,'retention',c.id+'.assessment.json'), trace=join(root,'retention',tr.traceId+'.trace.json'), before=[readFileSync(assessment),readFileSync(trace)];
+  const next={...query,tags:['vocal space','motif variation']};assert.equal(recommend(root,next)[0].id,l.id);assert.throws(()=>retrieve(root,next,now),/Invalid challenge/);
+  assert.deepEqual([readFileSync(assessment),readFileSync(trace)],before);assert.deepEqual(JSON.parse(before[1]).tags,query.tags);
+})
