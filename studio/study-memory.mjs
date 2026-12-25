@@ -4,6 +4,9 @@ import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { roles, recommend } from './retention.mjs'
+import { homeworkSearch } from './homework-search.mjs'
+import { dashboard as homeworkRecallDashboard } from './homework-recall.mjs'
+import { publicManualWorkflow } from './manual-preflight.mjs'
 const defaultRoot=fileURLToPath(new URL('../artist/learning',import.meta.url))
 // Display identities are mutable, but archived names must resolve to the same stable roles.
 const roleMap={'León':'drums','Luna':'bass','Simón':'bass','Dante':'guitar','Boro':'keys','Lucio':'keys','Berlin':'electronics','Nilo':'electronics','Evo':'lead','Producer/engineer':'producer','Producer':'producer'}
@@ -68,6 +71,37 @@ export function studyCounts(root=defaultRoot) {
 }
 export function publicKnowledge(briefs) {
  return briefs?.map(({context,role,corpus,availableWritten,traceId,studies,verified})=>({context,role,corpus,availableWritten,traceId,studies:studies.map(({id,topic,classification})=>({id,topic,classification})),verified:verified.map(({id,kind,scope,guard})=>({id,kind,scope,guard}))}))??[]
+}
+// Full creative roster is a read-only learning lens, not the four technical MIDI
+// chairs or the optional specialists contract. Preserve legacy brief exactly.
+export const learningRoster=Object.freeze([
+ {name:'León',role:'drums',retentionRole:'drums'}, {name:'Luna',role:'bass',retentionRole:'bass'},
+ {name:'Dante',role:'acoustic-guitar',retentionRole:'guitar'}, {name:'Boro',role:'keys',retentionRole:'keys'},
+ {name:'Ruby',role:'ruby',retentionRole:'guitar',sharedOnly:true}, {name:'Storm',role:'storm',retentionRole:'guitar',sharedOnly:true},
+ {name:'Berlin',role:'electronics',retentionRole:'electronics'}, {name:'Evo',role:'lead',retentionRole:'lead'},
+ {name:'Producer',role:'producer',retentionRole:'producer'}
+])
+export function fullRosterLearning(root=defaultRoot,{song,section,score,cue}) {
+ const context=String(song??'').trim();if(!context)throw Error('Song context required')
+ const query=[section,cue,score?.brief,...Object.values(score?.setup??{}).filter(v=>typeof v==='string')].filter(Boolean).join(' ').slice(0,4000)
+ const tags=terms(query)
+ // The separate assessment dashboard has private cohort IDs; only public counts
+ // are projected. Malformed written records must not stop a rehearsal.
+ let recall
+ try{recall=homeworkRecallDashboard(root)}catch{recall=null}
+ const blank=()=>({attempted:0,pass:0,partial:0,fail:0,untested:0,open:0,scheduledCards:0,due:0,ready:0})
+ const roster=learningRoster.map(r=>{
+  const s=homeworkSearch(root,{role:r.role,query:query||'no-rehearsal-context',limit:3})
+  const v=tags.length?recommend(root,{role:r.retentionRole,context,tags,limit:r.sharedOnly?30:5}).filter(x=>!r.sharedOnly||x.role==='band').slice(0,5):[]
+  const written=s.availableWritten??0, coverage=s.corpus!=='ready'?'Written study corpus unavailable':written===0?'No individually assigned completed cards':`${written} individually assigned completed written cards; not verified mastery`
+  return {name:r.name,role:r.role,legacyRetentionRole:r.retentionRole,individualVerificationSupported:!r.sharedOnly,corpus:s.corpus,written,coverage,
+    studies:query?s.results.map(({id,topic,status})=>({id,topic,status})):[],
+    verified:v.map(({id,kind,scope,guard,role})=>({id,kind,scope,guard,classification:role==='band'?'shared-band-verified':'individual-verified'})),
+    manualWorkflow:publicManualWorkflow(root,r.role),
+    writtenRecall:recall?{status:recall.status,...(recall.roleCounts[r.role]??blank())}:{status:'unavailable'}}
+ })
+ const writtenRecall=recall?{status:recall.status,attempted:recall.attempted,pass:recall.pass,partial:recall.partial,fail:recall.fail,untested:recall.untested,open:recall.open,scheduledCards:recall.cohort.length,due:recall.cohort.filter(r=>r.due).length,ready:recall.cohort.filter(r=>r.due&&r.promptReady).length}:{status:'unavailable'}
+ return {classification:'advisory-only; written recall is not musical mastery',roster,writtenRecall}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
  try { const input=JSON.parse(readFileSync(process.argv[2]==='-'?0:process.argv[2],'utf8'));console.log(JSON.stringify(studyBrief(defaultRoot,input),null,2)) }catch(e){console.error(e.message);process.exitCode=1}

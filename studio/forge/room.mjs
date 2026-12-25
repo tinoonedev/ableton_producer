@@ -49,7 +49,7 @@ export function roomState(song,section,root) {
   return {song,section:state.section??null,version:state.version,context:state.context??null,
     brief:score?.brief??null,setup:score?.setup??null,bpm:score?.bpm??null,bars:score?.bars??null,meter:score?.meter??null,
     exchange:score?.exchange??[],previousExchange:state.previousExchange??[],review:state.review??null,
-    rests:score?.rests??[],anchors:score?.anchors??[],players:playerStates,takes:state.takes,learning,retention:retentionDashboard(learningRoot),studyBrief:publicKnowledge(state.knowledgeBrief),studyProgress:studyCounts(learningRoot)}
+    rests:score?.rests??[],anchors:score?.anchors??[],players:playerStates,takes:state.takes,learning,retention:retentionDashboard(learningRoot),studyBrief:publicKnowledge(state.knowledgeBrief),studyProgress:studyCounts(learningRoot),fullLearning:state.fullLearning}
 }
 export function startRoom(input,root) {
   const {song,brief,bpm,bars}=input

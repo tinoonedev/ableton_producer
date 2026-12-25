@@ -134,3 +134,28 @@ refused. If not available, `due` shows `promptReady:false`, not a repeated answe
 No score is automatically generated from search, no underlying model re-training,
 no queue reordering or verified retention changes. Native technical application,
 actual matched-level listening and independent transfer are separate existing gates.
+
+### Full named learning roster in rehearsal/room state
+
+The existing `knowledgeBrief`, `studyBrief`, `studyProgress`, four MIDI chair
+roles and optional specialist contract remain unchanged. The ordinary rehearsal
+CLI dispatch and the local room-state API additionally return `fullLearning`, a
+read-only advisory view for all eight named musicians plus Producer. It uses
+completed-card search and explicitly labels individually assigned written counts,
+shared-band versus individual verified evidence, and separate per-role written
+recall coverage and outcomes. Ruby and Storm have distinct written-study roles;
+shared verified band preferences may apply, but they do not inherit Dante's
+individual guitar lessons or verified technical identity. A role with no cards
+or no independent prompts is shown honestly as empty, not as mastered.
+
+The new public state contains only card ID/topic/status, verified evidence ID,
+kind/scope/guard/classification, role counts and readable coverage labels; it
+omits source references, file hashes, private card excerpts, initial answers,
+reviewer criteria, corrections, prompt/evaluator file paths and challenge IDs.
+It is not a new composition contract, score field, automatic assignment, GUI
+redesign, instrument change or retention promotion. A malformed/unavailable
+written recall corpus reports unavailable; it does not prevent rehearsal.
+
+
+## Priority manual-first performance preflight (25 Dec 2026)
+Before each newly requested performance, review the exact role’s local manual workflow (`artist/learning/instrument-manual-workflows.json`) through `studio/manual-preflight.mjs role ROLE` and complete the `review -` declaration. Native-first roles must explicitly justify pitched MIDI if choosing it instead; an incomplete declaration is HOLD. Full roster rehearsal output now includes role-specific workflow steps. Source-backed guidance and completed declaration do not verify native behavior or musical mastery. Preserve user edits and audition-approved rhythm, verify actual patch/mode, native source/selector/voicing and timing, perform controlled listening comparison only where explicitly requested. See `artist/learning/MANUAL-FIRST-PERFORMANCE-PROTOCOL-2026-12-25.md`.
