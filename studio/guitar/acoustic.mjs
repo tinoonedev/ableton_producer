@@ -6,7 +6,7 @@ const gestures = {
   lift:'Open the stroke on the refrain. Trade the high register with keys and check the vocal consonants.',
   build:'Try a single swell into the change. Stop early if León already plays a fill.',
   ghost:'Use a muted answer in the vocal gap. Remove it if the hats already carry that subdivision.',
-  syncopation:'Answer Simón on the offbeats. Shorten the chord before the next bass attack.',
+  syncopation:'Answer Luna on the offbeats. Shorten the chord before the next bass attack.',
   answer:'Leave the rhythm bed to keys. Compare one picked response with Electric Mint, then choose one.',
   swing:'Match the reference swing by ear with the hats. Avoid applying a second groove.',
   triplet:'Test a short triplet reply where the vocal rests. Confirm the subdivision with León.',

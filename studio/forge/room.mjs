@@ -11,9 +11,9 @@ import { id, requireThat as check } from '../contracts/index.mjs'
 
 export const chairs = Object.freeze([
   {role:'drums',name:'León',instrument:'Abbey Road 70s Drummer',patch:'AR70s Tight Kit Full.nki',exercise:'Native groove variations, articulations, ghost notes, hat openness, rolls, velocity curves, routing, individual mic EQ and balance.'},
-  {role:'bass',name:'Simón',instrument:'Session Bassist – Prime Bass',patch:'Prime Bass (Melody).nki',exercise:'Native articulations, pattern slots, rearticulation, damping, slides, duration, internal EQ; Guitar Rig 7 Pro amp/cab and kick/bass interplay.'},
+  {role:'bass',name:'Luna',instrument:'Session Bassist – Prime Bass',patch:'Prime Bass (Melody).nki',exercise:'Native articulations, pattern slots, rearticulation, damping, slides, duration, internal EQ; Guitar Rig 7 Pro amp/cab and kick/bass interplay.'},
   {role:'guitar',name:'Dante',instrument:'Session Guitarist – Strummed Acoustic',patch:'Strummed Acoustic.nki',exercise:'Native pattern switches, voicings, stroke timing, accents, endings, rests and EQ; Guitar Rig 7 Pro acoustic-appropriate amp/cab choices.'},
-  {role:'keys',name:'Lucio',instrument:'Alicia’s Keys',patch:'Alicias Keys.nki',exercise:'Native velocity/touch, pedal and release, resonance, voicings, repeated motifs, and instrument/track EQ.'}
+  {role:'keys',name:'Boro',instrument:'Alicia’s Keys',patch:'Alicias Keys.nki',exercise:'Native velocity/touch, pedal and release, resonance, voicings, repeated motifs, and instrument/track EQ.'}
 ])
 const privateLearning=fileURLToPath(new URL('../../artist/learning',import.meta.url))
 const entries=dir=>existsSync(dir)?readdirSync(dir,{withFileTypes:true}).filter(e=>e.isDirectory()).map(e=>e.name):[]
@@ -55,7 +55,7 @@ export function startRoom(input,root) {
   const {song,brief,bpm,bars}=input
   check(id(song)&&typeof brief==='string'&&brief.trim().length>0&&brief.length<=2000,'Invalid song or brief')
   check(Number.isFinite(bpm)&&bpm>=40&&bpm<=240&&Number.isInteger(bars)&&bars>=1&&bars<=16,'Choose 40–240 BPM and 1–16 bars')
-  const rig='Fixed rehearsal rig: '+chairs.map(c=>c.name+' – '+c.instrument+' ('+c.patch+')').join('; ')+'. Simón and Dante also use Guitar Rig 7 Pro for separate tone practice. No instrument substitutions. '
+  const rig='Fixed rehearsal rig: '+chairs.map(c=>c.name+' – '+c.instrument+' ('+c.patch+')').join('; ')+'. Luna and Dante also use Guitar Rig 7 Pro for separate tone practice. No instrument substitutions. '
   const setup=practiceSetup(input.setup,brief)
   rehearsal(song,{start:JSON.stringify({brief:rig+practiceBrief(setup),setup,bpm,bars,meter:'4/4'})},root)
   return roomState(song,undefined,root)

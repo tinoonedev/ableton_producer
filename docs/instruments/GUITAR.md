@@ -77,7 +77,7 @@ Double-click [Guitar Forge.command](../../Guitar%20Forge.command) on the Mac, or
 
 ### Dante’s acoustic vocabulary
 
-Start with the liked Suno take. Mark the first stroke, last release, pulse, swing, chord changes and gaps against the voice. Sing that rhythm to León and Simón. Choose a snapshot only if its accents fit. For a mismatch, keep the hand-written take or play the part. A factory groove is a proposal.
+Start with the liked Suno take. Mark the first stroke, last release, pulse, swing, chord changes and gaps against the voice. Sing that rhythm to León and Luna. Choose a snapshot only if its accents fit. For a mismatch, keep the hand-written take or play the part. A factory groove is a proposal.
 
 Open **Acoustic rhythm**. Dante suggests starting points from section, feel and intent. Search within the instrument by name, role, tone or exact internal ID such as `#26`. Compare at matched level in Live. **Factory preview** plays the installed demo, while ▶ plays our C to Am test. Neither follows the open chart. The ordinary transport still plays the tab.
 
@@ -93,7 +93,7 @@ Open **Acoustic rhythm**. Dante suggests starting points from section, feel and 
 
 **Capture** one snapshot per section. Click a switch for all bars, then set individual bars to another populated switch or Rest. Use **Keep in project**, then **Save**. Changing snapshots starts a fresh draft. Undo returns to the previous kept version. Export Kontakt MIDI separately from the pitched take. The CLI writes `acoustic.json` with each new guitar revision and adds `Kontakt.mid` when the request includes a selection. A four-bar example is `"acoustic":{"bank":"sa1","name":"Passengers","switches":[37,37,null,38]}`. Use one entry per bar.
 
-**In Live** load the exact instrument and snapshot, check the sound linkage and set Latch off. Place the clip two bars before the section so chart bar one lands at clip bar three. Start before the first switch. The 4/4 guide uses MIDI 36–43 for slots and compact chord triggers derived from the grip, one chord per bar. The switch starts 70 ms early and overlaps by 70 ms. Recheck at song tempo. Keep the original MIDI for exact inversions, pickups and damping. Verify slash chords, automatic alternating bass and actual tails against Simón. A rest releases the chord, so check the decay.
+**In Live** load the exact instrument and snapshot, check the sound linkage and set Latch off. Place the clip two bars before the section so chart bar one lands at clip bar three. Start before the first switch. The 4/4 guide uses MIDI 36–43 for slots and compact chord triggers derived from the grip, one chord per bar. The switch starts 70 ms early and overlaps by 70 ms. Recheck at song tempo. Keep the original MIDI for exact inversions, pickups and damping. Verify slash chords, automatic alternating bass and actual tails against Luna. A rest releases the chord, so check the decay.
 
 Use CC1 to move between low and high voicings and pitch wheel for accent. Reset automation before comparing patches. Audition endings on 44–48 and pickups on 49–51 for SA1 or 49–50 for SA2. These controls are manual options. Check the installed manuals under Pattern Selection, Endings and Pickups, Voicing and Accent. Record the chosen switch, handoff, sound, release and rejected alternative in the song sheet.
 

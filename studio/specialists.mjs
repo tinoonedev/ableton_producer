@@ -3,7 +3,7 @@
 import { requireThat as check } from './contracts/index.mjs'
 
 export const specialistRoster = Object.freeze({
-  electronics:Object.freeze({name:'Nilo',role:'Electronic rhythm and synthesis',instruments:['Monark','Massive X','Reaktor','Maschine Central'],bus:'Electronics'}),
+  electronics:Object.freeze({name:'Berlin',role:'Electronic rhythm and synthesis',instruments:['Monark','Massive X','Reaktor','Maschine Central'],bus:'Electronics'}),
   lead:Object.freeze({name:'Evo',role:'Lead guitar and monophonic lead synth',instruments:['Electric Mint','Electric Storm Deluxe','Guitar Rig 7','Monark','Massive X'],bus:'Lead'})
 })
 export const specialistRoles = Object.freeze(Object.keys(specialistRoster))

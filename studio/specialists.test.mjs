@@ -13,7 +13,7 @@ test('six-member rehearsal metadata supports silent specialists, existing-source
   const room=(...args)=>run('rehearsal','metadata-room',null,args,root)
   room('--start',JSON.stringify({brief:'Metadata-only setup',bpm:100,bars:1,specialists:['electronics']}))
   const post=(from,to,extra={})=>room('--post',JSON.stringify({version:room().version,from,to,tick:0,message:'Review arrangement and routing',...extra}))
-  assert.equal(room().specialistRoster.electronics.name,'Nilo')
+  assert.equal(room().specialistRoster.electronics.name,'Berlin')
   assert.equal(room().specialistRoster.lead.name,'Evo')
   post('producer','lead')
   assert.ok(room().review.missingParts.includes('lead'))

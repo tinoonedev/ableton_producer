@@ -1,6 +1,6 @@
 # Musician retention — local host workflow
 
-This extends `studio/learning.mjs` and [Band Learning](BAND_LEARNING.md). Existing immutable lesson events remain the source of truth. No new database, dependency, model call, or audio copying. Retention data lives under the already ignored `artist/learning/retention/`; keep it local and back it up privately. Seven learning roles: León, Simón, Dante, Lucio, Nilo (electronics), Evo (lead), and the producer. The four core score chairs and specialist handoff contracts stay unchanged. Shared band lessons have independent assessment histories per chair.
+This extends `studio/learning.mjs` and [Band Learning](BAND_LEARNING.md). Existing immutable lesson events remain the source of truth. No new database, dependency, model call, or audio copying. Retention data lives under the already ignored `artist/learning/retention/`; keep it local and back it up privately. Seven learning roles: León, Luna, Dante, Boro, Berlin (electronics), Evo (lead), and the producer. The four core score chairs and specialist handoff contracts stay unchanged. Shared band lessons have independent assessment histories per chair.
 
 ## Install and audit
 

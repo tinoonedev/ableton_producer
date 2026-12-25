@@ -8,7 +8,7 @@ At every new song and production handoff, read this file from disk, the [Suceder
 - **Each player** — Apply a relevant lesson in the first draft. Identify the bar or lyric, the gesture or rest and how a peer can check it. If a past technique would hurt the song, explain why and use a different gesture. Preserve Tino’s decisions.
 - **Engineer** — Check the proposed change against the protected part at matched level. Report what was heard, what was measured and what remains untested separately.
 
-For example, if a bass pickup carries the listener into the refrain, the producer protects its start. León leaves a gap in the fill, Simón tests a shorter preceding note and Dante delays the chord until the word lands. Listen through the downbeat before extending the idea.
+For example, if a bass pickup carries the listener into the refrain, the producer protects its start. León leaves a gap in the fill, Luna tests a shorter preceding note and Dante delays the chord until the word lands. Listen through the downbeat before extending the idea.
 
 ## What to carry forward
 

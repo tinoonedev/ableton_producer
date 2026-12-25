@@ -44,7 +44,7 @@ Use these checks at the band pass and again before handoff, including projects s
 - Read the current log first. Treat “go with X” as the chosen starting point. Record “try X” as an experiment. A later “go” authorizes the proposed work without automatically approving every previous variation.
 - Resolve reversible technical details yourself. Group subjective decisions around the take, rhythm feel, arrangement and final balance. Offer one recommendation, one useful alternative and one listening cue. Avoid asking the singer to choose plug-in parameters without hearing the passage.
 - Keep the best prior version. When one specific line is approved, compare the new Set against it for pitch, start, duration, velocity and clip boundaries. State exactly which of these changed.
-- For each Hybrid reconstruction use the band protocol. Give León, Simón, Dante and keys a common clock, chord map, locked passages, vocal stresses and the same listening question. Resolve who leads each answer. The host runs Live unless explicitly handed off.
+- For each Hybrid reconstruction use the band protocol. Give León, Luna, Dante and keys a common clock, chord map, locked passages, vocal stresses and the same listening question. Resolve who leads each answer. The host runs Live unless explicitly handed off.
 
 ## 1. Write the brief before generating
 
