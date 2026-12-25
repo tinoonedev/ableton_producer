@@ -77,3 +77,25 @@ Run `npm test` to rebuild, test the transfer between editors and run the Studio 
 ### Arranger regression checks
 
 Run `npm test` to check MIDI headers, tempo and meter metadata, channel 10 drum notes, section markers, exact bar lengths in simple and mixed meters, guide-track follow/answer timing, MIDI format-1 parsing with running status and PPQ scaling, per-bar velocity edits and MIDI output, grouped backbeats, phrase motif development, repeat variation, transition fills, fill-intensity response, drummer profiles, and every instrument pitch in each map.
+
+### Check hi-hat decay against a reference
+
+After **Check full song**, compare the rendered kit with the isolated reference in the local audio environment. Use MIDI with a dedicated hat track and tempo map. Both WAVs must start at MIDI zero and cover the same duration. Verify the first attack by ear before comparing. The command reads the recordings locally and writes CSV to standard output.
+
+```sh
+.venv/bin/python studio/drums/hat_decay.py band.mid reference.wav kit.wav --lane Hi-Hat
+```
+
+The report checks repeated pitches as well as switches. It compares 6.4–15.5 kHz levels 70–145 and 240–320 ms after each stroke relative to its first 60 ms. A drop of 4 dB followed by a recovery of at least 4 dB flags a dip. A tail difference of 5 dB flags a short or long release. These are listening cues. Quiet passages, nearby strokes and crash wash can distort the measurement. Other-hit warnings depend on the other MIDI tracks being included.
+
+Listen through the next downbeat. For tight repeating figures, audition a smaller volume change before opening the hat further. For a rising wash, try holding the opening through the last stroke. Mirror articulation edits on room triggers, preserve the original attacks and recheck in the mix. Compare unchanged hits across renders to estimate sample variation.
+
+### Recheck local hat edits
+
+Run the decay check twice with identical MIDI, reference and render settings. Supply all edited stroke times in clip-relative milliseconds, including any edits outside the listening excerpt.
+
+```sh
+.venv/bin/python studio/drums/hat_recheck.py before.csv after.csv 1500 2250
+```
+
+The report compares mean absolute body and tail error relative to attack. It uses the median absolute score change on unedited, unflagged control strokes as a rough indication of render variation. This is a listening aid. A snare or kick can affect both measurements. Check the lead-in and following hit at matched loudness, then listen under the vocal. When the attack already lands correctly, try editing only the hat volume between adjacent attacks and keep the MIDI fixed.
