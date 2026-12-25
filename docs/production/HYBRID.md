@@ -252,3 +252,51 @@ For ambiguous octaves inspect lower and odd harmonics across the phrase.
 For glides compare a sequence of short pitch windows, reset the bend before
 the next note, then remeasure attacks after tone changes. Keep the performance
 MIDI with bends separate from the note-only anchor file.
+
+### Opt-in drum articulation calibration admission (review only)
+
+`workers/audio/drum_label_admission.py` is a standalone local evaluation entry
+point, not a classifier or a replacement for the existing draft export. First
+inspect raw MIDI coverage (no time alignment required, so precision and recall
+are intentionally null):
+
+```sh
+.venv/bin/python workers/audio/drum_label_admission.py inventory SOURCE.mid DRAFT.mid
+```
+
+A paired corpus can be evaluated only after an operator independently reviews
+source labels, source clock and native mapping. Do not equate the Suno MIDI
+export with audible hit truth, or an NI factory map with the actual loaded kit.
+Prepare isolated, distinct calibration and held-out recordings; never use the
+same source family on both sides, including alternate renders of one song. The
+worker refuses exact WAV/MIDI byte leakage, files with the wrong identity or
+clock, incomplete label coverage, missing native mappings, and unbound reviews.
+It accepts PCM WAV and PPQ MIDI. Review one entire file or a separate exact
+cropped test recording, including actual silence and any overlapping events.
+For quiet ghost/roll, tom, open-hat and cymbal examples, explicitly mark each
+known raw code's timestamp in WAV-relative milliseconds, including simultaneous
+and repeated events. Do not guess missing labels, pedal state, physical velocity
+or native note identities. A source containing unresolved hits is not a trusted
+fully-labelled case yet.
+
+```sh
+.venv/bin/python workers/audio/drum_label_admission.py evaluate LOCAL_MANIFEST.json
+```
+
+Manifest is `{ "cases": [...] }`; each case contains `id`, `sourceFamily`,
+`split` (`calibration` or `heldout`), `durationMs`, `wav` and `midi` objects with
+`path` and `sha256`; `labels` and `predictions` arrays of `{ms,rawCode}` (only
+predictions can use `rawCode:null` for unknown). `sourceLabelReview`,
+`clockReview`, `nativeMappingReview` require `status:"reviewed"`, `reviewer`,
+`evidence` (document the independently observed basis), `wavSha256`, `midiSha256`.
+Label review also requires `completeCoverage:true` and `labelsSha256` (SHA-256
+of UTF-8 Python `json.dumps(labels,sort_keys=True,separators=(',',':'),allow_nan=False)`);
+clock review requires `basis:"wav-relative-ms"`, `ambiguityResolved:true`; mapping
+review requires `verifiedNotes` object of raw-code string keys to independently
+verified native note identities (not merely manual defaults). Different curves,
+round robins and multiple velocity layers need further independently reviewed
+examples. Record explicit evidence and exact native patch/kit in the associated
+review. The tool verifies file identity and split separation, not the honesty
+of the review itself. It reports per-case per-code precision/recall, missing and
+extra codes, ambiguous same-code pairings, and unknown predictions, without
+claiming physical hit counts or training a model. No automatic MIDI export.
