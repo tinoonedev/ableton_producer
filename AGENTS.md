@@ -94,3 +94,6 @@ For the first study, preserve its provisional nature: 108 quarter-note BPM, Em-c
 Follow [Keep this current](docs/production/STUDIO_LESSONS.md#keep-this-current) after meaningful comparisons and at close. The host collects findings and records transferable lessons without waiting for a reminder.
 
 Save the current revision and leave a compact record in the session notes or song decision log: files changed, the musical choice tested, what the singer approved, the unresolved question, the next action in Live, and the location of each bounce. Be concise, specific and clear about what was actually verified.
+
+## Shared musician tones across hosts
+Read artist/learning/SHARED_TONE_DECISIONS.md (private, if present) and relevant musician vocabulary before any Maschine or Ableton production/rehearsal, including tone changes. Apply artist-approved transferable instrument/patch, articulation, effect and routing decisions; confirm equivalent native recall and level-matched listening. Update the registry and save portable preset when practical; keep candidate settings separate. Keep instrument and Guitar Rig amp/cab on Sound with EQ/compression at Group in Maschine, or equivalent serial chain in Live. Do not remove amp/cab simply to add EQ/comp. Existing source projects stay protected.
